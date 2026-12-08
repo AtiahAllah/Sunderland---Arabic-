@@ -40,6 +40,7 @@ function matchStatus(status) {
     FINISHED: 'انتهت',
     POSTPONED: 'مؤجلة',
     CANCELLED: 'ألغيت',
+    CANCELED: 'ألغيت',
     SUSPENDED: 'متوقفة'
   };
 
@@ -51,10 +52,13 @@ function teamLogo(url, name) {
   if (!url) return '';
 
   return `
-    <img src="${escapeHTML(url)}"
+    <img
+      class="fixture-team-logo"
+      src="${escapeHTML(url)}"
       alt="${escapeHTML(name)}"
       loading="lazy"
-      onerror="this.style.display='none'">
+      onerror="this.style.display='none'"
+    >
   `;
 }
 
@@ -82,6 +86,7 @@ function renderNextMatch(match) {
       <p>${escapeHTML(match.competition)}</p>
 
       <div class="match-teams">
+
         <div class="match-team">
           ${teamLogo(match.homeCrest, match.home)}
           <strong>${escapeHTML(match.home)}</strong>
@@ -97,6 +102,7 @@ function renderNextMatch(match) {
           ${teamLogo(match.awayCrest, match.away)}
           <strong>${escapeHTML(match.away)}</strong>
         </div>
+
       </div>
 
       <p>${escapeHTML(status)}</p>
@@ -105,7 +111,7 @@ function renderNextMatch(match) {
   `;
 }
 
-// قوائم المباريات
+// قوائم المباريات والنتائج مع الشعارات
 function renderFixtureList(elementId, matches, isResult = false) {
   const container = document.getElementById(elementId);
   if (!container) return;
@@ -118,27 +124,42 @@ function renderFixtureList(elementId, matches, isResult = false) {
   container.innerHTML = matches.map(match => {
     const date = formatMatchDate(match.date);
 
-    const score = (
+    const hasScore =
       match.homeScore !== null &&
       match.homeScore !== undefined &&
       match.awayScore !== null &&
-      match.awayScore !== undefined
-    )
+      match.awayScore !== undefined;
+
+    const score = hasScore
       ? `${match.homeScore} - ${match.awayScore}`
       : 'VS';
 
     return `
       <div class="fixture-item">
-        <strong>
-          ${escapeHTML(match.home)}
-          <b>${isResult ? escapeHTML(score) : 'VS'}</b>
-          ${escapeHTML(match.away)}
-        </strong>
 
-        <span>
+        <div class="fixture-teams-row">
+
+          <div class="fixture-team">
+            ${teamLogo(match.homeCrest, match.home)}
+            <strong>${escapeHTML(match.home)}</strong>
+          </div>
+
+          <b class="fixture-score">
+            ${isResult ? escapeHTML(score) : 'VS'}
+          </b>
+
+          <div class="fixture-team">
+            ${teamLogo(match.awayCrest, match.away)}
+            <strong>${escapeHTML(match.away)}</strong>
+          </div>
+
+        </div>
+
+        <span class="fixture-meta">
           ${escapeHTML(match.competition)}
           ${date ? ' • ' + escapeHTML(date) : ''}
         </span>
+
       </div>
     `;
   }).join('');
@@ -168,7 +189,7 @@ async function loadFixtures() {
       fixtures.upcomingFixtures
     );
 
-    console.log('تم تحميل مباريات سندرلاند');
+    console.log('تم تحميل مباريات وشعارات سندرلاند');
 
   } catch (error) {
     console.error('Fixtures:', error);
@@ -200,12 +221,10 @@ async function loadNews() {
       const articleUrl = item.url || '';
       const imageUrl = item.image || '';
 
-      // رابط صفحة الخبر الخاصة بمعاينة X
       const websiteUrl =
         item.shareUrl ||
         'https://atiahallah.github.io/Sunderland---Arabic-/';
 
-      // نص التغريدة
       const shareText = [
         title,
         '',
@@ -219,7 +238,6 @@ async function loadNews() {
         'https://x.com/intent/post?text=' +
         encodeURIComponent(shareText);
 
-      // صورة الخبر
       const newsImage = imageUrl
         ? `
           <a class="news-image-link"
