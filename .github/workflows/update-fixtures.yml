@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: جلب مباريات سندرلاند في جميع البطولات
+      - name: جلب مباريات جميع البطولات
         env:
           API_NINJAS_KEY: ${{ secrets.API_NINJAS_KEY }}
         run: |
@@ -33,90 +33,95 @@ jobs:
             const key = process.env.API_NINJAS_KEY;
 
             if (!key) {
-              throw new Error("لم يتم العثور على API_NINJAS_KEY");
-            }
-
-            const url =
-              "https://api.api-ninjas.com/v1/soccermatches?team=soccer-sunderland&season=2026";
-
-            const response = await fetch(url, {
-              headers: { "X-Api-Key": key }
-            });
-
-            if (!response.ok) {
-              throw new Error(
-                "فشل جلب المباريات: " + await response.text()
-              );
-            }
-
-            const matches = await response.json();
-
-            if (!Array.isArray(matches) || matches.length === 0) {
-              throw new Error("لم يتم العثور على مباريات سندرلاند");
+              throw new Error("API_NINJAS_KEY غير موجود");
             }
 
             const competitions = {
               epl: "الدوري الإنجليزي الممتاز",
               uel: "الدوري الأوروبي",
-              ucl: "دوري أبطال أوروبا",
-              uecl: "دوري المؤتمر الأوروبي",
-              facup: "كأس الاتحاد الإنجليزي",
-              eflcup: "كأس الرابطة الإنجليزية"
+              eflcup: "كأس الرابطة الإنجليزية",
+              facup: "كأس الاتحاد الإنجليزي"
             };
 
-            const formatMatch = (m) => {
-              const statusMap = {
-                final: "FINISHED",
-                scheduled: "SCHEDULED",
-                in_progress: "IN_PLAY",
-                postponed: "POSTPONED",
-                canceled: "CANCELED",
-                suspended: "SUSPENDED",
-                delayed: "SCHEDULED"
-              };
+            let allMatches = [];
 
-              return {
-                id: m.game_id,
-                date: m.start_time,
-                status: statusMap[m.status] || m.status,
-                matchday: m.round || null,
-                competition:
-                  competitions[m.league] || m.league || "",
-                home: m.home_team?.name || "",
-                away: m.away_team?.name || "",
-                homeCrest: "",
-                awayCrest: "",
-                homeScore: m.home_score ?? null,
-                awayScore: m.away_score ?? null
-              };
-            };
+            for (const [league, name] of Object.entries(competitions)) {
+              const params = new URLSearchParams({
+                league,
+                team: "soccer-sunderland",
+                season: "2026"
+              });
 
-            const formatted = matches
-              .filter(m =>
-                m.home_team?.team_id === "soccer-sunderland" ||
-                m.away_team?.team_id === "soccer-sunderland"
-              )
-              .map(formatMatch)
-              .sort((a, b) =>
-                new Date(a.date) - new Date(b.date)
+              const response = await fetch(
+                "https://api.api-ninjas.com/v1/soccermatches?" + params,
+                { headers: { "X-Api-Key": key } }
               );
 
-            const finished = formatted
+              if (!response.ok) {
+                throw new Error(
+                  league + ": " + await response.text()
+                );
+              }
+
+              const matches = await response.json();
+
+              const teamMatches = matches.filter(m =>
+                m.home_team?.team_id === "soccer-sunderland" ||
+                m.away_team?.team_id === "soccer-sunderland"
+              );
+
+              console.log(name + ": " + teamMatches.length + " مباراة");
+
+              allMatches.push(...teamMatches);
+            }
+
+            const statusMap = {
+              final: "FINISHED",
+              scheduled: "SCHEDULED",
+              in_progress: "IN_PLAY",
+              postponed: "POSTPONED",
+              canceled: "CANCELED",
+              suspended: "SUSPENDED",
+              delayed: "SCHEDULED"
+            };
+
+            const formatted = allMatches.map(m => ({
+              id: m.game_id,
+              date: m.start_time,
+              status: statusMap[m.status] || m.status,
+              matchday: m.round || null,
+              competition: competitions[m.league] || m.league || "",
+              home: m.home_team?.name || "",
+              away: m.away_team?.name || "",
+              homeCrest: "",
+              awayCrest: "",
+              homeScore: m.home_score ?? null,
+              awayScore: m.away_score ?? null
+            }));
+
+            const unique = [
+              ...new Map(formatted.map(m => [m.id, m])).values()
+            ].sort((a, b) =>
+              new Date(a.date) - new Date(b.date)
+            );
+
+            const finished = unique
               .filter(m => m.status === "FINISHED")
               .sort((a, b) =>
                 new Date(b.date) - new Date(a.date)
               );
 
-            const upcoming = formatted.filter(m =>
+            const upcoming = unique.filter(m =>
               ["SCHEDULED", "IN_PLAY"].includes(m.status)
             );
-
-            const live = upcoming.find(m => m.status === "IN_PLAY");
 
             const output = {
               updatedAt: new Date().toISOString(),
               team: "Sunderland",
-              nextMatch: live || upcoming[0] || null,
+              nextMatch:
+                upcoming.find(m => m.status === "IN_PLAY") ||
+                upcoming[0] ||
+                null,
               recentResults: finished.slice(0, 5),
               upcomingFixtures: upcoming.slice(0, 5)
             };
@@ -126,11 +131,9 @@ jobs:
               JSON.stringify(output, null, 2) + "\n"
             );
 
-            console.log("عدد المباريات المسترجعة:", formatted.length);
-            console.log("البطولات:", [
-              ...new Set(formatted.map(m => m.competition))
-            ]);
+            console.log("إجمالي المباريات:", unique.length);
             console.log("المباراة القادمة:", output.nextMatch);
+            console.log("تم حفظ fixtures.json بنجاح");
           }
 
           main().catch(error => {
