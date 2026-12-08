@@ -121,6 +121,50 @@ async function loadLiveTable() {
   }
 }
 
+// جلب الأخبار تلقائياً
+async function loadLiveNews() {
+  try {
+    const response = await fetch('news.json?v=' + Date.now());
+
+    if (!response.ok) throw new Error('تعذر تحميل الأخبار');
+
+    const news = await response.json();
+
+    const featured = document.getElementById('featuredNews');
+    const newsGrid = document.getElementById('newsGrid');
+
+    if (!news.length) return;
+
+    const first = news[0];
+
+    if (featured) {
+      featured.innerHTML = `
+        <span class="eyebrow">${escapeHTML(first.source || 'أخبار سندرلاند')}</span>
+        <h2>${escapeHTML(first.title)}</h2>
+        <p>${escapeHTML(first.summary)}</p>
+        <small>${escapeHTML(first.publishedAt || '')}</small>
+        <a href="${escapeHTML(first.url)}" target="_blank" rel="noopener">اقرأ الخبر الأصلي</a>
+      `;
+    }
+
+    if (newsGrid) {
+      newsGrid.innerHTML = news.slice(1).map(item => `
+        <article class="news-card">
+          <span class="tag">${escapeHTML(item.source || 'أخبار سندرلاند')}</span>
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${escapeHTML(item.summary)}</p>
+          <small>${escapeHTML(item.publishedAt || '')}</small>
+          <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener">اقرأ الخبر الأصلي</a>
+        </article>
+      `).join('');
+    }
+
+  } catch (error) {
+    console.error('خطأ في تحميل الأخبار:', error);
+  }
+}
+
+loadLiveNews();
 loadLiveTable();
 
 // قائمة الجوال
