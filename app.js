@@ -18,7 +18,6 @@ function formatMatchDate(value) {
 
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
-
   return new Intl.DateTimeFormat('ar-SA', {
     timeZone: 'Asia/Riyadh',
     weekday: 'long',
@@ -42,7 +41,6 @@ function matchStatus(status) {
     CANCELLED: 'ألغيت',
     SUSPENDED: 'متوقفة'
   };
-
   return statuses[status] || status || '';
 }
 
@@ -62,7 +60,6 @@ function teamLogo(url, name) {
 function renderNextMatch(match) {
   const matchCard = document.getElementById('matchCard');
   if (!matchCard) return;
-
   if (!match) {
     matchCard.innerHTML = '<p>لا توجد مباراة قادمة متاحة حاليًا</p>';
     return;
@@ -80,7 +77,6 @@ function renderNextMatch(match) {
   matchCard.innerHTML = `
     <div class="match-info">
       <p>${escapeHTML(match.competition)}</p>
-
       <div class="match-teams">
         <div class="match-team">
           ${teamLogo(match.homeCrest, match.home)}
@@ -98,7 +94,6 @@ function renderNextMatch(match) {
           <strong>${escapeHTML(match.away)}</strong>
         </div>
       </div>
-
       <p>${escapeHTML(status)}</p>
       <p>${escapeHTML(date)}</p>
     </div>
@@ -117,7 +112,6 @@ function renderFixtureList(elementId, matches, isResult = false) {
 
   container.innerHTML = matches.map(match => {
     const date = formatMatchDate(match.date);
-
     const score = (
       match.homeScore !== null &&
       match.homeScore !== undefined &&
@@ -134,7 +128,6 @@ function renderFixtureList(elementId, matches, isResult = false) {
           <b>${isResult ? escapeHTML(score) : 'VS'}</b>
           ${escapeHTML(match.away)}
         </strong>
-
         <span>
           ${escapeHTML(match.competition)}
           ${date ? ' • ' + escapeHTML(date) : ''}
@@ -156,7 +149,6 @@ async function loadFixtures() {
     const fixtures = await response.json();
 
     renderNextMatch(fixtures.nextMatch);
-
     renderFixtureList(
       'recentResults',
       fixtures.recentResults,
@@ -197,6 +189,20 @@ async function loadNews() {
       const title = item.titleAr || item.title;
       const summary = item.summaryAr || item.summary || '';
       const date = item.publishedAt || item.date || '';
+      const articleUrl = item.url || '';
+
+      const shareText = [
+        title,
+        '',
+        'اقرأ الخبر:',
+        articleUrl,
+        '',
+        '#SAFC'
+      ].join('\n');
+
+      const shareLink =
+        'https://x.com/intent/post?text=' +
+        encodeURIComponent(shareText);
 
       return `
         <article class="${isFeatured ? 'featured-news' : 'news-card'}">
@@ -212,11 +218,20 @@ async function loadNews() {
 
           <small>${escapeHTML(date)}</small>
 
-          <a href="${escapeHTML(item.url || '#')}"
+          <a href="${escapeHTML(articleUrl || '#')}"
              target="_blank"
              rel="noopener">
             اقرأ الخبر الأصلي
           </a>
+
+          ${articleUrl ? `
+            <a class="share-x-link"
+               href="${escapeHTML(shareLink)}"
+               target="_blank"
+               rel="noopener">
+              𝕏 انشر الخبر
+            </a>
+          ` : ''}
         </article>
       `;
     }
@@ -234,7 +249,6 @@ async function loadNews() {
 
   } catch (error) {
     console.error('News:', error);
-
     if (featured) {
       featured.textContent = 'تعذر تحميل الأخبار حالياً';
     }
@@ -285,7 +299,6 @@ function renderTable(rows) {
 
         <span>${escapeHTML(team.team)}</span>
       </td>
-
       <td>${escapeHTML(team.played)}</td>
       <td>${escapeHTML(team.won)}</td>
       <td>${escapeHTML(team.draw)}</td>
@@ -318,7 +331,6 @@ async function loadLiveTable() {
     renderTable(liveData.table);
 
     const tableSection = document.getElementById('standings');
-
     if (tableSection) {
       const tag = tableSection.querySelector('.small-tag');
 
