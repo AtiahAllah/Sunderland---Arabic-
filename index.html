@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c8102e">
   <meta name="description" content="سندرلاند العربي - أخبار ونتائج ومباريات وإحصائيات القطط السوداء.">
-
   <title>سندرلاند العربي | Sunderland Arabic</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,172 +17,163 @@
   <link rel="stylesheet" href="fixtures.css">
   <link rel="stylesheet" href="redesign.css">
 </head>
-
 <body>
 
-  <!-- رأس الموقع -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="#home" class="brand">
-        <span class="brand-mark">SA</span>
-        <span class="brand-name">
-          <strong>سندرلاند العربي</strong>
-          <small>SUNDERLAND ARABIC</small>
-        </span>
-      </a>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">SA</span>
+      <span class="brand-name">
+        <strong>سندرلاند العربي</strong>
+        <small>SUNDERLAND ARABIC</small>
+      </span>
+    </a>
 
-      <button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
-        ☰
-      </button>
+    <button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 
-      <nav id="mainNav" class="main-nav">
-        <a href="#home">الرئيسية</a>
-        <a href="#news">الأخبار</a>
-        <a href="#fixtures">المباريات</a>
-        <a href="#table">ترتيب الدوري</a>
-        <a href="#squad">الفريق</a>
-        <a href="#about">عن الموقع</a>
-      </nav>
+    <nav id="mainNav" class="main-nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#news">الأخبار</a>
+      <a href="#fixtures">المباريات</a>
+      <a href="#table">ترتيب الدوري</a>
+      <a href="#squad">الفريق</a>
+      <a href="#about">عن الموقع</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-label">بيتنا.. سندرلاند</span>
+      <h1>كل ما يخص<br>القطط السوداء</h1>
+      <p>أخبار سندرلاند، المباريات، النتائج وكل جديد عن النادي باللغة العربية.</p>
+      <a href="#news" class="primary-link">اكتشف آخر الأخبار</a>
     </div>
-  </header>
+    <div class="hero-decoration">SAFC</div>
+  </section>
 
-  <main>
+  <section class="identity-strip">
+    <span>سندرلاند</span>
+    <span>•</span>
+    <span>القطط السوداء</span>
+    <span>•</span>
+    <span>معًا خلف النادي</span>
+  </section>
 
-    <!-- الواجهة الرئيسية -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="hero-label">بيتنا.. سندرلاند</span>
-        <h1>كل ما يخص<br>القطط السوداء</h1>
-        <p>أخبار سندرلاند، المباريات، النتائج وكل جديد عن النادي باللغة العربية.</p>
-        <a href="#news" class="primary-link">اكتشف آخر الأخبار</a>
+  <section class="section match-section" id="fixtures">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">موعدنا القادم</span>
+        <h2>المباراة القادمة</h2>
       </div>
-      <div class="hero-decoration">SAFC</div>
-    </section>
+      <span class="small-tag">مركز المباريات</span>
+    </div>
 
-    <!-- شريط الهوية -->
-    <section class="identity-strip">
-      <span>سندرلاند</span>
-      <span>•</span>
-      <span>القطط السوداء</span>
-      <span>•</span>
-      <span>معًا خلف النادي</span>
-    </section>
-
-    <!-- المباراة القادمة -->
-    <section class="section match-section" id="fixtures">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">موعدنا القادم</span>
-          <h2>المباراة القادمة</h2>
-        </div>
-        <span class="small-tag">مركز المباريات</span>
+    <div class="next-match-panel">
+      <div class="match-card" id="matchCard">
+        <p>جارٍ تحميل بيانات المباراة...</p>
       </div>
+    </div>
 
-      <div class="next-match-panel">
-        <div class="match-card" id="matchCard">
-          <p>جارٍ تحميل بيانات المباراة...</p>
-        </div>
+    <div class="fixtures-columns">
+      <div class="fixtures-box">
+        <h3>آخر النتائج</h3>
+        <div id="recentResults"><p>جارٍ تحميل النتائج...</p></div>
       </div>
-
-      <div class="fixtures-columns">
-        <div class="fixtures-box">
-          <h3>آخر النتائج</h3>
-          <div id="recentResults">
-            <p>جارٍ تحميل النتائج...</p>
-          </div>
-        </div>
-
-        <div class="fixtures-box">
-          <h3>المباريات القادمة</h3>
-          <div id="upcomingFixtures">
-            <p>جارٍ تحميل المواعيد...</p>
-          </div>
-        </div>
+      <div class="fixtures-box">
+        <h3>المباريات القادمة</h3>
+        <div id="upcomingFixtures"><p>جارٍ تحميل المواعيد...</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- الأخبار -->
-    <section class="section news-section" id="news">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">آخر المستجدات</span>
-          <h2>أخبار سندرلاند</h2>
-        </div>
-        <span class="small-tag">تغطية مستمرة</span>
+  <section class="section news-section" id="news">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">آخر المستجدات</span>
+        <h2>أخبار سندرلاند</h2>
       </div>
+      <span class="small-tag">تغطية مستمرة</span>
+    </div>
+    <div id="featuredNews"><p>جارٍ تحميل الأخبار...</p></div>
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
 
-      <div id="featuredNews">
-        <p>جارٍ تحميل الأخبار...</p>
+  <section class="section table-section" id="table">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">سباق الدوري</span>
+        <h2>ترتيب الدوري الإنجليزي</h2>
       </div>
+      <span class="small-tag">تحديث تلقائي</span>
+    </div>
 
-      <div class="news-grid" id="newsGrid"></div>
-    </section>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>المركز</th>
+            <th>النادي</th>
+            <th>لعب</th>
+            <th>الفارق</th>
+            <th>النقاط</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="5">جارٍ تحميل الترتيب...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="match-note">يتم تحديث ترتيب الدوري تلقائيًا.</p>
+  </section>
 
-    <!-- ترتيب الدوري -->
-    <section class="section table-section" id="table">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">سباق الدوري</span>
-          <h2>ترتيب الدوري الإنجليزي</h2>
-        </div>
-        <span class="small-tag">تحديث تلقائي</span>
+  <section class="section squad-section" id="squad">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">رجال سندرلاند</span>
+        <h2>الفريق</h2>
       </div>
+    </div>
+    <div class="squad-grid" id="squadGrid"></div>
+  </section>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>المركز</th>
-              <th>النادي</th>
-              <th>لعب</th>
-              <th>الفارق</th>
-              <th>النقاط</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody">
-            <tr>
-              <td colspan="5">جارٍ تحميل الترتيب...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+  <section class="about-section" id="about">
+    <span class="eyebrow">عن سندرلاند العربي</span>
+    <h2>من الجماهير.. إلى الجماهير</h2>
+    <p>منصة عربية تهتم بنقل أخبار نادي سندرلاند ومبارياته ونتائجه وكل ما يخص القطط السوداء لجماهيره في العالم العربي.</p>
+  </section>
 
-      <p class="match-note">يتم تحديث ترتيب الدوري تلقائيًا.</p>
-    </section>
+</main>
 
-    <!-- الفريق -->
-    <section class="section squad-section" id="squad">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">رجال سندرلاند</span>
-          <h2>الفريق</h2>
-        </div>
-      </div>
+<footer class="site-footer">
+  <div class="footer-brand">سندرلاند العربي</div>
+  <p>كل ما يخص القطط السوداء باللغة العربية.</p>
+  <small>© <span id="year"></span> Sunderland Arabic</small>
+</footer>
 
-      <div class="squad-grid" id="squadGrid"></div>
-    </section>
+<script src="data.js"></script>
+<script src="app.js?v=3"></script>
 
-    <!-- عن الموقع -->
-    <section class="about-section" id="about">
-      <span class="eyebrow">عن سندرلاند العربي</span>
-      <h2>من الجماهير.. إلى الجماهير</h2>
-      <p>
-        منصة عربية تهتم بنقل أخبار نادي سندرلاند ومبارياته
-        ونتائجه وكل ما يخص القطط السوداء لجماهيره في العالم العربي.
-      </p>
-    </section>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
 
-  </main>
+  menuToggle.addEventListener("click", function () {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
 
-  <!-- التذييل -->
-  <footer class="site-footer">
-    <div class="footer-brand">سندرلاند العربي</div>
-    <p>كل ما يخص القطط السوداء باللغة العربية.</p>
-    <small>© <span id="year"></span> Sunderland Arabic</small>
-  </footer>
+  mainNav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
 
-  <script src="data.js"></script>
-  <script src="app.js?v=3"></script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
