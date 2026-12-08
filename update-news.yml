@@ -37,6 +37,37 @@ jobs:
             }
           ];
 
+
+const arabicHeadlines = {
+  "11 memories from 2011 - the last time Sunderland lost a league derby to Newcastle":
+    "11 ذكرى من عام 2011.. آخر مرة خسر فيها سندرلاند ديربي الدوري أمام نيوكاسل",
+
+  "Hume The Hero As Sunderland Win On Tyneside":
+    "هيوم البطل.. سندرلاند ينتصر على أرض نيوكاسل",
+
+  "Granit Xhaka shares Sunderland injury update and message to fans after Newcastle United win":
+    "غرانيت تشاكا يكشف آخر مستجدات إصابته ويوجه رسالة لجماهير سندرلاند بعد الفوز على نيوكاسل",
+
+  "Noah Sadiki responds to Newcastle United question after Sunderland derby win":
+    "نوح صديقي يرد على سؤال بشأن نيوكاسل بعد انتصار سندرلاند في الديربي",
+
+  "We fight more than them – Chris Rigg reveals Sunderland’s plan":
+    "نقاتل أكثر منهم.. كريس ريغ يكشف سر تفوق سندرلاند في الديربي",
+
+  "Why Régis Le Bris believes Sunderland better for tough run for derby win":
+    "ريغيس لو بري يوضح كيف ساهمت الفترة الصعبة في تجهيز سندرلاند للفوز بالديربي"
+};
+
+function translateHeadline(title) {
+  const normalized = String(title || '').trim();
+
+  if (arabicHeadlines[normalized]) {
+    return arabicHeadlines[normalized];
+  }
+
+  return normalized;
+}
+  
           function clean(value) {
             return String(value || '')
               .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -115,7 +146,8 @@ jobs:
                   articles.push({
                     source: feed.name,
                     category: 'أخبار سندرلاند',
-                    title,
+            title,
+titleAr: translateHeadline(title),
                     summary: summary.slice(0, 500),
                     publishedAt,
                     date: publishedAt,
