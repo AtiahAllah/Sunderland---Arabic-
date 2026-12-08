@@ -1081,3 +1081,72 @@ footer p {
   opacity: .88;
   transform: translateY(-1px);
 }
+
+/* شريط الأخبار العاجلة */
+.breaking-news-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1100px, calc(100% - 30px));
+  margin: 14px auto;
+  padding: 13px 16px;
+  background: #fff4f4;
+  border: 1px solid #f0cccc;
+  border-right: 5px solid #c8102e;
+  border-radius: 10px;
+  direction: rtl;
+  overflow: hidden;
+}
+
+.breaking-news-bar[hidden] {
+  display: none !important;
+}
+
+.breaking-label {
+  flex-shrink: 0;
+  background: #c8102e;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.breaking-news-link {
+  flex: 1;
+  min-width: 0;
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.breaking-news-link:hover {
+  color: #c8102e;
+}
+
+.breaking-arrow {
+  color: #c8102e;
+  font-size: 20px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .breaking-news-bar {
+    width: calc(100% - 24px);
+    margin: 10px auto;
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .breaking-label {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+
+  .breaking-news-link {
+    font-size: 12px;
+  }
+}
