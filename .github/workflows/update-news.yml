@@ -165,6 +165,56 @@ jobs:
             })[char]);
           }
 
+          // تصنيف الأخبار العاجلة
+          function isBreakingNews(item) {
+            const text = [
+              item.title,
+              item.summary,
+              item.titleAr,
+              item.summaryAr
+            ].join(" ").toLowerCase();
+
+            const breakingKeywords = [
+              "officially signed",
+              "signs for sunderland",
+              "joins sunderland",
+              "transfer confirmed",
+              "deal agreed",
+              "medical completed",
+              "contract extension",
+              "new contract",
+              "ruled out",
+              "long-term injury",
+              "injury blow",
+              "returns from injury",
+              "back from injury",
+              "sacked",
+              "appointed",
+              "resigns",
+              "suspended",
+              "أعلن رسميًا",
+              "توقيع رسمي",
+              "ينضم إلى سندرلاند",
+              "إتمام الصفقة",
+              "حسم الصفقة",
+              "تجديد العقد",
+              "تمديد العقد",
+              "إصابة خطيرة",
+              "إصابة قوية",
+              "يغيب بسبب الإصابة",
+              "يعود من الإصابة",
+              "إقالة",
+              "تعيين مدرب",
+              "استقالة",
+              "إيقاف اللاعب",
+              "إيقاف رسمي"
+            ];
+
+            return breakingKeywords.some(keyword =>
+              text.includes(keyword)
+            );
+          }
+
           // التحقق من أن الخبر يخص سندرلاند
           function isRelevant(item) {
             let parsed;
@@ -823,7 +873,14 @@ jobs:
                 date: item.publishedAt,
                 paragraphs: old?.paragraphs || [],
                 keyPoints: old?.keyPoints || [],
-                reportReady: old?.reportReady || false
+                reportReady: old?.reportReady || false,
+
+                // تحديد ما إذا كان الخبر عاجلًا
+                breaking: isBreakingNews({
+                  ...item,
+                  titleAr: old?.titleAr || "",
+                  summaryAr: old?.summaryAr || ""
+                })
               };
 
               // التخلص من التقرير القديم إذا كان مختصرًا أو مشكوكًا فيه
@@ -865,6 +922,9 @@ jobs:
                 } catch {}
               }
 
+              // إعادة فحص الخبر بعد توفر العنوان والملخص العربيين
+              result.breaking = isBreakingNews(result);
+
               const needsReport =
                 !result.reportReady ||
                 isIncompleteReport(result);
@@ -889,6 +949,10 @@ jobs:
                       : [];
 
                     result.reportReady = true;
+
+                    // تحديث التصنيف بعد إنشاء التقرير
+                    result.breaking = isBreakingNews(result);
+
                     reportsCreated++;
 
                     console.log("نجح إنشاء التقرير:", report.titleAr);
@@ -934,6 +998,10 @@ jobs:
             console.log(
               "الأخبار التي لديها تقارير مكتملة:",
               finalNews.filter(item => item.reportReady).length
+            );
+            console.log(
+              "عدد الأخبار المصنفة عاجلة:",
+              finalNews.filter(item => item.breaking).length
             );
           }
 
