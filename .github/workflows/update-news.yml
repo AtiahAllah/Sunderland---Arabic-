@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: جلب الأخبار وإنشاء التقارير العربية
+      - name: جلب أخبار سندرلاند وإنشاء التقارير العربية
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -33,6 +33,7 @@ jobs:
           const SITE_URL = "https://atiahallah.github.io/Sunderland---Arabic-/";
           const MODEL = "gemini-3.8-flash";
           const MAX_REPORTS_PER_RUN = 5;
+          const MAX_NEWS = 40;
 
           const feeds = [
             {
@@ -50,21 +51,34 @@ jobs:
           ];
 
           if (!process.env.GEMINI_API_KEY) {
-            throw new Error("مفتاح GEMINI_API_KEY غير موجود في GitHub Secrets");
+            throw new Error("GEMINI_API_KEY غير موجود في GitHub Secrets");
           }
 
           const oldNews = fs.existsSync("news.json")
             ? JSON.parse(fs.readFileSync("news.json", "utf8"))
             : [];
 
-          const oldByUrl = new Map(oldNews.map(item => [item.url, item]));
+          const oldByUrl = new Map(
+            oldNews.map(item => [item.url, item])
+          );
 
+          // تنظيف النصوص
           function decode(text) {
             const entities = {
-              amp: "&", quot: '"', apos: "'", lt: "<", gt: ">",
-              nbsp: " ", "#39": "'", "#8217": "’", "#8216": "‘",
-              "#8220": "“", "#8221": "”", "#8211": "–",
-              "#8212": "—", "#8230": "…"
+              amp: "&",
+              quot: '"',
+              apos: "'",
+              lt: "<",
+              gt: ">",
+              nbsp: " ",
+              "#39": "'",
+              "#8217": "’",
+              "#8216": "‘",
+              "#8220": "“",
+              "#8221": "”",
+              "#8211": "–",
+              "#8212": "—",
+              "#8230": "…"
             };
 
             return String(text || "").replace(
@@ -72,13 +86,18 @@ jobs:
               (match, code) => {
                 if (code[0] === "#") {
                   const hex = code[1]?.toLowerCase() === "x";
-                  const number = parseInt(code.slice(hex ? 2 : 1), hex ? 16 : 10);
+                  const number = parseInt(
+                    code.slice(hex ? 2 : 1),
+                    hex ? 16 : 10
+                  );
+
                   try {
                     return String.fromCodePoint(number);
                   } catch {
                     return match;
                   }
                 }
+
                 return entities[code] ?? match;
               }
             );
@@ -96,10 +115,14 @@ jobs:
 
           function getTag(block, tag) {
             const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            const match = block.match(new RegExp(
-              "<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + escaped + ">",
-              "i"
-            ));
+
+            const match = block.match(
+              new RegExp(
+                "<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + escaped + ">",
+                "i"
+              )
+            );
+
             return match ? match[1] : "";
           }
 
@@ -114,6 +137,7 @@ jobs:
               const match = block.match(pattern);
               if (match?.[1]) return decode(match[1]).trim();
             }
+
             return "";
           }
 
@@ -142,8 +166,85 @@ jobs:
             })[char]);
           }
 
-          function sleep(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
+          // فلترة أخبار سندرلاند فقط
+          function isRelevant(item) {
+            let parsed;
+
+            try {
+              parsed = new URL(item.url);
+            } catch {
+              return false;
+            }
+
+            const host = parsed.hostname.toLowerCase();
+            const path = parsed.pathname.toLowerCase();
+            const title = String(item.title || "").toLowerCase();
+            const summary = String(item.summary || "").toLowerCase();
+            const text = title + " " + summary;
+
+            // استبعاد الإعلانات والأخبار العامة
+            const excludedPaths = [
+              "/recommended/",
+              "/advertising/",
+              "/advertorial/",
+              "/crime/",
+              "/motors/",
+              "/lifestyle/",
+              "/business/",
+              "/property/",
+              "/travel/",
+              "/food/",
+              "/whatson/",
+              "/competitions/"
+            ];
+
+            if (excludedPaths.some(part => path.includes(part))) {
+              return false;
+            }
+
+            // استبعاد أخبار الرياضات الأخرى
+            const excludedWords = [
+              "cricket",
+              "rugby",
+              "motorsport",
+              "formula 1",
+              "f1 ",
+              "horse racing",
+              "golf",
+              "tennis",
+              "boxing",
+              "darts",
+              "samsung",
+              "halfords",
+              "christmas gifts",
+              "christmas sale",
+              "kids bikes",
+              "scooters"
+            ];
+
+            if (excludedWords.some(word => text.includes(word))) {
+              return false;
+            }
+
+            // Roker Report متخصص في أخبار سندرلاند
+            if (host === "rokerreport.sbnation.com") {
+              return true;
+            }
+
+            // Sunderland Echo: قسم سندرلاند AFC فقط
+            if (host === "www.sunderlandecho.com" ||
+                host === "sunderlandecho.com") {
+              return path.includes("/sport/football/sunderland-afc/");
+            }
+
+            // الموقع الرسمي للنادي
+            if (host === "safc.com" ||
+                host.endsWith(".safc.com")) {
+              return path.startsWith("/news/");
+            }
+
+            // أي مصدر آخر غير مسموح
+            return false;
           }
 
           async function fetchText(url, timeout = 20000) {
@@ -174,33 +275,38 @@ jobs:
             content = articleMatch?.[1] || mainMatch?.[1] || html;
 
             content = content
-              .replace(/<(script|style|nav|footer|header|aside|form)\b[\s\S]*?<\/\1>/gi, " ")
+              .replace(
+                /<(script|style|nav|footer|header|aside|form)\b[\s\S]*?<\/\1>/gi,
+                " "
+              )
               .replace(/<!--[\s\S]*?-->/g, " ");
 
-            const paragraphs = content.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+            const paragraphs =
+              content.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
 
-            const result = paragraphs
+            return paragraphs
               .map(p => clean(p))
               .filter(p => p.length > 45)
               .filter(p => !/cookie|subscribe|sign in|privacy policy/i.test(p))
-              .join("\n\n");
-
-            return result.slice(0, 18000);
+              .join("\n\n")
+              .slice(0, 18000);
           }
 
           async function getArticle(url) {
             try {
               console.log("جلب نص المقال الأصلي:", url);
+
               const html = await fetchText(url, 25000);
               const text = extractArticleText(html);
 
               if (text.length < 350) {
-                console.log("المقال لا يحتوي نصًا كافيًا لإنشاء تقرير موسع");
+                console.log("نص المقال غير كافٍ");
                 return "";
               }
 
               console.log("تم استخراج نص المقال:", text.length, "حرف");
               return text;
+
             } catch (error) {
               console.log("تعذر جلب المقال:", error.message);
               return "";
@@ -211,22 +317,26 @@ jobs:
             const endpoint =
               `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
-            const response = await fetch(endpoint + "?key=" +
-              encodeURIComponent(process.env.GEMINI_API_KEY), {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                contents: [{
-                  parts: [{ text: prompt }]
-                }],
-                generationConfig: {
-                  temperature: 0.35,
-                  responseMimeType: "application/json",
-                  maxOutputTokens: 4500
-                }
-              }),
-              signal: AbortSignal.timeout(100000)
-            });
+            const response = await fetch(
+              endpoint + "?key=" + encodeURIComponent(process.env.GEMINI_API_KEY),
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [{ text: prompt }]
+                  }],
+                  generationConfig: {
+                    temperature: 0.35,
+                    responseMimeType: "application/json",
+                    maxOutputTokens: 4500
+                  }
+                }),
+                signal: AbortSignal.timeout(100000)
+              }
+            );
 
             const data = await response.json();
 
@@ -237,24 +347,27 @@ jobs:
               );
             }
 
-            const output =
-              data.candidates?.[0]?.content?.parts
-                ?.map(part => part.text || "")
-                .join("")
-                .trim();
+            const output = data.candidates?.[0]?.content?.parts
+              ?.map(part => part.text || "")
+              .join("")
+              .trim();
 
             if (!output) {
-              throw new Error("Gemini لم يُرجع نصًا");
+              throw new Error("Gemini لم يرجع نصًا");
             }
 
             return JSON.parse(
-              output.replace(/^```json\s*/i, "").replace(/```$/i, "").trim()
+              output
+                .replace(/^```json\s*/i, "")
+                .replace(/```$/i, "")
+                .trim()
             );
           }
 
           async function createArabicReport(item, articleText) {
             const prompt = `
           أنت محرر صحفي متخصص في أخبار نادي سندرلاند الإنجليزي.
+
           اكتب تقريرًا صحفيًا عربيًا أصليًا ودقيقًا اعتمادًا حصريًا على المعلومات الموجودة في النص الإنجليزي.
 
           عنوان الخبر الأصلي:
@@ -268,20 +381,19 @@ jobs:
 
           التعليمات:
           - اكتب بالعربية الصحفية السلسة والواضحة.
-          - لا تترجم حرفيًا؛ أعد صياغة المعلومات بأسلوب صحفي عربي.
-          - لا تخترع تصريحات أو نتائج أو أسماء أو أرقامًا أو تفاصيل غير موجودة.
-          - لا تكرر الفكرة نفسها لإطالة التقرير.
-          - اكتب تقريرًا موسعًا بين 350 و650 كلمة إذا كان النص يسمح بذلك.
-          - إذا كانت المادة الأصلية قصيرة، اكتب تقريرًا أقصر ولا تضف معلومات من عندك.
+          - أعد صياغة المعلومات بأسلوب صحفي عربي، ولا تترجم حرفيًا.
+          - لا تخترع تصريحات أو نتائج أو أرقامًا أو أسماء.
+          - لا تضف معلومات غير موجودة في النص.
+          - اكتب تقريرًا بين 350 و650 كلمة إذا كانت المادة تسمح.
+          - إذا كان النص قصيرًا، اكتب تقريرًا أقصر.
           - احتفظ بأسماء اللاعبين والمدربين والأندية بدقة.
-          - اجعل الفقرات مترابطة وواضحة.
+          - لا تكرر الفكرة نفسها لإطالة التقرير.
           - لا تذكر أنك ذكاء اصطناعي أو أنك تترجم.
-          - لا تضف معلومات من خارج النص.
 
-          أعد النتيجة بصيغة JSON فقط، بهذا الشكل:
+          أعد النتيجة بصيغة JSON فقط:
           {
             "titleAr": "عنوان عربي مناسب",
-            "summaryAr": "ملخص عربي واضح من جملتين",
+            "summaryAr": "ملخص عربي واضح",
             "paragraphs": [
               "الفقرة الأولى",
               "الفقرة الثانية",
@@ -299,7 +411,7 @@ jobs:
             if (!validArabic(report.titleAr) ||
                 !Array.isArray(report.paragraphs) ||
                 report.paragraphs.length < 2) {
-              throw new Error("التقرير الذي أعاده Gemini غير مكتمل");
+              throw new Error("تقرير Gemini غير مكتمل");
             }
 
             report.paragraphs = report.paragraphs
@@ -321,6 +433,7 @@ jobs:
             const prompt = `
           ترجم عنوان الخبر وملخصه إلى العربية بأسلوب صحفي واضح.
           لا تضف أي معلومات غير موجودة.
+
           العنوان: ${item.title}
           الملخص: ${item.summary}
 
@@ -344,13 +457,18 @@ jobs:
                 const content =
                   tag.match(/\bcontent=["']([^"']+)["']/i)?.[1] || "";
 
-                if (/^(og:image|og:image:url|twitter:image)$/i.test(property) && content) {
+                if (
+                  /^(og:image|og:image:url|twitter:image)$/i.test(property) &&
+                  content
+                ) {
                   return new URL(decode(content), url).href;
                 }
               }
+
             } catch (error) {
               console.log("تعذر استخراج الصورة:", error.message);
             }
+
             return "";
           }
 
@@ -359,7 +477,9 @@ jobs:
 
             for (const item of news) {
               const id = crypto.createHash("sha256")
-                .update(item.url).digest("hex").slice(0, 12);
+                .update(item.url)
+                .digest("hex")
+                .slice(0, 12);
 
               const pagePath = `news/${id}.html`;
               const pageUrl = SITE_URL + pagePath;
@@ -378,18 +498,19 @@ jobs:
 
               const reportHTML = paragraphs.length
                 ? paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join("\n")
-                : `<p>${summary}</p><p>لم تتوفر تفاصيل إضافية كافية من المصدر الأصلي لهذا الخبر.</p>`;
+                : `<p>${summary}</p>`;
 
-              const pointsHTML = Array.isArray(item.keyPoints) &&
-                item.keyPoints.length
-                ? `
-                  <section class="key-points">
-                    <h2>أبرز النقاط</h2>
-                    <ul>
-                      ${item.keyPoints.map(p => `<li>${escapeHTML(p)}</li>`).join("")}
-                    </ul>
-                  </section>`
-                : "";
+              const pointsHTML =
+                Array.isArray(item.keyPoints) && item.keyPoints.length
+                  ? `
+                    <section class="key-points">
+                      <h2>أبرز النقاط</h2>
+                      <ul>
+                        ${item.keyPoints.map(p => `<li>${escapeHTML(p)}</li>`).join("")}
+                      </ul>
+                    </section>
+                  `
+                  : "";
 
               const imageHTML = image
                 ? `<img class="article-image" src="${image}" alt="${title}">`
@@ -414,6 +535,7 @@ jobs:
             <meta name="twitter:description" content="${summary}">
             ${image ? `<meta name="twitter:image" content="${image}">` : ""}
             <link rel="canonical" href="${pageUrl}">
+
             <style>
               * { box-sizing: border-box; }
               body {
@@ -510,10 +632,12 @@ jobs:
             <div class="summary">${summary}</div>
             <div class="article-body">${reportHTML}</div>
             ${pointsHTML}
+
             <div class="actions">
               <a class="x" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(item.titleAr + "\n\n" + pageUrl + "\n#SAFC")}" target="_blank" rel="noopener">𝕏 مشاركة</a>
               <a class="wa" href="https://api.whatsapp.com/send?text=${encodeURIComponent(item.titleAr + "\n\n" + pageUrl + "\n#SAFC")}" target="_blank" rel="noopener">واتساب مشاركة</a>
             </div>
+
             <a class="source" href="${originalUrl}" target="_blank" rel="noopener">الاطلاع على المصدر الأصلي</a>
             <a class="back" href="${SITE_URL}">العودة إلى سندرلاند العربي</a>
           </body>
@@ -528,14 +652,19 @@ jobs:
           async function main() {
             const allNews = [];
 
+            // جلب الأخبار من المصادر
             for (const feed of feeds) {
               try {
                 console.log("جلب أخبار:", feed.source);
+
                 const xml = await fetchText(feed.url, 25000);
-                const entries = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
+
+                const entries =
+                  xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
 
                 for (const entry of entries) {
                   const title = clean(getTag(entry, "title"));
+
                   const summary = clean(
                     getTag(entry, "description") ||
                     getTag(entry, "content:encoded") ||
@@ -555,9 +684,11 @@ jobs:
                     getTag(entry, "updated")
                   );
 
-                  if (!title || title.length < 8 || !validUrl(url)) continue;
+                  if (!title || title.length < 8 || !validUrl(url)) {
+                    continue;
+                  }
 
-                  allNews.push({
+                  const candidate = {
                     source: feed.source,
                     category: "أخبار سندرلاند",
                     title,
@@ -565,13 +696,30 @@ jobs:
                     url,
                     publishedAt,
                     image: getImage(entry)
-                  });
+                  };
+
+                  // لا يدخل الخبر للقائمة إلا بعد اجتياز الفلتر
+                  if (!isRelevant(candidate)) {
+                    console.log(
+                      "استبعاد خبر غير متعلق بسندرلاند:",
+                      title
+                    );
+                    continue;
+                  }
+
+                  console.log("خبر مقبول:", title);
+                  allNews.push(candidate);
                 }
+
               } catch (error) {
-                console.log("تعذر جلب " + feed.source + ":", error.message);
+                console.log(
+                  "تعذر جلب " + feed.source + ":",
+                  error.message
+                );
               }
             }
 
+            // إزالة التكرار
             const unique = Array.from(
               new Map(allNews.map(item => [item.url, item])).values()
             );
@@ -581,10 +729,13 @@ jobs:
               (Date.parse(a.publishedAt) || 0)
             );
 
-            const selected = unique.slice(0, 40);
+            const selected = unique.slice(0, MAX_NEWS);
             const finalNews = [];
             let reportsCreated = 0;
 
+            console.log("عدد الأخبار المقبولة بعد الفلترة:", selected.length);
+
+            // إعداد التقارير
             for (const item of selected) {
               const old = oldByUrl.get(item.url);
 
@@ -608,12 +759,15 @@ jobs:
                   old?.title !== item.title) {
                 try {
                   const translated = await translateShortText(item);
+
                   if (validArabic(translated.titleAr)) {
                     result.titleAr = translated.titleAr;
                   }
+
                   if (validArabic(translated.summaryAr)) {
                     result.summaryAr = translated.summaryAr;
                   }
+
                 } catch (error) {
                   console.log("تعذرت ترجمة العنوان:", error.message);
                 }
@@ -627,6 +781,7 @@ jobs:
               if (!validArabic(result.summaryAr) && item.summary) {
                 try {
                   const translated = await translateShortText(item);
+
                   if (validArabic(translated.summaryAr)) {
                     result.summaryAr = translated.summaryAr;
                   }
@@ -644,20 +799,32 @@ jobs:
                 if (articleText) {
                   try {
                     console.log("إنشاء التقرير العربي:", item.title);
-                    const report = await createArabicReport(item, articleText);
+
+                    const report = await createArabicReport(
+                      item,
+                      articleText
+                    );
 
                     result.titleAr = report.titleAr;
                     result.summaryAr = report.summaryAr;
                     result.paragraphs = report.paragraphs;
+
                     result.keyPoints = Array.isArray(report.keyPoints)
-                      ? report.keyPoints.filter(p => typeof p === "string").slice(0, 6)
+                      ? report.keyPoints
+                          .filter(p => typeof p === "string")
+                          .slice(0, 6)
                       : [];
+
                     result.reportReady = true;
                     reportsCreated++;
 
                     console.log("نجح إنشاء التقرير:", report.titleAr);
+
                   } catch (error) {
-                    console.log("تعذر إنشاء التقرير:", error.message);
+                    console.log(
+                      "تعذر إنشاء التقرير:",
+                      error.message
+                    );
                   }
                 }
               }
@@ -666,9 +833,12 @@ jobs:
             }
 
             if (!finalNews.length) {
-              throw new Error("لم يتم العثور على أخبار صالحة. لم يتم تغيير news.json");
+              throw new Error(
+                "لم يتم العثور على أخبار سندرلاند صالحة. لم يتم تغيير news.json"
+              );
             }
 
+            // جلب الصور الناقصة
             for (const item of finalNews) {
               if (!item.image) {
                 const image = await getArticleImage(item.url);
@@ -676,6 +846,7 @@ jobs:
               }
             }
 
+            // إنشاء صفحات الأخبار وتحديث القائمة
             createNewsPages(finalNews);
 
             fs.writeFileSync(
@@ -685,9 +856,11 @@ jobs:
             );
 
             console.log("عدد الأخبار المحفوظة:", finalNews.length);
-            console.log("التقارير الجديدة في هذا التشغيل:", reportsCreated);
-            console.log("الأخبار التي لديها تقارير مكتملة:",
-              finalNews.filter(item => item.reportReady).length);
+            console.log("التقارير الجديدة:", reportsCreated);
+            console.log(
+              "الأخبار التي لديها تقارير مكتملة:",
+              finalNews.filter(item => item.reportReady).length
+            );
           }
 
           main().catch(error => {
@@ -701,5 +874,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
           git add news.json news/
-          git diff --cached --quiet || git commit -m "تحديث الأخبار والتقارير العربية"
+          git diff --cached --quiet || git commit -m "تحديث أخبار سندرلاند فقط"
           git push
