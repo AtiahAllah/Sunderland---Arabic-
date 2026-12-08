@@ -179,7 +179,7 @@ async function loadFixtures() {
     renderFixtureList('recentResults', fixtures.recentResults, true);
     renderFixtureList('upcomingFixtures', fixtures.upcomingFixtures);
 
-    console.log('تم تحميل مباريات وشعارات سندرلاند');
+    console.log('تم تحميل المباريات بنجاح');
 
   } catch (error) {
     console.error('Fixtures:', error);
@@ -459,23 +459,64 @@ async function loadNews() {
   }
 }
 
-// تحميل قائمة لاعبي سندرلاند من squad.json
+// إنشاء بطاقة لاعب
+function createPlayerCard(player) {
+  const name = escapeHTML(player.name || 'لاعب سندرلاند');
+  const number = escapeHTML(player.number ?? '');
+  const role = escapeHTML(player.role || '');
+  const image = String(player.image || '').trim();
+
+  const imageContent = image
+    ? `
+      <img
+        src="${escapeHTML(image)}"
+        alt="${name}"
+        loading="lazy"
+        onerror="this.parentElement.classList.add('no-image'); this.remove();"
+      >
+    `
+    : '<div class="player-image-placeholder">SAFC</div>';
+
+  return `
+    <article class="squad-card">
+      <div class="squad-player-image ${image ? '' : 'no-image'}">
+        ${imageContent}
+      </div>
+
+      <span class="squad-player-number">${number}</span>
+      <h3>${name}</h3>
+      <p>${role}</p>
+    </article>
+  `;
+}
+
+// تحميل قائمة لاعبي سندرلاند
 async function loadSquad() {
   const squadGrid = document.getElementById('squadGrid');
-
   if (!squadGrid) return;
 
+  squadGrid.innerHTML = '<p>جارٍ تحميل قائمة اللاعبين...</p>';
+
   try {
-    const response = await fetch('squad.json?v=' + Date.now());
+    const response = await fetch(
+      new URL('squad.json?v=' + Date.now(), SITE_URL)
+    );
 
     if (!response.ok) {
-      throw new Error('تعذر تحميل قائمة اللاعبين');
+      throw new Error(`خطأ تحميل قائمة اللاعبين: ${response.status}`);
     }
 
     const squadData = await response.json();
-    const players = Array.isArray(squadData.squad)
-      ? squadData.squad
-      : [];
+
+    if (!squadData || !Array.isArray(squadData.squad)) {
+      throw new Error('صيغة squad.json غير صحيحة');
+    }
+
+    const players = squadData.squad.filter(player =>
+      player &&
+      typeof player.name === 'string' &&
+      player.name.trim()
+    );
 
     if (!players.length) {
       squadGrid.innerHTML =
@@ -483,38 +524,18 @@ async function loadSquad() {
       return;
     }
 
-    squadGrid.innerHTML = players.map(player => `
-      <article class="squad-card">
+    squadGrid.innerHTML = players.map(createPlayerCard).join('');
 
-        <div class="squad-player-image">
-          ${
-            player.image
-              ? `<img
-                  src="${escapeHTML(player.image)}"
-                  alt="${escapeHTML(player.name)}"
-                  loading="lazy"
-                  onerror="this.parentElement.classList.add('no-image')"
-                >`
-              : `<div class="player-image-placeholder">SAFC</div>`
-          }
-        </div>
-
-        <span class="squad-player-number">
-          ${escapeHTML(player.number)}
-        </span>
-
-        <h3>${escapeHTML(player.name)}</h3>
-        <p>${escapeHTML(player.role)}</p>
-
-      </article>
-    `).join('');
-
-    console.log(`تم تحميل ${players.length} لاعبًا بنجاح`);
+    console.log(
+      `تم تحميل ${players.length} لاعبًا من squad.json`,
+      squadData.updatedAt || ''
+    );
 
   } catch (error) {
     console.error('Squad:', error);
+
     squadGrid.innerHTML =
-      '<p>تعذر تحميل قائمة اللاعبين حاليًا</p>';
+      '<p>تعذر تحميل قائمة اللاعبين حاليًا. حاول تحديث الصفحة.</p>';
   }
 }
 
@@ -559,6 +580,7 @@ function renderTable(rows) {
   `).join('');
 }
 
+// عرض الجدول المحلي مؤقتًا
 renderTable(data.table || []);
 
 // تحديث جدول الدوري
@@ -572,7 +594,7 @@ async function loadLiveTable() {
 
     const liveData = await response.json();
 
-    if (!liveData.table || !liveData.table.length) {
+    if (!Array.isArray(liveData.table) || !liveData.table.length) {
       throw new Error('جدول الترتيب فارغ');
     }
 
