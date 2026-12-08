@@ -86,7 +86,6 @@ function renderNextMatch(match) {
       <p>${escapeHTML(match.competition)}</p>
 
       <div class="match-teams">
-
         <div class="match-team">
           ${teamLogo(match.homeCrest, match.home)}
           <strong>${escapeHTML(match.home)}</strong>
@@ -102,7 +101,6 @@ function renderNextMatch(match) {
           ${teamLogo(match.awayCrest, match.away)}
           <strong>${escapeHTML(match.away)}</strong>
         </div>
-
       </div>
 
       <p>${escapeHTML(status)}</p>
@@ -136,7 +134,6 @@ function renderFixtureList(elementId, matches, isResult = false) {
 
     return `
       <div class="fixture-item">
-
         <div class="fixture-teams-row">
 
           <div class="fixture-team">
@@ -159,7 +156,6 @@ function renderFixtureList(elementId, matches, isResult = false) {
           ${escapeHTML(match.competition)}
           ${date ? ' • ' + escapeHTML(date) : ''}
         </span>
-
       </div>
     `;
   }).join('');
@@ -200,6 +196,7 @@ async function loadFixtures() {
 async function loadNews() {
   const featured = document.getElementById('featuredNews');
   const newsGrid = document.getElementById('newsGrid');
+  const allNewsGrid = document.getElementById('allNewsGrid');
 
   try {
     const response = await fetch('news.json?v=' + Date.now());
@@ -287,12 +284,24 @@ async function loadNews() {
       `;
     }
 
+    // صفحة جميع الأخبار
+    if (allNewsGrid) {
+      allNewsGrid.innerHTML = news
+        .map(item => newsCard(item))
+        .join('');
+
+      return;
+    }
+
+    // الصفحة الرئيسية: أحدث خمسة أخبار فقط
+    const latestNews = news.slice(0, 5);
+
     if (featured) {
-      featured.innerHTML = newsCard(news[0], true);
+      featured.innerHTML = newsCard(latestNews[0], true);
     }
 
     if (newsGrid) {
-      newsGrid.innerHTML = news
+      newsGrid.innerHTML = latestNews
         .slice(1)
         .map(item => newsCard(item))
         .join('');
@@ -303,6 +312,14 @@ async function loadNews() {
 
     if (featured) {
       featured.textContent = 'تعذر تحميل الأخبار حالياً';
+    }
+
+    if (newsGrid) {
+      newsGrid.textContent = 'تعذر تحميل الأخبار حالياً';
+    }
+
+    if (allNewsGrid) {
+      allNewsGrid.textContent = 'تعذر تحميل الأخبار حالياً';
     }
   }
 }
