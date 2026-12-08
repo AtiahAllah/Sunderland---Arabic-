@@ -459,7 +459,7 @@ async function loadNews() {
   }
 }
 
-// إنشاء بطاقة لاعب قابلة للضغط
+// إنشاء بطاقة لاعب قابلة للضغط بدون عبارة عرض الملف
 function createPlayerCard(player) {
   const name = escapeHTML(player.name || 'لاعب سندرلاند');
   const number = escapeHTML(player.number ?? '');
@@ -493,7 +493,6 @@ function createPlayerCard(player) {
       <span class="squad-player-number">${number}</span>
       <h3>${name}</h3>
       <p>${role}</p>
-      <span class="player-view-link">عرض الملف ←</span>
     </a>
   `;
 }
