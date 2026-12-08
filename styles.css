@@ -211,3 +211,87 @@
     font-size: 11px;
   }
 }
+/* SAFC Professional Standings */
+
+#table {
+  background: #151515;
+  color: #fff;
+  padding: 22px 14px;
+  border-radius: 18px;
+  border: 1px solid #333;
+  overflow-x: auto;
+}
+
+#table h2 {
+  color: #fff;
+  font-weight: 900;
+}
+
+#table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+  min-width: 320px;
+}
+
+#table th {
+  background: #d71920;
+  color: white;
+  padding: 13px 8px;
+  font-size: 12px;
+}
+
+#table td {
+  padding: 13px 8px;
+  border-bottom: 1px solid #333;
+  text-align: center;
+}
+
+#table tbody tr {
+  background: #202020;
+}
+
+#table tbody tr:nth-child(even) {
+  background: #292929;
+}
+
+#table .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+#table .club-crest {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+#table tbody tr.sunderland-row {
+  background: #c8102e !important;
+  color: #fff;
+  font-weight: 900;
+}
+
+#table tbody tr.sunderland-row td {
+  border-bottom: 1px solid #ef777d;
+}
+
+#table tbody tr.sunderland-row .team-cell {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  #table {
+    padding: 16px 8px;
+  }
+
+  #table td,
+  #table th {
+    padding: 10px 5px;
+    font-size: 11px;
+  }
+}
