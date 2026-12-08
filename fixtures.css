@@ -1,0 +1,167 @@
+
+/* Sunderland Arabic - Match Centre */
+
+.fixtures-center {
+  direction: rtl;
+  margin: 35px 0;
+  color: #17191d;
+}
+
+.fixtures-center .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fixtures-center .eyebrow {
+  color: #d71920;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fixtures-center h2 {
+  font-size: 25px;
+  font-weight: 800;
+  margin: 5px 0;
+}
+
+.fixtures-center .small-tag {
+  background: #fff0f0;
+  color: #d71920;
+  border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.next-match-panel {
+  background: #17191d;
+  color: white;
+  padding: 22px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 5px solid #d71920;
+}
+
+.next-match-panel::after {
+  content: "SAFC";
+  position: absolute;
+  left: -12px;
+  bottom: -25px;
+  font-size: 85px;
+  font-weight: 900;
+  color: rgba(255,255,255,.045);
+  pointer-events: none;
+}
+
+.match-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #ddd;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.match-status {
+  color: white;
+  background: #d71920;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.fixtures-center .match-card {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.fixtures-center .match-card h3 {
+  font-size: 22px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.fixtures-center .match-card p {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.fixtures-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.fixtures-box {
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  padding: 18px;
+  min-width: 0;
+  box-shadow: 0 5px 20px rgba(0,0,0,.035);
+}
+
+.fixtures-box h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 15px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #d71920;
+}
+
+.fixtures-box p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.fixture-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.fixture-item:last-child {
+  border-bottom: 0;
+}
+
+.fixture-item strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.fixture-item span {
+  color: #777;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .fixtures-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .fixtures-center h2 {
+    font-size: 22px;
+  }
+
+  .next-match-panel {
+    padding: 17px;
+  }
+
+  .fixtures-box {
+    padding: 15px;
+  }
+}
