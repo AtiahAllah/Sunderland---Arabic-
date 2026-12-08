@@ -1,0 +1,35 @@
+
+{
+  "updatedAt": "2026-12-09",
+  "source": "https://www.safc.com/teams/Men",
+  "squad": [
+    {"name": "Simon Moore", "number": 21, "role": "حارس", "image": ""},
+    {"name": "Robin Roefs", "number": 22, "role": "حارس", "image": ""},
+    {"name": "Melker Ellborg", "number": 31, "role": "حارس", "image": ""},
+    {"name": "Kevin Danso", "number": 4, "role": "مدافع", "image": ""},
+    {"name": "Dan Ballard", "number": 5, "role": "مدافع", "image": ""},
+    {"name": "Dayann Méthalie", "number": 6, "role": "مدافع", "image": ""},
+    {"name": "Thomas Meunier", "number": 12, "role": "مدافع", "image": ""},
+    {"name": "Luke O'Nien", "number": 13, "role": "مدافع", "image": ""},
+    {"name": "Omar Alderete", "number": 15, "role": "مدافع", "image": ""},
+    {"name": "Reinildo Mandava", "number": 17, "role": "مدافع", "image": ""},
+    {"name": "Nordi Mukiele", "number": 20, "role": "مدافع", "image": ""},
+    {"name": "Trai Hume", "number": 32, "role": "مدافع", "image": ""},
+    {"name": "Alan Browne", "number": 8, "role": "وسط", "image": ""},
+    {"name": "Chris Rigg", "number": 11, "role": "وسط", "image": ""},
+    {"name": "Habib Diarra", "number": 19, "role": "وسط", "image": ""},
+    {"name": "Noah Sadiki", "number": 27, "role": "وسط", "image": ""},
+    {"name": "Enzo Le Fée", "number": 28, "role": "وسط", "image": ""},
+    {"name": "Jules Ahoka", "number": 29, "role": "وسط", "image": ""},
+    {"name": "Granit Xhaka", "number": 34, "role": "وسط", "image": ""},
+    {"name": "Chemsdine Talbi", "number": 7, "role": "هجوم", "image": ""},
+    {"name": "Brian Brobbey", "number": 9, "role": "هجوم", "image": ""},
+    {"name": "Nilson Angulo", "number": 10, "role": "هجوم", "image": ""},
+    {"name": "Romaine Mundle", "number": 14, "role": "هجوم", "image": ""},
+    {"name": "Wilson Isidor", "number": 18, "role": "هجوم", "image": ""},
+    {"name": "Jocelin Ta Bi", "number": 37, "role": "هجوم", "image": ""},
+    {"name": "Malick Fofana", "number": 39, "role": "هجوم", "image": ""},
+    {"name": "Juan Riquelme", "number": 50, "role": "هجوم", "image": ""},
+    {"name": "Timur Tutierov", "number": 57, "role": "هجوم", "image": ""}
+  ]
+}
