@@ -17,7 +17,7 @@ jobs:
       - name: تحميل ملفات الموقع
         uses: actions/checkout@v5
 
-      - name: جلب أخبار سندرلاند
+      - name: جلب أخبار سندرلاند وترجمتها
         run: |
           node <<'NODE'
           const fs = require('fs');
@@ -37,37 +37,71 @@ jobs:
             }
           ];
 
+          const arabicHeadlines = {
+            "11 memories from 2011 - the last time Sunderland lost a league derby to Newcastle":
+              "11 ذكرى من عام 2011.. آخر مرة خسر فيها سندرلاند ديربي الدوري أمام نيوكاسل",
 
-const arabicHeadlines = {
-  "11 memories from 2011 - the last time Sunderland lost a league derby to Newcastle":
-    "11 ذكرى من عام 2011.. آخر مرة خسر فيها سندرلاند ديربي الدوري أمام نيوكاسل",
+            "Hume The Hero As Sunderland Win On Tyneside":
+              "هيوم البطل.. سندرلاند ينتصر على أرض نيوكاسل",
 
-  "Hume The Hero As Sunderland Win On Tyneside":
-    "هيوم البطل.. سندرلاند ينتصر على أرض نيوكاسل",
+            "Granit Xhaka shares Sunderland injury update and message to fans after Newcastle United win":
+              "غرانيت تشاكا يكشف آخر مستجدات إصابته ويوجه رسالة لجماهير سندرلاند بعد الفوز على نيوكاسل",
 
-  "Granit Xhaka shares Sunderland injury update and message to fans after Newcastle United win":
-    "غرانيت تشاكا يكشف آخر مستجدات إصابته ويوجه رسالة لجماهير سندرلاند بعد الفوز على نيوكاسل",
+            "Noah Sadiki responds to Newcastle United question after Sunderland derby win":
+              "نوح صديقي يرد على سؤال بشأن نيوكاسل بعد انتصار سندرلاند في الديربي",
 
-  "Noah Sadiki responds to Newcastle United question after Sunderland derby win":
-    "نوح صديقي يرد على سؤال بشأن نيوكاسل بعد انتصار سندرلاند في الديربي",
+            "We fight more than them – Chris Rigg reveals Sunderland’s plan":
+              "نقاتل أكثر منهم.. كريس ريغ يكشف سر تفوق سندرلاند في الديربي",
 
-  "We fight more than them – Chris Rigg reveals Sunderland’s plan":
-    "نقاتل أكثر منهم.. كريس ريغ يكشف سر تفوق سندرلاند في الديربي",
+            "Why Régis Le Bris believes Sunderland better for tough run for derby win":
+              "ريغيس لو بري يوضح كيف ساهمت الفترة الصعبة في تجهيز سندرلاند للفوز بالديربي"
+          };
 
-  "Why Régis Le Bris believes Sunderland better for tough run for derby win":
-    "ريغيس لو بري يوضح كيف ساهمت الفترة الصعبة في تجهيز سندرلاند للفوز بالديربي"
-};
+          const nameDictionary = [
+            [/Sunderland/gi, 'سندرلاند'],
+            [/Newcastle United/gi, 'نيوكاسل'],
+            [/Newcastle/gi, 'نيوكاسل'],
+            [/Granit Xhaka/gi, 'غرانيت تشاكا'],
+            [/Chris Rigg/gi, 'كريس ريغ'],
+            [/Noah Sadiki/gi, 'نوح صديقي'],
+            [/Trai Hume/gi, 'تراي هيوم'],
+            [/Régis Le Bris/gi, 'ريغيس لو بري'],
+            [/Regis Le Bris/gi, 'ريغيس لو بري'],
+            [/Brian Brobbey/gi, 'برايان بروبي'],
+            [/Enzo Le Fée/gi, 'إنزو لو في'],
+            [/Nordi Mukiele/gi, 'نوردي موكييلي'],
+            [/Dan Ballard/gi, 'دان بالارد'],
+            [/Anthony Patterson/gi, 'أنتوني باترسون'],
+            [/Premier League/gi, 'الدوري الإنجليزي الممتاز'],
+            [/FA Cup/gi, 'كأس الاتحاد الإنجليزي'],
+            [/derby/gi, 'الديربي'],
+            [/injury update/gi, 'مستجدات الإصابة'],
+            [/transfer news/gi, 'أخبار الانتقالات'],
+            [/starting XI/gi, 'التشكيلة الأساسية'],
+            [/match preview/gi, 'معاينة المباراة'],
+            [/player ratings/gi, 'تقييمات اللاعبين'],
+            [/win/gi, 'يفوز'],
+            [/defeat/gi, 'خسارة'],
+            [/draw/gi, 'تعادل'],
+            [/fans/gi, 'الجماهير'],
+            [/manager/gi, 'المدرب']
+          ];
 
-function translateHeadline(title) {
-  const normalized = String(title || '').trim();
+          function translateHeadline(title) {
+            const normalized = String(title || '').trim();
 
-  if (arabicHeadlines[normalized]) {
-    return arabicHeadlines[normalized];
-  }
+            if (arabicHeadlines[normalized]) {
+              return arabicHeadlines[normalized];
+            }
 
-  return normalized;
-}
-  
+            let translated = normalized;
+            for (const [pattern, replacement] of nameDictionary) {
+              translated = translated.replace(pattern, replacement);
+            }
+
+            return translated;
+          }
+
           function clean(value) {
             return String(value || '')
               .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -99,6 +133,23 @@ function translateHeadline(title) {
             return getTag(block, 'link') || getTag(block, 'guid');
           }
 
+          function isRelevant(title, summary, source) {
+            const text = (title + ' ' + summary).toLowerCase();
+
+            const clubTerms =
+              /sunderland|safc|mackem|mackems|wearside|roker|stadium of light|black cats|سندرلاند/i;
+
+            if (!clubTerms.test(text)) return false;
+
+            // مصدر Roker Report والموقع الرسمي مخصصان لسندرلاند.
+            // في Sunderland Echo نطلب صلة كروية أو اسم النادي.
+            if (source === 'Sunderland Echo') {
+              return /football|safc|sunderland afc|black cats|mackem|mackems|wearside|roker|stadium of light|premier league|championship|fa cup|transfer|manager|coach|player|match|injury|نادي سندرلاند|سندرلاند/i.test(text);
+            }
+
+            return true;
+          }
+
           async function main() {
             const articles = [];
 
@@ -119,6 +170,7 @@ function translateHeadline(title) {
                 }
 
                 const xml = await response.text();
+
                 const entries = [
                   ...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)
                 ];
@@ -127,32 +179,36 @@ function translateHeadline(title) {
                   const block = entry[2];
 
                   const title = getTag(block, 'title');
-                  const summary = getTag(block, 'description') ||
+                  const summary =
+                    getTag(block, 'description') ||
                     getTag(block, 'summary') ||
                     getTag(block, 'content:encoded');
 
                   const url = getLink(block);
-                  const publishedAt = getTag(block, 'pubDate') ||
+
+                  const publishedAt =
+                    getTag(block, 'pubDate') ||
                     getTag(block, 'published') ||
                     getTag(block, 'updated');
 
-                  const searchable = (title + ' ' + summary).toLowerCase();
-
-                  const relevant =
-                    /sunderland|safc|mackem|mackems|wearside|roker|stadium of light|black cats|سندرلاند/i.test(searchable);
-
-                  if (!title || !url || !relevant) continue;
+                  if (!title || !url) continue;
+                  if (!isRelevant(title, summary, feed.name)) continue;
 
                   articles.push({
                     source: feed.name,
                     category: 'أخبار سندرلاند',
-              title,
-  titleAr: translateHeadline(title),
-  summary: summary.slice(0, 500),
-  publishedAt,
-  date: publishedAt,
-  url
-});
+                    title,
+                    titleAr: translateHeadline(title),
+                    summary: summary.slice(0, 500),
+                    publishedAt,
+                    date: publishedAt,
+                    url
+                  });
+                }
+              } catch (error) {
+                console.log('خطأ في المصدر:', feed.name, error.message);
+              }
+            }
 
             const unique = [...new Map(
               articles.map(article => [article.url, article])
