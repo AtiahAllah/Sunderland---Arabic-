@@ -198,6 +198,7 @@ async function loadNews() {
       const summary = item.summaryAr || item.summary || '';
       const date = item.publishedAt || item.date || '';
       const articleUrl = item.url || '';
+      const imageUrl = item.image || '';
 
       // رابط موقع سندرلاند العربي
       const websiteUrl =
@@ -217,8 +218,26 @@ async function loadNews() {
         'https://x.com/intent/post?text=' +
         encodeURIComponent(shareText);
 
+      // صورة الخبر
+      const newsImage = imageUrl
+        ? `
+          <a class="news-image-link"
+             href="${escapeHTML(imageUrl)}"
+             target="_blank"
+             rel="noopener">
+            <img class="news-image"
+              src="${escapeHTML(imageUrl)}"
+              alt="${escapeHTML(title)}"
+              loading="lazy"
+              onerror="this.parentElement.style.display='none'">
+          </a>
+        `
+        : '';
+
       return `
         <article class="${isFeatured ? 'featured-news' : 'news-card'}">
+
+          ${newsImage}
 
           <span class="${isFeatured ? 'eyebrow' : 'tag'}">
             ${escapeHTML(item.category || 'أخبار سندرلاند')}
