@@ -11,30 +11,50 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// الأخبار
-const news = data.news || [];
-const featured = document.getElementById('featuredNews');
-const newsGrid = document.getElementById('newsGrid');
 
-if (featured && news.length) {
-  featured.innerHTML = `
-    <span class="eyebrow">${escapeHTML(news[0].category)}</span>
-    <h2>${escapeHTML(news[0].title)}</h2>
-    <p>${escapeHTML(news[0].summary)}</p>
-    <small>${escapeHTML(news[0].date)}</small>
-  `;
+// الأخبار من ملف التحديث التلقائي
+async function loadNews() {
+  const featured = document.getElementById('featuredNews');
+  const newsGrid = document.getElementById('newsGrid');
+
+  try {
+    const response = await fetch('news.json?v=' + Date.now());
+    if (!response.ok) throw new Error('تعذر تحميل الأخبار');
+
+    const news = await response.json();
+    if (!Array.isArray(news) || !news.length) {
+      throw new Error('لا توجد أخبار');
+    }
+
+    function newsCard(item, featured = false) {
+      const title = item.titleAr || item.title;
+      const summary = item.summaryAr || item.summary || '';
+      return `
+        <article class="${featured ? 'featured-news' : 'news-card'}">
+          <span class="${featured ? 'eyebrow' : 'tag'}">
+            ${escapeHTML(item.category || 'أخبار سندرلاند')}
+          </span>
+          ${featured ? '<h2>' : '<h3>'}${escapeHTML(title)}${featured ? '</h2>' : '</h3>'}
+          <p>${escapeHTML(summary)}</p>
+          <small>${escapeHTML(item.date || '')}</small>
+          <a href="${escapeHTML(item.url || '#')}" target="_blank" rel="noopener">
+            اذهب للخبر الأصلي
+          </a>
+        </article>
+      `;
+    }
+
+    if (featured) featured.innerHTML = newsCard(news[0], true);
+    if (newsGrid) {
+      newsGrid.innerHTML = news.slice(1).map(item => newsCard(item)).join('');
+    }
+  } catch (error) {
+    console.error('News:', error);
+    if (featured) featured.textContent = 'تعذر تحميل الأخبار حالياً';
+  }
 }
 
-if (newsGrid) {
-  newsGrid.innerHTML = news.slice(1).map(item => `
-    <article class="news-card">
-      <span class="tag">${escapeHTML(item.category)}</span>
-      <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML(item.summary)}</p>
-      <small>${escapeHTML(item.date)}</small>
-    </article>
-  `).join('');
-}
+loadNews();
 
 // المباراة
 const match = data.match || {};
