@@ -1,0 +1,144 @@
+name: تحديث أخبار سندرلاند
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل ملفات الموقع
+        uses: actions/checkout@v5
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: جلب الأخبار
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const feeds = [
+            {
+              name: 'Roker Report',
+              url: 'https://rokerreport.sbnation.com/rss/index.xml'
+            },
+            {
+              name: 'Sunderland Echo',
+              url: 'https://www.sunderlandecho.com/rss'
+            },
+            {
+              name: 'الموقع الرسمي',
+              url: 'https://www.safc.com/news/rss'
+            }
+          ];
+
+          function text(value) {
+            return String(value || '')
+              .replace(/<!\[CDATA\[|\]\]>/g, '')
+              .replace(/<[^>]*>/g, ' ')
+              .replace(/&amp;/g, '&')
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;/g, "'")
+              .replace(/&nbsp;/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+          }
+
+          function getTag(xml, tag) {
+            const match = xml.match(
+              new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'i')
+            );
+            return match ? text(match[1]) : '';
+          }
+
+          async function main() {
+            const oldNews = fs.existsSync('news.json')
+              ? JSON.parse(fs.readFileSync('news.json', 'utf8'))
+              : [];
+
+            const known = new Set(oldNews.map(n => n.url));
+            const fresh = [];
+
+            for (const feed of feeds) {
+              try {
+                const response = await fetch(feed.url, {
+                  headers: {
+                    'User-Agent': 'SunderlandArabic/1.0'
+                  }
+                });
+
+                if (!response.ok) {
+                  console.log('تعذر المصدر:', feed.name, response.status);
+                  continue;
+                }
+
+                const xml = await response.text();
+                const items = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
+
+                for (const item of items.slice(0, 20)) {
+                  const title = getTag(item, 'title');
+                  const description = getTag(item, 'description');
+                  const url = getTag(item, 'link');
+                  const date = getTag(item, 'pubDate');
+
+                  if (!title || !url || known.has(url)) continue;
+
+                  const combined = (title + ' ' + description).toLowerCase();
+
+                  const relevant =
+                    /sunderland|safc|mackem|wearside|سندرلاند/i.test(combined);
+
+                  if (!relevant) continue;
+
+                  fresh.push({
+                    title,
+                    summary: description.slice(0, 350),
+                    source: feed.name,
+                    url,
+                    publishedAt: date
+                  });
+
+                  known.add(url);
+                }
+
+                console.log('تم فحص:', feed.name);
+              } catch (error) {
+                console.log('خطأ في المصدر:', feed.name, error.message);
+              }
+            }
+
+            const result = [...fresh, ...oldNews]
+              .filter((item, index, all) =>
+                index === all.findIndex(x => x.url === item.url)
+              )
+              .slice(0, 60);
+
+            fs.writeFileSync('news.json', JSON.stringify(result, null, 2));
+
+            console.log('عدد الأخبار:', result.length);
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: حفظ الأخبار
+        run: |
+          git config user.name "Sunderland Arabic Bot"
+          git config user.email "bot@sunderlandarabic.com"
+          git add news.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Sunderland news"
+            git push
+          fi
