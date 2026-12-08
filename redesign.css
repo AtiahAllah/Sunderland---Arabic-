@@ -1,6 +1,6 @@
 
 /* =========================================
-   SUNDERLAND ARABIC — EDITORIAL WHITE DESIGN
+   SUNDERLAND ARABIC — EDITORIAL DESIGN
    ========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
@@ -12,7 +12,7 @@
   --text: #242424;
   --muted: #777;
   --line: #e8e8e8;
-  --paper: #ffffff;
+  --paper: #fff;
   --soft: #f6f6f6;
   --radius: 5px;
 }
@@ -175,7 +175,7 @@ section h2,
   background: var(--red-dark);
 }
 
-/* IDENTITY STRIP */
+/* IDENTITY */
 
 .identity-strip {
   display: flex;
@@ -223,7 +223,7 @@ section h2,
 .result-card:hover,
 #recentResults > *:hover,
 #upcomingFixtures > *:hover {
-  border-color: #c8102e;
+  border-color: var(--red);
   transform: translateY(-2px);
 }
 
@@ -305,14 +305,17 @@ section h2,
   font-size: 12px;
 }
 
-/* LEAGUE TABLE — COMPACT */
+/* =========================================
+   LEAGUE TABLE — RED SUNDERLAND HIGHLIGHT
+   ========================================= */
 
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
   max-width: 100%;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  box-shadow: 0 3px 14px rgba(0,0,0,.04);
 }
 
 table {
@@ -320,38 +323,65 @@ table {
   border-collapse: collapse;
   text-align: center;
   font-size: 11px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 thead {
-  background: #f4f4f4;
-  color: #555;
+  background: #202020;
+  color: #fff;
 }
 
 th {
-  padding: 7px 4px;
+  padding: 10px 5px;
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 td {
-  padding: 7px 4px;
-  font-size: 11px;
-  border-top: 1px solid #eee;
+  padding: 8px 5px;
+  border-bottom: 1px solid #eeeeee;
   white-space: nowrap;
+  color: #444;
 }
 
-table img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  display: inline-block;
-  vertical-align: middle;
+tbody tr:nth-child(even) {
+  background: #fafafa;
 }
 
 tbody tr:hover {
-  background: #fafafa;
+  background: #f2f2f2;
+}
+
+td img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+/* Sunderland row */
+tbody tr.sunderland-row {
+  background: #fff0f2 !important;
+  box-shadow: inset -4px 0 0 var(--red);
+  font-weight: 700;
+}
+
+tbody tr.sunderland-row td {
+  color: #991027;
+  border-bottom: 1px solid #f4d5dc;
+}
+
+tbody tr.sunderland-row td:last-child {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+tbody tr.sunderland-row:hover {
+  background: #ffe5e9 !important;
 }
 
 /* SQUAD */
@@ -517,24 +547,23 @@ footer p {
     height: 210px;
   }
 
-  /* Smaller league table on mobile */
   table {
     font-size: 10px;
   }
 
   th {
-    padding: 6px 3px;
+    padding: 8px 3px;
     font-size: 9px;
   }
 
   td {
-    padding: 6px 3px;
+    padding: 7px 3px;
     font-size: 10px;
   }
 
-  table img {
-    width: 16px;
-    height: 16px;
+  td img {
+    width: 15px;
+    height: 15px;
   }
 }
 
@@ -563,16 +592,16 @@ footer p {
   }
 
   th {
-    padding: 5px 2px;
+    padding: 6px 2px;
     font-size: 8px;
   }
 
   td {
-    padding: 5px 2px;
+    padding: 6px 2px;
     font-size: 9px;
   }
 
-  table img {
+  td img {
     width: 14px;
     height: 14px;
   }
