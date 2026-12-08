@@ -71,7 +71,14 @@ function renderTable(rows) {
   body.innerHTML = rows.map(team => `
     <tr class="${team.sunderland ? 'sunderland-row' : ''}">
       <td>${escapeHTML(team.pos)}</td>
-      <td>${escapeHTML(team.team)}</td>
+      <td class="team-cell">
+        <img class="club-crest"
+          src="${escapeHTML(team.crest || '')}"
+          alt=""
+          loading="lazy"
+          onerror="this.style.display='none'">
+        <span>${escapeHTML(team.team)}</span>
+      </td>
       <td>${escapeHTML(team.played)}</td>
       <td>${escapeHTML(team.gd)}</td>
       <td>${escapeHTML(team.pts)}</td>
