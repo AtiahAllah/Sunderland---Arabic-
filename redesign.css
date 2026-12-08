@@ -1016,3 +1016,68 @@ footer p {
     gap: 7px !important;
   }
 }
+
+/* NEWS ACTIONS — FINAL BUTTON DESIGN */
+
+.news-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 9px !important;
+  width: 100%;
+  margin-top: 15px;
+  padding: 0 14px 16px;
+  box-sizing: border-box;
+}
+
+.featured-news .news-actions {
+  padding: 0;
+}
+
+.news-actions a {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 43px;
+  margin: 0 !important;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-size: 13px !important;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none !important;
+  box-sizing: border-box;
+}
+
+.news-actions .read-news-link {
+  grid-column: 1 / -1;
+  background: #c8102e !important;
+  color: #fff !important;
+  border: 1px solid #c8102e;
+}
+
+.news-actions .share-x-link {
+  background: #111 !important;
+  color: #fff !important;
+  border: 1px solid #111;
+}
+
+.news-actions .share-whatsapp-link {
+  background: #25D366 !important;
+  color: #fff !important;
+  border: 1px solid #25D366;
+}
+
+.news-actions .original-news-link {
+  grid-column: 1 / -1;
+  min-height: 37px;
+  background: #f5f5f5 !important;
+  color: #666 !important;
+  border: 1px solid #e5e5e5;
+  font-weight: 500;
+}
+
+.news-actions a:hover {
+  opacity: .88;
+  transform: translateY(-1px);
+}
