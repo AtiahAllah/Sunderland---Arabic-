@@ -109,7 +109,7 @@ function renderNextMatch(match) {
   `;
 }
 
-// قوائم المباريات والنتائج مع الشعارات
+// قوائم المباريات والنتائج
 function renderFixtureList(elementId, matches, isResult = false) {
   const container = document.getElementById(elementId);
   if (!container) return;
@@ -192,6 +192,40 @@ async function loadFixtures() {
   }
 }
 
+// التحقق من صلاحية العنوان العربي
+function isValidArabicTitle(title) {
+  const value = String(title || '').trim();
+
+  if (value.length < 5) return false;
+  if (!/[\u0600-\u06FF]/.test(value)) return false;
+  if (/^[\s*#|._\-–—…]+$/.test(value)) return false;
+  if (/^\*+\s*\*+$/.test(value)) return false;
+
+  return true;
+}
+
+// تنظيف نص الخبر
+function cleanNewsText(text) {
+  return String(text || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// فلترة الأخبار
+function filterValidNews(news) {
+  if (!Array.isArray(news)) return [];
+
+  return news.filter(item => {
+    return (
+      item &&
+      isValidArabicTitle(item.titleAr) &&
+      item.url &&
+      /^https?:\/\//i.test(item.url)
+    );
+  });
+}
+
 // تحميل الأخبار
 async function loadNews() {
   const featured = document.getElementById('featuredNews');
@@ -207,13 +241,15 @@ async function loadNews() {
 
     const news = await response.json();
 
-    if (!Array.isArray(news) || !news.length) {
-      throw new Error('لا توجد أخبار');
+    const validNews = filterValidNews(news);
+
+    if (!validNews.length) {
+      throw new Error('لا توجد أخبار عربية صالحة حاليًا');
     }
 
     function newsCard(item, isFeatured = false) {
-      const title = item.titleAr || item.title;
-      const summary = item.summaryAr || item.summary || '';
+      const title = cleanNewsText(item.titleAr);
+      const summary = cleanNewsText(item.summaryAr || '');
       const date = item.publishedAt || item.date || '';
       const articleUrl = item.url || '';
       const imageUrl = item.image || '';
@@ -263,11 +299,11 @@ async function loadNews() {
             ${escapeHTML(title)}
           ${isFeatured ? '</h2>' : '</h3>'}
 
-          <p>${escapeHTML(summary)}</p>
+          ${summary ? `<p>${escapeHTML(summary)}</p>` : ''}
 
           <small>${escapeHTML(date)}</small>
 
-          <a href="${escapeHTML(articleUrl || '#')}"
+          <a href="${escapeHTML(articleUrl)}"
              target="_blank"
              rel="noopener">
             اقرأ الخبر الأصلي
@@ -286,15 +322,15 @@ async function loadNews() {
 
     // صفحة جميع الأخبار
     if (allNewsGrid) {
-      allNewsGrid.innerHTML = news
+      allNewsGrid.innerHTML = validNews
         .map(item => newsCard(item))
         .join('');
 
       return;
     }
 
-    // الصفحة الرئيسية: أحدث خمسة أخبار فقط
-    const latestNews = news.slice(0, 5);
+    // الصفحة الرئيسية: أحدث خمسة أخبار صالحة
+    const latestNews = validNews.slice(0, 5);
 
     if (featured) {
       featured.innerHTML = newsCard(latestNews[0], true);
