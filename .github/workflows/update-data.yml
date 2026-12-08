@@ -1,4 +1,3 @@
-
 name: تحديث ترتيب الدوري
 
 on:
@@ -15,37 +14,50 @@ jobs:
 
     steps:
       - name: تحميل ملفات الموقع
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: جلب ترتيب الدوري الإنجليزي
         env:
-          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: |
           node <<'NODE'
           const fs = require('fs');
 
           async function main() {
-            const url = 'https://v3.football.api-sports.io/standings?league=39&season=2026';
-
-            const response = await fetch(url, {
-              headers: {
-                'x-apisports-key': process.env.FOOTBALL_API_KEY
+            const response = await fetch(
+              'https://api.football-data.org/v4/competitions/PL/standings',
+              {
+                headers: {
+                  'X-Auth-Token': process.env.FOOTBALL_DATA_TOKEN
+                }
               }
-            });
+            );
 
             const result = await response.json();
 
-            if (!response.ok || !result.response?.length) {
-              throw new Error('تعذر جلب ترتيب الدوري: ' + JSON.stringify(result.errors));
+            if (!response.ok) {
+              throw new Error('فشل جلب الترتيب: ' + JSON.stringify(result));
             }
 
-            const rows = result.response[0].league.standings[0];
+            const standings = result.standings?.find(
+              item => item.type === 'TOTAL'
+            ) || result.standings?.[0];
 
-            const table = rows.map(team => ({
-              pos: team.rank,
+            if (!standings?.table?.length) {
+              throw new Error('لم يتم العثور على جدول الترتيب');
+            }
+
+            const table = standings.table.map(team => ({
+              pos: team.position,
               team: team.team.name,
-              played: team.all.played,
-              gd: team.goalsDiff,
+              crest: team.team.crest,
+              played: team.playedGames,
+              won: team.won,
+              draw: team.draw,
+              lost: team.lost,
+              goalsFor: team.goalsFor,
+              goalsAgainst: team.goalsAgainst,
+              gd: team.goalDifference,
               pts: team.points,
               sunderland: team.team.name.toLowerCase().includes('sunderland')
             }));
@@ -54,9 +66,13 @@ jobs:
               'live-data.json',
               JSON.stringify({
                 updatedAt: new Date().toISOString(),
+                competition: 'Premier League',
+                season: result.season?.startDate,
                 table
               }, null, 2)
             );
+
+            console.log('تم تحديث ترتيب الدوري بنجاح');
           }
 
           main().catch(error => {
