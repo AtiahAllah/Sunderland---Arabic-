@@ -239,6 +239,74 @@ function getArticlePage(item) {
   return SITE_URL;
 }
 
+// شريط الأخبار العاجلة
+function renderBreakingNews(news) {
+  // لا يظهر في صفحة جميع الأخبار
+  if (document.getElementById('allNewsGrid')) return;
+
+  let bar = document.getElementById('breakingNewsBar');
+
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'breakingNewsBar';
+    bar.className = 'breaking-news-bar';
+
+    const nav = document.querySelector('.main-nav');
+
+    if (nav) {
+      nav.insertAdjacentElement('afterend', bar);
+    } else {
+      const main = document.querySelector('main');
+      if (main) main.insertAdjacentElement('beforebegin', bar);
+    }
+  }
+
+  const now = Date.now();
+  const oneDay = 24 * 60 * 60 * 1000;
+
+  const breakingItems = news
+    .filter(item => {
+      if (item.breaking !== true) return false;
+
+      const dateValue = item.publishedAt || item.date;
+      if (!dateValue) return false;
+
+      const publishedTime = new Date(dateValue).getTime();
+
+      if (Number.isNaN(publishedTime)) return false;
+
+      const age = now - publishedTime;
+
+      return age >= 0 && age <= oneDay;
+    })
+    .sort((a, b) => {
+      return new Date(b.publishedAt || b.date) -
+             new Date(a.publishedAt || a.date);
+    });
+
+  if (!breakingItems.length) {
+    bar.hidden = true;
+    bar.innerHTML = '';
+    return;
+  }
+
+  const latest = breakingItems[0];
+  const articlePage = getArticlePage(latest);
+
+  bar.hidden = false;
+
+  bar.innerHTML = `
+    <span class="breaking-label">عاجل</span>
+
+    <a class="breaking-news-link"
+       href="${escapeHTML(articlePage)}">
+      ${escapeHTML(cleanNewsText(latest.titleAr))}
+    </a>
+
+    <span class="breaking-arrow">←</span>
+  `;
+}
+
 // تحميل الأخبار
 async function loadNews() {
   const featured = document.getElementById('featuredNews');
@@ -364,6 +432,9 @@ async function loadNews() {
 
       return;
     }
+
+    // تحديث شريط الأخبار العاجلة
+    renderBreakingNews(validNews);
 
     // الصفحة الرئيسية: أحدث خمسة أخبار
     const latestNews = validNews.slice(0, 5);
