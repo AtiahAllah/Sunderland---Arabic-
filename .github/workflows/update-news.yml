@@ -22,12 +22,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: جلب الأخبار وترجمتها وصورها
+      - name: جلب الأخبار وترجمتها وصورها وإنشاء صفحاتها
         env:
           MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
         run: |
           node <<'NODE'
           const fs = require("fs");
+          const crypto = require("crypto");
 
           const feeds = [
             {
@@ -43,6 +44,9 @@ jobs:
               url: "https://www.safc.com/news/rss"
             }
           ];
+
+          const SITE_URL =
+            "https://atiahallah.github.io/Sunderland---Arabic-/";
 
           const oldNews = fs.existsSync("news.json")
             ? JSON.parse(fs.readFileSync("news.json", "utf8"))
@@ -75,7 +79,10 @@ jobs:
               .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) => {
                 if (code[0] === "#") {
                   const hex = code[1]?.toLowerCase() === "x";
-                  const number = parseInt(code.slice(hex ? 2 : 1), hex ? 16 : 10);
+                  const number = parseInt(
+                    code.slice(hex ? 2 : 1),
+                    hex ? 16 : 10
+                  );
 
                   try {
                     return String.fromCodePoint(number);
@@ -111,14 +118,15 @@ jobs:
             if (match) return match[1];
 
             if (tag === "link") {
-              const attr = block.match(/<link[^>]+href=["']([^"']+)["']/i);
+              const attr = block.match(
+                /<link[^>]+href=["']([^"']+)["']/i
+              );
               if (attr) return attr[1];
             }
 
             return "";
           }
 
-          // استخراج الصورة من RSS
           function getImage(block) {
             const patterns = [
               /<(?:media:content|media:thumbnail)\b[^>]*url=["']([^"']+)["'][^>]*\/?>/i,
@@ -137,7 +145,6 @@ jobs:
             return "";
           }
 
-          // استخراج الصورة الرئيسية من صفحة الخبر
           async function getArticleImage(url) {
             try {
               const response = await fetch(url, {
@@ -148,7 +155,11 @@ jobs:
               });
 
               if (!response.ok) {
-                console.log("تعذر فتح صفحة الخبر:", response.status, url);
+                console.log(
+                  "تعذر فتح صفحة الخبر:",
+                  response.status,
+                  url
+                );
                 return "";
               }
 
@@ -181,7 +192,11 @@ jobs:
               return "";
 
             } catch (error) {
-              console.log("تعذر استخراج الصورة:", url, error.message);
+              console.log(
+                "تعذر استخراج الصورة:",
+                url,
+                error.message
+              );
               return "";
             }
           }
@@ -201,11 +216,16 @@ jobs:
               "mackem"
             ];
 
-            if (source === "SAFC Official" || source === "Roker Report") {
+            if (
+              source === "SAFC Official" ||
+              source === "Roker Report"
+            ) {
               return true;
             }
 
-            const mentionsClub = clubTerms.some(term => text.includes(term));
+            const mentionsClub = clubTerms.some(term =>
+              text.includes(term)
+            );
 
             const footballTerms = [
               "football",
@@ -246,7 +266,9 @@ jobs:
                 let part = "";
 
                 for (const char of Array.from(word)) {
-                  if (Buffer.byteLength(part + char, "utf8") > maxBytes) {
+                  if (
+                    Buffer.byteLength(part + char, "utf8") > maxBytes
+                  ) {
                     chunks.push(part);
                     part = "";
                   }
@@ -258,7 +280,9 @@ jobs:
                 continue;
               }
 
-              const next = current ? current + " " + word : word;
+              const next = current
+                ? current + " " + word
+                : word;
 
               if (Buffer.byteLength(next, "utf8") > maxBytes) {
                 if (current) chunks.push(current);
@@ -308,7 +332,10 @@ jobs:
 
                 const data = await response.json();
 
-                if (data.quotaFinished || data.responseStatus !== 200) {
+                if (
+                  data.quotaFinished ||
+                  data.responseStatus !== 200
+                ) {
                   console.log("وصلنا إلى حد الترجمة اليومي");
                   quotaBlocked = true;
                   translated.push(chunk);
@@ -335,10 +362,120 @@ jobs:
             return /[\u0600-\u06FF]/.test(text || "");
           }
 
+          // حماية النصوص داخل HTML
+          function escapeHTML(value) {
+            return String(value || "")
+              .replace(/&/g, "&amp;")
+              .replace(/"/g, "&quot;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+          }
+
+          // إنشاء صفحة معاينة مستقلة لكل خبر
+          function createNewsPages(news) {
+            fs.mkdirSync("news", { recursive: true });
+
+            for (const item of news) {
+              const id = crypto
+                .createHash("sha256")
+                .update(item.url)
+                .digest("hex")
+                .slice(0, 12);
+
+              const pagePath = `news/${id}.html`;
+              const pageUrl = SITE_URL + pagePath;
+
+              item.articlePath = pagePath;
+              item.shareUrl = pageUrl;
+
+              const title = escapeHTML(
+                item.titleAr || item.title
+              );
+
+              const description = escapeHTML(
+                item.summaryAr ||
+                item.summary ||
+                "آخر أخبار سندرلاند عبر سندرلاند العربي"
+              );
+
+              const image = escapeHTML(item.image || "");
+              const originalUrl = escapeHTML(item.url);
+
+              const imageTags = image
+                ? `
+                  <meta property="og:image" content="${image}">
+                  <meta property="og:image:secure_url" content="${image}">
+                  <meta name="twitter:image" content="${image}">
+                `
+                : "";
+
+              const pageHTML = `<!DOCTYPE html>
+          <html lang="ar" dir="rtl">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+
+            <title>${title} | سندرلاند العربي</title>
+
+            <meta name="description" content="${description}">
+
+            <meta property="og:type" content="article">
+            <meta property="og:site_name" content="سندرلاند العربي">
+            <meta property="og:title" content="${title}">
+            <meta property="og:description" content="${description}">
+            <meta property="og:url" content="${pageUrl}">
+            ${imageTags}
+
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="${title}">
+            <meta name="twitter:description" content="${description}">
+
+            <link rel="canonical" href="${pageUrl}">
+
+            <style>
+              body {
+                font-family: Arial, sans-serif;
+                direction: rtl;
+                text-align: right;
+                max-width: 760px;
+                margin: 40px auto;
+                padding: 20px;
+                line-height: 1.9;
+                color: #171717;
+              }
+              img {
+                width: 100%;
+                border-radius: 12px;
+              }
+              a {
+                color: #c8102e;
+                font-weight: bold;
+              }
+            </style>
+          </head>
+          <body>
+            <h1>${title}</h1>
+            ${image ? `<img src="${image}" alt="${title}">` : ""}
+            <p>${description}</p>
+            <p>المصدر: ${escapeHTML(item.source)}</p>
+            <a href="${originalUrl}" target="_blank" rel="noopener">
+              اقرأ الخبر الأصلي
+            </a>
+            <p>
+              <a href="${SITE_URL}">العودة إلى سندرلاند العربي</a>
+            </p>
+          </body>
+          </html>`;
+
+              fs.writeFileSync(pagePath, pageHTML, "utf8");
+            }
+
+            console.log("تم إنشاء صفحات الأخبار:", news.length);
+          }
+
           async function main() {
             const allNews = [];
 
-            // جلب الأخبار من المصادر
             for (const feed of feeds) {
               try {
                 console.log("جلب أخبار:", feed.source);
@@ -408,7 +545,6 @@ jobs:
               }
             }
 
-            // إزالة الأخبار المكررة
             const unique = Array.from(
               new Map(allNews.map(item => [item.url, item])).values()
             );
@@ -422,21 +558,22 @@ jobs:
             const selected = unique.slice(0, 40);
             const finalNews = [];
 
-            // الترجمة مع الاحتفاظ بالترجمات السابقة
+            // الترجمة والاحتفاظ بالترجمات السابقة
             for (const item of selected) {
               const old = oldByUrl.get(item.url);
 
               const titleAr =
-                old?.title === item.title && hasArabic(old.titleAr)
+                old?.title === item.title &&
+                hasArabic(old.titleAr)
                   ? old.titleAr
                   : await translateText(item.title);
 
               const summaryAr =
-                old?.summary === item.summary && hasArabic(old.summaryAr)
+                old?.summary === item.summary &&
+                hasArabic(old.summaryAr)
                   ? old.summaryAr
                   : await translateText(item.summary);
 
-              // الاحتفاظ بالصورة السابقة إذا لم تصل صورة جديدة
               const image = item.image || old?.image || "";
 
               finalNews.push({
@@ -453,7 +590,7 @@ jobs:
               });
             }
 
-            // استخراج صور أحدث 20 خبرًا لا تملك صورة
+            // استخراج صور الأخبار التي لا تملك صورة
             const imageCandidates = finalNews
               .filter(item => !item.image)
               .slice(0, 20);
@@ -474,6 +611,10 @@ jobs:
               await sleep(300);
             }
 
+            // إنشاء صفحات الأخبار بعد اكتمال استخراج الصور
+            createNewsPages(finalNews);
+
+            // حفظ الأخبار مع روابط صفحاتها
             fs.writeFileSync(
               "news.json",
               JSON.stringify(finalNews, null, 2),
@@ -487,7 +628,7 @@ jobs:
               finalNews.filter(item => item.image).length
             );
 
-            console.log("تم تحديث ملف الأخبار والترجمات والصور");
+            console.log("تم تحديث الأخبار والترجمات والصور وصفحات المعاينة");
           }
 
           main().catch(error => {
@@ -500,6 +641,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add news.json
-          git diff --cached --quiet || git commit -m "تحديث أخبار سندرلاند مع الصور"
+          git add news.json news/
+          git diff --cached --quiet || git commit -m "تحديث الأخبار وإنشاء صفحات المعاينة"
           git push
