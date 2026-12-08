@@ -800,3 +800,41 @@ footer p {
     height: 85px;
   }
 }
+
+/* FIX — RESTORE CLUB NAMES */
+
+#standings td.team-cell {
+  display: table-cell !important;
+  text-align: right !important;
+  direction: rtl !important;
+  white-space: nowrap;
+  padding: 8px 10px !important;
+  color: #222 !important;
+}
+
+#standings td.team-cell .club-crest {
+  display: inline-block !important;
+  width: 21px !important;
+  height: 21px !important;
+  min-width: 21px !important;
+  vertical-align: middle;
+  object-fit: contain;
+  margin-left: 7px !important;
+}
+
+#standings td.team-cell span {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 180px;
+  color: #222 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+#standings tr.sunderland-row td.team-cell span {
+  color: #991027 !important;
+}
