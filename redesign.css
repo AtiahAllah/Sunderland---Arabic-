@@ -306,81 +306,136 @@ section h2,
 }
 
 /* =========================================
-   LEAGUE TABLE — RED SUNDERLAND HIGHLIGHT
+   LEAGUE TABLE — ALIGNMENT + HIGHLIGHT
    ========================================= */
 
-.table-wrap {
-  overflow-x: auto;
-  max-width: 100%;
-  background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  box-shadow: 0 3px 14px rgba(0,0,0,.04);
+#standings {
+  width: 100%;
+  min-width: 0;
 }
 
-table {
+#standings .table-wrap {
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(0,0,0,.04);
+  -webkit-overflow-scrolling: touch;
+}
+
+#standings table {
+  width: 100%;
+  min-width: 650px;
   border-collapse: collapse;
+  table-layout: fixed;
   text-align: center;
   font-size: 11px;
   line-height: 1.5;
 }
 
-thead {
+#standings thead {
   background: #202020;
   color: #fff;
 }
 
-th {
-  padding: 10px 5px;
+#standings th {
+  padding: 10px 4px;
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
+  text-align: center;
 }
 
-td {
-  padding: 8px 5px;
-  border-bottom: 1px solid #eeeeee;
+#standings td {
+  padding: 9px 4px;
+  border-bottom: 1px solid #eee;
   white-space: nowrap;
   color: #444;
+  text-align: center;
+  vertical-align: middle;
 }
 
-tbody tr:nth-child(even) {
+/* عرض الأعمدة */
+
+#standings th:nth-child(1),
+#standings td:nth-child(1) {
+  width: 7%;
+}
+
+#standings th:nth-child(2),
+#standings td:nth-child(2) {
+  width: 22%;
+}
+
+#standings th:nth-child(n+3),
+#standings td:nth-child(n+3) {
+  width: 7.9%;
+}
+
+/* أسماء الأندية والشعارات */
+
+#standings .team-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  direction: rtl;
+  text-align: right;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+#standings .club-crest {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  max-width: 21px;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+  flex: 0 0 21px;
+}
+
+#standings .team-cell span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* صفوف الجدول */
+
+#standings tbody tr:nth-child(even) {
   background: #fafafa;
 }
 
-tbody tr:hover {
+#standings tbody tr:hover {
   background: #f2f2f2;
 }
 
-td img {
-  width: 17px;
-  height: 17px;
-  object-fit: contain;
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 4px;
-}
+/* تمييز سندرلاند */
 
-/* Sunderland row */
-tbody tr.sunderland-row {
+#standings tbody tr.sunderland-row {
   background: #fff0f2 !important;
   box-shadow: inset -4px 0 0 var(--red);
   font-weight: 700;
 }
 
-tbody tr.sunderland-row td {
+#standings tbody tr.sunderland-row td {
   color: #991027;
   border-bottom: 1px solid #f4d5dc;
 }
 
-tbody tr.sunderland-row td:last-child {
+#standings tbody tr.sunderland-row td:last-child {
   color: var(--red);
   font-size: 13px;
   font-weight: 800;
 }
 
-tbody tr.sunderland-row:hover {
+#standings tbody tr.sunderland-row:hover {
   background: #ffe5e9 !important;
 }
 
@@ -547,23 +602,29 @@ footer p {
     height: 210px;
   }
 
-  table {
-    font-size: 10px;
+  #standings .table-wrap {
+    width: 100%;
   }
 
-  th {
+  #standings table {
+    min-width: 650px;
+  }
+
+  #standings th {
     padding: 8px 3px;
     font-size: 9px;
   }
 
-  td {
+  #standings td {
     padding: 7px 3px;
     font-size: 10px;
   }
 
-  td img {
-    width: 15px;
-    height: 15px;
+  #standings .club-crest {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    flex-basis: 19px;
   }
 }
 
@@ -585,86 +646,5 @@ footer p {
   .hero h1,
   .hero h2 {
     font-size: 25px;
-  }
-
-  table {
-    font-size: 9px;
-  }
-
-  th {
-    padding: 6px 2px;
-    font-size: 8px;
-  }
-
-  td {
-    padding: 6px 2px;
-    font-size: 9px;
-  }
-
-  td img {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-/* FIX — LEAGUE TABLE ALIGNMENT */
-
-.table-section {
-  width: min(1200px, 92%);
-  margin-inline: auto;
-}
-
-.table-section .table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid #e5e5e5;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.table-section table {
-  width: 100%;
-  min-width: 340px;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-
-.table-section th,
-.table-section td {
-  vertical-align: middle;
-  text-align: center;
-}
-
-.table-section .team-cell {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 7px;
-  direction: rtl;
-  text-align: right;
-  white-space: nowrap;
-  min-width: 0;
-}
-
-.table-section .club-crest {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  object-fit: contain;
-  margin: 0;
-}
-
-.table-section .team-cell span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (max-width: 600px) {
-  .table-section {
-    width: calc(100% - 26px);
-  }
-
-  .table-section table {
-    min-width: 340px;
   }
 }
