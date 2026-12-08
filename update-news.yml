@@ -95,17 +95,23 @@ jobs:
 
           function getTag(xml, tag) {
             const escaped = tag.replace(':', '[:]');
+
             const regex = new RegExp(
               `<(?:[\\w.-]+:)?${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?${escaped}\\s*>`,
               'i'
             );
+
             const match = xml.match(regex);
             return match ? clean(match[1]) : '';
           }
 
           function getLink(block) {
-            const link = block.match(/<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i);
+            const link = block.match(
+              /<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i
+            );
+
             if (link) return link[1];
+
             return getTag(block, 'link') || getTag(block, 'guid');
           }
 
@@ -119,12 +125,63 @@ jobs:
 
             for (const pattern of patterns) {
               const match = block.match(pattern);
+
               if (match && match[1]) {
                 return decodeEntities(match[1]).trim();
               }
             }
 
             return '';
+          }
+
+          // استخراج صورة المقال من صفحة الخبر
+          async function getArticleImage(url) {
+            try {
+              const response = await fetch(url, {
+                headers: {
+                  'User-Agent': 'Mozilla/5.0 (compatible; SunderlandArabicNewsBot/1.0)'
+                },
+                signal: AbortSignal.timeout(12000)
+              });
+
+              if (!response.ok) {
+                console.log('تعذر فتح صفحة الخبر:', response.status, url);
+                return '';
+              }
+
+              const html = await response.text();
+
+              const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+
+              for (const tag of metaTags) {
+                const property =
+                  tag.match(/\bproperty=["']([^"']+)["']/i)?.[1] ||
+                  tag.match(/\bname=["']([^"']+)["']/i)?.[1] ||
+                  '';
+
+                const content =
+                  tag.match(/\bcontent=["']([^"']+)["']/i)?.[1] || '';
+
+                if (
+                  /^(og:image|og:image:url|twitter:image)$/i.test(property) &&
+                  content
+                ) {
+                  const imageUrl = decodeEntities(content.trim());
+
+                  try {
+                    return new URL(imageUrl, url).href;
+                  } catch {
+                    return imageUrl;
+                  }
+                }
+              }
+
+              return '';
+
+            } catch (error) {
+              console.log('تعذر استخراج صورة الخبر:', url, error.message);
+              return '';
+            }
           }
 
           function translateHeadline(title) {
@@ -148,6 +205,25 @@ jobs:
           }
 
           async function main() {
+            // الاحتفاظ بصور الأخبار السابقة
+            let previousImages = new Map();
+
+            try {
+              if (fs.existsSync('news.json')) {
+                const oldNews = JSON.parse(
+                  fs.readFileSync('news.json', 'utf8')
+                );
+
+                for (const article of oldNews) {
+                  if (article.url && article.image) {
+                    previousImages.set(article.url, article.image);
+                  }
+                }
+              }
+            } catch (error) {
+              console.log('تعذر قراءة الأخبار السابقة:', error.message);
+            }
+
             const articles = [];
 
             for (const feed of feeds) {
@@ -176,13 +252,20 @@ jobs:
                   const block = entry[2];
 
                   const title = getTag(block, 'title');
+
                   const summary =
                     getTag(block, 'description') ||
                     getTag(block, 'summary') ||
                     getTag(block, 'content:encoded');
 
                   const url = getLink(block);
-                  const image = getImage(block);
+
+                  const rssImage = getImage(block);
+
+                  const image =
+                    rssImage ||
+                    previousImages.get(url) ||
+                    '';
 
                   const publishedAt =
                     getTag(block, 'pubDate') ||
@@ -204,6 +287,7 @@ jobs:
                     url
                   });
                 }
+
               } catch (error) {
                 console.log('خطأ في المصدر:', feed.name, error.message);
               }
@@ -217,6 +301,28 @@ jobs:
               new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0)
             );
 
+            // استخراج صور أحدث 20 خبرًا عند عدم وجود صورة
+            const imageCandidates = unique
+              .filter(article => !article.image)
+              .slice(0, 20);
+
+            console.log(
+              'عدد الأخبار التي تحتاج استخراج صورة:',
+              imageCandidates.length
+            );
+
+            for (const article of imageCandidates) {
+              const image = await getArticleImage(article.url);
+
+              if (image) {
+                article.image = image;
+                console.log('تم استخراج صورة:', article.title);
+              }
+
+              // تقليل الضغط على المواقع
+              await new Promise(resolve => setTimeout(resolve, 300));
+            }
+
             const news = unique.slice(0, 40);
 
             fs.writeFileSync(
@@ -226,6 +332,7 @@ jobs:
             );
 
             console.log('عدد الأخبار المحفوظة:', news.length);
+
             console.log(
               'عدد الأخبار التي تحتوي على صور:',
               news.filter(article => article.image).length
