@@ -1,0 +1,126 @@
+
+name: تحديث مباريات سندرلاند
+
+on:
+  schedule:
+    - cron: "31 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-fixtures:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل ملفات الموقع
+        uses: actions/checkout@v5
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: جلب مباريات سندرلاند
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+
+          async function main() {
+            const token = process.env.FOOTBALL_DATA_TOKEN;
+
+            if (!token) {
+              throw new Error("لم يتم العثور على FOOTBALL_DATA_TOKEN");
+            }
+
+            const response = await fetch(
+              "https://api.football-data.org/v4/teams/71/matches?limit=30",
+              {
+                headers: {
+                  "X-Auth-Token": token
+                }
+              }
+            );
+
+            if (!response.ok) {
+              throw new Error(
+                "تعذر جلب المباريات: " + await response.text()
+              );
+            }
+
+            const data = await response.json();
+            const matches = data.matches || [];
+
+            if (!matches.length) {
+              throw new Error("لم يرجع مصدر البيانات أي مباريات");
+            }
+
+            const formatMatch = (match) => ({
+              id: match.id,
+              date: match.utcDate,
+              status: match.status,
+              matchday: match.matchday,
+              competition: match.competition?.name || "",
+              home: match.homeTeam?.name || "",
+              away: match.awayTeam?.name || "",
+              homeCrest: match.homeTeam?.crest || "",
+              awayCrest: match.awayTeam?.crest || "",
+              homeScore: match.score?.fullTime?.home ?? null,
+              awayScore: match.score?.fullTime?.away ?? null
+            });
+
+            const finished = matches
+              .filter(m => m.status === "FINISHED")
+              .sort((a, b) =>
+                new Date(a.utcDate) - new Date(b.utcDate)
+              );
+
+            const upcoming = matches
+              .filter(m =>
+                ["SCHEDULED", "TIMED"].includes(m.status)
+              )
+              .sort((a, b) =>
+                new Date(a.utcDate) - new Date(b.utcDate)
+              );
+
+            const live = matches
+              .filter(m =>
+                ["IN_PLAY", "PAUSED", "LIVE"].includes(m.status)
+              );
+
+            const output = {
+              updatedAt: new Date().toISOString(),
+              team: "Sunderland",
+              nextMatch: formatMatch(upcoming[0] || live[0] || {}),
+              recentResults: finished.slice(-5).reverse().map(formatMatch),
+              upcomingFixtures: upcoming.slice(0, 5).map(formatMatch)
+            };
+
+            if (!output.nextMatch.id) {
+              output.nextMatch = null;
+            }
+
+            fs.writeFileSync(
+              "fixtures.json",
+              JSON.stringify(output, null, 2) + "\n"
+            );
+
+            console.log("تم حفظ بيانات المباريات بنجاح");
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: حفظ التحديثات
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fixtures.json
+          git diff --cached --quiet || git commit -m "تحديث مباريات سندرلاند"
+          git push
