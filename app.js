@@ -12,6 +12,169 @@ function escapeHTML(value) {
   })[char]);
 }
 
+// تنسيق التاريخ بتوقيت مكة
+function formatMatchDate(value) {
+  if (!value) return '';
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return new Intl.DateTimeFormat('ar-SA', {
+    timeZone: 'Asia/Riyadh',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    hour: 'numeric',
+    minute: '2-digit'
+  }).format(date);
+}
+
+// حالة المباراة
+function matchStatus(status) {
+  const statuses = {
+    SCHEDULED: 'لم تبدأ',
+    TIMED: 'لم تبدأ',
+    IN_PLAY: 'مباشرة',
+    LIVE: 'مباشرة',
+    PAUSED: 'استراحة',
+    FINISHED: 'انتهت',
+    POSTPONED: 'مؤجلة',
+    CANCELLED: 'ألغيت',
+    SUSPENDED: 'متوقفة'
+  };
+
+  return statuses[status] || status || '';
+}
+
+// عرض شعار النادي
+function teamLogo(url, name) {
+  if (!url) return '';
+
+  return `
+    <img src="${escapeHTML(url)}"
+      alt="${escapeHTML(name)}"
+      loading="lazy"
+      onerror="this.style.display='none'">
+  `;
+}
+
+// عرض المباراة القادمة
+function renderNextMatch(match) {
+  const matchCard = document.getElementById('matchCard');
+  if (!matchCard) return;
+
+  if (!match) {
+    matchCard.innerHTML = '<p>لا توجد مباراة قادمة متاحة حاليًا</p>';
+    return;
+  }
+
+  const date = formatMatchDate(match.date);
+  const status = matchStatus(match.status);
+
+  const hasScore =
+    match.homeScore !== null &&
+    match.homeScore !== undefined &&
+    match.awayScore !== null &&
+    match.awayScore !== undefined;
+
+  matchCard.innerHTML = `
+    <div class="match-info">
+      <p>${escapeHTML(match.competition)}</p>
+
+      <div class="match-teams">
+        <div class="match-team">
+          ${teamLogo(match.homeCrest, match.home)}
+          <strong>${escapeHTML(match.home)}</strong>
+        </div>
+
+        <h3>
+          ${hasScore
+            ? `${escapeHTML(match.homeScore)} - ${escapeHTML(match.awayScore)}`
+            : 'VS'}
+        </h3>
+
+        <div class="match-team">
+          ${teamLogo(match.awayCrest, match.away)}
+          <strong>${escapeHTML(match.away)}</strong>
+        </div>
+      </div>
+
+      <p>${escapeHTML(status)}</p>
+      <p>${escapeHTML(date)}</p>
+    </div>
+  `;
+}
+
+// عرض قائمة المباريات
+function renderFixtureList(elementId, matches, isResult = false) {
+  const container = document.getElementById(elementId);
+  if (!container) return;
+
+  if (!Array.isArray(matches) || !matches.length) {
+    container.innerHTML = '<p>لا توجد مباريات متاحة حاليًا</p>';
+    return;
+  }
+
+  container.innerHTML = matches.map(match => {
+    const date = formatMatchDate(match.date);
+
+    const score = (
+      match.homeScore !== null &&
+      match.homeScore !== undefined &&
+      match.awayScore !== null &&
+      match.awayScore !== undefined
+    )
+      ? `${match.homeScore} - ${match.awayScore}`
+      : 'VS';
+
+    return `
+      <div class="fixture-item">
+        <strong>
+          ${escapeHTML(match.home)}
+          <b>${isResult ? escapeHTML(score) : 'VS'}</b>
+          ${escapeHTML(match.away)}
+        </strong>
+
+        <span>
+          ${escapeHTML(match.competition)}
+          ${date ? ' • ' + escapeHTML(date) : ''}
+        </span>
+      </div>
+    `;
+  }).join('');
+}
+
+// جلب مباريات سندرلاند
+async function loadFixtures() {
+  try {
+    const response = await fetch('fixtures.json?v=' + Date.now());
+
+    if (!response.ok) {
+      throw new Error('تعذر تحميل المباريات');
+    }
+
+    const fixtures = await response.json();
+
+    renderNextMatch(fixtures.nextMatch);
+
+    renderFixtureList(
+      'recentResults',
+      fixtures.recentResults,
+      true
+    );
+
+    renderFixtureList(
+      'upcomingFixtures',
+      fixtures.upcomingFixtures
+    );
+
+    console.log('تم تحميل مباريات سندرلاند');
+
+  } catch (error) {
+    console.error('Fixtures:', error);
+  }
+}
+
 // الأخبار العربية
 async function loadNews() {
   const featured = document.getElementById('featuredNews');
@@ -71,24 +234,6 @@ async function loadNews() {
       featured.textContent = 'تعذر تحميل الأخبار حالياً';
     }
   }
-}
-
-// المباراة
-const match = data.match || {};
-const matchCard = document.getElementById('matchCard');
-
-if (matchCard) {
-  matchCard.innerHTML = `
-    <div class="match-info">
-      <span>${escapeHTML(match.competition)}</span>
-      <h3>
-        ${escapeHTML(match.home)}
-        <b>VS</b>
-        ${escapeHTML(match.away)}
-      </h3>
-      <p>${escapeHTML(match.status)}</p>
-    </div>
-  `;
 }
 
 // الفريق
@@ -182,3 +327,4 @@ if (year) {
 // تشغيل التحديثات
 loadNews();
 loadLiveTable();
+loadFixtures();
