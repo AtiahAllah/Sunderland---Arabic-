@@ -6,19 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c8102e">
   <meta name="description" content="سندرلاند العربي - أخبار ونتائج ومباريات وإحصائيات القطط السوداء.">
+
   <title>سندرلاند العربي | Sunderland Arabic</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="redesign.css">
+  <!-- ملف التصميم الجديد فقط -->
+  <link rel="stylesheet" href="redesign.css?v=4">
 </head>
 
 <body>
 
 <header class="site-header">
   <div class="header-inner">
+
     <a href="#home" class="brand">
       <span class="brand-mark">SA</span>
       <span class="brand-name">
@@ -37,11 +40,13 @@
       <a href="#squad">الفريق</a>
       <a href="#about">عن الموقع</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
+  <!-- الواجهة الرئيسية -->
   <section class="hero" id="home">
     <div class="hero-content">
       <span class="hero-label">بيتنا.. سندرلاند</span>
@@ -60,7 +65,9 @@
     <span>معًا خلف النادي</span>
   </section>
 
+  <!-- المباريات -->
   <section class="section match-section" id="fixtures">
+
     <div class="section-heading">
       <div>
         <span class="eyebrow">موعدنا القادم</span>
@@ -76,6 +83,7 @@
     </div>
 
     <div class="fixtures-columns">
+
       <div class="fixtures-box">
         <h3>آخر النتائج</h3>
         <div id="recentResults">
@@ -89,10 +97,13 @@
           <p>جارٍ تحميل المواعيد...</p>
         </div>
       </div>
+
     </div>
   </section>
 
+  <!-- الأخبار -->
   <section class="section news-section" id="news">
+
     <div class="section-heading">
       <div>
         <span class="eyebrow">آخر المستجدات</span>
@@ -106,9 +117,12 @@
     </div>
 
     <div class="news-grid" id="newsGrid"></div>
+
   </section>
 
+  <!-- ترتيب الدوري -->
   <section class="section table-section" id="table">
+
     <div class="section-heading">
       <div>
         <span class="eyebrow">سباق الدوري</span>
@@ -138,9 +152,12 @@
     </div>
 
     <p class="match-note">يتم تحديث ترتيب الدوري تلقائيًا.</p>
+
   </section>
 
+  <!-- الفريق -->
   <section class="section squad-section" id="squad">
+
     <div class="section-heading">
       <div>
         <span class="eyebrow">رجال سندرلاند</span>
@@ -149,8 +166,10 @@
     </div>
 
     <div class="squad-grid" id="squadGrid"></div>
+
   </section>
 
+  <!-- عن الموقع -->
   <section class="about-section" id="about">
     <span class="eyebrow">عن سندرلاند العربي</span>
     <h2>من الجماهير.. إلى الجماهير</h2>
@@ -168,6 +187,7 @@
   <small>© <span id="year"></span> Sunderland Arabic</small>
 </footer>
 
+<!-- ملفات النظام الأساسية - لا تحذفها -->
 <script src="data.js"></script>
 <script src="app.js?v=3"></script>
 
@@ -175,25 +195,19 @@
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
 
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", function () {
-      const isOpen = mainNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.addEventListener("click", function () {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  mainNav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
     });
+  });
 
-    mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  const yearElement = document.getElementById("year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
+  document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
