@@ -1,6 +1,7 @@
 
 const data = window.SITE_DATA || {};
 
+// حماية النصوص
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -11,8 +12,7 @@ function escapeHTML(value) {
   })[char]);
 }
 
-
-// الأخبار من ملف التحديث التلقائي
+// الأخبار العربية
 async function loadNews() {
   const featured = document.getElementById('featuredNews');
   const newsGrid = document.getElementById('newsGrid');
@@ -26,35 +26,52 @@ async function loadNews() {
       throw new Error('لا توجد أخبار');
     }
 
-    function newsCard(item, featured = false) {
+    function newsCard(item, isFeatured = false) {
       const title = item.titleAr || item.title;
       const summary = item.summaryAr || item.summary || '';
+      const date = item.publishedAt || item.date || '';
+
       return `
-        <article class="${featured ? 'featured-news' : 'news-card'}">
-          <span class="${featured ? 'eyebrow' : 'tag'}">
+        <article class="${isFeatured ? 'featured-news' : 'news-card'}">
+          <span class="${isFeatured ? 'eyebrow' : 'tag'}">
             ${escapeHTML(item.category || 'أخبار سندرلاند')}
           </span>
-          ${featured ? '<h2>' : '<h3>'}${escapeHTML(title)}${featured ? '</h2>' : '</h3>'}
+
+          ${isFeatured ? '<h2>' : '<h3>'}
+            ${escapeHTML(title)}
+          ${isFeatured ? '</h2>' : '</h3>'}
+
           <p>${escapeHTML(summary)}</p>
-          <small>${escapeHTML(item.date || '')}</small>
-          <a href="${escapeHTML(item.url || '#')}" target="_blank" rel="noopener">
-            اذهب للخبر الأصلي
+
+          <small>${escapeHTML(date)}</small>
+
+          <a href="${escapeHTML(item.url || '#')}"
+             target="_blank"
+             rel="noopener">
+            اقرأ الخبر الأصلي
           </a>
         </article>
       `;
     }
 
-    if (featured) featured.innerHTML = newsCard(news[0], true);
-    if (newsGrid) {
-      newsGrid.innerHTML = news.slice(1).map(item => newsCard(item)).join('');
+    if (featured) {
+      featured.innerHTML = newsCard(news[0], true);
     }
+
+    if (newsGrid) {
+      newsGrid.innerHTML = news
+        .slice(1)
+        .map(item => newsCard(item))
+        .join('');
+    }
+
   } catch (error) {
     console.error('News:', error);
-    if (featured) featured.textContent = 'تعذر تحميل الأخبار حالياً';
+    if (featured) {
+      featured.textContent = 'تعذر تحميل الأخبار حالياً';
+    }
   }
 }
-
-loadNews();
 
 // المباراة
 const match = data.match || {};
@@ -64,7 +81,11 @@ if (matchCard) {
   matchCard.innerHTML = `
     <div class="match-info">
       <span>${escapeHTML(match.competition)}</span>
-      <h3>${escapeHTML(match.home)} <b>VS</b> ${escapeHTML(match.away)}</h3>
+      <h3>
+        ${escapeHTML(match.home)}
+        <b>VS</b>
+        ${escapeHTML(match.away)}
+      </h3>
       <p>${escapeHTML(match.status)}</p>
     </div>
   `;
@@ -83,7 +104,7 @@ if (squadGrid) {
   `).join('');
 }
 
-// ترتيب الدوري التجريبي مؤقتاً
+// جدول الترتيب
 function renderTable(rows) {
   const body = document.getElementById('tableBody');
   if (!body) return;
@@ -108,11 +129,10 @@ function renderTable(rows) {
 
 renderTable(data.table || []);
 
-// جلب الترتيب المباشر
+// الترتيب المباشر
 async function loadLiveTable() {
   try {
     const response = await fetch('live-data.json?v=' + Date.now());
-
     if (!response.ok) throw new Error('تعذر تحميل البيانات');
 
     const liveData = await response.json();
@@ -141,52 +161,6 @@ async function loadLiveTable() {
   }
 }
 
-// جلب الأخبار تلقائياً
-async function loadLiveNews() {
-  try {
-    const response = await fetch('news.json?v=' + Date.now());
-
-    if (!response.ok) throw new Error('تعذر تحميل الأخبار');
-
-    const news = await response.json();
-
-    const featured = document.getElementById('featuredNews');
-    const newsGrid = document.getElementById('newsGrid');
-
-    if (!news.length) return;
-
-    const first = news[0];
-
-    if (featured) {
-      featured.innerHTML = `
-        <span class="eyebrow">${escapeHTML(first.source || 'أخبار سندرلاند')}</span>
-        <h2>${escapeHTML(first.title)}</h2>
-        <p>${escapeHTML(first.summary)}</p>
-        <small>${escapeHTML(first.publishedAt || '')}</small>
-        <a href="${escapeHTML(first.url)}" target="_blank" rel="noopener">اقرأ الخبر الأصلي</a>
-      `;
-    }
-
-    if (newsGrid) {
-      newsGrid.innerHTML = news.slice(1).map(item => `
-        <article class="news-card">
-          <span class="tag">${escapeHTML(item.source || 'أخبار سندرلاند')}</span>
-          <h3>${escapeHTML(item.title)}</h3>
-          <p>${escapeHTML(item.summary)}</p>
-          <small>${escapeHTML(item.publishedAt || '')}</small>
-          <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener">اقرأ الخبر الأصلي</a>
-        </article>
-      `).join('');
-    }
-
-  } catch (error) {
-    console.error('خطأ في تحميل الأخبار:', error);
-  }
-}
-
-loadLiveNews();
-loadLiveTable();
-
 // قائمة الجوال
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
@@ -200,4 +174,11 @@ if (menuToggle && mainNav) {
 
 // السنة الحالية
 const year = document.getElementById('year');
-if (year) year.textContent = new Date().getFullYear();
+
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
+
+// تشغيل التحديثات
+loadNews();
+loadLiveTable();
