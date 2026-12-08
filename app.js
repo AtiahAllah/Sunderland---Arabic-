@@ -1,6 +1,8 @@
 
 const data = window.SITE_DATA || {};
 
+const SITE_URL = 'https://atiahallah.github.io/Sunderland---Arabic-/';
+
 // حماية النصوص
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -218,6 +220,25 @@ function filterValidNews(news) {
   });
 }
 
+// رابط المقال داخل الموقع
+function getArticlePage(item) {
+  if (
+    item.shareUrl &&
+    /^https?:\/\//i.test(item.shareUrl)
+  ) {
+    return item.shareUrl;
+  }
+
+  if (
+    item.articlePath &&
+    /^news\/[a-f0-9]{12}\.html$/i.test(item.articlePath)
+  ) {
+    return new URL(item.articlePath, SITE_URL).href;
+  }
+
+  return SITE_URL;
+}
+
 // تحميل الأخبار
 async function loadNews() {
   const featured = document.getElementById('featuredNews');
@@ -245,14 +266,9 @@ async function loadNews() {
       const originalUrl = item.url || '';
       const imageUrl = item.image || '';
 
-      // رابط صفحة المقال داخل الموقع
-      const articlePage =
-        item.articlePath &&
-        /^news\/[a-f0-9]{12}\.html$/i.test(item.articlePath)
-          ? item.articlePath
-          : item.shareUrl || 'https://atiahallah.github.io/Sunderland---Arabic-/';
+      const articlePage = getArticlePage(item);
 
-      // رابط المشاركة
+      // نص المشاركة الموحد
       const shareText = [
         title,
         '',
@@ -262,15 +278,17 @@ async function loadNews() {
         '#SAFC'
       ].join('\n');
 
+      // مشاركة X
       const shareLink =
-        'https://x.com/intent/post?text=' +
+        'https://twitter.com/intent/tweet?text=' +
         encodeURIComponent(shareText);
 
+      // مشاركة واتساب
       const whatsappLink =
         'https://api.whatsapp.com/send?text=' +
         encodeURIComponent(shareText);
 
-      // صورة الخبر تفتح صفحة المقال
+      // صورة الخبر
       const newsImage = imageUrl
         ? `
           <a class="news-image-link"
@@ -314,21 +332,21 @@ async function loadNews() {
             <a class="share-x-link"
                href="${escapeHTML(shareLink)}"
                target="_blank"
-               rel="noopener">
+               rel="noopener noreferrer">
               𝕏 مشاركة
             </a>
 
             <a class="share-whatsapp-link"
                href="${escapeHTML(whatsappLink)}"
                target="_blank"
-               rel="noopener">
-              واتساب
+               rel="noopener noreferrer">
+              واتساب مشاركة
             </a>
 
             <a class="original-news-link"
                href="${escapeHTML(originalUrl)}"
                target="_blank"
-               rel="noopener">
+               rel="noopener noreferrer">
               المصدر الأصلي
             </a>
 
