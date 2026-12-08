@@ -305,20 +305,22 @@ section h2,
   font-size: 12px;
 }
 
-/* LEAGUE TABLE */
+/* LEAGUE TABLE — COMPACT */
 
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
+  max-width: 100%;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
   text-align: center;
-  font-size: 13px;
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 thead {
@@ -327,22 +329,29 @@ thead {
 }
 
 th {
-  padding: 12px 8px;
+  padding: 7px 4px;
+  font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 td {
-  padding: 10px 8px;
+  padding: 7px 4px;
+  font-size: 11px;
   border-top: 1px solid #eee;
+  white-space: nowrap;
+}
+
+table img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 tbody tr:hover {
   background: #fafafa;
-}
-
-tbody tr:has(td:nth-child(2)) {
-  transition: background .2s;
 }
 
 /* SQUAD */
@@ -507,6 +516,26 @@ footer p {
   .news-featured img {
     height: 210px;
   }
+
+  /* Smaller league table on mobile */
+  table {
+    font-size: 10px;
+  }
+
+  th {
+    padding: 6px 3px;
+    font-size: 9px;
+  }
+
+  td {
+    padding: 6px 3px;
+    font-size: 10px;
+  }
+
+  table img {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 @media (max-width: 420px) {
@@ -530,11 +559,21 @@ footer p {
   }
 
   table {
-    font-size: 11px;
+    font-size: 9px;
   }
 
-  th,
+  th {
+    padding: 5px 2px;
+    font-size: 8px;
+  }
+
   td {
-    padding: 8px 5px;
+    padding: 5px 2px;
+    font-size: 9px;
+  }
+
+  table img {
+    width: 14px;
+    height: 14px;
   }
 }
