@@ -22,12 +22,22 @@ jobs:
         with:
           node-version: 22
 
-      - name: جلب مباريات جميع البطولات
+      - name: جلب المباريات والشعارات
         env:
           API_NINJAS_KEY: ${{ secrets.API_NINJAS_KEY }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: |
           node <<'NODE'
           const fs = require("fs");
+
+          function normalizeName(name) {
+            return String(name || "")
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .toLowerCase()
+              .replace(/\b(fc|afc|cf|sc)\b/g, "")
+              .replace(/[^a-z0-9]/g, "");
+          }
 
           async function main() {
             const key = process.env.API_NINJAS_KEY;
@@ -43,6 +53,60 @@ jobs:
               facup: "كأس الاتحاد الإنجليزي"
             };
 
+            // جلب شعارات الأندية
+            const logoMap = new Map();
+            const footballToken = process.env.FOOTBALL_DATA_TOKEN;
+
+            if (footballToken) {
+              try {
+                const logoResponse = await fetch(
+                  "https://api.football-data.org/v4/teams?limit=500",
+                  {
+                    headers: {
+                      "X-Auth-Token": footballToken
+                    }
+                  }
+                );
+
+                if (logoResponse.ok) {
+                  const logoData = await logoResponse.json();
+
+                  for (const team of logoData.teams || []) {
+                    if (team.name && team.crest) {
+                      logoMap.set(
+                        normalizeName(team.name),
+                        team.crest
+                      );
+                    }
+
+                    if (team.shortName && team.crest) {
+                      logoMap.set(
+                        normalizeName(team.shortName),
+                        team.crest
+                      );
+                    }
+                  }
+
+                  console.log("عدد شعارات الأندية:", logoMap.size);
+                } else {
+                  console.log(
+                    "تعذر جلب قائمة الشعارات:",
+                    logoResponse.status
+                  );
+                }
+              } catch (error) {
+                console.log("تعذر تحميل الشعارات:", error.message);
+              }
+            } else {
+              console.log("FOOTBALL_DATA_TOKEN غير موجود");
+            }
+
+            // شعار سندرلاند المعروف في football-data
+            logoMap.set(
+              normalizeName("Sunderland"),
+              "https://crests.football-data.org/71.png"
+            );
+
             let allMatches = [];
 
             for (const [league, name] of Object.entries(competitions)) {
@@ -54,7 +118,11 @@ jobs:
 
               const response = await fetch(
                 "https://api.api-ninjas.com/v1/soccermatches?" + params,
-                { headers: { "X-Api-Key": key } }
+                {
+                  headers: {
+                    "X-Api-Key": key
+                  }
+                }
               );
 
               if (!response.ok) {
@@ -85,19 +153,26 @@ jobs:
               delayed: "SCHEDULED"
             };
 
-            const formatted = allMatches.map(m => ({
-              id: m.game_id,
-              date: m.start_time,
-              status: statusMap[m.status] || m.status,
-              matchday: m.round || null,
-              competition: competitions[m.league] || m.league || "",
-              home: m.home_team?.name || "",
-              away: m.away_team?.name || "",
-              homeCrest: "",
-              awayCrest: "",
-              homeScore: m.home_score ?? null,
-              awayScore: m.away_score ?? null
-            }));
+            const formatted = allMatches.map(m => {
+              const home = m.home_team?.name || "";
+              const away = m.away_team?.name || "";
+
+              return {
+                id: m.game_id,
+                date: m.start_time,
+                status: statusMap[m.status] || m.status,
+                matchday: m.round || null,
+                competition: competitions[m.league] || m.league || "",
+                home,
+                away,
+                homeCrest:
+                  logoMap.get(normalizeName(home)) || "",
+                awayCrest:
+                  logoMap.get(normalizeName(away)) || "",
+                homeScore: m.home_score ?? null,
+                awayScore: m.away_score ?? null
+              };
+            });
 
             const unique = [
               ...new Map(formatted.map(m => [m.id, m])).values()
@@ -133,6 +208,10 @@ jobs:
 
             console.log("إجمالي المباريات:", unique.length);
             console.log("المباراة القادمة:", output.nextMatch);
+            console.log(
+              "المباريات التي لها شعارات:",
+              unique.filter(m => m.homeCrest && m.awayCrest).length
+            );
             console.log("تم حفظ fixtures.json بنجاح");
           }
 
@@ -147,5 +226,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add fixtures.json
-          git diff --cached --quiet || git commit -m "تحديث مباريات سندرلاند"
+          git diff --cached --quiet || git commit -m "تحديث مباريات سندرلاند والشعارات"
           git push
