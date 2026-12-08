@@ -241,7 +241,6 @@ function getArticlePage(item) {
 
 // شريط الأخبار العاجلة
 function renderBreakingNews(news) {
-  // لا يظهر في صفحة جميع الأخبار
   if (document.getElementById('allNewsGrid')) return;
 
   let bar = document.getElementById('breakingNewsBar');
@@ -336,7 +335,6 @@ async function loadNews() {
 
       const articlePage = getArticlePage(item);
 
-      // نص المشاركة الموحد
       const shareText = [
         title,
         '',
@@ -346,17 +344,14 @@ async function loadNews() {
         '#SAFC'
       ].join('\n');
 
-      // مشاركة X
       const shareLink =
         'https://twitter.com/intent/tweet?text=' +
         encodeURIComponent(shareText);
 
-      // مشاركة واتساب
       const whatsappLink =
         'https://api.whatsapp.com/send?text=' +
         encodeURIComponent(shareText);
 
-      // صورة الخبر
       const newsImage = imageUrl
         ? `
           <a class="news-image-link"
@@ -424,7 +419,6 @@ async function loadNews() {
       `;
     }
 
-    // صفحة جميع الأخبار
     if (allNewsGrid) {
       allNewsGrid.innerHTML = validNews
         .map(item => newsCard(item))
@@ -433,10 +427,8 @@ async function loadNews() {
       return;
     }
 
-    // تحديث شريط الأخبار العاجلة
     renderBreakingNews(validNews);
 
-    // الصفحة الرئيسية: أحدث خمسة أخبار
     const latestNews = validNews.slice(0, 5);
 
     if (featured) {
@@ -467,17 +459,63 @@ async function loadNews() {
   }
 }
 
-// قائمة الفريق
-const squadGrid = document.getElementById('squadGrid');
+// تحميل قائمة لاعبي سندرلاند من squad.json
+async function loadSquad() {
+  const squadGrid = document.getElementById('squadGrid');
 
-if (squadGrid) {
-  squadGrid.innerHTML = (data.squad || []).map(player => `
-    <div class="squad-card">
-      <strong>${escapeHTML(player.number)}</strong>
-      <h3>${escapeHTML(player.name)}</h3>
-      <p>${escapeHTML(player.role)}</p>
-    </div>
-  `).join('');
+  if (!squadGrid) return;
+
+  try {
+    const response = await fetch('squad.json?v=' + Date.now());
+
+    if (!response.ok) {
+      throw new Error('تعذر تحميل قائمة اللاعبين');
+    }
+
+    const squadData = await response.json();
+    const players = Array.isArray(squadData.squad)
+      ? squadData.squad
+      : [];
+
+    if (!players.length) {
+      squadGrid.innerHTML =
+        '<p>لا توجد قائمة لاعبين متاحة حاليًا</p>';
+      return;
+    }
+
+    squadGrid.innerHTML = players.map(player => `
+      <article class="squad-card">
+
+        <div class="squad-player-image">
+          ${
+            player.image
+              ? `<img
+                  src="${escapeHTML(player.image)}"
+                  alt="${escapeHTML(player.name)}"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('no-image')"
+                >`
+              : `<div class="player-image-placeholder">SAFC</div>`
+          }
+        </div>
+
+        <span class="squad-player-number">
+          ${escapeHTML(player.number)}
+        </span>
+
+        <h3>${escapeHTML(player.name)}</h3>
+        <p>${escapeHTML(player.role)}</p>
+
+      </article>
+    `).join('');
+
+    console.log(`تم تحميل ${players.length} لاعبًا بنجاح`);
+
+  } catch (error) {
+    console.error('Squad:', error);
+    squadGrid.innerHTML =
+      '<p>تعذر تحميل قائمة اللاعبين حاليًا</p>';
+  }
 }
 
 // جدول الدوري
@@ -582,5 +620,6 @@ if (year) {
 
 // تشغيل الموقع
 loadNews();
+loadSquad();
 loadLiveTable();
 loadFixtures();
