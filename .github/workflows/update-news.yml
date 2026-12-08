@@ -9,10 +9,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: update-sunderland-news
-  cancel-in-progress: false
-
 jobs:
   update-news:
     runs-on: ubuntu-latest
@@ -21,433 +17,385 @@ jobs:
       - name: تحميل ملفات الموقع
         uses: actions/checkout@v5
 
-      - name: إنشاء الأخبار والتقارير العربية
+      - name: إعداد Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: جلب الأخبار وإنشاء التقارير العربية
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           node <<'NODE'
-          const fs = require('fs');
-          const crypto = require('crypto');
+          const fs = require("fs");
+          const crypto = require("crypto");
 
-          const SITE_URL =
-            'https://atiahallah.github.io/Sunderland---Arabic-/';
-
-          const MODEL = 'gemini-3.8-flash';
+          const SITE_URL = "https://atiahallah.github.io/Sunderland---Arabic-/";
+          const MODEL = "gemini-3.8-flash";
           const MAX_REPORTS_PER_RUN = 5;
 
           const feeds = [
             {
-              name: 'Roker Report',
-              url: 'https://rokerreport.sbnation.com/rss/index.xml'
+              source: "Roker Report",
+              url: "https://rokerreport.sbnation.com/rss/index.xml"
             },
             {
-              name: 'Sunderland Echo',
-              url: 'https://www.sunderlandecho.com/rss'
+              source: "Sunderland Echo",
+              url: "https://www.sunderlandecho.com/rss"
             },
             {
-              name: 'الموقع الرسمي',
-              url: 'https://www.safc.com/news/rss'
+              source: "SAFC Official",
+              url: "https://www.safc.com/news/rss"
             }
           ];
 
-          const arabicHeadlines = {
-            "11 memories from 2011 - the last time Sunderland lost a league derby to Newcastle":
-              "11 ذكرى من عام 2011.. آخر مرة خسر فيها سندرلاند ديربي الدوري أمام نيوكاسل",
-
-            "Hume The Hero As Sunderland Win On Tyneside":
-              "هيوم البطل.. سندرلاند ينتصر على أرض نيوكاسل",
-
-            "Granit Xhaka shares Sunderland injury update and message to fans after Newcastle United win":
-              "غرانيت تشاكا يكشف آخر مستجدات إصابته ويوجه رسالة لجماهير سندرلاند بعد الفوز على نيوكاسل",
-
-            "Noah Sadiki responds to Newcastle United question after Sunderland derby win":
-              "نوح صديقي يرد على سؤال بشأن نيوكاسل بعد انتصار سندرلاند في الديربي",
-
-            "We fight more than them – Chris Rigg reveals Sunderland’s plan":
-              "نقاتل أكثر منهم.. كريس ريغ يكشف سر تفوق سندرلاند في الديربي",
-
-            "Why Régis Le Bris believes Sunderland better for tough run for derby win":
-              "ريغيس لو بري يوضح كيف ساهمت الفترة الصعبة في تجهيز سندرلاند للفوز بالديربي",
-
-            "FA Cup: When Sunderland & Newcastle will discover their third round opponents":
-              "كأس الاتحاد الإنجليزي: متى يتعرّف سندرلاند ونيوكاسل على منافسيهما في الدور الثالث؟",
-
-            "Haway The Podcast | MONDAY SUPPLEMENT | Kieron Brady Reviews Newcastle 0-1 Sunderland!":
-              "بودكاست Haway | كيرون برادي يراجع انتصار سندرلاند على نيوكاسل بهدف دون رد",
-
-            "Danny Murphy makes Sunderland relegation prediction on Match of the Day after Newcastle win":
-              "داني ميرفي يتوقع مصير سندرلاند في صراع الهبوط بعد الفوز على نيوكاسل"
-          };
-
-          function decodeEntities(value) {
-            return String(value || '')
-              .replace(/&amp;/g, '&')
-              .replace(/&quot;/g, '"')
-              .replace(/&#39;|&apos;/g, "'")
-              .replace(/&nbsp;/g, ' ')
-              .replace(/&lt;/g, '<')
-              .replace(/&gt;/g, '>')
-              .replace(/&#(\d+);/g, (_, code) =>
-                String.fromCodePoint(Number(code))
-              )
-              .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-                String.fromCodePoint(parseInt(code, 16))
-              );
+          if (!process.env.GEMINI_API_KEY) {
+            throw new Error("مفتاح GEMINI_API_KEY غير موجود في GitHub Secrets");
           }
 
-          function clean(value) {
-            return decodeEntities(
-              String(value || '')
-                .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-                .replace(/<[^>]*>/g, ' ')
-            ).replace(/\s+/g, ' ').trim();
-          }
+          const oldNews = fs.existsSync("news.json")
+            ? JSON.parse(fs.readFileSync("news.json", "utf8"))
+            : [];
 
-          function getTag(xml, tag) {
-            const escaped = tag.replace(':', '[:]');
+          const oldByUrl = new Map(oldNews.map(item => [item.url, item]));
 
-            const regex = new RegExp(
-              `<(?:[\\w.-]+:)?${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?${escaped}\\s*>`,
-              'i'
+          function decode(text) {
+            const entities = {
+              amp: "&", quot: '"', apos: "'", lt: "<", gt: ">",
+              nbsp: " ", "#39": "'", "#8217": "’", "#8216": "‘",
+              "#8220": "“", "#8221": "”", "#8211": "–",
+              "#8212": "—", "#8230": "…"
+            };
+
+            return String(text || "").replace(
+              /&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,
+              (match, code) => {
+                if (code[0] === "#") {
+                  const hex = code[1]?.toLowerCase() === "x";
+                  const number = parseInt(code.slice(hex ? 2 : 1), hex ? 16 : 10);
+                  try {
+                    return String.fromCodePoint(number);
+                  } catch {
+                    return match;
+                  }
+                }
+                return entities[code] ?? match;
+              }
             );
-
-            const match = xml.match(regex);
-            return match ? clean(match[1]) : '';
           }
 
-          function getLink(block) {
-            const link = block.match(
-              /<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i
-            );
+          function clean(text) {
+            return decode(text)
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+              .replace(/<script[\s\S]*?<\/script>/gi, " ")
+              .replace(/<style[\s\S]*?<\/style>/gi, " ")
+              .replace(/<[^>]*>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
 
-            if (link) return link[1];
-
-            return getTag(block, 'link') || getTag(block, 'guid');
+          function getTag(block, tag) {
+            const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const match = block.match(new RegExp(
+              "<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + escaped + ">",
+              "i"
+            ));
+            return match ? match[1] : "";
           }
 
           function getImage(block) {
             const patterns = [
-              /<(?:media:content|media:thumbnail)\b[^>]*url=["']([^"']+)["'][^>]*\/?>/i,
-              /<enclosure\b[^>]*url=["']([^"']+)["'][^>]*\/?>/i,
+              /<(?:media:content|media:thumbnail)\b[^>]*url=["']([^"']+)["']/i,
+              /<enclosure\b[^>]*url=["']([^"']+)["']/i,
               /<img\b[^>]*src=["']([^"']+)["']/i
             ];
 
             for (const pattern of patterns) {
               const match = block.match(pattern);
-              if (match && match[1]) {
-                return decodeEntities(match[1]).trim();
-              }
+              if (match?.[1]) return decode(match[1]).trim();
             }
+            return "";
+          }
 
-            return '';
+          function validUrl(value) {
+            try {
+              const url = new URL(value);
+              return url.protocol === "https:" || url.protocol === "http:";
+            } catch {
+              return false;
+            }
+          }
+
+          function validArabic(text) {
+            return typeof text === "string" &&
+              text.trim().length >= 5 &&
+              /[\u0600-\u06FF]/.test(text);
           }
 
           function escapeHTML(value) {
-            return String(value ?? '').replace(/[&<>"']/g, char => ({
-              '&': '&amp;',
-              '<': '&lt;',
-              '>': '&gt;',
-              '"': '&quot;',
-              "'": '&#39;'
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;"
             })[char]);
           }
 
-          function translateHeadline(title) {
-            const normalized = String(title || '').trim();
-            return arabicHeadlines[normalized] || normalized;
+          function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
           }
 
-          function isRelevant(title, summary, source) {
-            const text = (title + ' ' + summary).toLowerCase();
+          async function fetchText(url, timeout = 20000) {
+            const response = await fetch(url, {
+              headers: {
+                "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/2.0",
+                "Accept": "text/html,application/rss+xml,application/xml,*/*"
+              },
+              signal: AbortSignal.timeout(timeout)
+            });
 
-            const clubTerms =
-              /sunderland|safc|mackem|mackems|wearside|roker|stadium of light|black cats|سندرلاند/i;
-
-            if (!clubTerms.test(text)) return false;
-
-            if (source === 'Sunderland Echo') {
-              return /football|safc|sunderland afc|black cats|mackem|mackems|wearside|roker|stadium of light|premier league|championship|fa cup|transfer|manager|coach|player|match|injury|نادي سندرلاند|سندرلاند/i.test(text);
+            if (!response.ok) {
+              throw new Error("HTTP " + response.status);
             }
 
-            return true;
+            return await response.text();
           }
 
-          function articleId(url) {
-            return crypto
-              .createHash('sha1')
-              .update(url)
-              .digest('hex')
-              .slice(0, 12);
-          }
-
-          function getArticleText(html) {
-            let content = String(html || '');
-
-            content = content
-              .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-              .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-              .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, ' ')
-              .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, ' ')
-              .replace(/<header\b[^>]*>[\s\S]*?<\/header>/gi, ' ')
-              .replace(/<aside\b[^>]*>[\s\S]*?<\/aside>/gi, ' ');
+          function extractArticleText(html) {
+            let content = "";
 
             const articleMatch =
-              content.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i) ||
-              content.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+              html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
 
-            if (articleMatch) {
-              content = articleMatch[1];
-            }
+            const mainMatch =
+              html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
 
-            const paragraphs = [
-              ...content.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)
-            ]
-              .map(match => clean(match[1]))
-              .filter(text => text.length > 45);
+            content = articleMatch?.[1] || mainMatch?.[1] || html;
 
-            return paragraphs.join('\n\n').slice(0, 14000);
+            content = content
+              .replace(/<(script|style|nav|footer|header|aside|form)\b[\s\S]*?<\/\1>/gi, " ")
+              .replace(/<!--[\s\S]*?-->/g, " ");
+
+            const paragraphs = content.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+
+            const result = paragraphs
+              .map(p => clean(p))
+              .filter(p => p.length > 45)
+              .filter(p => !/cookie|subscribe|sign in|privacy policy/i.test(p))
+              .join("\n\n");
+
+            return result.slice(0, 18000);
           }
 
-          async function getArticleContent(url) {
+          async function getArticle(url) {
             try {
-              const response = await fetch(url, {
-                headers: {
-                  'User-Agent':
-                    'Mozilla/5.0 (compatible; SunderlandArabicNewsBot/1.0)'
-                },
-                signal: AbortSignal.timeout(18000)
-              });
+              console.log("جلب نص المقال الأصلي:", url);
+              const html = await fetchText(url, 25000);
+              const text = extractArticleText(html);
 
-              if (!response.ok) {
-                console.log('تعذر فتح المقال:', response.status);
-                return '';
+              if (text.length < 350) {
+                console.log("المقال لا يحتوي نصًا كافيًا لإنشاء تقرير موسع");
+                return "";
               }
 
-              const html = await response.text();
-              return getArticleText(html);
-
+              console.log("تم استخراج نص المقال:", text.length, "حرف");
+              return text;
             } catch (error) {
-              console.log('تعذر جلب تفاصيل المقال:', error.message);
-              return '';
+              console.log("تعذر جلب المقال:", error.message);
+              return "";
             }
+          }
+
+          async function askGemini(prompt) {
+            const endpoint =
+              `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+
+            const response = await fetch(endpoint + "?key=" +
+              encodeURIComponent(process.env.GEMINI_API_KEY), {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [{ text: prompt }]
+                }],
+                generationConfig: {
+                  temperature: 0.35,
+                  responseMimeType: "application/json",
+                  maxOutputTokens: 4500
+                }
+              }),
+              signal: AbortSignal.timeout(100000)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(
+                "Gemini API " + response.status + ": " +
+                JSON.stringify(data).slice(0, 700)
+              );
+            }
+
+            const output =
+              data.candidates?.[0]?.content?.parts
+                ?.map(part => part.text || "")
+                .join("")
+                .trim();
+
+            if (!output) {
+              throw new Error("Gemini لم يُرجع نصًا");
+            }
+
+            return JSON.parse(
+              output.replace(/^```json\s*/i, "").replace(/```$/i, "").trim()
+            );
+          }
+
+          async function createArabicReport(item, articleText) {
+            const prompt = `
+          أنت محرر صحفي متخصص في أخبار نادي سندرلاند الإنجليزي.
+          اكتب تقريرًا صحفيًا عربيًا أصليًا ودقيقًا اعتمادًا حصريًا على المعلومات الموجودة في النص الإنجليزي.
+
+          عنوان الخبر الأصلي:
+          ${item.title}
+
+          ملخص RSS:
+          ${item.summary}
+
+          نص المقال الأصلي:
+          ${articleText}
+
+          التعليمات:
+          - اكتب بالعربية الصحفية السلسة والواضحة.
+          - لا تترجم حرفيًا؛ أعد صياغة المعلومات بأسلوب صحفي عربي.
+          - لا تخترع تصريحات أو نتائج أو أسماء أو أرقامًا أو تفاصيل غير موجودة.
+          - لا تكرر الفكرة نفسها لإطالة التقرير.
+          - اكتب تقريرًا موسعًا بين 350 و650 كلمة إذا كان النص يسمح بذلك.
+          - إذا كانت المادة الأصلية قصيرة، اكتب تقريرًا أقصر ولا تضف معلومات من عندك.
+          - احتفظ بأسماء اللاعبين والمدربين والأندية بدقة.
+          - اجعل الفقرات مترابطة وواضحة.
+          - لا تذكر أنك ذكاء اصطناعي أو أنك تترجم.
+          - لا تضف معلومات من خارج النص.
+
+          أعد النتيجة بصيغة JSON فقط، بهذا الشكل:
+          {
+            "titleAr": "عنوان عربي مناسب",
+            "summaryAr": "ملخص عربي واضح من جملتين",
+            "paragraphs": [
+              "الفقرة الأولى",
+              "الفقرة الثانية",
+              "الفقرة الثالثة"
+            ],
+            "keyPoints": [
+              "نقطة مهمة أولى",
+              "نقطة مهمة ثانية"
+            ]
+          }
+          `;
+
+            const report = await askGemini(prompt);
+
+            if (!validArabic(report.titleAr) ||
+                !Array.isArray(report.paragraphs) ||
+                report.paragraphs.length < 2) {
+              throw new Error("التقرير الذي أعاده Gemini غير مكتمل");
+            }
+
+            report.paragraphs = report.paragraphs
+              .filter(p => typeof p === "string" && p.trim().length > 35)
+              .map(p => p.trim());
+
+            if (report.paragraphs.length < 2) {
+              throw new Error("عدد فقرات التقرير غير كافٍ");
+            }
+
+            if (!validArabic(report.summaryAr)) {
+              report.summaryAr = report.paragraphs[0].slice(0, 350);
+            }
+
+            return report;
+          }
+
+          async function translateShortText(item) {
+            const prompt = `
+          ترجم عنوان الخبر وملخصه إلى العربية بأسلوب صحفي واضح.
+          لا تضف أي معلومات غير موجودة.
+          العنوان: ${item.title}
+          الملخص: ${item.summary}
+
+          أعد JSON فقط:
+          {"titleAr":"العنوان العربي","summaryAr":"الملخص العربي"}
+          `;
+
+            return await askGemini(prompt);
           }
 
           async function getArticleImage(url) {
             try {
-              const response = await fetch(url, {
-                headers: {
-                  'User-Agent':
-                    'Mozilla/5.0 (compatible; SunderlandArabicNewsBot/1.0)'
-                },
-                signal: AbortSignal.timeout(12000)
-              });
+              const html = await fetchText(url, 15000);
+              const tags = html.match(/<meta\b[^>]*>/gi) || [];
 
-              if (!response.ok) return '';
-
-              const html = await response.text();
-              const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
-
-              for (const tag of metaTags) {
+              for (const tag of tags) {
                 const property =
                   tag.match(/\bproperty=["']([^"']+)["']/i)?.[1] ||
-                  tag.match(/\bname=["']([^"']+)["']/i)?.[1] ||
-                  '';
+                  tag.match(/\bname=["']([^"']+)["']/i)?.[1] || "";
 
                 const content =
-                  tag.match(/\bcontent=["']([^"']+)["']/i)?.[1] || '';
+                  tag.match(/\bcontent=["']([^"']+)["']/i)?.[1] || "";
 
-                if (
-                  /^(og:image|og:image:url|twitter:image)$/i.test(property) &&
-                  content
-                ) {
-                  return new URL(
-                    decodeEntities(content.trim()),
-                    url
-                  ).href;
+                if (/^(og:image|og:image:url|twitter:image)$/i.test(property) && content) {
+                  return new URL(decode(content), url).href;
                 }
               }
-
-              return '';
-
             } catch (error) {
-              console.log('تعذر استخراج الصورة:', error.message);
-              return '';
+              console.log("تعذر استخراج الصورة:", error.message);
             }
+            return "";
           }
 
-          async function generateArabicReport(article, sourceText) {
-            const prompt = `
-          أنت محرر صحفي عربي متخصص في نادي سندرلاند الإنجليزي.
+          function createNewsPages(news) {
+            fs.mkdirSync("news", { recursive: true });
 
-          اكتب تقريرًا صحفيًا عربيًا أصليًا وموسعًا عن الخبر التالي.
+            for (const item of news) {
+              const id = crypto.createHash("sha256")
+                .update(item.url).digest("hex").slice(0, 12);
 
-          قواعد مهمة جدًا:
-          - اعتمد فقط على المعلومات الموجودة في بيانات الخبر والنص المرفق.
-          - لا تخترع تصريحات أو نتائج أو إصابات أو أسماء أو تواريخ.
-          - لا تنسب اقتباسًا لأي شخص إذا لم يكن موجودًا حرفيًا في المصدر.
-          - لا تنسخ المقال الإنجليزي أو تترجمه فقرة بفقرة.
-          - اكتب بصياغة صحفية عربية طبيعية ومختلفة عن المصدر.
-          - إذا كانت المعلومات قليلة، اكتب تقريرًا أقصر ولا تملأه بمعلومات غير مؤكدة.
-          - وضح أهمية الخبر لجماهير سندرلاند عندما تسمح المعلومات بذلك.
-          - لا تستخدم عبارات مبالغًا فيها أو معلومات من خارج النص.
+              const pagePath = `news/${id}.html`;
+              const pageUrl = SITE_URL + pagePath;
 
-          عنوان الخبر الأصلي:
-          ${article.title}
+              item.articlePath = pagePath;
+              item.shareUrl = pageUrl;
 
-          الملخص الأصلي:
-          ${article.summary}
+              const title = escapeHTML(item.titleAr);
+              const summary = escapeHTML(item.summaryAr || "");
+              const image = escapeHTML(item.image || "");
+              const originalUrl = escapeHTML(item.url);
 
-          المصدر:
-          ${article.source}
+              const paragraphs = Array.isArray(item.paragraphs)
+                ? item.paragraphs
+                : [];
 
-          محتوى صفحة المصدر المتاح:
-          ${sourceText || 'لم نتمكن من استخراج نص إضافي من المصدر. استخدم العنوان والملخص فقط.'}
+              const reportHTML = paragraphs.length
+                ? paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join("\n")
+                : `<p>${summary}</p><p>لم تتوفر تفاصيل إضافية كافية من المصدر الأصلي لهذا الخبر.</p>`;
 
-          أعد النتيجة بصيغة JSON صحيحة فقط، دون Markdown، بهذا الشكل:
+              const pointsHTML = Array.isArray(item.keyPoints) &&
+                item.keyPoints.length
+                ? `
+                  <section class="key-points">
+                    <h2>أبرز النقاط</h2>
+                    <ul>
+                      ${item.keyPoints.map(p => `<li>${escapeHTML(p)}</li>`).join("")}
+                    </ul>
+                  </section>`
+                : "";
 
-          {
-            "titleAr": "عنوان عربي صحفي واضح",
-            "summaryAr": "ملخص عربي من جملتين",
-            "lead": "مقدمة التقرير",
-            "paragraphs": [
-              "فقرة صحفية أولى",
-              "فقرة صحفية ثانية",
-              "فقرة صحفية ثالثة",
-              "فقرة صحفية رابعة",
-              "فقرة صحفية خامسة",
-              "فقرة صحفية سادسة"
-            ],
-            "keyPoints": [
-              "نقطة مهمة من الخبر",
-              "نقطة مهمة أخرى"
-            ]
-          }
+              const imageHTML = image
+                ? `<img class="article-image" src="${image}" alt="${title}">`
+                : "";
 
-          اجعل التقرير عادة بين 400 و700 كلمة إذا كانت المعلومات تسمح بذلك.
-          لا تكرر الفكرة نفسها بين الفقرات.
-          `;
-
-            const endpoint =
-              `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-
-            for (let attempt = 1; attempt <= 3; attempt++) {
-              try {
-                const response = await fetch(
-                  `${endpoint}?key=${process.env.GEMINI_API_KEY}`,
-                  {
-                    method: 'POST',
-                    headers: {
-                      'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                      contents: [{
-                        parts: [{ text: prompt }]
-                      }],
-                      generationConfig: {
-                        temperature: 0.45,
-                        responseMimeType: 'application/json'
-                      }
-                    }),
-                    signal: AbortSignal.timeout(90000)
-                  }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                  const message =
-                    result.error?.message || `HTTP ${response.status}`;
-
-                  throw new Error(message);
-                }
-
-                const output =
-                  result.candidates?.[0]?.content?.parts
-                    ?.map(part => part.text || '')
-                    .join('')
-                    .trim();
-
-                if (!output) {
-                  throw new Error('Gemini لم يرجع نصًا');
-                }
-
-                const cleaned = output
-                  .replace(/^```json/i, '')
-                  .replace(/^```/i, '')
-                  .replace(/```$/i, '')
-                  .trim();
-
-                const start = cleaned.indexOf('{');
-                const end = cleaned.lastIndexOf('}');
-
-                if (start === -1 || end === -1) {
-                  throw new Error('صيغة JSON غير صحيحة');
-                }
-
-                const data = JSON.parse(
-                  cleaned.slice(start, end + 1)
-                );
-
-                if (
-                  !data.titleAr ||
-                  !data.summaryAr ||
-                  !Array.isArray(data.paragraphs)
-                ) {
-                  throw new Error('بيانات التقرير ناقصة');
-                }
-
-                return data;
-
-              } catch (error) {
-                console.log(
-                  `محاولة Gemini ${attempt} فشلت:`,
-                  error.message
-                );
-
-                if (attempt === 3) throw error;
-
-                await new Promise(resolve =>
-                  setTimeout(resolve, attempt * 5000)
-                );
-              }
-            }
-          }
-
-          function createArticlePage(article, report) {
-            const title = escapeHTML(report.titleAr);
-            const summary = escapeHTML(report.summaryAr);
-            const image = escapeHTML(article.image || '');
-            const source = escapeHTML(article.source);
-            const originalUrl = escapeHTML(article.url);
-            const date = escapeHTML(article.publishedAt || '');
-            const pageUrl = SITE_URL + article.articlePath;
-
-            const paragraphs = (report.paragraphs || [])
-              .filter(Boolean)
-              .map(paragraph =>
-                `<p>${escapeHTML(paragraph)}</p>`
-              )
-              .join('\n');
-
-            const keyPoints = (report.keyPoints || [])
-              .filter(Boolean)
-              .map(point =>
-                `<li>${escapeHTML(point)}</li>`
-              )
-              .join('\n');
-
-            const imageHTML = image
-              ? `<img class="article-image" src="${image}" alt="${title}">`
-              : '';
-
-            const pointsHTML = keyPoints
-              ? `<section class="key-points">
-                   <h2>أبرز النقاط</h2>
-                   <ul>${keyPoints}</ul>
-                 </section>`
-              : '';
-
-            const html = `<!DOCTYPE html>
+              const pageHTML = `<!DOCTYPE html>
           <html lang="ar" dir="rtl">
           <head>
             <meta charset="UTF-8">
@@ -455,404 +403,291 @@ jobs:
             <meta name="theme-color" content="#ffffff">
             <title>${title} | سندرلاند العربي</title>
             <meta name="description" content="${summary}">
-            <link rel="canonical" href="${escapeHTML(pageUrl)}">
-
             <meta property="og:type" content="article">
-            <meta property="og:locale" content="ar_SA">
             <meta property="og:site_name" content="سندرلاند العربي">
             <meta property="og:title" content="${title}">
             <meta property="og:description" content="${summary}">
-            <meta property="og:url" content="${escapeHTML(pageUrl)}">
-            ${image ? `<meta property="og:image" content="${image}">` : ''}
-
+            <meta property="og:url" content="${pageUrl}">
+            ${image ? `<meta property="og:image" content="${image}">` : ""}
             <meta name="twitter:card" content="summary_large_image">
             <meta name="twitter:title" content="${title}">
             <meta name="twitter:description" content="${summary}">
-            ${image ? `<meta name="twitter:image" content="${image}">` : ''}
-
+            ${image ? `<meta name="twitter:image" content="${image}">` : ""}
+            <link rel="canonical" href="${pageUrl}">
             <style>
               * { box-sizing: border-box; }
               body {
-                margin: 0;
-                background: #f7f7f7;
+                font-family: Arial, sans-serif;
+                direction: rtl;
+                text-align: right;
+                max-width: 820px;
+                margin: 0 auto;
+                padding: 22px;
+                line-height: 2;
                 color: #222;
-                font-family: Arial, Tahoma, sans-serif;
-                line-height: 1.9;
+                background: #fff;
               }
-              .top {
-                background: #c8102e;
-                color: white;
-                padding: 17px 20px;
+              .brand {
+                color: #c8102e;
                 font-weight: bold;
-                text-align: center;
-              }
-              .container {
-                max-width: 850px;
-                margin: 25px auto;
-                padding: 0 15px;
-              }
-              .article {
-                background: white;
-                padding: 25px;
-                border-radius: 12px;
-                box-shadow: 0 2px 12px #0000000b;
+                margin-bottom: 25px;
               }
               h1 {
                 font-size: 27px;
                 line-height: 1.6;
-                margin: 0 0 12px;
-              }
-              .meta {
-                color: #777;
-                font-size: 13px;
-                margin-bottom: 18px;
+                margin-bottom: 20px;
               }
               .article-image {
-                display: block;
                 width: 100%;
                 height: auto;
-                max-height: 470px;
-                object-fit: cover;
-                border-radius: 9px;
-                margin: 18px 0;
+                border-radius: 12px;
+                margin: 10px 0 20px;
               }
               .summary {
-                background: #fff5f6;
-                border-right: 4px solid #c8102e;
-                padding: 13px 16px;
+                font-size: 18px;
                 font-weight: bold;
+                color: #444;
+                border-right: 4px solid #c8102e;
+                padding-right: 14px;
                 margin: 20px 0;
               }
-              .report p {
+              .article-body p {
                 font-size: 17px;
-                margin: 0 0 18px;
+                margin: 0 0 20px;
               }
               .key-points {
-                background: #fafafa;
+                background: #f7f7f7;
                 padding: 15px 20px;
-                border-radius: 9px;
-                margin-top: 25px;
+                border-radius: 10px;
+                margin: 25px 0;
               }
-              .key-points h2 {
-                font-size: 19px;
-                margin-top: 0;
-              }
-              .key-points li {
-                margin: 8px 0;
-              }
-              .buttons {
+              .key-points h2 { font-size: 19px; }
+              .key-points li { margin-bottom: 8px; }
+              .actions {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 10px;
-                margin-top: 25px;
+                margin: 25px 0;
               }
-              .buttons a {
-                text-decoration: none;
+              .actions a {
                 text-align: center;
+                text-decoration: none;
                 color: white;
-                padding: 11px;
-                border-radius: 7px;
+                padding: 12px 8px;
+                border-radius: 8px;
                 font-weight: bold;
               }
               .x { background: #111; }
               .wa { background: #25D366; }
-              .original {
+              .source {
                 display: block;
                 text-align: center;
-                margin-top: 18px;
-                color: #c8102e;
-                font-weight: bold;
+                background: #f3f3f3;
+                color: #555;
+                padding: 12px;
+                border-radius: 8px;
+                text-decoration: none;
+                margin-top: 15px;
               }
               .back {
                 display: block;
                 text-align: center;
-                margin: 22px 0;
                 color: #c8102e;
-                text-decoration: none;
+                margin-top: 25px;
                 font-weight: bold;
               }
-              @media(max-width:600px) {
-                .article { padding: 18px; }
-                h1 { font-size: 22px; }
-                .report p { font-size: 16px; }
+              @media(max-width:500px) {
+                body { padding: 16px; }
+                h1 { font-size: 23px; }
+                .article-body p { font-size: 16px; }
               }
             </style>
           </head>
           <body>
-            <div class="top">سندرلاند العربي</div>
-
-            <main class="container">
-              <article class="article">
-                <h1>${title}</h1>
-
-                <div class="meta">
-                  ${source}
-                  ${date ? ` · ${date}` : ''}
-                </div>
-
-                ${imageHTML}
-
-                <div class="summary">${summary}</div>
-
-                <div class="report">
-                  ${paragraphs}
-                </div>
-
-                ${pointsHTML}
-
-                <div class="buttons">
-                  <a class="x"
-                    href="https://twitter.com/intent/tweet?text=${encodeURIComponent(report.titleAr + ' ' + pageUrl + ' #SAFC')}"
-                    target="_blank" rel="noopener">
-                    مشاركة على إكس
-                  </a>
-
-                  <a class="wa"
-                    href="https://api.whatsapp.com/send?text=${encodeURIComponent(report.titleAr + ' ' + pageUrl + ' #SAFC')}"
-                    target="_blank" rel="noopener">
-                    مشاركة واتساب
-                  </a>
-                </div>
-
-                <a class="original"
-                  href="${originalUrl}"
-                  target="_blank" rel="noopener">
-                  قراءة الخبر من المصدر الأصلي
-                </a>
-              </article>
-
-              <a class="back" href="${SITE_URL}">
-                العودة إلى سندرلاند العربي
-              </a>
-            </main>
+            <div class="brand">سندرلاند العربي</div>
+            <h1>${title}</h1>
+            ${imageHTML}
+            <div class="summary">${summary}</div>
+            <div class="article-body">${reportHTML}</div>
+            ${pointsHTML}
+            <div class="actions">
+              <a class="x" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(item.titleAr + "\n\n" + pageUrl + "\n#SAFC")}" target="_blank" rel="noopener">𝕏 مشاركة</a>
+              <a class="wa" href="https://api.whatsapp.com/send?text=${encodeURIComponent(item.titleAr + "\n\n" + pageUrl + "\n#SAFC")}" target="_blank" rel="noopener">واتساب مشاركة</a>
+            </div>
+            <a class="source" href="${originalUrl}" target="_blank" rel="noopener">الاطلاع على المصدر الأصلي</a>
+            <a class="back" href="${SITE_URL}">العودة إلى سندرلاند العربي</a>
           </body>
           </html>`;
 
-            fs.mkdirSync('news', { recursive: true });
+              fs.writeFileSync(pagePath, pageHTML, "utf8");
+            }
 
-            fs.writeFileSync(
-              article.articlePath,
-              html,
-              'utf8'
-            );
+            console.log("تم إنشاء صفحات الأخبار:", news.length);
           }
 
           async function main() {
-            if (!process.env.GEMINI_API_KEY) {
-              throw new Error(
-                'لم يتم العثور على GEMINI_API_KEY في GitHub Secrets'
-              );
-            }
-
-            fs.mkdirSync('news', { recursive: true });
-
-            let previousNews = [];
-
-            try {
-              if (fs.existsSync('news.json')) {
-                previousNews = JSON.parse(
-                  fs.readFileSync('news.json', 'utf8')
-                );
-              }
-            } catch (error) {
-              console.log('تعذر قراءة الأخبار السابقة:', error.message);
-            }
-
-            const previousByUrl = new Map(
-              previousNews
-                .filter(item => item.url)
-                .map(item => [item.url, item])
-            );
-
-            const articles = [];
+            const allNews = [];
 
             for (const feed of feeds) {
               try {
-                console.log('جاري قراءة:', feed.name);
-
-                const response = await fetch(feed.url, {
-                  headers: {
-                    'User-Agent': 'SunderlandArabicNewsBot/1.0'
-                  },
-                  signal: AbortSignal.timeout(20000)
-                });
-
-                if (!response.ok) {
-                  console.log(
-                    'تعذر الوصول للمصدر:',
-                    feed.name,
-                    response.status
-                  );
-                  continue;
-                }
-
-                const xml = await response.text();
-
-                const entries = [
-                  ...xml.matchAll(
-                    /<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi
-                  )
-                ];
+                console.log("جلب أخبار:", feed.source);
+                const xml = await fetchText(feed.url, 25000);
+                const entries = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
 
                 for (const entry of entries) {
-                  const block = entry[2];
+                  const title = clean(getTag(entry, "title"));
+                  const summary = clean(
+                    getTag(entry, "description") ||
+                    getTag(entry, "content:encoded") ||
+                    getTag(entry, "summary") ||
+                    getTag(entry, "content")
+                  ).slice(0, 2500);
 
-                  const title = getTag(block, 'title');
+                  const url = clean(
+                    getTag(entry, "link") ||
+                    getTag(entry, "guid") ||
+                    getTag(entry, "id")
+                  );
 
-                  const summary =
-                    getTag(block, 'description') ||
-                    getTag(block, 'summary') ||
-                    getTag(block, 'content:encoded');
+                  const publishedAt = clean(
+                    getTag(entry, "pubDate") ||
+                    getTag(entry, "published") ||
+                    getTag(entry, "updated")
+                  );
 
-                  const url = getLink(block);
+                  if (!title || title.length < 8 || !validUrl(url)) continue;
 
-                  if (!title || !url) continue;
-                  if (!isRelevant(title, summary, feed.name)) continue;
-
-                  const old = previousByUrl.get(url);
-
-                  articles.push({
-                    ...(old || {}),
-                    source: feed.name,
-                    category: 'أخبار سندرلاند',
+                  allNews.push({
+                    source: feed.source,
+                    category: "أخبار سندرلاند",
                     title,
-                    titleAr: old?.titleAr || translateHeadline(title),
-                    summary: summary.slice(0, 2000),
-                    summaryAr: old?.summaryAr || '',
-                    image:
-                      getImage(block) ||
-                      old?.image ||
-                      '',
-                    publishedAt:
-                      getTag(block, 'pubDate') ||
-                      getTag(block, 'published') ||
-                      getTag(block, 'updated') ||
-                      old?.publishedAt ||
-                      '',
-                    date:
-                      getTag(block, 'pubDate') ||
-                      getTag(block, 'published') ||
-                      getTag(block, 'updated') ||
-                      old?.date ||
-                      '',
+                    summary,
                     url,
-                    articlePath:
-                      old?.articlePath ||
-                      `news/${articleId(url)}.html`,
-                    shareUrl:
-                      old?.shareUrl ||
-                      `${SITE_URL}news/${articleId(url)}.html`
+                    publishedAt,
+                    image: getImage(entry)
                   });
                 }
-
               } catch (error) {
-                console.log(
-                  'خطأ في المصدر:',
-                  feed.name,
-                  error.message
-                );
+                console.log("تعذر جلب " + feed.source + ":", error.message);
               }
             }
 
-            const unique = [
-              ...new Map(
-                articles.map(article => [article.url, article])
-              ).values()
-            ];
+            const unique = Array.from(
+              new Map(allNews.map(item => [item.url, item])).values()
+            );
 
             unique.sort((a, b) =>
-              new Date(b.publishedAt || 0) -
-              new Date(a.publishedAt || 0)
+              (Date.parse(b.publishedAt) || 0) -
+              (Date.parse(a.publishedAt) || 0)
             );
 
-            // استخراج صور الأخبار التي لا تملك صورة
-            const imageCandidates = unique
-              .filter(article => !article.image)
-              .slice(0, 15);
+            const selected = unique.slice(0, 40);
+            const finalNews = [];
+            let reportsCreated = 0;
 
-            for (const article of imageCandidates) {
-              const image = await getArticleImage(article.url);
+            for (const item of selected) {
+              const old = oldByUrl.get(item.url);
 
-              if (image) article.image = image;
-
-              await new Promise(resolve =>
-                setTimeout(resolve, 300)
-              );
-            }
-
-            // إنشاء صفحات التقارير الناقصة فقط
-            const pending = unique
-              .filter(article =>
-                !fs.existsSync(article.articlePath)
-              )
-              .slice(0, MAX_REPORTS_PER_RUN);
-
-            console.log(
-              'عدد التقارير الجديدة في هذا التشغيل:',
-              pending.length
-            );
-
-            for (const article of pending) {
-              console.log('إنشاء تقرير:', article.title);
-
-              const sourceText =
-                await getArticleContent(article.url);
-
-              const report =
-                await generateArabicReport(article, sourceText);
-
-              article.titleAr = report.titleAr;
-              article.summaryAr = report.summaryAr;
-
-              createArticlePage(article, report);
-
-              console.log(
-                'تم إنشاء التقرير:',
-                article.articlePath
-              );
-
-              // استراحة قصيرة بين طلبات Gemini
-              await new Promise(resolve =>
-                setTimeout(resolve, 1500)
-              );
-            }
-
-            // الاحتفاظ ببيانات التقارير القديمة
-            const finalNews = unique.slice(0, 40).map(article => {
-              const old = previousByUrl.get(article.url);
-
-              return {
-                ...article,
-                titleAr:
-                  article.titleAr ||
-                  old?.titleAr ||
-                  translateHeadline(article.title),
-                summaryAr:
-                  article.summaryAr ||
-                  old?.summaryAr ||
-                  article.summary.slice(0, 500),
-                articlePath:
-                  article.articlePath ||
-                  `news/${articleId(article.url)}.html`,
-                shareUrl:
-                  `${SITE_URL}${article.articlePath ||
-                    `news/${articleId(article.url)}.html`}`
+              const result = {
+                source: item.source,
+                category: item.category,
+                title: item.title,
+                titleAr: old?.titleAr || "",
+                summary: item.summary,
+                summaryAr: old?.summaryAr || "",
+                image: item.image || old?.image || "",
+                url: item.url,
+                publishedAt: item.publishedAt,
+                date: item.publishedAt,
+                paragraphs: old?.paragraphs || [],
+                keyPoints: old?.keyPoints || [],
+                reportReady: old?.reportReady || false
               };
-            });
+
+              if (!validArabic(result.titleAr) ||
+                  old?.title !== item.title) {
+                try {
+                  const translated = await translateShortText(item);
+                  if (validArabic(translated.titleAr)) {
+                    result.titleAr = translated.titleAr;
+                  }
+                  if (validArabic(translated.summaryAr)) {
+                    result.summaryAr = translated.summaryAr;
+                  }
+                } catch (error) {
+                  console.log("تعذرت ترجمة العنوان:", error.message);
+                }
+              }
+
+              if (!validArabic(result.titleAr)) {
+                console.log("استبعاد خبر بلا عنوان عربي:", item.title);
+                continue;
+              }
+
+              if (!validArabic(result.summaryAr) && item.summary) {
+                try {
+                  const translated = await translateShortText(item);
+                  if (validArabic(translated.summaryAr)) {
+                    result.summaryAr = translated.summaryAr;
+                  }
+                } catch {}
+              }
+
+              const needsReport =
+                !result.reportReady ||
+                !Array.isArray(result.paragraphs) ||
+                result.paragraphs.length < 2;
+
+              if (needsReport && reportsCreated < MAX_REPORTS_PER_RUN) {
+                const articleText = await getArticle(item.url);
+
+                if (articleText) {
+                  try {
+                    console.log("إنشاء التقرير العربي:", item.title);
+                    const report = await createArabicReport(item, articleText);
+
+                    result.titleAr = report.titleAr;
+                    result.summaryAr = report.summaryAr;
+                    result.paragraphs = report.paragraphs;
+                    result.keyPoints = Array.isArray(report.keyPoints)
+                      ? report.keyPoints.filter(p => typeof p === "string").slice(0, 6)
+                      : [];
+                    result.reportReady = true;
+                    reportsCreated++;
+
+                    console.log("نجح إنشاء التقرير:", report.titleAr);
+                  } catch (error) {
+                    console.log("تعذر إنشاء التقرير:", error.message);
+                  }
+                }
+              }
+
+              finalNews.push(result);
+            }
+
+            if (!finalNews.length) {
+              throw new Error("لم يتم العثور على أخبار صالحة. لم يتم تغيير news.json");
+            }
+
+            for (const item of finalNews) {
+              if (!item.image) {
+                const image = await getArticleImage(item.url);
+                if (image) item.image = image;
+              }
+            }
+
+            createNewsPages(finalNews);
 
             fs.writeFileSync(
-              'news.json',
+              "news.json",
               JSON.stringify(finalNews, null, 2),
-              'utf8'
+              "utf8"
             );
 
-            console.log('عدد الأخبار المحفوظة:', finalNews.length);
-
-            console.log(
-              'عدد صفحات التقارير الموجودة:',
-              fs.readdirSync('news')
-                .filter(file => file.endsWith('.html')).length
-            );
+            console.log("عدد الأخبار المحفوظة:", finalNews.length);
+            console.log("التقارير الجديدة في هذا التشغيل:", reportsCreated);
+            console.log("الأخبار التي لديها تقارير مكتملة:",
+              finalNews.filter(item => item.reportReady).length);
           }
 
           main().catch(error => {
@@ -861,16 +696,10 @@ jobs:
           });
           NODE
 
-      - name: حفظ الأخبار والتقارير في GitHub
+      - name: حفظ التحديثات
         run: |
-          git config user.name "Sunderland Arabic Bot"
-          git config user.email "actions@github.com"
-
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
           git add news.json news/
-
-          if git diff --cached --quiet; then
-            echo "لا توجد تغييرات جديدة"
-          else
-            git commit -m "تحديث أخبار وتقارير سندرلاند"
-            git push
-          fi
+          git diff --cached --quiet || git commit -m "تحديث الأخبار والتقارير العربية"
+          git push
