@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="سندرلاند العربي — آخر أخبار البلاك كاتس والمُباريات ونتائجها .">
+  <meta name="description" content="سندرلاند العربي — آخر أخبار البلاك كاتس والمباريات ونتائجها.">
   <title>سندرلاند العربي | Sunderland Arabic</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +112,24 @@
       font-size: 12px;
     }
 
+    .all-news-link {
+      display: block;
+      width: fit-content;
+      margin: 24px auto 0;
+      padding: 11px 25px;
+      border: 1px solid #c8102e;
+      color: #c8102e;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: 0.2s ease;
+    }
+
+    .all-news-link:hover {
+      background: #c8102e;
+      color: #fff;
+    }
+
     .editorial-note {
       border-top: 1px solid #e8e8e8;
       padding-top: 14px;
@@ -174,10 +192,9 @@
 
 <body>
 
-  <!-- HEADER -->
   <header class="site-top">
     <div class="top-inner">
-      <a href="#" class="brand">
+      <a href="index.html" class="brand">
         <span class="brand-mark">SA</span>
         <span>سندرلاند <span>العربي</span></span>
       </a>
@@ -188,7 +205,6 @@
     </div>
   </header>
 
-  <!-- NAVIGATION -->
   <nav class="main-nav">
     <div class="container nav-inner">
       <button id="menuToggle" class="menu-button" type="button">
@@ -208,12 +224,11 @@
 
   <main class="container">
 
-    <!-- INTRO -->
     <section class="hero" id="home">
       <div class="page-kicker">SUNDERLAND AFC · ARABIC</div>
       <h1>سندرلاند.. القصة مستمرة</h1>
       <p>
-        وجهتك العربية لمتابعة أخبار سندرلاند،آخر المباريات،
+        وجهتك العربية لمتابعة أخبار سندرلاند، آخر المباريات،
         النتائج وكل ما يحدث داخل أسوار النادي.
       </p>
       <a href="#news">اكتشف آخر الأخبار</a>
@@ -222,23 +237,26 @@
       </div>
     </section>
 
-    <!-- IDENTITY -->
     <div class="identity-strip">
       <span>سندرلاند AFC</span>
       <span>أخبار · مباريات · نتائج</span>
       <span>باللغة العربية</span>
     </div>
 
-    <!-- FEATURED NEWS -->
+    <!-- NEWS -->
     <section id="news">
       <div class="section-heading">
         <h2>أحدث الأخبار</h2>
-        <span>آخر المستجدات من سندرلاند</span>
+        <span>أحدث ٥ أخبار من سندرلاند</span>
       </div>
 
       <div id="featuredNews"></div>
 
       <div id="newsGrid"></div>
+
+      <a href="all-news.html" class="all-news-link">
+        كل الأخبار ←
+      </a>
     </section>
 
     <!-- MATCHES -->
@@ -317,7 +335,6 @@
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
       <h2>سندرلاند العربي</h2>
@@ -326,23 +343,25 @@
     </div>
   </footer>
 
-  <!-- ORIGINAL WEBSITE SCRIPTS -->
   <script src="data.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
 
-    menuToggle.addEventListener("click", function () {
-      mainNav.classList.toggle("open");
-    });
-
-    mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mainNav.classList.remove("open");
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", function () {
+        const opened = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", opened);
       });
-    });
+
+      mainNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mainNav.classList.remove("open");
+        });
+      });
+    }
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
