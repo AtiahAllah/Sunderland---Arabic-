@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="الملف الشخصي للاعبي سندرلاند - سندرلاند العربي">
+  <title>ملف اللاعب | سندرلاند العربي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #c8102e;
+      --black: #171717;
+      --gray: #777;
+      --light: #f6f6f6;
+      --border: #e9e9e9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--black);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-line {
+      height: 5px;
+      background: var(--red);
+    }
+
+    .header {
+      width: min(1100px, calc(100% - 30px));
+      margin: auto;
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .back-link {
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    main {
+      width: min(1000px, calc(100% - 30px));
+      margin: 35px auto 60px;
+    }
+
+    .breadcrumb {
+      color: var(--gray);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .breadcrumb a {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .player-hero {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 35px;
+      align-items: center;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 25px;
+    }
+
+    .player-photo {
+      height: 330px;
+      background: #ededed;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .player-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-placeholder {
+      font-size: 48px;
+      font-weight: 800;
+      color: #ccc;
+    }
+
+    .player-number {
+      display: inline-flex;
+      background: var(--red);
+      color: white;
+      border-radius: 7px;
+      padding: 5px 15px;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 13px;
+    }
+
+    .player-name {
+      font-size: clamp(28px, 5vw, 43px);
+      line-height: 1.35;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+
+    .player-role {
+      color: var(--red);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 22px;
+    }
+
+    .player-description {
+      color: var(--gray);
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 35px 0 17px;
+      padding-right: 12px;
+      border-right: 4px solid var(--red);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .detail-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 17px;
+    }
+
+    .detail-label {
+      display: block;
+      color: var(--gray);
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .detail-value {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .stats-placeholder {
+      background: var(--light);
+      border: 1px dashed #ccc;
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      color: var(--gray);
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .not-found {
+      text-align: center;
+      background: var(--light);
+      border-radius: 14px;
+      padding: 40px 20px;
+    }
+
+    .not-found h2 {
+      color: var(--red);
+    }
+
+    .home-button {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      padding: 11px 22px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 15px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      .player-hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+      }
+
+      .player-photo {
+        height: 300px;
+      }
+
+      .player-info {
+        text-align: center;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .header {
+        min-height: 65px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-line"></div>
+
+  <header class="header">
+    <a href="./" class="brand">
+      سندرلاند <span>العربي</span>
+    </a>
+
+    <a href="./#squad" class="back-link">
+      ← العودة للفريق
+    </a>
+  </header>
+
+  <main>
+
+    <div class="breadcrumb">
+      <a href="./">الرئيسية</a>
+      ←
+      <a href="./#squad">الفريق</a>
+      ←
+      ملف اللاعب
+    </div>
+
+    <div id="playerContent">
+      <div class="stats-placeholder">
+        جارٍ تحميل بيانات اللاعب...
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    سندرلاند العربي | Sunderland Arabic
+  </footer>
+
+  <script>
+    const SITE_URL =
+      'https://atiahallah.github.io/Sunderland---Arabic-/';
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    function showPlayer(player) {
+      const content = document.getElementById('playerContent');
+
+      const name = escapeHTML(player.name);
+      const number = escapeHTML(player.number ?? '—');
+      const role = escapeHTML(player.role || 'غير محدد');
+      const image = String(player.image || '').trim();
+
+      const photo = image
+        ? `
+          <img
+            src="${escapeHTML(image)}"
+            alt="${name}"
+            onerror="
+              this.style.display='none';
+              this.nextElementSibling.style.display='flex';
+            "
+          >
+          <div class="photo-placeholder" style="display:none">
+            SAFC
+          </div>
+        `
+        : `
+          <div class="photo-placeholder">SAFC</div>
+        `;
+
+      document.title = player.name + ' | سندرلاند العربي';
+
+      content.innerHTML = `
+        <section class="player-hero">
+
+          <div class="player-photo">
+            ${photo}
+          </div>
+
+          <div class="player-info">
+
+            <span class="player-number">
+              رقم ${number}
+            </span>
+
+            <h1 class="player-name">
+              ${name}
+            </h1>
+
+            <p class="player-role">
+              ${role}
+            </p>
+
+            <p class="player-description">
+              الملف الشخصي للاعب ${name} ضمن قائمة
+              نادي سندرلاند.
+            </p>
+
+          </div>
+
+        </section>
+
+        <h2 class="section-title">
+          معلومات اللاعب
+        </h2>
+
+        <section class="details-grid">
+
+          <div class="detail-card">
+            <span class="detail-label">اسم اللاعب</span>
+            <span class="detail-value">${name}</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-label">رقم القميص</span>
+            <span class="detail-value">${number}</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-label">المركز</span>
+            <span class="detail-value">${role}</span>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-label">النادي</span>
+            <span class="detail-value">سندرلاند</span>
+          </div>
+
+        </section>
+
+        <h2 class="section-title">
+          إحصائيات اللاعب
+        </h2>
+
+        <div class="stats-placeholder">
+          سيتم إضافة إحصائيات اللاعب ومشاركاته وأهدافه
+          وتمريراته الحاسمة بعد ربط بيانات الإحصائيات.
+        </div>
+
+        <h2 class="section-title">
+          المسيرة الكروية
+        </h2>
+
+        <div class="stats-placeholder">
+          سيتم إضافة الأندية السابقة وتفاصيل المسيرة
+          الكروية من مصادر موثوقة.
+        </div>
+
+      `;
+    }
+
+    async function loadPlayer() {
+      const content = document.getElementById('playerContent');
+
+      const params = new URLSearchParams(window.location.search);
+      const playerName = params.get('name');
+
+      if (!playerName) {
+        content.innerHTML = `
+          <div class="not-found">
+            <h2>لم يتم تحديد اللاعب</h2>
+            <p>ارجع إلى قائمة الفريق واختر لاعبًا.</p>
+            <a href="./#squad" class="home-button">
+              قائمة اللاعبين
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          new URL('squad.json?v=' + Date.now(), SITE_URL)
+        );
+
+        if (!response.ok) {
+          throw new Error('تعذر تحميل بيانات الفريق');
+        }
+
+        const data = await response.json();
+
+        const player = data.squad.find(item =>
+          item.name &&
+          item.name.toLowerCase() === playerName.toLowerCase()
+        );
+
+        if (!player) {
+          content.innerHTML = `
+            <div class="not-found">
+              <h2>اللاعب غير موجود</h2>
+              <p>لم نعثر على اللاعب المطلوب في قائمة الفريق.</p>
+              <a href="./#squad" class="home-button">
+                العودة إلى الفريق
+              </a>
+            </div>
+          `;
+          return;
+        }
+
+        showPlayer(player);
+
+      } catch (error) {
+        console.error('Player:', error);
+
+        content.innerHTML = `
+          <div class="not-found">
+            <h2>تعذر تحميل بيانات اللاعب</h2>
+            <p>حاول تحديث الصفحة مرة أخرى.</p>
+            <a href="./#squad" class="home-button">
+              العودة إلى الفريق
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    loadPlayer();
+  </script>
+
+</body>
+</html>
