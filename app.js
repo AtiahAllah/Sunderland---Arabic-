@@ -174,16 +174,8 @@ async function loadFixtures() {
 
     renderNextMatch(fixtures.nextMatch);
 
-    renderFixtureList(
-      'recentResults',
-      fixtures.recentResults,
-      true
-    );
-
-    renderFixtureList(
-      'upcomingFixtures',
-      fixtures.upcomingFixtures
-    );
+    renderFixtureList('recentResults', fixtures.recentResults, true);
+    renderFixtureList('upcomingFixtures', fixtures.upcomingFixtures);
 
     console.log('تم تحميل مباريات وشعارات سندرلاند');
 
@@ -240,7 +232,6 @@ async function loadNews() {
     }
 
     const news = await response.json();
-
     const validNews = filterValidNews(news);
 
     if (!validNews.length) {
@@ -251,18 +242,22 @@ async function loadNews() {
       const title = cleanNewsText(item.titleAr);
       const summary = cleanNewsText(item.summaryAr || '');
       const date = item.publishedAt || item.date || '';
-      const articleUrl = item.url || '';
+      const originalUrl = item.url || '';
       const imageUrl = item.image || '';
 
-      const websiteUrl =
-        item.shareUrl ||
-        'https://atiahallah.github.io/Sunderland---Arabic-/';
+      // رابط صفحة المقال داخل الموقع
+      const articlePage =
+        item.articlePath &&
+        /^news\/[a-f0-9]{12}\.html$/i.test(item.articlePath)
+          ? item.articlePath
+          : item.shareUrl || 'https://atiahallah.github.io/Sunderland---Arabic-/';
 
+      // رابط المشاركة
       const shareText = [
         title,
         '',
         'اقرأ الخبر عبر موقع سندرلاند العربي:',
-        websiteUrl,
+        articlePage,
         '',
         '#SAFC'
       ].join('\n');
@@ -271,12 +266,15 @@ async function loadNews() {
         'https://x.com/intent/post?text=' +
         encodeURIComponent(shareText);
 
+      const whatsappLink =
+        'https://api.whatsapp.com/send?text=' +
+        encodeURIComponent(shareText);
+
+      // صورة الخبر تفتح صفحة المقال
       const newsImage = imageUrl
         ? `
           <a class="news-image-link"
-             href="${escapeHTML(imageUrl)}"
-             target="_blank"
-             rel="noopener">
+             href="${escapeHTML(articlePage)}">
             <img class="news-image"
               src="${escapeHTML(imageUrl)}"
               alt="${escapeHTML(title)}"
@@ -296,25 +294,45 @@ async function loadNews() {
           </span>
 
           ${isFeatured ? '<h2>' : '<h3>'}
-            ${escapeHTML(title)}
+            <a href="${escapeHTML(articlePage)}"
+               class="news-title-link">
+              ${escapeHTML(title)}
+            </a>
           ${isFeatured ? '</h2>' : '</h3>'}
 
           ${summary ? `<p>${escapeHTML(summary)}</p>` : ''}
 
           <small>${escapeHTML(date)}</small>
 
-          <a href="${escapeHTML(articleUrl)}"
-             target="_blank"
-             rel="noopener">
-            اقرأ الخبر الأصلي
-          </a>
+          <div class="news-actions">
 
-          <a class="share-x-link"
-             href="${escapeHTML(shareLink)}"
-             target="_blank"
-             rel="noopener">
-            𝕏 انشر الخبر
-          </a>
+            <a class="read-news-link"
+               href="${escapeHTML(articlePage)}">
+              اقرأ الخبر
+            </a>
+
+            <a class="share-x-link"
+               href="${escapeHTML(shareLink)}"
+               target="_blank"
+               rel="noopener">
+              𝕏 مشاركة
+            </a>
+
+            <a class="share-whatsapp-link"
+               href="${escapeHTML(whatsappLink)}"
+               target="_blank"
+               rel="noopener">
+              واتساب
+            </a>
+
+            <a class="original-news-link"
+               href="${escapeHTML(originalUrl)}"
+               target="_blank"
+               rel="noopener">
+              المصدر الأصلي
+            </a>
+
+          </div>
 
         </article>
       `;
@@ -329,7 +347,7 @@ async function loadNews() {
       return;
     }
 
-    // الصفحة الرئيسية: أحدث خمسة أخبار صالحة
+    // الصفحة الرئيسية: أحدث خمسة أخبار
     const latestNews = validNews.slice(0, 5);
 
     if (featured) {
