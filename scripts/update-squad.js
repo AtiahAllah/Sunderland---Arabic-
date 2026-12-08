@@ -5,11 +5,22 @@ const SOURCE = "https://www.safc.com/teams/Men";
 const OUTPUT = "squad.json";
 
 const positions = {
-  Goalkeepers: "حارس",
-  Defenders: "مدافع",
-  Midfielders: "وسط",
-  Forwards: "هجوم"
+  goalkeeper: "حارس",
+  defender: "مدافع",
+  midfielder: "وسط",
+  forward: "هجوم"
 };
+
+function cleanText(value) {
+  return String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 function findPlayers(data, results = []) {
   if (!data || typeof data !== "object") return results;
@@ -34,7 +45,6 @@ function findPlayers(data, results = []) {
   if (
     typeof name === "string" &&
     name.trim().split(/\s+/).length >= 2 &&
-    number !== undefined &&
     Number(number) > 0 &&
     Number(number) < 100
   ) {
@@ -44,6 +54,7 @@ function findPlayers(data, results = []) {
       data.photo?.url ||
       data.photo ||
       data.headshot?.url ||
+      data.thumbnail?.url ||
       "";
 
     const positionText = String(
@@ -56,21 +67,18 @@ function findPlayers(data, results = []) {
     let role = "وسط";
 
     if (/goalkeeper|keeper|حارس/.test(positionText)) {
-      role = "حارس";
+      role = positions.goalkeeper;
     } else if (/defen|back|مدافع/.test(positionText)) {
-      role = "مدافع";
+      role = positions.defender;
     } else if (/forward|striker|winger|attack|مهاجم/.test(positionText)) {
-      role = "هجوم";
+      role = positions.forward;
     }
 
     results.push({
-      name: name.trim(),
+      name: cleanText(name),
       number: Number(number),
       role,
-      image:
-        typeof image === "string"
-          ? image
-          : ""
+      image: typeof image === "string" ? image : ""
     });
   }
 
@@ -83,12 +91,110 @@ function findPlayers(data, results = []) {
   return results;
 }
 
+function extractJsonScripts(html) {
+  const results = [];
+
+  const scripts = [
+    ...html.matchAll(
+      /<script\b([^>]*)>([\s\S]*?)<\/script>/gi
+    )
+  ];
+
+  for (const match of scripts) {
+    const attributes = match[1] || "";
+    const content = match[2] || "";
+
+    if (!content.trim()) continue;
+
+    const isJson =
+      /application\/(?:ld\+)?json/i.test(attributes) ||
+      /__NEXT_DATA__|__NUXT__|player|squad/i.test(content);
+
+    if (!isJson) continue;
+
+    try {
+      results.push(JSON.parse(content));
+    } catch {
+      const start = content.indexOf("{");
+      const end = content.lastIndexOf("}");
+
+      if (start !== -1 && end > start) {
+        try {
+          results.push(
+            JSON.parse(content.slice(start, end + 1))
+          );
+        } catch {
+          // تجاهل البيانات غير المكتملة
+        }
+      }
+    }
+  }
+
+  return results;
+}
+
+function extractPlayersFromHtml(html) {
+  const players = [];
+  const seen = new Set();
+
+  const patterns = [
+    /<[^>]*class="[^"]*(?:player|squad)[^"]*"[^>]*>[\s\S]{0,2500}?<\/(?:div|article|li)>/gi,
+    /<a\b[^>]*href="[^"]*\/players?\/[^"]*"[^>]*>[\s\S]{0,1500}?<\/a>/gi
+  ];
+
+  for (const pattern of patterns) {
+    for (const match of html.matchAll(pattern)) {
+      const block = match[0];
+
+      const nameMatch =
+        block.match(/alt=["']([^"']+)["']/i) ||
+        block.match(/title=["']([^"']+)["']/i) ||
+        block.match(/>([^<>]{5,80})<\/(?:h[1-6]|span|a|p)>/i);
+
+      const numberMatch =
+        block.match(/(?:shirt|squad)[-_ ]?number[^>]*>\s*(\d{1,2})/i) ||
+        block.match(/#\s*(\d{1,2})\b/);
+
+      if (!nameMatch || !numberMatch) continue;
+
+      const name = cleanText(nameMatch[1]);
+      const number = Number(numberMatch[1]);
+
+      if (
+        name.split(/\s+/).length < 2 ||
+        number < 1 ||
+        number > 99
+      ) continue;
+
+      const key = `${number}-${name.toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const imageMatch = block.match(
+        /(?:src|data-src)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i
+      );
+
+      players.push({
+        name,
+        number,
+        role: "وسط",
+        image: imageMatch
+          ? new URL(imageMatch[1], SOURCE).href
+          : ""
+      });
+    }
+  }
+
+  return players;
+}
+
 async function updateSquad() {
   console.log("جاري تحميل قائمة سندرلاند...");
 
   const response = await fetch(SOURCE, {
     headers: {
-      "User-Agent": "Mozilla/5.0"
+      "User-Agent": "Mozilla/5.0",
+      "Accept": "text/html,application/xhtml+xml"
     }
   });
 
@@ -98,39 +204,52 @@ async function updateSquad() {
 
   const html = await response.text();
 
-  const scripts = [
-    ...html.matchAll(
-      /<script[^>]*>([\s\S]*?)<\/script>/gi
-    )
-  ];
+  console.log("حجم الصفحة:", html.length);
+
+  console.log("فحص أسماء معروفة:", {
+    Simon: html.includes("Simon Moore"),
+    Robin: html.includes("Robin Roefs"),
+    Granit: html.includes("Granit Xhaka")
+  });
 
   let players = [];
 
-  for (const match of scripts) {
-    const content = match[1];
+  const jsonData = extractJsonScripts(html);
 
-    if (!content || !content.includes("{")) continue;
+  for (const data of jsonData) {
+    players.push(...findPlayers(data));
+  }
 
-    try {
-      const data = JSON.parse(content);
-      players.push(...findPlayers(data));
-    } catch {
-      // تجاهل النصوص التي ليست JSON
-    }
+  console.log(
+    "عدد اللاعبين المستخرجين من بيانات JSON:",
+    players.length
+  );
+
+  if (players.length < 10) {
+    const htmlPlayers = extractPlayersFromHtml(html);
+
+    console.log(
+      "عدد اللاعبين المستخرجين من HTML:",
+      htmlPlayers.length
+    );
+
+    players.push(...htmlPlayers);
   }
 
   const unique = new Map();
 
   for (const player of players) {
-    const key = player.number + "-" + player.name;
-    unique.set(key, player);
+    const key = `${player.number}-${player.name.toLowerCase()}`;
+    if (!unique.has(key)) {
+      unique.set(key, player);
+    }
   }
 
   players = [...unique.values()];
 
   if (players.length < 10) {
     throw new Error(
-      "لم أتمكن من استخراج القائمة بشكل موثوق. لم يتم تغيير squad.json"
+      `فشل استخراج قائمة موثوقة. عدد اللاعبين: ${players.length}. لم يتم تغيير squad.json`
     );
   }
 
@@ -148,7 +267,7 @@ async function updateSquad() {
   );
 
   console.log(
-    `تم تحديث قائمة الفريق: ${players.length} لاعب`
+    `تم تحديث قائمة الفريق بنجاح: ${players.length} لاعب`
   );
 }
 
