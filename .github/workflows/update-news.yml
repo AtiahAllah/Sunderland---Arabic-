@@ -1,0 +1,159 @@
+
+name: تحديث أخبار سندرلاند
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل ملفات الموقع
+        uses: actions/checkout@v5
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: جلب الأخبار
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const feeds = [
+            { name: 'Roker Report', url: 'https://rokerreport.sbnation.com/rss/index.xml' },
+            { name: 'Sunderland Echo', url: 'https://www.sunderlandecho.com/rss' },
+            { name: 'الموقع الرسمي', url: 'https://www.safc.com/news/rss' }
+          ];
+
+          function clean(value) {
+            return String(value || '')
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+              .replace(/<[^>]*>/g, ' ')
+              .replace(/&amp;/g, '&')
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;|&apos;/g, "'")
+              .replace(/&nbsp;/g, ' ')
+              .replace(/&lt;/g, '<')
+              .replace(/&gt;/g, '>')
+              .replace(/\s+/g, ' ')
+              .trim();
+          }
+
+          function tag(block, name) {
+            const safe = name.replace(':', '[:]');
+            const regex = new RegExp(
+              `<(?:[\\w.-]+:)?${safe}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?${safe}\\s*>`,
+              'i'
+            );
+            const match = block.match(regex);
+            return match ? clean(match[1]) : '';
+          }
+
+          async function main() {
+            const articles = [];
+
+            for (const feed of feeds) {
+              try {
+                console.log('قراءة المصدر:', feed.name);
+
+                const response = await fetch(feed.url, {
+                  headers: { 'User-Agent': 'SunderlandArabic/1.0' },
+                  signal: AbortSignal.timeout(20000)
+                });
+
+                if (!response.ok) {
+                  console.log('فشل المصدر:', response.status);
+                  continue;
+                }
+
+                const xml = await response.text();
+                const entries = [
+                  ...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)
+                ];
+
+                for (const match of entries) {
+                  const block = match[2];
+                  const title = tag(block, 'title');
+                  const summary =
+                    tag(block, 'description') ||
+                    tag(block, 'summary') ||
+                    tag(block, 'content:encoded');
+
+                  const linkMatch = block.match(
+                    /<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i
+                  );
+
+                  const url = linkMatch
+                    ? linkMatch[1]
+                    : tag(block, 'link') || tag(block, 'guid');
+
+                  const publishedAt =
+                    tag(block, 'pubDate') ||
+                    tag(block, 'published') ||
+                    tag(block, 'updated');
+
+                  const searchable = (title + ' ' + summary).toLowerCase();
+
+                  if (
+                    title &&
+                    url &&
+                    /sunderland|safc|mackem|mackems|wearside|roker|stadium of light|black cats|سندرلاند/i.test(searchable)
+                  ) {
+                    articles.push({
+                      source: feed.name,
+                      category: 'أخبار سندرلاند',
+                      title,
+                      summary: summary.slice(0, 500),
+                      publishedAt,
+                      date: publishedAt,
+                      url
+                    });
+                  }
+                }
+              } catch (error) {
+                console.log('تعذر المصدر:', feed.name, error.message);
+              }
+            }
+
+            const unique = [...new Map(
+              articles.map(item => [item.url, item])
+            ).values()];
+
+            unique.sort((a, b) =>
+              new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0)
+            );
+
+            fs.writeFileSync(
+              'news.json',
+              JSON.stringify(unique.slice(0, 40), null, 2),
+              'utf8'
+            );
+
+            console.log('عدد الأخبار:', unique.length);
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: حفظ الأخبار
+        run: |
+          git config user.name "Sunderland Arabic Bot"
+          git config user.email "actions@github.com"
+          git add news.json
+          if git diff --cached --quiet; then
+            echo "لا توجد أخبار جديدة"
+          else
+            git commit -m "تحديث أخبار سندرلاند"
+            git push
+          fi
