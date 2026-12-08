@@ -1,0 +1,132 @@
+
+const data = window.SITE_DATA || {};
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+// الأخبار
+const news = data.news || [];
+const featured = document.getElementById('featuredNews');
+const newsGrid = document.getElementById('newsGrid');
+
+if (featured && news.length) {
+  featured.innerHTML = `
+    <span class="eyebrow">${escapeHTML(news[0].category)}</span>
+    <h2>${escapeHTML(news[0].title)}</h2>
+    <p>${escapeHTML(news[0].summary)}</p>
+    <small>${escapeHTML(news[0].date)}</small>
+  `;
+}
+
+if (newsGrid) {
+  newsGrid.innerHTML = news.slice(1).map(item => `
+    <article class="news-card">
+      <span class="tag">${escapeHTML(item.category)}</span>
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.summary)}</p>
+      <small>${escapeHTML(item.date)}</small>
+    </article>
+  `).join('');
+}
+
+// المباراة
+const match = data.match || {};
+const matchCard = document.getElementById('matchCard');
+
+if (matchCard) {
+  matchCard.innerHTML = `
+    <div class="match-info">
+      <span>${escapeHTML(match.competition)}</span>
+      <h3>${escapeHTML(match.home)} <b>VS</b> ${escapeHTML(match.away)}</h3>
+      <p>${escapeHTML(match.status)}</p>
+    </div>
+  `;
+}
+
+// الفريق
+const squadGrid = document.getElementById('squadGrid');
+
+if (squadGrid) {
+  squadGrid.innerHTML = (data.squad || []).map(player => `
+    <div class="squad-card">
+      <strong>${escapeHTML(player.number)}</strong>
+      <h3>${escapeHTML(player.name)}</h3>
+      <p>${escapeHTML(player.role)}</p>
+    </div>
+  `).join('');
+}
+
+// ترتيب الدوري التجريبي مؤقتاً
+function renderTable(rows) {
+  const body = document.getElementById('tableBody');
+  if (!body) return;
+
+  body.innerHTML = rows.map(team => `
+    <tr class="${team.sunderland ? 'sunderland-row' : ''}">
+      <td>${escapeHTML(team.pos)}</td>
+      <td>${escapeHTML(team.team)}</td>
+      <td>${escapeHTML(team.played)}</td>
+      <td>${escapeHTML(team.gd)}</td>
+      <td>${escapeHTML(team.pts)}</td>
+    </tr>
+  `).join('');
+}
+
+renderTable(data.table || []);
+
+// جلب الترتيب المباشر
+async function loadLiveTable() {
+  try {
+    const response = await fetch('live-data.json?v=' + Date.now());
+
+    if (!response.ok) throw new Error('تعذر تحميل البيانات');
+
+    const liveData = await response.json();
+
+    if (!liveData.table || !liveData.table.length) {
+      throw new Error('جدول الترتيب فارغ');
+    }
+
+    renderTable(liveData.table);
+
+    const tableSection = document.getElementById('table');
+
+    if (tableSection) {
+      const tag = tableSection.querySelector('.small-tag');
+      if (tag) tag.textContent = 'ترتيب محدث تلقائيًا';
+
+      const note = tableSection.querySelector('.match-note');
+      if (note) {
+        note.textContent = 'آخر تحديث: ' +
+          new Date(liveData.updatedAt).toLocaleString('ar-SA');
+      }
+    }
+
+  } catch (error) {
+    console.error('Live standings:', error);
+  }
+}
+
+loadLiveTable();
+
+// قائمة الجوال
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', () => {
+    const opened = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', opened);
+  });
+}
+
+// السنة الحالية
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
