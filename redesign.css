@@ -838,3 +838,27 @@ footer p {
 #standings tr.sunderland-row td.team-cell span {
   color: #991027 !important;
 }
+
+/* زر مشاركة أخبار سندرلاند في X */
+.share-x-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 16px;
+  background: #111216;
+  color: #fff !important;
+  border: 1px solid #111216;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: 0.2s ease;
+}
+
+.share-x-link:hover {
+  background: #c8102e;
+  border-color: #c8102e;
+  color: #fff !important;
+}
