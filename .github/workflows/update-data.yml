@@ -1,0 +1,76 @@
+
+name: تحديث ترتيب الدوري
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-standings:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل ملفات الموقع
+        uses: actions/checkout@v4
+
+      - name: جلب ترتيب الدوري الإنجليزي
+        env:
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          async function main() {
+            const url = 'https://v3.football.api-sports.io/standings?league=39&season=2026';
+
+            const response = await fetch(url, {
+              headers: {
+                'x-apisports-key': process.env.FOOTBALL_API_KEY
+              }
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.response?.length) {
+              throw new Error('تعذر جلب ترتيب الدوري: ' + JSON.stringify(result.errors));
+            }
+
+            const rows = result.response[0].league.standings[0];
+
+            const table = rows.map(team => ({
+              pos: team.rank,
+              team: team.team.name,
+              played: team.all.played,
+              gd: team.goalsDiff,
+              pts: team.points,
+              sunderland: team.team.name.toLowerCase().includes('sunderland')
+            }));
+
+            fs.writeFileSync(
+              'live-data.json',
+              JSON.stringify({
+                updatedAt: new Date().toISOString(),
+                table
+              }, null, 2)
+            );
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: حفظ التحديث
+        run: |
+          git config user.name "Sunderland Arabic Bot"
+          git config user.email "bot@sunderlandarabic.com"
+          git add live-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update league standings"
+            git push
+          fi
