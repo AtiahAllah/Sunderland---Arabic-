@@ -897,3 +897,122 @@ footer p {
 .news-card .news-image-link {
   aspect-ratio: 16 / 9;
 }
+
+/* =========================================
+   FIX MATCH LAYOUT — HORIZONTAL TEAM LOGOS
+   ========================================= */
+
+/* المباراة القادمة */
+#matchCard .match-teams {
+  display: flex !important;
+  flex-direction: row !important;
+  direction: ltr !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+}
+
+#matchCard .match-team {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  flex: 1 1 0 !important;
+  min-width: 0;
+}
+
+#matchCard .match-team img.fixture-team-logo {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  object-fit: contain !important;
+  flex: 0 0 30px !important;
+}
+
+#matchCard .match-team strong {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#matchCard .match-teams h3 {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+/* آخر النتائج والمباريات القادمة */
+#recentResults .fixture-teams-row,
+#upcomingFixtures .fixture-teams-row {
+  display: flex !important;
+  flex-direction: row !important;
+  direction: ltr !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+}
+
+#recentResults .fixture-team,
+#upcomingFixtures .fixture-team {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  flex: 1 1 0 !important;
+  min-width: 0;
+}
+
+#recentResults .fixture-team img.fixture-team-logo,
+#upcomingFixtures .fixture-team img.fixture-team-logo {
+  width: 25px !important;
+  height: 25px !important;
+  min-width: 25px !important;
+  object-fit: contain !important;
+  flex: 0 0 25px !important;
+}
+
+#recentResults .fixture-team strong,
+#upcomingFixtures .fixture-team strong {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#recentResults .fixture-score,
+#upcomingFixtures .fixture-score {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 13px;
+  margin: 0 3px;
+}
+
+#recentResults .fixture-meta,
+#upcomingFixtures .fixture-meta {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+@media (max-width: 420px) {
+  #matchCard .match-team img.fixture-team-logo {
+    width: 25px !important;
+    height: 25px !important;
+    min-width: 25px !important;
+    flex-basis: 25px !important;
+  }
+
+  #matchCard .match-team strong {
+    font-size: 11px;
+  }
+
+  #matchCard .match-teams {
+    gap: 7px !important;
+  }
+}
