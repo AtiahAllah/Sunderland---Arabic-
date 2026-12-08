@@ -200,8 +200,9 @@ async function loadNews() {
       const articleUrl = item.url || '';
       const imageUrl = item.image || '';
 
-      // رابط موقع سندرلاند العربي
+      // رابط صفحة الخبر الخاصة بمعاينة X
       const websiteUrl =
+        item.shareUrl ||
         'https://atiahallah.github.io/Sunderland---Arabic-/';
 
       // نص التغريدة
