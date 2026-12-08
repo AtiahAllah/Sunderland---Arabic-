@@ -146,18 +146,13 @@ function translateHeadline(title) {
                   articles.push({
                     source: feed.name,
                     category: 'أخبار سندرلاند',
-            title,
-titleAr: translateHeadline(title),
-                    summary: summary.slice(0, 500),
-                    publishedAt,
-                    date: publishedAt,
-                    url
-                  });
-                }
-              } catch (error) {
-                console.log('خطأ في المصدر:', feed.name, error.message);
-              }
-            }
+              title,
+  titleAr: translateHeadline(title),
+  summary: summary.slice(0, 500),
+  publishedAt,
+  date: publishedAt,
+  url
+});
 
             const unique = [...new Map(
               articles.map(article => [article.url, article])
