@@ -295,3 +295,216 @@
     font-size: 11px;
   }
 }
+
+/* ===== SUNDERLAND ARABIC - NEW HOMEPAGE DESIGN ===== */
+
+:root {
+  --red: #c8102e;
+  --dark: #101114;
+  --soft: #f5f5f6;
+}
+
+body {
+  background: #f7f7f8;
+  color: #17191d;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e8e8eb;
+  box-shadow: 0 4px 18px rgba(0,0,0,.035);
+}
+
+.header-inner {
+  min-height: 76px;
+}
+
+.brand-mark {
+  background: var(--red);
+  color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 14px #c8102e30;
+}
+
+#mainNav a {
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+#mainNav a:hover {
+  color: var(--red);
+}
+
+.hero {
+  margin-top: 30px;
+  min-height: 450px;
+  border-radius: 22px;
+  background: linear-gradient(120deg,#111216,#24252b);
+  box-shadow: 0 18px 45px rgba(0,0,0,.12);
+}
+
+.hero-copy {
+  padding: 70px 8%;
+}
+
+.hero h1 {
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 2;
+}
+
+.hero .button,
+.header-cta {
+  border-radius: 9px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.hero .button:hover,
+.header-cta:hover {
+  background: #a90d25;
+  transform: translateY(-2px);
+}
+
+.hero-art {
+  background: radial-gradient(circle at center,#34343b,#111216 72%);
+}
+
+.big-mark {
+  color: #ffffff12;
+}
+
+.stripe {
+  box-shadow: 0 0 35px #d7192030;
+}
+
+.section {
+  margin-top: 85px;
+  margin-bottom: 85px;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #e5e5e8;
+}
+
+.section-heading h2,
+.section h2 {
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+
+.news-card {
+  background: white;
+  border: 1px solid #e9e9ec;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.035);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+}
+
+.news-card h3 {
+  font-weight: 800;
+}
+
+.featured-news {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.ticker {
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.stats-band {
+  background: linear-gradient(110deg,#a90d25,#d71920);
+  color: white;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 12px 30px #c8102e25;
+}
+
+.match-card {
+  background: white;
+  border: 1px solid #e8e8eb;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.04);
+}
+
+.squad-grid {
+  gap: 16px;
+}
+
+.squad-grid > * {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.about {
+  background: white;
+  border: 1px solid #e9e9ec;
+  border-radius: 18px;
+  padding: 30px;
+  margin: 70px auto;
+  max-width: 1100px;
+}
+
+footer {
+  background: #111216;
+  color: white;
+  border: 0;
+  padding: 40px 6%;
+}
+
+footer small {
+  color: #aaa;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    border-radius: 16px;
+    margin-top: 16px;
+  }
+
+  .hero-copy {
+    padding: 38px 7%;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .section {
+    margin-top: 55px;
+    margin-bottom: 55px;
+  }
+
+  .stats-band {
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  .about {
+    margin: 45px 4%;
+    padding: 22px;
+  }
+
+  #mainNav {
+    gap: 12px;
+  }
+}
