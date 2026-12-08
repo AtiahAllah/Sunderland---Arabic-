@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:19:15.448Z",
+  "updatedAt": "2026-12-08T20:24:34.277Z",
   "team": "Sunderland",
   "nextMatch": {
     "id": "uel-20261210-sun-mil",
@@ -9,8 +9,8 @@
     "competition": "الدوري الأوروبي",
     "home": "AC Milan",
     "away": "Sunderland",
-    "homeCrest": "",
-    "awayCrest": "",
+    "homeCrest": "https://crests.football-data.org/98.png",
+    "awayCrest": "https://crests.football-data.org/71.png",
     "homeScore": null,
     "awayScore": null
   },
@@ -23,8 +23,8 @@
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Newcastle United",
       "away": "Sunderland",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/67.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 0,
       "awayScore": 1
     },
@@ -36,8 +36,8 @@
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Liverpool",
       "away": "Sunderland",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/64.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 2,
       "awayScore": 1
     },
@@ -49,8 +49,8 @@
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Tottenham Hotspur",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/73.png",
       "homeScore": 0,
       "awayScore": 2
     },
@@ -62,7 +62,7 @@
       "competition": "الدوري الأوروبي",
       "home": "Sunderland",
       "away": "Jagiellonia Bialystok",
-      "homeCrest": "",
+      "homeCrest": "https://crests.football-data.org/71.png",
       "awayCrest": "",
       "homeScore": 1,
       "awayScore": 1
@@ -75,8 +75,8 @@
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Aston Villa",
       "away": "Sunderland",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/58.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 0,
       "awayScore": 0
     }
@@ -90,8 +90,8 @@
       "competition": "الدوري الأوروبي",
       "home": "AC Milan",
       "away": "Sunderland",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/98.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": null,
       "awayScore": null
     },
@@ -103,8 +103,8 @@
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Nottingham Forest",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/351.png",
       "homeScore": null,
       "awayScore": null
     },
@@ -116,8 +116,8 @@
       "competition": "كأس الرابطة الإنجليزية",
       "home": "Crystal Palace",
       "away": "Sunderland",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/354.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": null,
       "awayScore": null
     },
@@ -129,8 +129,8 @@
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Crystal Palace",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/354.png",
       "homeScore": null,
       "awayScore": null
     },
@@ -142,8 +142,8 @@
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Everton",
       "away": "Sunderland",
-      "homeCrest": "",
-      "awayCrest": "",
+      "homeCrest": "https://crests.football-data.org/62.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": null,
       "awayScore": null
     }
