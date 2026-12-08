@@ -145,6 +145,48 @@ jobs:
             return "";
           }
 
+          function validUrl(value) {
+            try {
+              const url = new URL(value);
+              return url.protocol === "https:" || url.protocol === "http:";
+            } catch {
+              return false;
+            }
+          }
+
+          function validTitle(title) {
+            const value = clean(title || "");
+
+            if (!value || value.length < 8 || value.length > 250) {
+              return false;
+            }
+
+            if (/^[\s*#|._\-–—…]+$/.test(value)) {
+              return false;
+            }
+
+            if (/^(?:n\/a|untitled|no title|null|undefined)$/i.test(value)) {
+              return false;
+            }
+
+            if (/^\*+\s*\*+$/.test(value)) {
+              return false;
+            }
+
+            return /[a-z0-9\u0600-\u06FF]/i.test(value);
+          }
+
+          function validArabicTitle(title) {
+            const value = clean(title || "");
+
+            if (!value || value.length < 5) return false;
+            if (!/[\u0600-\u06FF]/.test(value)) return false;
+            if (/^[\s*#|._\-–—…]+$/.test(value)) return false;
+            if (/^\*+\s*\*+$/.test(value)) return false;
+
+            return true;
+          }
+
           async function getArticleImage(url) {
             try {
               const response = await fetch(url, {
@@ -154,14 +196,7 @@ jobs:
                 signal: AbortSignal.timeout(12000)
               });
 
-              if (!response.ok) {
-                console.log(
-                  "تعذر فتح صفحة الخبر:",
-                  response.status,
-                  url
-                );
-                return "";
-              }
+              if (!response.ok) return "";
 
               const html = await response.text();
               const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
@@ -179,12 +214,13 @@ jobs:
                   /^(og:image|og:image:url|twitter:image)$/i.test(property) &&
                   content
                 ) {
-                  const imageUrl = decodeEntities(content.trim());
-
                   try {
-                    return new URL(imageUrl, url).href;
+                    return new URL(
+                      decodeEntities(content.trim()),
+                      url
+                    ).href;
                   } catch {
-                    return imageUrl;
+                    return "";
                   }
                 }
               }
@@ -192,11 +228,7 @@ jobs:
               return "";
 
             } catch (error) {
-              console.log(
-                "تعذر استخراج الصورة:",
-                url,
-                error.message
-              );
+              console.log("تعذر استخراج الصورة:", error.message);
               return "";
             }
           }
@@ -205,6 +237,13 @@ jobs:
             const text = (
               item.title + " " + item.summary + " " + item.url
             ).toLowerCase();
+
+            if (
+              source === "SAFC Official" ||
+              source === "Roker Report"
+            ) {
+              return true;
+            }
 
             const clubTerms = [
               "sunderland",
@@ -215,17 +254,6 @@ jobs:
               "stadium of light",
               "mackem"
             ];
-
-            if (
-              source === "SAFC Official" ||
-              source === "Roker Report"
-            ) {
-              return true;
-            }
-
-            const mentionsClub = clubTerms.some(term =>
-              text.includes(term)
-            );
 
             const footballTerms = [
               "football",
@@ -244,11 +272,10 @@ jobs:
               "fc"
             ];
 
-            const mentionsFootball = footballTerms.some(term =>
-              text.includes(term)
+            return (
+              clubTerms.some(term => text.includes(term)) &&
+              footballTerms.some(term => text.includes(term))
             );
-
-            return mentionsClub && mentionsFootball;
           }
 
           function splitText(text, maxBytes = 430) {
@@ -257,32 +284,7 @@ jobs:
             let current = "";
 
             for (const word of words) {
-              if (Buffer.byteLength(word, "utf8") > maxBytes) {
-                if (current) {
-                  chunks.push(current);
-                  current = "";
-                }
-
-                let part = "";
-
-                for (const char of Array.from(word)) {
-                  if (
-                    Buffer.byteLength(part + char, "utf8") > maxBytes
-                  ) {
-                    chunks.push(part);
-                    part = "";
-                  }
-
-                  part += char;
-                }
-
-                if (part) chunks.push(part);
-                continue;
-              }
-
-              const next = current
-                ? current + " " + word
-                : word;
+              const next = current ? current + " " + word : word;
 
               if (Buffer.byteLength(next, "utf8") > maxBytes) {
                 if (current) chunks.push(current);
@@ -303,7 +305,7 @@ jobs:
             new Promise(resolve => setTimeout(resolve, ms));
 
           async function translateText(text) {
-            if (!text || quotaBlocked) return text;
+            if (!text || quotaBlocked) return "";
 
             const chunks = splitText(text);
             const translated = [];
@@ -321,12 +323,12 @@ jobs:
                 }
 
                 const response = await fetch(
-                  "https://api.mymemory.translated.net/get?" + params
+                  "https://api.mymemory.translated.net/get?" + params,
+                  { signal: AbortSignal.timeout(20000) }
                 );
 
                 if (!response.ok) {
-                  console.log("تعذر الاتصال بخدمة الترجمة");
-                  translated.push(chunk);
+                  translated.push("");
                   continue;
                 }
 
@@ -334,11 +336,11 @@ jobs:
 
                 if (
                   data.quotaFinished ||
-                  data.responseStatus !== 200
+                  Number(data.responseStatus) !== 200
                 ) {
-                  console.log("وصلنا إلى حد الترجمة اليومي");
+                  console.log("تعذر إكمال الترجمة أو انتهت الحصة اليومية");
                   quotaBlocked = true;
-                  translated.push(chunk);
+                  translated.push("");
                   continue;
                 }
 
@@ -346,23 +348,18 @@ jobs:
                   data.responseData?.translatedText || ""
                 );
 
-                translated.push(result || chunk);
-                await sleep(400);
+                translated.push(result);
+                await sleep(500);
 
               } catch (error) {
                 console.log("خطأ في الترجمة:", error.message);
-                translated.push(chunk);
+                translated.push("");
               }
             }
 
-            return translated.join(" ");
+            return translated.join(" ").trim();
           }
 
-          function hasArabic(text) {
-            return /[\u0600-\u06FF]/.test(text || "");
-          }
-
-          // حماية النصوص داخل HTML
           function escapeHTML(value) {
             return String(value || "")
               .replace(/&/g, "&amp;")
@@ -371,7 +368,6 @@ jobs:
               .replace(/>/g, "&gt;");
           }
 
-          // إنشاء صفحة معاينة مستقلة لكل خبر
           function createNewsPages(news) {
             fs.mkdirSync("news", { recursive: true });
 
@@ -388,13 +384,9 @@ jobs:
               item.articlePath = pagePath;
               item.shareUrl = pageUrl;
 
-              const title = escapeHTML(
-                item.titleAr || item.title
-              );
-
+              const title = escapeHTML(item.titleAr);
               const description = escapeHTML(
                 item.summaryAr ||
-                item.summary ||
                 "آخر أخبار سندرلاند عبر سندرلاند العربي"
               );
 
@@ -414,24 +406,18 @@ jobs:
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-
             <title>${title} | سندرلاند العربي</title>
-
             <meta name="description" content="${description}">
-
             <meta property="og:type" content="article">
             <meta property="og:site_name" content="سندرلاند العربي">
             <meta property="og:title" content="${title}">
             <meta property="og:description" content="${description}">
             <meta property="og:url" content="${pageUrl}">
             ${imageTags}
-
             <meta name="twitter:card" content="summary_large_image">
             <meta name="twitter:title" content="${title}">
             <meta name="twitter:description" content="${description}">
-
             <link rel="canonical" href="${pageUrl}">
-
             <style>
               body {
                 font-family: Arial, sans-serif;
@@ -461,9 +447,7 @@ jobs:
             <a href="${originalUrl}" target="_blank" rel="noopener">
               اقرأ الخبر الأصلي
             </a>
-            <p>
-              <a href="${SITE_URL}">العودة إلى سندرلاند العربي</a>
-            </p>
+            <p><a href="${SITE_URL}">العودة إلى سندرلاند العربي</a></p>
           </body>
           </html>`;
 
@@ -520,7 +504,10 @@ jobs:
                     getTag(entry, "updated")
                   );
 
-                  if (!title || !url) continue;
+                  if (!validTitle(title) || !validUrl(url)) {
+                    console.log("تم استبعاد خبر بعنوان أو رابط غير صالح");
+                    continue;
+                  }
 
                   const item = {
                     source: feed.source,
@@ -558,39 +545,61 @@ jobs:
             const selected = unique.slice(0, 40);
             const finalNews = [];
 
-            // الترجمة والاحتفاظ بالترجمات السابقة
             for (const item of selected) {
               const old = oldByUrl.get(item.url);
 
-              const titleAr =
+              let titleAr = "";
+
+              if (
                 old?.title === item.title &&
-                hasArabic(old.titleAr)
-                  ? old.titleAr
-                  : await translateText(item.title);
+                validArabicTitle(old.titleAr)
+              ) {
+                titleAr = old.titleAr;
+              } else {
+                titleAr = await translateText(item.title);
+              }
 
-              const summaryAr =
+              if (!validArabicTitle(titleAr)) {
+                console.log("تم استبعاد خبر لعدم توفر عنوان عربي صالح:", item.title);
+                continue;
+              }
+
+              let summaryAr = "";
+
+              if (
                 old?.summary === item.summary &&
-                hasArabic(old.summaryAr)
-                  ? old.summaryAr
-                  : await translateText(item.summary);
+                old.summaryAr &&
+                /[\u0600-\u06FF]/.test(old.summaryAr)
+              ) {
+                summaryAr = old.summaryAr;
+              } else if (item.summary) {
+                summaryAr = await translateText(item.summary);
+              }
 
-              const image = item.image || old?.image || "";
+              if (!/[\u0600-\u06FF]/.test(summaryAr || "")) {
+                summaryAr = "";
+              }
 
               finalNews.push({
                 source: item.source,
                 category: item.category,
                 title: item.title,
-                titleAr: titleAr || item.title,
+                titleAr,
                 summary: item.summary,
-                summaryAr: summaryAr || item.summary,
-                image,
+                summaryAr,
+                image: item.image || old?.image || "",
                 url: item.url,
                 publishedAt: item.publishedAt,
                 date: item.publishedAt
               });
             }
 
-            // استخراج صور الأخبار التي لا تملك صورة
+            if (!finalNews.length) {
+              throw new Error(
+                "لم يتم العثور على أخبار صالحة مترجمة. تم إيقاف الحفظ لحماية الأخبار الحالية."
+              );
+            }
+
             const imageCandidates = finalNews
               .filter(item => !item.image)
               .slice(0, 20);
@@ -611,10 +620,8 @@ jobs:
               await sleep(300);
             }
 
-            // إنشاء صفحات الأخبار بعد اكتمال استخراج الصور
             createNewsPages(finalNews);
 
-            // حفظ الأخبار مع روابط صفحاتها
             fs.writeFileSync(
               "news.json",
               JSON.stringify(finalNews, null, 2),
@@ -622,12 +629,10 @@ jobs:
             );
 
             console.log("عدد الأخبار المحفوظة:", finalNews.length);
-
             console.log(
               "عدد الأخبار التي تحتوي على صور:",
               finalNews.filter(item => item.image).length
             );
-
             console.log("تم تحديث الأخبار والترجمات والصور وصفحات المعاينة");
           }
 
