@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: جلب الأخبار وترجمتها
+      - name: جلب الأخبار وترجمتها وصورها
         env:
           MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
         run: |
@@ -76,6 +76,7 @@ jobs:
                 if (code[0] === "#") {
                   const hex = code[1]?.toLowerCase() === "x";
                   const number = parseInt(code.slice(hex ? 2 : 1), hex ? 16 : 10);
+
                   try {
                     return String.fromCodePoint(number);
                   } catch {
@@ -99,11 +100,14 @@ jobs:
 
           function getTag(block, tag) {
             const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
             const regex = new RegExp(
               "<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + escaped + ">",
               "i"
             );
+
             const match = block.match(regex);
+
             if (match) return match[1];
 
             if (tag === "link") {
@@ -112,6 +116,74 @@ jobs:
             }
 
             return "";
+          }
+
+          // استخراج الصورة من RSS
+          function getImage(block) {
+            const patterns = [
+              /<(?:media:content|media:thumbnail)\b[^>]*url=["']([^"']+)["'][^>]*\/?>/i,
+              /<enclosure\b[^>]*url=["']([^"']+)["'][^>]*\/?>/i,
+              /<img\b[^>]*src=["']([^"']+)["']/i
+            ];
+
+            for (const pattern of patterns) {
+              const match = block.match(pattern);
+
+              if (match && match[1]) {
+                return decodeEntities(match[1]).trim();
+              }
+            }
+
+            return "";
+          }
+
+          // استخراج الصورة الرئيسية من صفحة الخبر
+          async function getArticleImage(url) {
+            try {
+              const response = await fetch(url, {
+                headers: {
+                  "User-Agent": "Mozilla/5.0 (compatible; SunderlandArabicNewsBot/1.0)"
+                },
+                signal: AbortSignal.timeout(12000)
+              });
+
+              if (!response.ok) {
+                console.log("تعذر فتح صفحة الخبر:", response.status, url);
+                return "";
+              }
+
+              const html = await response.text();
+              const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+
+              for (const tag of metaTags) {
+                const property =
+                  tag.match(/\bproperty=["']([^"']+)["']/i)?.[1] ||
+                  tag.match(/\bname=["']([^"']+)["']/i)?.[1] ||
+                  "";
+
+                const content =
+                  tag.match(/\bcontent=["']([^"']+)["']/i)?.[1] || "";
+
+                if (
+                  /^(og:image|og:image:url|twitter:image)$/i.test(property) &&
+                  content
+                ) {
+                  const imageUrl = decodeEntities(content.trim());
+
+                  try {
+                    return new URL(imageUrl, url).href;
+                  } catch {
+                    return imageUrl;
+                  }
+                }
+              }
+
+              return "";
+
+            } catch (error) {
+              console.log("تعذر استخراج الصورة:", url, error.message);
+              return "";
+            }
           }
 
           function isRelevant(item, source) {
@@ -172,13 +244,16 @@ jobs:
                 }
 
                 let part = "";
+
                 for (const char of Array.from(word)) {
                   if (Buffer.byteLength(part + char, "utf8") > maxBytes) {
                     chunks.push(part);
                     part = "";
                   }
+
                   part += char;
                 }
+
                 if (part) chunks.push(part);
                 continue;
               }
@@ -194,6 +269,7 @@ jobs:
             }
 
             if (current) chunks.push(current);
+
             return chunks;
           }
 
@@ -262,6 +338,7 @@ jobs:
           async function main() {
             const allNews = [];
 
+            // جلب الأخبار من المصادر
             for (const feed of feeds) {
               try {
                 console.log("جلب أخبار:", feed.source);
@@ -269,7 +346,8 @@ jobs:
                 const response = await fetch(feed.url, {
                   headers: {
                     "User-Agent": "SunderlandArabicNews/1.0"
-                  }
+                  },
+                  signal: AbortSignal.timeout(20000)
                 });
 
                 if (!response.ok) {
@@ -285,6 +363,7 @@ jobs:
 
                 for (const entry of entries) {
                   const title = clean(getTag(entry, "title"));
+
                   const summary = clean(
                     getTag(entry, "description") ||
                     getTag(entry, "content:encoded") ||
@@ -312,7 +391,8 @@ jobs:
                     title,
                     summary,
                     url,
-                    publishedAt
+                    publishedAt,
+                    image: getImage(entry)
                   };
 
                   if (!isRelevant(item, feed.source)) continue;
@@ -328,6 +408,7 @@ jobs:
               }
             }
 
+            // إزالة الأخبار المكررة
             const unique = Array.from(
               new Map(allNews.map(item => [item.url, item])).values()
             );
@@ -341,16 +422,22 @@ jobs:
             const selected = unique.slice(0, 40);
             const finalNews = [];
 
+            // الترجمة مع الاحتفاظ بالترجمات السابقة
             for (const item of selected) {
               const old = oldByUrl.get(item.url);
 
-              let titleAr = old?.title === item.title && hasArabic(old.titleAr)
-                ? old.titleAr
-                : await translateText(item.title);
+              const titleAr =
+                old?.title === item.title && hasArabic(old.titleAr)
+                  ? old.titleAr
+                  : await translateText(item.title);
 
-              let summaryAr = old?.summary === item.summary && hasArabic(old.summaryAr)
-                ? old.summaryAr
-                : await translateText(item.summary);
+              const summaryAr =
+                old?.summary === item.summary && hasArabic(old.summaryAr)
+                  ? old.summaryAr
+                  : await translateText(item.summary);
+
+              // الاحتفاظ بالصورة السابقة إذا لم تصل صورة جديدة
+              const image = item.image || old?.image || "";
 
               finalNews.push({
                 source: item.source,
@@ -359,10 +446,32 @@ jobs:
                 titleAr: titleAr || item.title,
                 summary: item.summary,
                 summaryAr: summaryAr || item.summary,
+                image,
                 url: item.url,
                 publishedAt: item.publishedAt,
                 date: item.publishedAt
               });
+            }
+
+            // استخراج صور أحدث 20 خبرًا لا تملك صورة
+            const imageCandidates = finalNews
+              .filter(item => !item.image)
+              .slice(0, 20);
+
+            console.log(
+              "عدد الأخبار التي تحتاج استخراج صورة:",
+              imageCandidates.length
+            );
+
+            for (const item of imageCandidates) {
+              const image = await getArticleImage(item.url);
+
+              if (image) {
+                item.image = image;
+                console.log("تم استخراج صورة:", item.title);
+              }
+
+              await sleep(300);
             }
 
             fs.writeFileSync(
@@ -371,8 +480,14 @@ jobs:
               "utf8"
             );
 
-            console.log("عدد الأخبار:", finalNews.length);
-            console.log("تم تحديث ملف الأخبار");
+            console.log("عدد الأخبار المحفوظة:", finalNews.length);
+
+            console.log(
+              "عدد الأخبار التي تحتوي على صور:",
+              finalNews.filter(item => item.image).length
+            );
+
+            console.log("تم تحديث ملف الأخبار والترجمات والصور");
           }
 
           main().catch(error => {
@@ -384,7 +499,7 @@ jobs:
       - name: حفظ التحديثات
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           git add news.json
-          git diff --cached --quiet || git commit -m "تحديث أخبار سندرلاند وترجمتها"
+          git diff --cached --quiet || git commit -m "تحديث أخبار سندرلاند مع الصور"
           git push
