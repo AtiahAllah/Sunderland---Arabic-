@@ -1,8 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<link rel="stylesheet" href="redesign.css">
-  <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c8102e">
@@ -12,8 +11,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="redesign.css">
 </head>
+
 <body>
 
 <header class="site-header">
@@ -77,11 +78,16 @@
     <div class="fixtures-columns">
       <div class="fixtures-box">
         <h3>آخر النتائج</h3>
-        <div id="recentResults"><p>جارٍ تحميل النتائج...</p></div>
+        <div id="recentResults">
+          <p>جارٍ تحميل النتائج...</p>
+        </div>
       </div>
+
       <div class="fixtures-box">
         <h3>المباريات القادمة</h3>
-        <div id="upcomingFixtures"><p>جارٍ تحميل المواعيد...</p></div>
+        <div id="upcomingFixtures">
+          <p>جارٍ تحميل المواعيد...</p>
+        </div>
       </div>
     </div>
   </section>
@@ -94,7 +100,11 @@
       </div>
       <span class="small-tag">تغطية مستمرة</span>
     </div>
-    <div id="featuredNews"><p>جارٍ تحميل الأخبار...</p></div>
+
+    <div id="featuredNews">
+      <p>جارٍ تحميل الأخبار...</p>
+    </div>
+
     <div class="news-grid" id="newsGrid"></div>
   </section>
 
@@ -118,11 +128,15 @@
             <th>النقاط</th>
           </tr>
         </thead>
+
         <tbody id="tableBody">
-          <tr><td colspan="5">جارٍ تحميل الترتيب...</td></tr>
+          <tr>
+            <td colspan="5">جارٍ تحميل الترتيب...</td>
+          </tr>
         </tbody>
       </table>
     </div>
+
     <p class="match-note">يتم تحديث ترتيب الدوري تلقائيًا.</p>
   </section>
 
@@ -133,13 +147,17 @@
         <h2>الفريق</h2>
       </div>
     </div>
+
     <div class="squad-grid" id="squadGrid"></div>
   </section>
 
   <section class="about-section" id="about">
     <span class="eyebrow">عن سندرلاند العربي</span>
     <h2>من الجماهير.. إلى الجماهير</h2>
-    <p>منصة عربية تهتم بنقل أخبار نادي سندرلاند ومبارياته ونتائجه وكل ما يخص القطط السوداء لجماهيره في العالم العربي.</p>
+    <p>
+      منصة عربية تهتم بنقل أخبار نادي سندرلاند ومبارياته ونتائجه
+      وكل ما يخص القطط السوداء لجماهيره في العالم العربي.
+    </p>
   </section>
 
 </main>
@@ -157,19 +175,25 @@
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
 
-  menuToggle.addEventListener("click", function () {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", isOpen);
-  });
-
-  mainNav.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", function () {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
     });
-  });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+    mainNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const yearElement = document.getElementById("year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 </script>
 
 </body>
