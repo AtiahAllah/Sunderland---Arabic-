@@ -182,9 +182,13 @@ async function loadNews() {
 
   try {
     const response = await fetch('news.json?v=' + Date.now());
-    if (!response.ok) throw new Error('تعذر تحميل الأخبار');
+
+    if (!response.ok) {
+      throw new Error('تعذر تحميل الأخبار');
+    }
 
     const news = await response.json();
+
     if (!Array.isArray(news) || !news.length) {
       throw new Error('لا توجد أخبار');
     }
@@ -230,6 +234,7 @@ async function loadNews() {
 
   } catch (error) {
     console.error('News:', error);
+
     if (featured) {
       featured.textContent = 'تعذر تحميل الأخبار حالياً';
     }
@@ -249,23 +254,44 @@ if (squadGrid) {
   `).join('');
 }
 
-// جدول الترتيب
+// =====================================
+// جدول الدوري — 10 أعمدة
+// =====================================
+
 function renderTable(rows) {
   const body = document.getElementById('tableBody');
+
   if (!body) return;
+
+  if (!Array.isArray(rows) || !rows.length) {
+    body.innerHTML = `
+      <tr>
+        <td colspan="10">لا توجد بيانات للترتيب حاليًا</td>
+      </tr>
+    `;
+    return;
+  }
 
   body.innerHTML = rows.map(team => `
     <tr class="${team.sunderland ? 'sunderland-row' : ''}">
       <td>${escapeHTML(team.pos)}</td>
+
       <td class="team-cell">
         <img class="club-crest"
           src="${escapeHTML(team.crest || '')}"
-          alt=""
+          alt="${escapeHTML(team.team)}"
           loading="lazy"
           onerror="this.style.display='none'">
+
         <span>${escapeHTML(team.team)}</span>
       </td>
+
       <td>${escapeHTML(team.played)}</td>
+      <td>${escapeHTML(team.won)}</td>
+      <td>${escapeHTML(team.draw)}</td>
+      <td>${escapeHTML(team.lost)}</td>
+      <td>${escapeHTML(team.goalsFor)}</td>
+      <td>${escapeHTML(team.goalsAgainst)}</td>
       <td>${escapeHTML(team.gd)}</td>
       <td>${escapeHTML(team.pts)}</td>
     </tr>
@@ -278,7 +304,10 @@ renderTable(data.table || []);
 async function loadLiveTable() {
   try {
     const response = await fetch('live-data.json?v=' + Date.now());
-    if (!response.ok) throw new Error('تعذر تحميل البيانات');
+
+    if (!response.ok) {
+      throw new Error('تعذر تحميل البيانات');
+    }
 
     const liveData = await response.json();
 
@@ -288,13 +317,17 @@ async function loadLiveTable() {
 
     renderTable(liveData.table);
 
-    const tableSection = document.getElementById('table');
+    const tableSection = document.getElementById('standings');
 
     if (tableSection) {
       const tag = tableSection.querySelector('.small-tag');
-      if (tag) tag.textContent = 'ترتيب محدث تلقائيًا';
+
+      if (tag) {
+        tag.textContent = 'ترتيب محدث تلقائيًا';
+      }
 
       const note = tableSection.querySelector('.match-note');
+
       if (note) {
         note.textContent = 'آخر تحديث: ' +
           new Date(liveData.updatedAt).toLocaleString('ar-SA');
