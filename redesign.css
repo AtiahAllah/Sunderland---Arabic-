@@ -621,3 +621,145 @@ a {
     font-size: 9px;
   }
 }
+
+/* =====================================
+   COMPACT LEAGUE TABLE
+   ===================================== */
+
+.table-section {
+  max-width: 1050px;
+  padding: 24px;
+}
+
+.table-section .section-heading {
+  margin-bottom: 15px;
+}
+
+.table-section .section-heading h2 {
+  font-size: 21px;
+}
+
+.table-wrap table {
+  min-width: 0;
+}
+
+.table-wrap th {
+  padding: 10px 7px;
+  font-size: 11px;
+}
+
+.table-wrap td {
+  padding: 8px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.table-wrap td img {
+  width: 21px !important;
+  height: 21px !important;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.table-wrap tr {
+  height: 39px;
+}
+
+/* =====================================
+   COMPACT NEWS CARDS
+   ===================================== */
+
+.news-section {
+  padding: 25px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.news-grid > *,
+#featuredNews > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  min-height: 105px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.news-grid img,
+#featuredNews img {
+  width: 105px !important;
+  min-width: 105px;
+  height: 85px !important;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.news-grid h3,
+#featuredNews h3 {
+  padding: 0;
+  margin: 0 0 5px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.news-grid p,
+#featuredNews p {
+  padding: 0;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .table-section {
+    padding: 15px 10px;
+  }
+
+  .table-wrap th {
+    padding: 9px 4px;
+    font-size: 10px;
+  }
+
+  .table-wrap td {
+    padding: 8px 4px;
+    font-size: 10px;
+  }
+
+  .table-wrap td img {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .news-section {
+    padding: 15px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .news-grid > *,
+  #featuredNews > * {
+    min-height: 90px;
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .news-grid img,
+  #featuredNews img {
+    width: 85px !important;
+    min-width: 85px;
+    height: 72px !important;
+  }
+
+  .news-grid h3,
+  #featuredNews h3 {
+    font-size: 12px;
+  }
+}
