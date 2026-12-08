@@ -459,12 +459,15 @@ async function loadNews() {
   }
 }
 
-// إنشاء بطاقة لاعب
+// إنشاء بطاقة لاعب قابلة للضغط
 function createPlayerCard(player) {
   const name = escapeHTML(player.name || 'لاعب سندرلاند');
   const number = escapeHTML(player.number ?? '');
   const role = escapeHTML(player.role || '');
   const image = String(player.image || '').trim();
+
+  const playerUrl =
+    'player.html?name=' + encodeURIComponent(player.name || '');
 
   const imageContent = image
     ? `
@@ -478,7 +481,11 @@ function createPlayerCard(player) {
     : '<div class="player-image-placeholder">SAFC</div>';
 
   return `
-    <article class="squad-card">
+    <a
+      class="squad-card squad-card-link"
+      href="${escapeHTML(playerUrl)}"
+      aria-label="عرض بيانات ${name}"
+    >
       <div class="squad-player-image ${image ? '' : 'no-image'}">
         ${imageContent}
       </div>
@@ -486,7 +493,8 @@ function createPlayerCard(player) {
       <span class="squad-player-number">${number}</span>
       <h3>${name}</h3>
       <p>${role}</p>
-    </article>
+      <span class="player-view-link">عرض الملف ←</span>
+    </a>
   `;
 }
 
