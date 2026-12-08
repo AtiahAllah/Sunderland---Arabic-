@@ -22,3 +22,110 @@
 .sunderland-row .team-cell {
   color: #d71920;
 }
+/* Sunderland Arabic - Professional League Table */
+
+#table {
+  background: #111111;
+  color: #ffffff;
+  padding: 24px 16px;
+  border-radius: 16px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+#table h2 {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+#table .small-tag {
+  background: #d71920;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+#table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+#table th {
+  background: #d71920;
+  color: #ffffff;
+  padding: 13px 7px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#table td {
+  padding: 12px 7px;
+  border-bottom: 1px solid #333333;
+  text-align: center;
+}
+
+#table tbody tr {
+  background: #1b1b1b;
+  transition: background 0.2s ease;
+}
+
+#table tbody tr:nth-child(even) {
+  background: #252525;
+}
+
+#table .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+#table .club-crest {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+#table tbody tr.sunderland-row {
+  background: #d71920;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+#table tbody tr.sunderland-row td {
+  border-bottom: 1px solid #f36b70;
+}
+
+#table tbody tr.sunderland-row .team-cell {
+  color: #ffffff;
+}
+
+#table .match-note {
+  color: #bbbbbb;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  #table {
+    padding: 18px 10px;
+  }
+
+  #table table {
+    font-size: 11px;
+  }
+
+  #table td,
+  #table th {
+    padding: 10px 5px;
+  }
+
+  #table .club-crest {
+    width: 23px;
+    height: 23px;
+  }
+}
