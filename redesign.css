@@ -606,3 +606,65 @@ footer p {
     height: 14px;
   }
 }
+
+/* FIX — LEAGUE TABLE ALIGNMENT */
+
+.table-section {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+.table-section .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.table-section table {
+  width: 100%;
+  min-width: 340px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.table-section th,
+.table-section td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.table-section .team-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  direction: rtl;
+  text-align: right;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.table-section .club-crest {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.table-section .team-cell span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+  .table-section {
+    width: calc(100% - 26px);
+  }
+
+  .table-section table {
+    min-width: 340px;
+  }
+}
