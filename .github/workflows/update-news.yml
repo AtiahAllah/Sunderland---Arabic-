@@ -2196,19 +2196,36 @@ jobs:
               return bDate - aDate;
             });
 
-            // إعادة ترجمة أحدث 40 خبرًا لا تملك متن مقال، مرة واحدة عبر DeepL.
-            const latest40WithoutArticle = [...oldNews]
+            // إعادة معالجة الأخبار الناقصة ضمن أحدث 40 خبرًا (وليس 40 خبرًا ناقصًا من كامل الأرشيف).
+            // تُعالج خمسة أخبار في كل تشغيل، مع مهلة 6 ساعات قبل إعادة محاولة الخبر الذي تعذر استخراجه.
+            const latest40News = [...oldNews]
               .sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
-              .filter(item => {
-                const paragraphs = Array.isArray(item.paragraphs) ? item.paragraphs : [];
-                return !item.reportReady || paragraphs.length < 2 || paragraphs.join(" ").length < 700;
-              })
               .slice(0, 40);
+            const latest40WithoutArticle = latest40News.filter(item => {
+              const paragraphs = Array.isArray(item.paragraphs) ? item.paragraphs : [];
+              return !item.reportReady || paragraphs.length < 2 || paragraphs.join(" ").length < 700;
+            });
+            const backfillCooldownMs = 6 * 60 * 60 * 1000;
+            const latest40IncompleteUrls = new Set(latest40WithoutArticle.map(item => item.url));
+            const articleBackfillUrls = new Set(
+              latest40WithoutArticle
+                .filter(item => {
+                  const lastAttempt = Date.parse(item.articleBackfillAttemptedAt || "");
+                  return !lastAttempt || Date.now() - lastAttempt >= backfillCooldownMs;
+                })
+                .map(item => item.url)
+            );
             const forceDeepLBackfillUrls = new Set(
               latest40WithoutArticle
                 .filter(item => !item.deeplShortTextBackfilledAt)
                 .map(item => item.url)
             );
+            // قدّم دفعة الأرشيف على الأخبار الأحدث الجديدة حتى لا تتوقف معالجة الـ40 خبرًا.
+            processingOrder.sort((a, b) =>
+              Number(articleBackfillUrls.has(b.url)) - Number(articleBackfillUrls.has(a.url))
+            );
+            console.log("الأخبار الناقصة ضمن أحدث 40 خبرًا:", latest40WithoutArticle.length);
+            console.log("أخبار الدفعة الحالية لإعادة استخراج المقال الكامل:", articleBackfillUrls.size);
             console.log("أخبار الأرشيف التي ستعاد ترجمة عناوينها وملخصاتها عبر DeepL:", forceDeepLBackfillUrls.size);
 
             // طلب ترجمة واحد مجمّع؛ يشمل أحدث 40 خبرًا بلا متن مقال.
@@ -2304,6 +2321,7 @@ jobs:
                 reportReady: old?.reportReady || false,
                 reportQualityVersion: Number(old?.reportQualityVersion || 0),
                 reportAttemptedAt: old?.reportAttemptedAt || "",
+                articleBackfillAttemptedAt: old?.articleBackfillAttemptedAt || "",
 
                 // تحديد ما إذا كان الخبر عاجلًا
                 breaking: isBreakingNews({
@@ -2324,12 +2342,16 @@ jobs:
               result.breaking = isBreakingNews(result);
 
               const needsReport =
-                !forceDeepLBackfill &&
                 !existingCompleteArticle &&
                 (
-                  !result.reportReady ||
-                  isIncompleteReport(result) ||
-                  result.reportQualityVersion < REPORT_QUALITY_VERSION
+                  articleBackfillUrls.has(item.url) ||
+                  (!latest40IncompleteUrls.has(item.url) &&
+                    !forceDeepLBackfill &&
+                    (
+                      !result.reportReady ||
+                      isIncompleteReport(result) ||
+                      result.reportQualityVersion < REPORT_QUALITY_VERSION
+                    ))
                 );
 
               if (needsReport && reportsAttempted < MAX_REPORTS_PER_RUN) {
@@ -2337,6 +2359,9 @@ jobs:
                 // عندما يحجب المصدر النص الكامل أو لا يعرض فقرات قابلة للاستخراج.
                 reportsAttempted++;
                 result.reportAttemptedAt = new Date().toISOString();
+                if (articleBackfillUrls.has(item.url)) {
+                  result.articleBackfillAttemptedAt = result.reportAttemptedAt;
+                }
                 const articleText = await getArticle(item.url, officialApiByPath);
 
                 if (articleText) {
