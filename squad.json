@@ -1,4 +1,3 @@
-
 {
   "updatedAt": "2026-12-09",
   "source": "https://www.safc.com/teams/Men",
@@ -7,169 +6,226 @@
       "name": "Simon Moore",
       "number": 21,
       "role": "حارس",
-      "image": "https://static.bongda24h.vn/medias/original/2025/08/19/simon-moore-1908094944.jpg"
+      "image": "https://static.bongda24h.vn/medias/original/2025/08/19/simon-moore-1908094944.jpg",
+      "heightCm": 191,
+      "weightKg": 83
     },
     {
       "name": "Robin Roefs",
       "number": 22,
       "role": "حارس",
-      "image": "https://static.wixstatic.com/media/bc4139_85117b6f53ac4baaa0b192f65c99cb93~mv2.webp/v1/fill/w_1000%2Ch_1000%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/bc4139_85117b6f53ac4baaa0b192f65c99cb93~mv2.webp"
+      "image": "https://static.wixstatic.com/media/bc4139_85117b6f53ac4baaa0b192f65c99cb93~mv2.webp/v1/fill/w_1000%2Ch_1000%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/bc4139_85117b6f53ac4baaa0b192f65c99cb93~mv2.webp",
+      "heightCm": 192,
+      "weightKg": 72
     },
     {
       "name": "Melker Ellborg",
       "number": 31,
       "role": "حارس",
-      "image": "https://static.bongda24h.vn/medias/original/2026/02/02/melker-ellborg-anh-0202170728.jpg"
+      "image": "https://static.bongda24h.vn/medias/original/2026/02/02/melker-ellborg-anh-0202170728.jpg",
+      "heightCm": 191,
+      "weightKg": 84
     },
     {
       "name": "Kevin Danso",
       "number": 4,
       "role": "مدافع",
-      "image": "https://s.yimg.com/lo/mysterio/api/59a0f286e28f67a61e15785f89bee13f42409683c7ebe36e25122924380f5dd1/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A/media.zenfs.com/en/the_northern_echo_uk_642/706f2e78cb339945b1da6ac01dcfc2cf.jpg"
+      "image": "https://s.yimg.com/lo/mysterio/api/59a0f286e28f67a61e15785f89bee13f42409683c7ebe36e25122924380f5dd1/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A/media.zenfs.com/en/the_northern_echo_uk_642/706f2e78cb339945b1da6ac01dcfc2cf.jpg",
+      "heightCm": 190,
+      "weightKg": 75
     },
     {
       "name": "Dan Ballard",
       "number": 5,
       "role": "مدافع",
-      "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/223827.png?__h=500&__w=500"
+      "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/223827.png?__h=500&__w=500",
+      "heightCm": 187,
+      "weightKg": 85
     },
     {
       "name": "Dayann Méthalie",
       "number": 6,
       "role": "مدافع",
-      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dayann_Methalie_05092026_%281%29.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dayann_Methalie_05092026_%281%29.jpg",
+      "heightCm": 186,
+      "weightKg": 70
     },
     {
       "name": "Thomas Meunier",
       "number": 12,
       "role": "مدافع",
-      "image": "https://s.yimg.com/ny/api/res/1.2/jauaM6PsAwkjTi7Wz44VjA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTU0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/bbc_us_articles_995/fe6573f60859f4521b4cbcb421084681"
+      "image": "https://s.yimg.com/ny/api/res/1.2/jauaM6PsAwkjTi7Wz44VjA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTU0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/bbc_us_articles_995/fe6573f60859f4521b4cbcb421084681",
+      "heightCm": 191,
+      "weightKg": 78
     },
     {
       "name": "Luke O'Nien",
       "number": 13,
       "role": "مدافع",
-      "image": "https://cdn-img.zerozero.pt/img/jogadores/new/48/65/364865_luke_o_nien_20260114150110.png"
+      "image": "https://cdn-img.zerozero.pt/img/jogadores/new/48/65/364865_luke_o_nien_20260114150110.png",
+      "heightCm": 174,
+      "weightKg": 74
     },
     {
       "name": "Omar Alderete",
       "number": 15,
       "role": "مدافع",
-      "image": "https://assets.sorare.com/playerpicture/ea1df3f3-ccff-47e3-a9be-a0eb1b007f4a/picture/squared-fd8b462d5c8ef7a86f0442ce73321e2e.png"
+      "image": "https://assets.sorare.com/playerpicture/ea1df3f3-ccff-47e3-a9be-a0eb1b007f4a/picture/squared-fd8b462d5c8ef7a86f0442ce73321e2e.png",
+      "heightCm": 187,
+      "weightKg": 77
     },
     {
       "name": "Reinildo Mandava",
       "number": 17,
       "role": "مدافع",
-      "image": "https://www.ogol.com.br/img/jogadores/new/71/48/457148_reinildo_mandava_20240914115923.png"
+      "image": "https://www.ogol.com.br/img/jogadores/new/71/48/457148_reinildo_mandava_20240914115923.png",
+      "heightCm": 180,
+      "weightKg": 74
     },
     {
       "name": "Nordi Mukiele",
       "number": 20,
       "role": "مدافع",
-      "image": "https://static.wixstatic.com/media/bc4139_5a315d3ef8c6405195b47afc3e0232fa~mv2.webp/v1/fill/w_568%2Ch_766%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/bc4139_5a315d3ef8c6405195b47afc3e0232fa~mv2.webp"
+      "image": "https://static.wixstatic.com/media/bc4139_5a315d3ef8c6405195b47afc3e0232fa~mv2.webp/v1/fill/w_568%2Ch_766%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/bc4139_5a315d3ef8c6405195b47afc3e0232fa~mv2.webp",
+      "heightCm": 185,
+      "weightKg": 74
     },
     {
       "name": "Trai Hume",
       "number": 32,
       "role": "مدافع",
-      "image": "https://www.ogol.com.br/img/jogadores/new/53/85/715385_trai_hume_20251212143636.png"
+      "image": "https://www.ogol.com.br/img/jogadores/new/53/85/715385_trai_hume_20251212143636.png",
+      "heightCm": 180,
+      "weightKg": 75
     },
     {
       "name": "Alan Browne",
       "number": 8,
       "role": "وسط",
-      "image": "https://cdn1.sunderlandafc.news/uploads/40/2024/09/GettyImages-2167391829-1-1536x1011.jpg"
+      "image": "https://cdn1.sunderlandafc.news/uploads/40/2024/09/GettyImages-2167391829-1-1536x1011.jpg",
+      "heightCm": 173,
+      "weightKg": 71
     },
     {
       "name": "Chris Rigg",
       "number": 11,
       "role": "وسط",
-      "image": "https://www.ceroacero.es/img/jogadores/new/36/48/903648_chris_rigg_20240819233446.png"
+      "image": "https://www.ceroacero.es/img/jogadores/new/36/48/903648_chris_rigg_20240819233446.png",
+      "heightCm": 175,
+      "weightKg": 68
     },
     {
       "name": "Habib Diarra",
       "number": 19,
       "role": "وسط",
-      "image": "https://static.bongda24h.vn/medias/original/2025/08/19/habib-diarra-1908141307.jpg"
+      "image": "https://static.bongda24h.vn/medias/original/2025/08/19/habib-diarra-1908141307.jpg",
+      "heightCm": 179,
+      "weightKg": 74
     },
     {
       "name": "Noah Sadiki",
       "number": 27,
       "role": "وسط",
-      "image": "https://assets.sorare.com/playerpicture/a862377c-35dc-42f1-b2bf-9b1d67677f15/picture/squared-a9efd902588244eccc907983310be7fb.png"
+      "image": "https://assets.sorare.com/playerpicture/a862377c-35dc-42f1-b2bf-9b1d67677f15/picture/squared-a9efd902588244eccc907983310be7fb.png",
+      "heightCm": 173,
+      "weightKg": 67
     },
     {
       "name": "Enzo Le Fée",
       "number": 28,
       "role": "وسط",
-      "image": "https://static.bongda24h.vn/medias/original/2025/08/19/enzo-le-fee-1908152017.jpg"
+      "image": "https://static.bongda24h.vn/medias/original/2025/08/19/enzo-le-fee-1908152017.jpg",
+      "heightCm": 170,
+      "weightKg": 58
     },
     {
       "name": "Jules Ahoka",
       "number": 29,
       "role": "وسط",
-      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Jules_Ahoka_01082026_%281%29.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Jules_Ahoka_01082026_%281%29.jpg",
+      "heightCm": 191,
+      "weightKg": 75
     },
     {
       "name": "Granit Xhaka",
       "number": 34,
       "role": "وسط",
-      "image": "https://www.playmakerstats.com/img/planteis/new/83/97/14988397_granit_xhaka_20251225232058.png"
+      "image": "https://www.playmakerstats.com/img/planteis/new/83/97/14988397_granit_xhaka_20251225232058.png",
+      "heightCm": 185,
+      "weightKg": 82
     },
     {
       "name": "Chemsdine Talbi",
       "number": 7,
       "role": "هجوم",
-      "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/549912.png?__h=500&__w=500"
+      "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/549912.png?__h=500&__w=500",
+      "heightCm": 175,
+      "weightKg": 68
     },
     {
       "name": "Brian Brobbey",
       "number": 9,
       "role": "هجوم",
-      "image": "https://assets.sorare.com/playerpicture/bea7ac7d-b837-4ea5-8892-8a79ae2ae0e9/picture/squared-685743955e85cc54b999aee471cdf49c.png"
+      "image": "https://assets.sorare.com/playerpicture/bea7ac7d-b837-4ea5-8892-8a79ae2ae0e9/picture/squared-685743955e85cc54b999aee471cdf49c.png",
+      "heightCm": 180,
+      "weightKg": 78
     },
     {
       "name": "Nilson Angulo",
       "number": 10,
       "role": "هجوم",
-      "image": "https://static.bongda24h.vn/medias/original/2026/02/24/nilson_angulo-2402143123.png"
+      "image": "https://static.bongda24h.vn/medias/original/2026/02/24/nilson_angulo-2402143123.png",
+      "heightCm": 182,
+      "weightKg": 64
     },
     {
       "name": "Romaine Mundle",
       "number": 14,
       "role": "هجوم",
-      "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/461199.png?__h=500&__w=500"
+      "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/461199.png?__h=500&__w=500",
+      "heightCm": 177,
+      "weightKg": 61
     },
     {
       "name": "Wilson Isidor",
       "number": 18,
       "role": "هجوم",
-      "image": "https://r2.thesportsdb.com/images/media/player/cutout/x53hzm1757073049.png"
+      "image": "https://r2.thesportsdb.com/images/media/player/cutout/x53hzm1757073049.png",
+      "heightCm": 180,
+      "weightKg": 70
     },
     {
       "name": "Jocelin Ta Bi",
       "number": 37,
       "role": "هجوم",
-      "image": "https://static.wixstatic.com/media/bc4139_4764f140fb58445ca85c911472058d40~mv2.jpg/v1/fill/w_980%2Ch_640%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/bc4139_4764f140fb58445ca85c911472058d40~mv2.jpg"
+      "image": "https://static.wixstatic.com/media/bc4139_4764f140fb58445ca85c911472058d40~mv2.jpg/v1/fill/w_980%2Ch_640%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/bc4139_4764f140fb58445ca85c911472058d40~mv2.jpg",
+      "heightCm": 172,
+      "weightKg": 65
     },
     {
       "name": "Malick Fofana",
       "number": 39,
       "role": "هجوم",
-      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Malick_Fofana_05092026_%282%29.jpg"
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Malick_Fofana_05092026_%282%29.jpg",
+      "heightCm": 169,
+      "weightKg": 61
     },
     {
       "name": "Juan Riquelme",
       "number": 50,
       "role": "هجوم",
-      "image": "https://www.vistazo.com/binrepository/601x742/0c0/600d600/none/12727/CQTR/juan-riquelme-angulo-es-nuevo-jugador-del-su_2732010_20260901202650.jpg"
+      "image": "https://www.vistazo.com/binrepository/601x742/0c0/600d600/none/12727/CQTR/juan-riquelme-angulo-es-nuevo-jugador-del-su_2732010_20260901202650.jpg",
+      "heightCm": 193,
+      "weightKg": 77
     },
     {
       "name": "Timur Tutierov",
       "number": 57,
       "role": "هجوم",
-      "image": ""
+      "image": "https://media.api-sports.io/football/players/400033.png",
+      "heightCm": 183,
+      "weightKg": 70
     }
-  ]
+  ],
+  "physicalDataSource": "https://www.footballsquads.co.uk/eng/2026-2027/engprem/sunder.htm"
 }
