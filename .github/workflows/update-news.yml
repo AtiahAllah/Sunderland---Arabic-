@@ -572,9 +572,9 @@ jobs:
           }
 
           // MyMemory احتياطي مجاني لترجمة العناوين والملخصات عند تعطل Gemini أو نفاد حصته.
-          // الحد المحافظ لكل تشغيل 4500 حرف لتجنب استهلاك الحصة اليومية المجانية بالكامل.
+          // الحد المحافظ لكل تشغيل 1000 حرف لتجنب استهلاك الحصة اليومية المجانية بالكامل.
           let myMemoryCharsUsed = 0;
-          const MYMEMORY_RUN_LIMIT = 4500;
+          const MYMEMORY_RUN_LIMIT = 1000;
           const MYMEMORY_CHUNK_SIZE = 450;
 
           async function translateWithMyMemory(text) {
