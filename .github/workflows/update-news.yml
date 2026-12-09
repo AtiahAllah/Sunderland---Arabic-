@@ -443,27 +443,24 @@ jobs:
             return markers.some(marker => text.includes(marker));
           }
 
-          // استبعاد روابط المشاركة والقوائم الجانبية قبل تكوين نص المقال.
+          // نحذف عناصر المشاركة المرتبطة فقط، ونحتفظ بالنص الصحفي حتى لو احتوى روابط داخلية أو متجرًا.
           function isArticleParagraph(paragraph) {
-            const raw = String(paragraph || "");
+            const raw = String(paragraph || "").replace(
+              /<a\b(?=[^>]*href=["'][^"']*(?:facebook\.com\/dialog\/share|twitter\.com\/intent|api\.whatsapp\.com|mailto:)[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi,
+              " "
+            );
             const value = clean(raw);
             if (value.length < 55 || isCookieConsentNoise(value)) return false;
-            const links = raw.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || [];
-            const linkedText = links.map(link => clean(link)).join(" ");
-            const linkRatio = value.length ? linkedText.length / value.length : 0;
             if (
-              links.length >= 3 ||
-              (links.length > 0 && linkRatio > 0.22) ||
-              /facebook\.com\/dialog\/share|twitter\.com\/intent|api\.whatsapp\.com|mailto:/i.test(raw)
+              value.length < 180 &&
+              /^(?:latest news|read this|related articles|most read|popular articles|subscribe to|newsletter|advertisement|advertising|shop now|visit our shop|public notices|digital edition|homes and gardens|traffic and travel)(?:\b|\s|$)/i.test(value)
             ) return false;
-            if (/latest news|read this|related articles|most read|popular articles|subscribe to|newsletter|advertisement|advertising|public notices|digital edition|homes and gardens|traffic and travel/i.test(value)) return false;
             return true;
           }
 
           function hasPageChromeNoise(value) {
             const text = String(value || "").toLowerCase();
             if (isCookieConsentNoise(text)) return true;
-            if (/facebook\.com\/dialog\/share|twitter\.com\/intent|api\.whatsapp\.com|mailto:/i.test(text)) return true;
             const markers = [
               "latest news", "read this", "related articles", "most read",
               "subscribe to", "newsletter", "advertisement", "public notices",
@@ -1200,12 +1197,18 @@ jobs:
               throw new Error("التقرير يحتوي على علامة اختصار");
             }
 
-            if (
-              hasPageChromeNoise(fullText) ||
-              /facebook\.com|twitter\.com|whatsapp\.com|mailto:/i.test(fullText) ||
-              /آخر الأخبار|اقرأ هذا|النشرة الإخبارية|الإعلانات العامة|الصحيفة الإلكترونية|حركة المرور والسفر/i.test(fullText)
-            ) {
-              throw new Error("تم رفض التقرير لاحتوائه على قوائم الموقع أو روابط المشاركة");
+            // افحص ضوضاء الموقع كفقرة مستقلة قصيرة فقط؛ لا ترفض مقالًا حقيقيًا
+            // لمجرد أنه يذكر النشرة أو الأخبار أو المشاركة ضمن سياق صحفي.
+            const hasStandalonePageChrome = report.paragraphs.some(paragraph => {
+              const value = String(paragraph || "").trim();
+              return (
+                isCookieConsentNoise(value) ||
+                (value.length < 180 && /^(?:latest news|read this|related articles|most read|popular articles|subscribe to|newsletter|advertisement|advertising|share this article|follow us|آخر الأخبار|اقرأ هذا|النشرة الإخبارية|الإعلانات العامة|الصحيفة الإلكترونية|حركة المرور والسفر|مشاركة المقال|تابعنا)(?:\b|\s|$)/i.test(value))
+              );
+            });
+
+            if (hasStandalonePageChrome) {
+              throw new Error("تم رفض التقرير لاحتوائه على قوائم الموقع أو عناصر إعلانية مستقلة");
             }
 
             if (!validArabic(report.summaryAr)) {
