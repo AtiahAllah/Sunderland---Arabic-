@@ -33,7 +33,6 @@ jobs:
 
       - name: جلب أخبار سندرلاند وإنشاء التقارير العربية
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
           MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
         run: |
@@ -111,10 +110,6 @@ jobs:
               url: "https://www.safc.com/sitemap.xml"
             }
           ];
-
-          if (!process.env.GEMINI_API_KEY) {
-            throw new Error("GEMINI_API_KEY غير موجود في GitHub Secrets");
-          }
 
           const oldNews = fs.existsSync("news.json")
             ? JSON.parse(fs.readFileSync("news.json", "utf8"))
@@ -1066,69 +1061,57 @@ jobs:
           }
           `;
 
-            let report;
+            // DeepL هو المترجم الأساسي لكل الأخبار الجديدة؛ لا نستهلك طلبات Gemini.
+            const sourceParagraphs = articleText
+              .split(/\\n{2,}/)
+              .map(p => p.trim())
+              .filter(p => p.length > 45);
 
-            try {
-              report = await askGemini(prompt);
-            } catch (error) {
-              console.log("Gemini غير متاح لإنشاء التقرير؛ تجربة الترجمة الاحتياطية:", error.message);
-
-              const sourceParagraphs = articleText
-                .split(/\n{2,}/)
-                .map(p => p.trim())
-                .filter(p => p.length > 45)
-                .slice(0, 24);
-
-              const translatedParagraphs = [];
-              for (const paragraph of sourceParagraphs) {
-                let translated = "";
-
+            const translatedParagraphs = [];
+            for (const paragraph of sourceParagraphs) {
+              let translated = "";
+              try {
+                translated = await translateWithDeepL(paragraph);
+                console.log("تمت ترجمة فقرة المقال عبر DeepL:", paragraph.length, "حرفًا");
+              } catch (deepLError) {
+                console.log("تعذرت ترجمة الفقرة عبر DeepL؛ تجربة Google:", deepLError.message);
                 try {
-                  translated = await translateWithDeepL(paragraph);
-                  console.log("تمت ترجمة فقرة عبر DeepL:", paragraph.length, "حرفًا");
-                } catch (deepLError) {
-                  console.log("تعذرت ترجمة الفقرة عبر DeepL؛ تجربة Google:", deepLError.message);
+                  translated = await translateWithGoogle(paragraph);
+                } catch (googleError) {
+                  console.log("تعذرت ترجمة الفقرة عبر Google؛ تجربة MyMemory:", googleError.message);
                   try {
-                    translated = await translateWithGoogle(paragraph);
-                  } catch (googleError) {
-                    console.log("تعذرت ترجمة الفقرة عبر Google؛ تجربة MyMemory:", googleError.message);
-                    try {
-                      translated = await translateWithMyMemory(paragraph);
-                    } catch (memoryError) {
-                      console.log("تعذرت ترجمة الفقرة عبر MyMemory أيضًا:", memoryError.message);
-                    }
+                    translated = await translateWithMyMemory(paragraph);
+                  } catch (memoryError) {
+                    console.log("تعذرت ترجمة الفقرة عبر MyMemory أيضًا:", memoryError.message);
                   }
                 }
-
-                if (validArabic(translated)) translatedParagraphs.push(translated);
-
-                // لا نوقف الترجمة بعد عدد ثابت من الفقرات؛ نكمل بقية مادة المقال ضمن الحد الآمن.
               }
-
-              let titleAr = "";
-              try {
-                titleAr = await translateWithDeepL(item.title);
-              } catch (deepLError) {
-                console.log("تعذرت ترجمة العنوان عبر DeepL؛ تجربة Google:", deepLError.message);
-                try {
-                  titleAr = await translateWithGoogle(item.title);
-                } catch (googleError) {
-                  console.log("تعذرت ترجمة العنوان عبر Google؛ تجربة MyMemory:", googleError.message);
-                  titleAr = await translateWithMyMemory(item.title);
-                }
-              }
-
-              const summaryAr = translatedParagraphs.length
-                ? translatedParagraphs[0].slice(0, 500)
-                : "";
-
-              report = {
-                titleAr,
-                summaryAr,
-                paragraphs: translatedParagraphs,
-                keyPoints: []
-              };
+              if (validArabic(translated)) translatedParagraphs.push(translated);
             }
+
+            let titleAr = "";
+            try {
+              titleAr = await translateWithDeepL(item.title);
+            } catch (deepLError) {
+              console.log("تعذرت ترجمة عنوان المقال عبر DeepL؛ تجربة Google:", deepLError.message);
+              try {
+                titleAr = await translateWithGoogle(item.title);
+              } catch (googleError) {
+                console.log("تعذرت ترجمة عنوان المقال عبر Google؛ تجربة MyMemory:", googleError.message);
+                titleAr = await translateWithMyMemory(item.title);
+              }
+            }
+
+            const summaryAr = translatedParagraphs.length
+              ? translatedParagraphs[0].slice(0, 500)
+              : "";
+
+            report = {
+              titleAr,
+              summaryAr,
+              paragraphs: translatedParagraphs,
+              keyPoints: []
+            };
 
             if (
               !validArabic(report.titleAr) ||
@@ -1238,9 +1221,7 @@ jobs:
             return output.join(" ");
           }
 
-          // Gemini أولًا، ثم MyMemory تلقائيًا عند فشل الترجمة الجماعية.
-          // ترجمة مستقلة عن Gemini لتجنب استهلاك حصته المحدودة.
-          // MyMemory أولاً، ثم Google Translate كخطة احتياطية لكل نص على حدة.
+          // DeepL أولًا لكل العناوين والملخصات؛ Google ثم MyMemory احتياطيًا.
           async function translateShortTexts(items) {
             const translated = new Map();
             if (!items.length) return translated;
@@ -1248,19 +1229,24 @@ jobs:
             for (const item of items) {
               let titleAr = "";
               let summaryAr = "";
+              let titleProvider = "";
+              let summaryProvider = "";
 
               try {
                 titleAr = await translateWithDeepL(item.title);
+                titleProvider = "DeepL";
               } catch (deepLError) {
-                console.log("تعذرت ترجمة العنوان عبر DeepL؛ تجربة MyMemory:", deepLError.message);
+                console.log("تعذرت ترجمة العنوان عبر DeepL؛ تجربة Google:", deepLError.message);
                 try {
-                  titleAr = await translateWithMyMemory(item.title);
+                  titleAr = await translateWithGoogle(item.title);
+                  titleProvider = "Google";
                 } catch (error) {
-                  console.log("تعذرت ترجمة العنوان عبر MyMemory؛ تجربة Google:", error.message);
+                  console.log("تعذرت ترجمة العنوان عبر Google؛ تجربة MyMemory:", error.message);
                   try {
-                    titleAr = await translateWithGoogle(item.title);
+                    titleAr = await translateWithMyMemory(item.title);
+                    titleProvider = "MyMemory";
                   } catch (fallbackError) {
-                    console.log("تعذرت ترجمة العنوان عبر Google أيضًا:", fallbackError.message);
+                    console.log("تعذرت ترجمة العنوان عبر MyMemory أيضًا:", fallbackError.message);
                   }
                 }
               }
@@ -1268,16 +1254,19 @@ jobs:
               if (item.summary) {
                 try {
                   summaryAr = await translateWithDeepL(String(item.summary).slice(0, 700));
+                  summaryProvider = "DeepL";
                 } catch (deepLError) {
-                  console.log("تعذرت ترجمة الملخص عبر DeepL؛ تجربة MyMemory:", deepLError.message);
+                  console.log("تعذرت ترجمة الملخص عبر DeepL؛ تجربة Google:", deepLError.message);
                   try {
-                    summaryAr = await translateWithMyMemory(String(item.summary).slice(0, 700));
+                    summaryAr = await translateWithGoogle(String(item.summary).slice(0, 700));
+                    summaryProvider = "Google";
                   } catch (error) {
-                    console.log("تعذرت ترجمة الملخص عبر MyMemory؛ تجربة Google:", error.message);
+                    console.log("تعذرت ترجمة الملخص عبر Google؛ تجربة MyMemory:", error.message);
                     try {
-                      summaryAr = await translateWithGoogle(String(item.summary).slice(0, 700));
+                      summaryAr = await translateWithMyMemory(String(item.summary).slice(0, 700));
+                      summaryProvider = "MyMemory";
                     } catch (fallbackError) {
-                      console.log("تعذرت ترجمة الملخص عبر Google أيضًا:", fallbackError.message);
+                      console.log("تعذرت ترجمة الملخص عبر MyMemory أيضًا:", fallbackError.message);
                     }
                   }
                 }
@@ -1286,7 +1275,9 @@ jobs:
               if (validArabic(titleAr)) {
                 translated.set(item.url, {
                   titleAr,
-                  summaryAr: validArabic(summaryAr) ? summaryAr : ""
+                  summaryAr: validArabic(summaryAr) ? summaryAr : "",
+                  titleProvider,
+                  summaryProvider
                 });
               }
             }
@@ -2141,15 +2132,29 @@ jobs:
               return bDate - aDate;
             });
 
-            // طلب ترجمة واحد مجمّع بدل طلب منفصل لكل خبر
+            // إعادة ترجمة أحدث 40 خبرًا لا تملك متن مقال، مرة واحدة عبر DeepL.
+            const latest40WithoutArticle = [...oldNews]
+              .sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
+              .filter(item => {
+                const paragraphs = Array.isArray(item.paragraphs) ? item.paragraphs : [];
+                return !item.reportReady || paragraphs.length < 2 || paragraphs.join(" ").length < 700;
+              })
+              .slice(0, 40);
+            const forceDeepLBackfillUrls = new Set(
+              latest40WithoutArticle
+                .filter(item => !item.deeplShortTextBackfilledAt)
+                .map(item => item.url)
+            );
+            console.log("أخبار الأرشيف التي ستعاد ترجمة عناوينها وملخصاتها عبر DeepL:", forceDeepLBackfillUrls.size);
+
+            // طلب ترجمة واحد مجمّع؛ يشمل أحدث 40 خبرًا بلا متن مقال.
             const translationCandidates = selected.filter(item => {
               const old = oldByUrl.get(item.url);
-
               const oldSummaryIsUsable =
                 validArabic(old?.summaryAr) &&
                 !String(old?.summaryAr || "").startsWith("نشر نادي سندرلاند هذا التحديث");
-
               return (
+                forceDeepLBackfillUrls.has(item.url) ||
                 !old ||
                 old.title !== item.title ||
                 !validArabic(old.titleAr) ||
@@ -2191,15 +2196,20 @@ jobs:
 
               const contentTitleMatches = sameTitle || useOldTitle;
               const resultTitle = useOldTitle ? old.title : item.title;
-              const resultTitleAr = contentTitleMatches
-                ? (old?.titleAr || translated?.titleAr || "")
-                : (translated?.titleAr || "");
+              const forceDeepLBackfill = forceDeepLBackfillUrls.has(item.url);
+              const resultTitleAr = forceDeepLBackfill && newTitleIsUsable
+                ? translated.titleAr
+                : (contentTitleMatches
+                    ? (old?.titleAr || translated?.titleAr || "")
+                    : (translated?.titleAr || ""));
 
               const resultSummary = useOldSummary ? old.summary : item.summary;
               const resultSummaryAr = cleanExcerpt(
-                oldSummaryIsUsable && (sameTitle || useOldSummary)
-                  ? old.summaryAr
-                  : (translated?.summaryAr || "")
+                forceDeepLBackfill && newSummaryIsUsable
+                  ? translated.summaryAr
+                  : (oldSummaryIsUsable && (sameTitle || useOldSummary)
+                      ? old.summaryAr
+                      : (translated?.summaryAr || ""))
               ) || "";
 
               const oldIsIncomplete =
@@ -2240,10 +2250,20 @@ jobs:
               // إعادة فحص الخبر بعد توفر العنوان والملخص العربيين
               result.breaking = isBreakingNews(result);
 
+              const existingCompleteArticle = Boolean(
+                old?.reportReady &&
+                Array.isArray(old.paragraphs) &&
+                old.paragraphs.length >= 2 &&
+                old.paragraphs.join(" ").length >= 700
+              );
               const needsReport =
-                !result.reportReady ||
-                isIncompleteReport(result) ||
-                result.reportQualityVersion < REPORT_QUALITY_VERSION;
+                !forceDeepLBackfill &&
+                !existingCompleteArticle &&
+                (
+                  !result.reportReady ||
+                  isIncompleteReport(result) ||
+                  result.reportQualityVersion < REPORT_QUALITY_VERSION
+                );
 
               if (needsReport && reportsAttempted < MAX_REPORTS_PER_RUN) {
                 // احتساب المحاولة قبل جلب المقال حتى لا نعيد طلب عشرات الصفحات
@@ -2303,6 +2323,16 @@ jobs:
                   console.log("تأجيل الخبر لعدم اكتمال الترجمة العربية:", item.title);
                   continue;
                 }
+              }
+
+              if (
+                forceDeepLBackfill &&
+                translated?.titleProvider === "DeepL" &&
+                (!resultSummary || translated.summaryProvider === "DeepL")
+              ) {
+                result.deeplShortTextBackfilledAt = new Date().toISOString();
+              } else if (old?.deeplShortTextBackfilledAt) {
+                result.deeplShortTextBackfilledAt = old.deeplShortTextBackfilledAt;
               }
 
               finalNews.push(result);
