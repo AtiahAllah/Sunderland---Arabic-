@@ -42,7 +42,8 @@ jobs:
 
           const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
-          const MAX_REPORTS_PER_RUN = 5; // معالجة خمسة أخبار ناقصة في كل تشغيل لتسريع استكمال الأرشيف
+          const REPORT_QUALITY_VERSION = 2; // إعادة بناء التقارير القديمة وفق معيار الترجمة الموسّع
+          const MAX_REPORTS_PER_RUN = 5; // إعادة معالجة خمسة تقارير قديمة كحد أقصى في كل تشغيل
           // الاحتفاظ بأرشيف الأخبار كاملًا دون حد أقصى لعدد الأخبار.
 
           const feeds = [
@@ -1892,13 +1893,16 @@ jobs:
 
             // توزيع محاولات التقارير بعدالة: لا تتكرر المحاولات الفاشلة على أول ثلاثة أخبار كل تشغيل.
             const processingOrder = [...selected].sort((a, b) => {
-              const aNeedsReport = !a.reportReady || isIncompleteReport(a);
-              const bNeedsReport = !b.reportReady || isIncompleteReport(b);
+              const aNeedsReport = !a.reportReady || isIncompleteReport(a) || Number(a.reportQualityVersion || 0) < REPORT_QUALITY_VERSION;
+              const bNeedsReport = !b.reportReady || isIncompleteReport(b) || Number(b.reportQualityVersion || 0) < REPORT_QUALITY_VERSION;
               if (aNeedsReport !== bNeedsReport) return aNeedsReport ? -1 : 1;
               if (!aNeedsReport) return 0;
               const aAttempt = Date.parse(a.reportAttemptedAt) || 0;
               const bAttempt = Date.parse(b.reportAttemptedAt) || 0;
-              return aAttempt - bAttempt;
+              if (aAttempt !== bAttempt) return aAttempt - bAttempt;
+              const aDate = Date.parse(a.publishedAt) || 0;
+              const bDate = Date.parse(b.publishedAt) || 0;
+              return aDate - bDate;
             });
 
             // طلب ترجمة واحد مجمّع بدل طلب منفصل لكل خبر
@@ -1979,6 +1983,7 @@ jobs:
                 paragraphs: old?.paragraphs || [],
                 keyPoints: old?.keyPoints || [],
                 reportReady: old?.reportReady || false,
+                reportQualityVersion: Number(old?.reportQualityVersion || 0),
                 reportAttemptedAt: old?.reportAttemptedAt || "",
 
                 // تحديد ما إذا كان الخبر عاجلًا
@@ -2001,7 +2006,8 @@ jobs:
 
               const needsReport =
                 !result.reportReady ||
-                isIncompleteReport(result);
+                isIncompleteReport(result) ||
+                result.reportQualityVersion < REPORT_QUALITY_VERSION;
 
               if (needsReport && reportsAttempted < MAX_REPORTS_PER_RUN) {
                 // احتساب المحاولة قبل جلب المقال حتى لا نعيد طلب عشرات الصفحات
@@ -2027,6 +2033,7 @@ jobs:
                       : [];
 
                     result.reportReady = true;
+                    result.reportQualityVersion = REPORT_QUALITY_VERSION;
 
                     // تحديث التصنيف بعد إنشاء التقرير
                     result.breaking = isBreakingNews(result);
