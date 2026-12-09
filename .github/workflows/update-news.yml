@@ -404,30 +404,42 @@ jobs:
             const endpoint =
               `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
-            const response = await fetch(
-              endpoint + "?key=" + encodeURIComponent(process.env.GEMINI_API_KEY),
-              {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                  contents: [{
-                    parts: [{ text: prompt }]
-                  }],
-                  generationConfig: {
-                    temperature: 0.25,
-                    responseMimeType: "application/json",
-                    maxOutputTokens: 5000
-                  }
-                }),
-                signal: AbortSignal.timeout(120000)
+            let response;
+            let data;
+
+            for (let attempt = 1; attempt <= 2; attempt++) {
+              response = await fetch(
+                endpoint + "?key=" + encodeURIComponent(process.env.GEMINI_API_KEY),
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json"
+                  },
+                  body: JSON.stringify({
+                    contents: [{
+                      parts: [{ text: prompt }]
+                    }],
+                    generationConfig: {
+                      temperature: 0.25,
+                      responseMimeType: "application/json",
+                      maxOutputTokens: 5000
+                    }
+                  }),
+                  signal: AbortSignal.timeout(120000)
+                }
+              );
+
+              data = await response.json();
+
+              if (response.ok) break;
+
+              // إعادة المحاولة مرة واحدة فقط عند ضغط الخادم، دون استنزاف الحصة عند 429
+              if (response.status >= 500 && response.status < 600 && attempt === 1) {
+                console.log("خدمة Gemini مشغولة، إعادة المحاولة بعد 5 ثوانٍ...");
+                await new Promise(resolve => setTimeout(resolve, 5000));
+                continue;
               }
-            );
 
-            const data = await response.json();
-
-            if (!response.ok) {
               throw new Error(
                 "Gemini API " + response.status + ": " +
                 JSON.stringify(data).slice(0, 700)
