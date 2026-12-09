@@ -762,10 +762,10 @@ jobs:
 
           // لا نعرض نهاية مقتطف RSS المبتورة؛ نحتفظ بالجمل المكتملة فقط.
           function getCompleteArabicSummary(value) {
-            const text = String(value || "").replace(/\\s+/g, " ").trim();
+            const text = String(value || "").trim().replace(/\s+/g, " ");
             if (!text) return "";
 
-            const matches = text.match(/[^.!؟?]+[.!؟?]+[»”\"')\\]]*/g) || [];
+            const matches = text.match(/[^.!؟?]*[.!؟?]+/g) || [];
             const complete = matches.join(" ").trim();
             return complete.length >= 20 ? complete : "";
           }
