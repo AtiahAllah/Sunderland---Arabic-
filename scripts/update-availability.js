@@ -28,6 +28,8 @@ const ARABIC_NAMES = {
 
 const INJURY = /\b(injured|injury|ruled out|will miss|sidelined|fitness test|not available due to injury|out with|hamstring|calf injury|knee injury|muscle injury|illness)\b|إصاب|مصاب|سيغيب بسبب|غير متاح بسبب الإصابة|وعكة صحية/i;
 const SUSPENSION = /\b(suspended|suspension|serving a ban|one-match ban|two-match ban|three-match ban|banned for)\b|موقوف بسبب|إيقاف لمدة|ينفذ عقوبة الإيقاف/i;
+const RETURN_INJURY = /\b(back from (?:his |her )?injury|returned from (?:his |her )?injury|recovered from (?:his |her )?injury|available again after (?:his |her )?injury|back in contention after (?:his |her )?injury)\b|عاد بعد الإصابة|تعافى من الإصابة|أصبح جاهزًا مجددًا بعد الإصابة|عاد للمشاركة بعد الإصابة/i;
+const RETURN_SUSPENSION = /\b(served (?:his |her )?suspension|suspension is over|completed (?:his |her )?suspension|available after suspension|back from suspension)\b|أنهى الإيقاف|انتهى إيقافه|عاد بعد الإيقاف|أكمل عقوبة الإيقاف/i;
 const clean = (v, max=1200) => String(v || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0,max);
 const escapeRegex = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const validUrl = value => { try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; } };
@@ -57,12 +59,13 @@ async function main() {
   const trustedOfficial = new Set(["SAFC Official"]);
   const trustedPress = new Set(["Sunderland Echo", "Roker Report"]);
   const recent = news.filter(item => item && validUrl(item.url))
-    .sort((a,b) => new Date(b.publishedAt || b.date || 0) - new Date(a.publishedAt || a.date || 0))
+    .sort((a,b) => new Date(a.publishedAt || a.date || 0) - new Date(b.publishedAt || b.date || 0))
     .slice(0, 60);
 
   const current = new Map(availability.players.map(player => [player.name, {...player}]));
   const reviewMap = new Map();
   let published = 0;
+  let cleared = 0;
 
   for (const item of recent) {
     if (!trustedOfficial.has(item.source) && !trustedPress.has(item.source)) continue;
@@ -78,12 +81,15 @@ async function main() {
 
       // "injury time" describes match time, not a player injury.
       const injuryContext = context.replace(/\binjury\s+time\b/gi, "");
-      const type = SUSPENSION.test(context) ? "suspension" : INJURY.test(injuryContext) ? "injury" : "";
-      if (!type) continue;
+      const returnType = RETURN_SUSPENSION.test(context) ? "return-suspension" :
+        RETURN_INJURY.test(context) ? "return-injury" : "";
+      const type = returnType ? "" : SUSPENSION.test(context) ? "suspension" :
+        INJURY.test(injuryContext) ? "injury" : "";
+      if (!returnType && !type) continue;
 
       const candidate = {
         name: arabicName,
-        type,
+        type: returnType || type,
         source: item.source,
         title: clean(item.title, 220),
         sourceUrl: item.url,
@@ -92,8 +98,18 @@ async function main() {
       };
 
       if (!trustedOfficial.has(item.source)) {
-        const key = arabicName + "|" + type;
+        const key = arabicName + "|" + candidate.type;
         if (!reviewMap.has(key)) reviewMap.set(key, candidate);
+        continue;
+      }
+
+      if (returnType) {
+        const old = current.get(arabicName);
+        if (old && ((returnType === "return-injury" && old.type !== "suspension") ||
+                    (returnType === "return-suspension" && old.type === "suspension"))) {
+          current.delete(arabicName);
+          cleared++;
+        }
         continue;
       }
 
@@ -125,8 +141,8 @@ async function main() {
   }).format(now);
 
   availability.players = [...current.values()];
-  availability.note = "تُنشر الحالات تلقائيًا فقط عند ورود ذكر واضح في خبر رسمي من نادي سندرلاند. أخبار الصحف والمصادر الأخرى تُحوّل إلى قائمة مراجعة ولا تُنشر قبل التحقق.";
-  if (published > 0) {
+  availability.note = "تُحدّث الحالات تلقائيًا من أخبار نادي سندرلاند الرسمية الواضحة؛ وتُرفع أخبار الصحف للمراجعة فقط. لا تُغلق الإصابة أو الإيقاف إلا بإعلان رسمي صريح عن التعافي أو انتهاء الإيقاف."
+  if (published > 0 || cleared > 0) {
     availability.updatedAt = now.toISOString();
     availability.updatedLabel = label;
     fs.writeFileSync(AVAILABILITY_FILE, JSON.stringify(availability, null, 2) + "\n", "utf8");
@@ -141,8 +157,9 @@ async function main() {
   fs.writeFileSync(REVIEW_FILE, JSON.stringify(review, null, 2) + "\n", "utf8");
 
   console.log("حالات أضيفت أو حُدثت من أخبار النادي الرسمية:", published);
+  console.log("حالات أُغلقت بعد تأكيد رسمي للعودة:", cleared);
   console.log("مرشحات صحفية بانتظار المراجعة:", review.candidates.length);
-  console.log("لم تُحذف أي حالة تلقائيًا، ولم يُعتمد أي إيقاف من مجرد ذكر بطاقة حمراء.");
+  console.log("لا تُغلق الحالات إلا عند وجود إعلان رسمي صريح عن التعافي أو انتهاء الإيقاف.");
 }
 
 main().catch(error => { console.error(error); process.exit(1); });
