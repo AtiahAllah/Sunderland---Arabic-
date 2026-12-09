@@ -62,6 +62,10 @@ jobs:
               url: "https://www.safc.com/?lang=en"
             },
             {
+              source: "SAFC Official News Search",
+              url: "https://news.google.com/rss/search?q=site%3Asafc.com%2Fnews%2F2026&hl=en-GB&gl=GB&ceid=GB%3Aen"
+            },
+            {
               source: "SAFC Official Sitemap",
               url: "https://www.safc.com/sitemap.xml"
             }
@@ -722,9 +726,9 @@ jobs:
           }
 
           // MyMemory احتياطي مجاني لترجمة العناوين والملخصات عند تعطل Gemini أو نفاد حصته.
-          // نستخدم 10000 حرف لكل تشغيل مجدول؛ أربع تشغيلات يوميًا تستهلك بحد أقصى 40000 حرف.
+          // نستخدم 3500 حرف كحد أقصى لكل تشغيل؛ 12 تشغيلًا يوميًا تستهلك نظريًا 42000 حرف مع هامش للحصة اليومية.
           let myMemoryCharsUsed = 0;
-          const MYMEMORY_RUN_LIMIT = 4000;
+          const MYMEMORY_RUN_LIMIT = 3500;
           const MYMEMORY_CHUNK_SIZE = 450;
 
           async function translateWithMyMemory(text) {
