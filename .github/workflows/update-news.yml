@@ -371,11 +371,11 @@ jobs:
 
               if (isOfficial(finalUrl)) return finalUrl;
 
-              const canonical = html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
+              const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
               if (isOfficial(canonical)) return canonical;
 
-              const embedded = html.match(/https?:\\/\\/(?:www\\.)?safc\\.com\\/news\\/[A-Za-z0-9/_-]+/i)?.[0]
-                ?.replace(/\\\\\//g, "/");
+              const embedded = html.match(/https?:\/\/(?:www\.)?safc\.com\/news\/[A-Za-z0-9/_-]+/i)?.[0]
+                ?.replace(/\\\//g, "/");
               if (isOfficial(embedded)) return embedded;
 
               return url;
