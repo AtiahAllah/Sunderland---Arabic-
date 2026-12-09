@@ -4,12 +4,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   get-channel-id:
     runs-on: ubuntu-latest
     steps:
+      - name: تنزيل المستودع
+        uses: actions/checkout@v4
       - name: استخراج معرّف القناة دون كشف الرمز
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -50,6 +52,7 @@ jobs:
               for (const [id, title] of chats) {
                 summary += `- CHANNEL_ID=${id} | CHANNEL_TITLE=${title}\\n`;
                 console.log(`CHANNEL_ID=${id} | CHANNEL_TITLE=${title}`);
+                fs.writeFileSync("telegram-channel-id.txt", `${id}\\n`);
               }
             }
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
@@ -58,3 +61,15 @@ jobs:
             process.exit(1);
           });
           NODE
+      - name: حفظ معرّف القناة في المستودع
+        if: success()
+        run: |
+          if [ -f telegram-channel-id.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add telegram-channel-id.txt
+            git commit -m "Save Telegram channel ID"
+            git push
+          else
+            echo "لم يتم العثور على معرّف قناة لحفظه."
+          fi
