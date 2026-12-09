@@ -268,7 +268,7 @@ async function updateSquad() {
   function normalizeName(value) {
     return String(value || "")
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "");
   }
@@ -285,7 +285,7 @@ async function updateSquad() {
       normalizeName(player.name)
     ) || {};
 
-    const officialImage = /^https?:\\/\\//i.test(player.image || "")
+    const officialImage = /^https?:\/\//i.test(player.image || "")
       ? player.image
       : "";
 
@@ -305,7 +305,7 @@ async function updateSquad() {
 
   fs.writeFileSync(
     OUTPUT,
-    JSON.stringify(output, null, 2) + "\\n"
+    JSON.stringify(output, null, 2) + "\n"
   );
 
   console.log(
