@@ -1308,7 +1308,12 @@ jobs:
 
             const matches = text.match(/[^.!؟?]*[.!؟?]+/g) || [];
             const complete = matches.join(" ").trim();
-            return complete.length >= 20 ? complete : "";
+            // بعض الترجمات الصحيحة لا تنتهي بعلامة ترقيم؛ لا نحذف الملخص كله بسبب ذلك.
+            if (complete.length >= 20) return complete;
+            if (text.length >= 20 && text.length <= 500 && !/(?:\.\.\.|…|\[\s*(?:\.\.\.|…)\s*\])$/.test(text)) {
+              return text;
+            }
+            return "";
           }
 
           function createNewsPages(news) {
@@ -1966,7 +1971,8 @@ jobs:
                 const aAttempt = Date.parse(a.reportAttemptedAt) || 0;
                 const bAttempt = Date.parse(b.reportAttemptedAt) || 0;
                 if (aAttempt !== bAttempt) return aAttempt - bAttempt;
-                return (Date.parse(a.publishedAt) || 0) - (Date.parse(b.publishedAt) || 0);
+                // بعد إعطاء الأولوية للمحاولات الأقدم، عالج الأحدث نشرًا أولًا حتى لا تنتظر الأخبار الجديدة خلف الأرشيف القديم.
+                return (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0);
               });
             }
 
