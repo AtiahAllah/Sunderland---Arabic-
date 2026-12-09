@@ -34,7 +34,7 @@ jobs:
       - name: نشر الأخبار الجديدة على المنصتين
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID: '-1003726223187'
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
         run: node .github/scripts/social-publisher.js
       - name: حفظ سجل النشر ومنع التكرار
