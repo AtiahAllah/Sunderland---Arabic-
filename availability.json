@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-09T04:16:07.499Z",
   "updatedLabel": "٩ ديسمبر ٢٠٢٦",
-  "note": "تُفحص الأخبار تلقائيًا كل ساعتين. تُضاف الحالات عند وجود ذكر واضح للاعب والإصابة أو الإيقاف، ولا يُعتمد موعد عودة غير مؤكد.",
+  "note": "تُراجع الحالات من أخبار النادي والمصادر الصحفية الموثوقة. الفحص الآلي يرصد مرشحات للمراجعة فقط ولا يضيف أو يحذف حالات تلقائيًا لتجنب المعلومات الخاطئة.",
   "players": [
     {
       "name": "رومين ماندل",
@@ -82,28 +82,6 @@
       "returnDate": "متاح أوروبيًا أمام ميلان؛ يعود محليًا 16 ديسمبر",
       "note": "الإيقاف يخص مباريات الدوري المحلي؛ لا يمنعه من المشاركة في الدوري الأوروبي.",
       "sourceUrl": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-injury-latest-nordi-mukiele-granit-xhaka-brian-brobbey-and-habib-diarra-expected-return-dates-ahead-of-newcastle-united-clash-9435363"
-    },
-    {
-      "name": "روبن روفس",
-      "role": "حارس",
-      "type": "injury",
-      "status": "مصاب — وفق آخر خبر منشور",
-      "reason": "Sunderland Win On Tyneside 2 صعودًا، 2 هبوطًا: هيوم البطل مع فوز سندرلاند في تاينسايد John Wade says… Three points from the Mags once again! Form goes out the window, all the clich",
-      "returnDate": "غير محدد",
-      "note": "آخر تحديث مستخرج من خبر منشور بتاريخ 2026-12-07T01:00:00-05:00؛ راجع المصدر للتفاصيل.",
-      "sourceUrl": "https://rokerreport.sbnation.com/?p=161611",
-      "sourceDate": "2026-12-07T01:00:00-05:00"
-    },
-    {
-      "name": "تراي هيوم",
-      "role": "مدافع",
-      "type": "suspension",
-      "status": "إيقاف مؤكد بحسب الخبر",
-      "reason": "Matchday Musings: “Once More With Feeling” As Sunderland Do It Again تأملات يوم المباراة: \"مرة أخرى بشغف\" كما فعل سندرلاند مرة أخرى On Régis Le Bris’ fifty first birthday, Trai Hum",
-      "returnDate": "غير محدد",
-      "note": "آخر تحديث مستخرج من خبر منشور بتاريخ 2026-12-07T01:00:00-05:00؛ راجع المصدر للتفاصيل.",
-      "sourceUrl": "https://rokerreport.sbnation.com/?p=161678",
-      "sourceDate": "2026-12-07T01:00:00-05:00"
     }
   ]
 }
