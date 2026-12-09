@@ -60,7 +60,7 @@ async function main() {
   const trustedPress = new Set(["Sunderland Echo", "Roker Report"]);
   const recent = news.filter(item => item && validUrl(item.url))
     .sort((a,b) => new Date(a.publishedAt || a.date || 0) - new Date(b.publishedAt || b.date || 0))
-    .slice(0, 60);
+    .slice(-60);
 
   const current = new Map(availability.players.map(player => [player.name, {...player}]));
   const reviewMap = new Map();
