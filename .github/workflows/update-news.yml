@@ -64,7 +64,14 @@ jobs:
             },
             {
               source: "SAFC Official News Search",
-              url: "https://news.google.com/rss/search?q=site%3Asafc.com%2Fnews%2F2026&hl=en-GB&gl=GB&ceid=GB%3Aen"
+              // نقيّد البحث بأخبار الشهر الحالي حتى لا تطغى نتائج النادي القديمة.
+              url: "https://news.google.com/rss/search?q=" +
+                encodeURIComponent(
+                  "site:safc.com/news after:" +
+                  new Date().toISOString().slice(0, 7) +
+                  "-01"
+                ) +
+                "&hl=en-GB&gl=GB&ceid=GB:en"
             },
             {
               source: "SAFC Official Sitemap",
@@ -1336,6 +1343,8 @@ jobs:
                 .trim();
             }
 
+            let officialSearchMatches = 0;
+
             for (const searchItem of officialSearchItems) {
               const searchTitle = normalizeOfficialTitle(searchItem.title);
               if (!searchTitle) continue;
@@ -1354,8 +1363,16 @@ jobs:
                 match.publishedAt = searchItem.publishedAt || match.publishedAt;
                 match.image = searchItem.image || match.image;
                 searchItem.matchedToSitemap = true;
+                officialSearchMatches++;
               }
             }
+
+            console.log(
+              "مطابقة ملخصات بحث النادي مع خريطة الموقع:",
+              officialSearchMatches,
+              "من",
+              officialSearchItems.length
+            );
 
             for (let index = allNews.length - 1; index >= 0; index--) {
               if (allNews[index].matchedToSitemap) allNews.splice(index, 1);
