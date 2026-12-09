@@ -524,16 +524,21 @@ jobs:
           function extractReaderArticleText(value) {
             return String(value || "")
               .replace(/^\uFEFF/, "")
-              .replace(/^Title:.*$/gim, " ")
-              .replace(/^URL Source:.*$/gim, " ")
-              .replace(/^Published Time:.*$/gim, " ")
-              .replace(/^Markdown Content:\s*$/gim, " ")
-              .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+              .replace(/^Title:.*$/gim, "")
+              .replace(/^URL Source:.*$/gim, "")
+              .replace(/^Published Time:.*$/gim, "")
+              .replace(/^Markdown Content:\s*$/gim, "")
+              .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
               .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
               .replace(/^\s*#{1,6}\s*/gm, "")
               .replace(/^\s*>\s?/gm, "")
+              .replace(/^\s*[-*+]\s+/gm, "")
               .replace(/[*_`]/g, "")
-              .replace(/\s+/g, " ")
+              .replace(/\r/g, "")
+              .split(/\n\s*\n+/)
+              .map(paragraph => paragraph.replace(/\n+/g, " ").replace(/\s+/g, " ").trim())
+              .filter(paragraph => paragraph.length > 35)
+              .join("\n\n")
               .trim();
           }
 
@@ -603,7 +608,7 @@ jobs:
             let response;
             let data;
 
-            for (let attempt = 1; attempt <= 2; attempt++) {
+            for (let attempt = 1; attempt <= 4; attempt++) {
               response = await fetch(
                 endpoint + "?key=" + encodeURIComponent(process.env.GEMINI_API_KEY),
                 {
@@ -625,14 +630,29 @@ jobs:
                 }
               );
 
-              data = await response.json();
+              const responseText = await response.text();
+              try {
+                data = JSON.parse(responseText);
+              } catch {
+                data = { raw: responseText.slice(0, 500) };
+              }
 
               if (response.ok) break;
 
-              // إعادة المحاولة مرة واحدة فقط عند ضغط الخادم، دون استنزاف الحصة عند 429
-              if (response.status >= 500 && response.status < 600 && attempt === 1) {
-                console.log("خدمة Gemini مشغولة، إعادة المحاولة بعد 5 ثوانٍ...");
-                await new Promise(resolve => setTimeout(resolve, 5000));
+              const temporaryServerError = response.status >= 500 && response.status < 600;
+              const temporaryRateLimit = response.status === 429 &&
+                !/quota|limit: 0|billing|exhausted/i.test(JSON.stringify(data));
+              const canRetry = attempt < 4 &&
+                (temporaryServerError || (temporaryRateLimit && attempt < 3));
+
+              if (canRetry) {
+                const waitMs = Math.min(20000, 5000 * (2 ** (attempt - 1)));
+                console.log(
+                  "Gemini غير متاح مؤقتًا (HTTP " + response.status +
+                  ")؛ إعادة المحاولة " + (attempt + 1) + "/4 بعد " +
+                  Math.round(waitMs / 1000) + " ثوانٍ"
+                );
+                await new Promise(resolve => setTimeout(resolve, waitMs));
                 continue;
               }
 
@@ -686,18 +706,41 @@ jobs:
               url.searchParams.set("dt", "t");
               url.searchParams.set("q", chunk);
 
-              const response = await fetch(url, {
-                headers: { "Accept": "application/json" },
-                signal: AbortSignal.timeout(20000)
-              });
+              let value = "";
+              let lastError;
 
-              if (!response.ok) throw new Error("Google Translate HTTP " + response.status);
-              const data = await response.json();
-              const value = Array.isArray(data?.[0])
-                ? data[0].map(part => part?.[0] || "").join("")
-                : "";
+              for (let attempt = 1; attempt <= 3; attempt++) {
+                try {
+                  const response = await fetch(url, {
+                    headers: { "Accept": "application/json" },
+                    signal: AbortSignal.timeout(25000)
+                  });
 
-              if (!validArabic(value)) throw new Error("Google Translate returned no Arabic text");
+                  if (!response.ok) {
+                    throw new Error("Google Translate HTTP " + response.status);
+                  }
+
+                  const data = await response.json();
+                  value = Array.isArray(data?.[0])
+                    ? data[0].map(part => part?.[0] || "").join("")
+                    : "";
+
+                  if (!validArabic(value)) {
+                    throw new Error("Google Translate returned no Arabic text");
+                  }
+                  lastError = null;
+                  break;
+                } catch (error) {
+                  lastError = error;
+                  if (attempt < 3) {
+                    const waitMs = 1000 * (2 ** (attempt - 1));
+                    console.log("إعادة محاولة Google Translate بعد خطأ مؤقت:", error.message);
+                    await new Promise(resolve => setTimeout(resolve, waitMs));
+                  }
+                }
+              }
+
+              if (lastError) throw lastError;
               translated.push(value);
             }
 
@@ -790,15 +833,36 @@ jobs:
 
               const translatedParagraphs = [];
               for (const paragraph of sourceParagraphs) {
+                let translated = "";
+
                 try {
-                  const translated = await translateWithGoogle(paragraph);
-                  if (validArabic(translated)) translatedParagraphs.push(translated);
-                } catch (fallbackError) {
-                  console.log("تعذرت ترجمة فقرة من التقرير:", fallbackError.message);
+                  translated = await translateWithGoogle(paragraph);
+                } catch (googleError) {
+                  console.log("تعذرت ترجمة الفقرة عبر Google؛ تجربة MyMemory:", googleError.message);
+                  try {
+                    translated = await translateWithMyMemory(paragraph);
+                  } catch (memoryError) {
+                    console.log("تعذرت ترجمة الفقرة عبر MyMemory أيضًا:", memoryError.message);
+                  }
                 }
+
+                if (validArabic(translated)) translatedParagraphs.push(translated);
+
+                // إيقاف الترجمة الاحتياطية عند توفر مادة كافية لتقرير كامل.
+                if (
+                  translatedParagraphs.length >= 8 &&
+                  translatedParagraphs.join(" ").length >= 1800
+                ) break;
               }
 
-              const titleAr = await translateWithGoogle(item.title);
+              let titleAr = "";
+              try {
+                titleAr = await translateWithGoogle(item.title);
+              } catch (googleError) {
+                console.log("تعذرت ترجمة العنوان عبر Google؛ تجربة MyMemory:", googleError.message);
+                titleAr = await translateWithMyMemory(item.title);
+              }
+
               const summaryAr = translatedParagraphs.length
                 ? translatedParagraphs[0].slice(0, 500)
                 : "";
