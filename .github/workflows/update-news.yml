@@ -1115,10 +1115,21 @@ jobs:
                 }
               }
 
-              // لا ننشر خبرًا بتقرير ناقص
+              // إذا تعذر التقرير الكامل، ننشر موجزًا عربيًا بدل إسقاط الخبر.
+              // تبقى صفحة الخبر صالحة ويظهر رابط المصدر الأصلي للقارئ.
               if (!result.reportReady || isIncompleteReport(result)) {
-                console.log("تأجيل الخبر لعدم اكتمال التقرير:", item.title);
-                continue;
+                if (
+                  validArabic(result.titleAr) &&
+                  validArabic(result.summaryAr)
+                ) {
+                  result.paragraphs = [];
+                  result.keyPoints = [];
+                  result.reportReady = false;
+                  console.log("نشر الخبر كموجز عربي لعدم توفر التقرير الكامل:", item.title);
+                } else {
+                  console.log("تأجيل الخبر لعدم اكتمال الترجمة العربية:", item.title);
+                  continue;
+                }
               }
 
               finalNews.push(result);
