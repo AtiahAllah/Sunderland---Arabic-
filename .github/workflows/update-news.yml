@@ -977,6 +977,15 @@ jobs:
             }
           }
 
+          function getCompleteArabicSummary(value) {
+            const text = String(value || "").trim().replace(/\s+/g, " ");
+            if (!text) return "";
+
+            const matches = text.match(/[^.!؟?]*[.!؟?]+/g) || [];
+            const complete = matches.join(" ").trim();
+            return complete.length >= 20 ? complete : "";
+          }
+
           function createNewsPages(news) {
             fs.mkdirSync("news", { recursive: true });
 
