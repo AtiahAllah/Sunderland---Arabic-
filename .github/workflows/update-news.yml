@@ -1705,6 +1705,17 @@ jobs:
             // جميع الأخبار تدخل المعالجة والحفظ؛ ترتيب الأحدث إلى الأقدم تم أعلاه.
             const selected = unique;
 
+            // توزيع محاولات التقارير بعدالة: لا تتكرر المحاولات الفاشلة على أول ثلاثة أخبار كل تشغيل.
+            const processingOrder = [...selected].sort((a, b) => {
+              const aNeedsReport = !a.reportReady || isIncompleteReport(a);
+              const bNeedsReport = !b.reportReady || isIncompleteReport(b);
+              if (aNeedsReport !== bNeedsReport) return aNeedsReport ? -1 : 1;
+              if (!aNeedsReport) return 0;
+              const aAttempt = Date.parse(a.reportAttemptedAt) || 0;
+              const bAttempt = Date.parse(b.reportAttemptedAt) || 0;
+              return aAttempt - bAttempt;
+            });
+
             // طلب ترجمة واحد مجمّع بدل طلب منفصل لكل خبر
             const translationCandidates = selected.filter(item => {
               const old = oldByUrl.get(item.url);
@@ -1737,7 +1748,7 @@ jobs:
 
             console.log("عدد الأخبار المقبولة بعد الفلترة:", selected.length);
 
-            for (const item of selected) {
+            for (const item of processingOrder) {
               const old = oldByUrl.get(item.url);
               const sameTitle = old?.title === item.title;
               const translated = translations.get(item.url);
@@ -1783,6 +1794,7 @@ jobs:
                 paragraphs: old?.paragraphs || [],
                 keyPoints: old?.keyPoints || [],
                 reportReady: old?.reportReady || false,
+                reportAttemptedAt: old?.reportAttemptedAt || "",
 
                 // تحديد ما إذا كان الخبر عاجلًا
                 breaking: isBreakingNews({
@@ -1810,6 +1822,7 @@ jobs:
                 // احتساب المحاولة قبل جلب المقال حتى لا نعيد طلب عشرات الصفحات
                 // عندما يحجب المصدر النص الكامل أو لا يعرض فقرات قابلة للاستخراج.
                 reportsAttempted++;
+                result.reportAttemptedAt = new Date().toISOString();
                 const articleText = await getArticle(item.url);
 
                 if (articleText) {
@@ -1949,6 +1962,13 @@ jobs:
             console.log("صور الأخبار الرسمية المحفوظة محليًا:",
               finalNews.filter(item => String(item.source || "").startsWith("SAFC Official") &&
                 item.image.startsWith("/images/news/")).length);
+
+            // إعادة ترتيب الأرشيف حسب التاريخ بعد معالجة التقارير بأولوية المحاولات.
+            finalNews.sort((a, b) => {
+              const aDate = Date.parse(a.publishedAt) || 0;
+              const bDate = Date.parse(b.publishedAt) || 0;
+              return bDate - aDate;
+            });
 
             createNewsPages(finalNews);
 
