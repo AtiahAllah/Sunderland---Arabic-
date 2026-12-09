@@ -1239,8 +1239,8 @@ jobs:
                     (
                       title.toLowerCase() === "google news" ||
                       /comprehensive up-to-date news coverage/i.test(cleanSummary) ||
-                      /^(?:from safc\\.com|-\\s*sunderland afc|sunderland afc|1 york \\(york\\)|-)$/.test(title.toLowerCase()) ||
-                      (publisherUrl && !/safc\\.com/i.test(publisherUrl))
+                      /^(?:from safc\.com|-\s*sunderland afc|sunderland afc|1 york \(york\)|-)$/.test(title.toLowerCase()) ||
+                      (publisherUrl && !/safc\.com/i.test(publisherUrl))
                     )
                   ) {
                     continue;
@@ -1338,7 +1338,7 @@ jobs:
               oldNews.filter(item =>
                 item?.url &&
                 !(
-                  /news\\.google\\.com/i.test(item.url) &&
+                  /news\.google\.com/i.test(item.url) &&
                   (
                     String(item.title || "").trim().toLowerCase() === "google news" ||
                     /comprehensive up-to-date news coverage/i.test(item.summary || "")
