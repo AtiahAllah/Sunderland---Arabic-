@@ -28,6 +28,7 @@ jobs:
       - name: جلب أخبار سندرلاند وإنشاء التقارير العربية
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
         run: |
           node <<'NODE'
           const fs = require("fs");
@@ -604,7 +605,9 @@ jobs:
               const url = new URL("https://api.mymemory.translated.net/get");
               url.searchParams.set("q", chunk);
               url.searchParams.set("langpair", "en|ar");
-              url.searchParams.set("de", "sooz990099@gmail.com");
+              if (process.env.MYMEMORY_EMAIL) {
+                url.searchParams.set("de", process.env.MYMEMORY_EMAIL);
+              }
 
               const response = await fetch(url, {
                 headers: { "Accept": "application/json" },
