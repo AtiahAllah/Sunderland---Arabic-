@@ -1,0 +1,87 @@
+{
+  "updatedAt": "2026-12-08T19:09:00Z",
+  "updatedLabel": "8 ديسمبر 2026",
+  "note": "الحالات مبنية على آخر تحديث متاح قبل مواجهة ميلان، وقد تتغير بعد المؤتمر الصحفي أو الفحص الطبي.",
+  "players": [
+    {
+      "name": "رومين ماندل",
+      "role": "جناح",
+      "type": "injury",
+      "status": "خارج الحسابات",
+      "reason": "إصابة في الركبة",
+      "returnDate": "نهاية ديسمبر أو بداية يناير (تقديري)",
+      "note": "عاد إلى التدريبات الميدانية بشكل فردي؛ النادي يتعامل مع عودته بحذر.",
+      "sourceUrl": "https://www.premierinjuries.com/teams/sunderland"
+    },
+    {
+      "name": "دان بالارد",
+      "role": "مدافع",
+      "type": "injury",
+      "status": "خارج الحسابات",
+      "reason": "إصابة في أوتار الركبة",
+      "returnDate": "نهاية ديسمبر أو بداية يناير (تقديري)",
+      "note": "بدأ الركض على أرض الملعب، لكن الجهاز الفني لن يستعجل عودته للمباريات.",
+      "sourceUrl": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-injury-latest-nordi-mukiele-granit-xhaka-brian-brobbey-and-habib-diarra-expected-return-dates-ahead-of-newcastle-united-clash-9435363"
+    },
+    {
+      "name": "إنزو لو في",
+      "role": "لاعب وسط",
+      "type": "injury",
+      "status": "مصاب",
+      "reason": "إصابة لم يُعلن النادي تفاصيلها",
+      "returnDate": "منتصف إلى أواخر ديسمبر (تقديري)",
+      "note": "ريجيس لو بريس أشار إلى أن الإصابة أقصر مدة مما كان يُخشى، وقد تستغرق نحو أسبوعين.",
+      "sourceUrl": "https://www.safc.com/news/2026/december/01/team-news--liverpool-vs-sunderland/"
+    },
+    {
+      "name": "غرانيت تشاكا",
+      "role": "لاعب وسط",
+      "type": "doubt",
+      "status": "تحت التقييم",
+      "reason": "إصابة في ربلة الساق",
+      "returnDate": "13 ديسمبر (تقديري)",
+      "note": "خضع للتقييم الطبي، ولم يكن جاهزًا لمواجهة نيوكاسل.",
+      "sourceUrl": "https://www.premierinjuries.com/teams/sunderland"
+    },
+    {
+      "name": "عمر ألديريتي",
+      "role": "مدافع",
+      "type": "doubt",
+      "status": "تحت التقييم",
+      "reason": "وعكة صحية",
+      "returnDate": "غير مؤكد",
+      "note": "غاب بسبب المرض، وتبقى جاهزيته مرتبطة بالتعافي والتقييم.",
+      "sourceUrl": "https://www.premierinjuries.com/teams/sunderland"
+    },
+    {
+      "name": "حبيب ديارا",
+      "role": "لاعب وسط",
+      "type": "doubt",
+      "status": "تحت التقييم",
+      "reason": "إصابة عضلية في الفخذ",
+      "returnDate": "10 ديسمبر (تقديري)",
+      "note": "كان مقررًا أن يتدرب مع المجموعة قبل اتخاذ القرار النهائي بشأن مشاركته.",
+      "sourceUrl": "https://www.premierinjuries.com/teams/sunderland"
+    },
+    {
+      "name": "برايان بروبي",
+      "role": "مهاجم",
+      "type": "doubt",
+      "status": "تحت التقييم",
+      "reason": "إصابة عضلية في الفخذ",
+      "returnDate": "10 ديسمبر (تقديري)",
+      "note": "كان مقررًا أن يتدرب مع المجموعة، والقرار النهائي مرتبط باستجابته للتدريبات.",
+      "sourceUrl": "https://www.premierinjuries.com/teams/sunderland"
+    },
+    {
+      "name": "توماس مونييه",
+      "role": "مدافع",
+      "type": "suspension",
+      "status": "إيقاف محلي",
+      "reason": "إيقاف بعد الطرد أمام توتنهام",
+      "returnDate": "متاح أوروبيًا أمام ميلان؛ يعود محليًا 16 ديسمبر",
+      "note": "الإيقاف يخص مباريات الدوري المحلي؛ لا يمنعه من المشاركة في الدوري الأوروبي.",
+      "sourceUrl": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-injury-latest-nordi-mukiele-granit-xhaka-brian-brobbey-and-habib-diarra-expected-return-dates-ahead-of-newcastle-united-clash-9435363"
+    }
+  ]
+}
