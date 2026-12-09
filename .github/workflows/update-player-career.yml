@@ -1,0 +1,37 @@
+
+name: تحديث المسيرة الكروية للاعبين
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-career:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل ملفات المشروع
+        uses: actions/checkout@v5
+
+      - name: إعداد Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: تثبيت DuckDB
+        run: pip install duckdb
+
+      - name: تحديث المسيرة الكروية
+        run: python scripts/update-player-career.py
+
+      - name: حفظ التحديثات
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add player-career.json
+          git diff --cached --quiet || git commit -m "Update player career data"
+          git push
