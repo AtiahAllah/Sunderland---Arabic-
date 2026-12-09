@@ -30,10 +30,7 @@
       font-family: 'IBM Plex Sans Arabic', sans-serif;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .top-line {
       height: 5px;
@@ -237,7 +234,7 @@
     .career-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 700px;
+      min-width: 850px;
       text-align: center;
       font-size: 13px;
     }
@@ -252,6 +249,7 @@
     .career-table td {
       padding: 13px 10px;
       border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
 
     .career-table tr:last-child td { border-bottom: none; }
@@ -382,6 +380,21 @@
       return escapeHTML(value);
     }
 
+    async function fetchData(fileName) {
+      try {
+        const response = await fetch(
+          new URL(fileName + '?v=' + Date.now(), SITE_URL)
+        );
+
+        if (!response.ok) return {};
+
+        return await response.json();
+      } catch (error) {
+        console.warn('تعذر تحميل ' + fileName, error);
+        return {};
+      }
+    }
+
     function renderDetails(player, bio = {}) {
       const details = [
         ['اسم اللاعب', player.name],
@@ -431,13 +444,13 @@
         );
       }
 
-      const hasStats = items.some(([, value]) =>
+      const availableItems = items.filter(([, value]) =>
         value !== null &&
         value !== undefined &&
         value !== ''
       );
 
-      if (!hasStats) {
+      if (!availableItems.length) {
         return `
           <div class="stats-placeholder">
             لا توجد أرقام موثوقة متاحة لهذا الموسم حاليًا.
@@ -447,18 +460,12 @@
 
       return `
         <div class="stats-grid">
-          ${items
-            .filter(([, value]) =>
-              value !== null &&
-              value !== undefined &&
-              value !== ''
-            )
-            .map(([label, value]) => `
-              <div class="stat-card">
-                <span class="stat-value">${displayValue(value)}</span>
-                <span class="stat-label">${escapeHTML(label)}</span>
-              </div>
-            `).join('')}
+          ${availableItems.map(([label, value]) => `
+            <div class="stat-card">
+              <span class="stat-value">${displayValue(value)}</span>
+              <span class="stat-label">${escapeHTML(label)}</span>
+            </div>
+          `).join('')}
         </div>
       `;
     }
@@ -480,11 +487,10 @@
                 <th>الموسم</th>
                 <th>النادي</th>
                 <th>البطولة</th>
-                <th>المشاركات</th>
-                <th>الأهداف</th>
-                <th>الصناعة</th>
-                <th>الدقائق</th>
-                <th>الشباك النظيفة</th>
+                <th>مشاركات الدوري</th>
+                <th>أهداف الدوري</th>
+                <th>مشاركات جميع البطولات</th>
+                <th>أهداف جميع البطولات</th>
               </tr>
             </thead>
 
@@ -493,12 +499,11 @@
                 <tr>
                   <td>${displayValue(item.season)}</td>
                   <td>${displayValue(item.club)}</td>
-                  <td>${displayValue(item.competition)}</td>
-                  <td>${displayValue(item.appearances)}</td>
-                  <td>${displayValue(item.goals)}</td>
-                  <td>${displayValue(item.assists)}</td>
-                  <td>${displayValue(item.minutes)}</td>
-                  <td>${displayValue(item.cleanSheets)}</td>
+                  <td>${displayValue(item.league || item.competition)}</td>
+                  <td>${displayValue(item.leagueAppearances ?? item.appearances)}</td>
+                  <td>${displayValue(item.leagueGoals ?? item.goals)}</td>
+                  <td>${displayValue(item.allAppearances)}</td>
+                  <td>${displayValue(item.allGoals)}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -506,7 +511,8 @@
         </div>
 
         <p class="section-note">
-          الإحصائيات حسب البيانات المتوفرة لكل موسم وبطولة.
+          الأرقام المعروضة تعتمد على الحقول المتوفرة في سجل كل موسم.
+          — تعني أن البيانات غير متوفرة.
         </p>
       `;
     }
@@ -516,8 +522,12 @@
 
       if (Array.isArray(clubs)) {
         clubNames = clubs;
-      } else if (Array.isArray(career)) {
-        clubNames = career.map(item => item.club).filter(Boolean);
+      }
+
+      if (Array.isArray(career)) {
+        career.forEach(item => {
+          if (item.club) clubNames.push(item.club);
+        });
       }
 
       clubNames = [...new Set(clubNames)];
@@ -539,7 +549,12 @@
       `;
     }
 
-    function showPlayer(player, playerStats = {}, season = '2026/2027') {
+    function showPlayer(
+      player,
+      playerStats = {},
+      careerData = {},
+      season = '2026/2027'
+    ) {
       const content = document.getElementById('playerContent');
 
       const name = escapeHTML(player.name);
@@ -549,11 +564,17 @@
 
       const bio = playerStats.bio || {};
       const currentSeason = playerStats.currentSeason || null;
-      const career = Array.isArray(playerStats.career)
-        ? playerStats.career
+
+      const careerPlayer =
+        careerData.players?.[player.name] || {};
+
+      const career = Array.isArray(careerPlayer.career)
+        ? careerPlayer.career
         : [];
 
-      const clubs = playerStats.clubs || [];
+      const clubs = Array.isArray(careerPlayer.clubs)
+        ? careerPlayer.clubs
+        : [];
 
       const photo = image
         ? `
@@ -621,16 +642,16 @@
       }
 
       try {
-        const [squadResponse, statsResponse] = await Promise.all([
-          fetch(new URL('squad.json?v=' + Date.now(), SITE_URL)),
-          fetch(new URL('player-stats.json?v=' + Date.now(), SITE_URL))
-        ]);
+        const [squadData, statsData, careerData] =
+          await Promise.all([
+            fetchData('squad.json'),
+            fetchData('player-stats.json'),
+            fetchData('player-career.json')
+          ]);
 
-        if (!squadResponse.ok) {
-          throw new Error('تعذر تحميل بيانات الفريق');
+        if (!Array.isArray(squadData.squad)) {
+          throw new Error('تعذر تحميل قائمة الفريق');
         }
-
-        const squadData = await squadResponse.json();
 
         const player = squadData.squad.find(item =>
           item.name &&
@@ -648,16 +669,18 @@
           return;
         }
 
-        let statsData = {};
+        const playerStats =
+          statsData.players?.[player.name] || {};
 
-        if (statsResponse.ok) {
-          statsData = await statsResponse.json();
-        }
+        const season =
+          statsData.season || '2026/2027';
 
-        const playerStats = statsData.players?.[player.name] || {};
-        const season = statsData.season || '2026/2027';
-
-        showPlayer(player, playerStats, season);
+        showPlayer(
+          player,
+          playerStats,
+          careerData,
+          season
+        );
 
       } catch (error) {
         console.error('Player:', error);
