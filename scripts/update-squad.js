@@ -255,19 +255,62 @@ async function updateSquad() {
 
   players.sort((a, b) => a.number - b.number);
 
+  // دمج القائمة الجديدة مع البيانات المحفوظة حتى لا تضيع
+  // الجنسية وتاريخ الميلاد والقدم والطول والوزن وأي حقول أخرى.
+  const existingData = fs.existsSync(OUTPUT)
+    ? JSON.parse(fs.readFileSync(OUTPUT, "utf8"))
+    : {};
+
+  const existingPlayers = Array.isArray(existingData.squad)
+    ? existingData.squad
+    : [];
+
+  function normalizeName(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  const existingByName = new Map(
+    existingPlayers.map(player => [
+      normalizeName(player.name),
+      player
+    ])
+  );
+
+  const mergedPlayers = players.map(player => {
+    const previous = existingByName.get(
+      normalizeName(player.name)
+    ) || {};
+
+    const officialImage = /^https?:\\/\\//i.test(player.image || "")
+      ? player.image
+      : "";
+
+    return {
+      ...previous,
+      ...player,
+      image: officialImage || previous.image || ""
+    };
+  });
+
   const output = {
+    ...existingData,
     updatedAt: new Date().toISOString(),
     source: SOURCE,
-    squad: players
+    squad: mergedPlayers
   };
 
   fs.writeFileSync(
     OUTPUT,
-    JSON.stringify(output, null, 2) + "\n"
+    JSON.stringify(output, null, 2) + "\\n"
   );
 
   console.log(
-    `تم تحديث قائمة الفريق بنجاح: ${players.length} لاعب`
+    `تم تحديث قائمة الفريق: ${mergedPlayers.length} لاعب. ` +
+    `تم الحفاظ على بيانات اللاعبين السابقة والحقول الإضافية.`
   );
 }
 
