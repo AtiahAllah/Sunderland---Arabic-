@@ -868,7 +868,21 @@ jobs:
                 return "";
               }
 
-              let title = metaValue(["og:title", "twitter:title"]);
+              const articleSection =
+                html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ||
+                html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ||
+                html;
+
+              const heading = clean(
+                articleSection.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || ""
+              );
+
+              const articleParagraphs = [...articleSection.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+                .map(match => clean(match[1]))
+                .filter(paragraph => paragraph.length > 45)
+                .slice(0, 3);
+
+              let title = metaValue(["og:title", "twitter:title"]) || heading;
               if (!title) {
                 const titleStart = html.toLowerCase().indexOf("<title");
                 const titleEnd = html.toLowerCase().indexOf("</title>", titleStart);
@@ -881,7 +895,9 @@ jobs:
 
               return {
                 title,
-                summary: metaValue(["og:description", "description", "twitter:description"]),
+                summary:
+                  metaValue(["og:description", "description", "twitter:description"]) ||
+                  articleParagraphs.slice(0, 2).join(" "),
                 image: metaValue(["og:image", "og:image:url", "twitter:image"]),
                 publishedAt: metaValue(["article:published_time", "datePublished"])
               };
@@ -1504,11 +1520,13 @@ jobs:
                 isIncompleteReport(result);
 
               if (needsReport && reportsAttempted < MAX_REPORTS_PER_RUN) {
+                // احتساب المحاولة قبل جلب المقال حتى لا نعيد طلب عشرات الصفحات
+                // عندما يحجب المصدر النص الكامل أو لا يعرض فقرات قابلة للاستخراج.
+                reportsAttempted++;
                 const articleText = await getArticle(item.url);
 
                 if (articleText) {
                   try {
-                    reportsAttempted++;
                     console.log("إنشاء التقرير العربي:", item.title);
 
                     const report = await createArabicReport(item, articleText);
