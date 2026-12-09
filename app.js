@@ -802,6 +802,14 @@ if (menuToggle && mainNav) {
     const opened = mainNav.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', opened);
   });
+
+  // إغلاق قائمة الجوال تلقائيًا بعد اختيار أي رابط
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 }
 
 // السنة الحالية
