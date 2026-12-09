@@ -62,6 +62,10 @@ jobs:
               url: "https://www.safc.com/?lang=en"
             },
             {
+              source: "SAFC Official News Search",
+              url: "https://news.google.com/rss/search?q=site%3Asafc.com%2Fnews%2F2026&hl=en-GB&gl=GB&ceid=GB%3Aen"
+            },
+            {
               source: "SAFC Official Sitemap",
               url: "https://www.safc.com/sitemap.xml"
             }
@@ -331,6 +335,28 @@ jobs:
             }
 
             return await response.text();
+          }
+
+          // Google News RSS indexes the official SAFC articles; resolve its redirect
+          // so the published source link points directly to safc.com.
+          async function resolveOfficialNewsUrl(url) {
+            if (!/news\\.google\\.com\\/rss\\/articles\\//i.test(url)) return url;
+
+            try {
+              const response = await fetch(url, {
+                headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
+                redirect: "follow",
+                signal: AbortSignal.timeout(15000)
+              });
+              const finalUrl = response.url || url;
+              try { await response.body?.cancel(); } catch {}
+              return /^https?:\\/\\/www\\.safc\\.com\\/news\\//i.test(finalUrl)
+                ? finalUrl
+                : url;
+            } catch (error) {
+              console.log("تعذر تحويل رابط Google News إلى رابط النادي:", error.message);
+              return url;
+            }
           }
 
           // استخراج فقرات المقال الفعلية
@@ -1156,7 +1182,11 @@ jobs:
                   xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
 
                 for (const entry of entries) {
-                  const title = clean(getTag(entry, "title"));
+                  let title = clean(getTag(entry, "title"));
+
+                  if (feed.source === "SAFC Official News Search") {
+                    title = title.replace(/\\s+[-–|]\\s+Sunderland AFC\\s*$/i, "").trim();
+                  }
 
                   const summary = clean(
                     getTag(entry, "description") ||
@@ -1167,11 +1197,15 @@ jobs:
 
                   const cleanSummary = cleanExcerpt(summary).slice(0, 2500);
 
-                  const url = clean(
+                  let url = clean(
                     getTag(entry, "link") ||
                     getTag(entry, "guid") ||
                     getTag(entry, "id")
                   );
+
+                  if (feed.source === "SAFC Official News Search") {
+                    url = await resolveOfficialNewsUrl(url);
+                  }
 
                   const publishedAt = clean(
                     getTag(entry, "pubDate") ||
@@ -1184,7 +1218,7 @@ jobs:
                   }
 
                   const candidate = {
-                    source: feed.source,
+                    source: feed.source === "SAFC Official News Search" ? "SAFC Official" : feed.source,
                     category: "أخبار سندرلاند",
                     title,
                     summary: cleanSummary,
