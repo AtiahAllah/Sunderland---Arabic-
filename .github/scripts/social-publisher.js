@@ -14,21 +14,21 @@ function makePostText(item, link, platform) {
   const prefix = "📰 ";
   const title = cleanText(item.titleAr);
   const summary = cleanText(item.summaryAr);
-  const footer = "\\n\\nاقرأ التفاصيل:\\n" + link;
-  if (platform !== "x") return prefix + title + "\\n\\n" + summary + footer;
+  const footer = "\n\nاقرأ التفاصيل:\n" + link;
+  if (platform !== "x") return prefix + title + "\n\n" + summary + footer;
 
   // Keep the same title/summary/link structure on X, shortening only the text when needed.
   const urlWeight = 23; // X converts links to a fixed t.co length.
-  const available = 280 - xWeight(prefix) - urlWeight - xWeight("\\n\\nاقرأ التفاصيل:\\n");
+  const available = 280 - xWeight(prefix) - urlWeight - xWeight("\n\nاقرأ التفاصيل:\n");
   let safeTitle = truncateForX(title, Math.min(150, Math.max(1, available - 2)));
-  let safeSummary = truncateForX(summary, Math.max(0, available - xWeight(safeTitle) - xWeight("\\n\\n")));
-  let body = prefix + safeTitle + (safeSummary ? "\\n\\n" + safeSummary : "") + footer;
-  while (xWeight(prefix + safeTitle + (safeSummary ? "\\n\\n" + safeSummary : "")) + urlWeight + xWeight("\\n\\nاقرأ التفاصيل:\\n") > 280 && safeSummary.length) {
+  let safeSummary = truncateForX(summary, Math.max(0, available - xWeight(safeTitle) - xWeight("\n\n")));
+  let body = prefix + safeTitle + (safeSummary ? "\n\n" + safeSummary : "") + footer;
+  while (xWeight(prefix + safeTitle + (safeSummary ? "\n\n" + safeSummary : "")) + urlWeight + xWeight("\n\nاقرأ التفاصيل:\n") > 280 && safeSummary.length) {
     safeSummary = truncateForX(safeSummary, Math.max(0, xWeight(safeSummary) - 2));
-    body = prefix + safeTitle + (safeSummary ? "\\n\\n" + safeSummary : "") + footer;
+    body = prefix + safeTitle + (safeSummary ? "\n\n" + safeSummary : "") + footer;
   }
-  if (xWeight(prefix + safeTitle) + urlWeight + xWeight("\\n\\nاقرأ التفاصيل:\\n") > 280) {
-    safeTitle = truncateForX(safeTitle, Math.max(1, 280 - xWeight(prefix) - urlWeight - xWeight("\\n\\nاقرأ التفاصيل:\\n")));
+  if (xWeight(prefix + safeTitle) + urlWeight + xWeight("\n\nاقرأ التفاصيل:\n") > 280) {
+    safeTitle = truncateForX(safeTitle, Math.max(1, 280 - xWeight(prefix) - urlWeight - xWeight("\n\nاقرأ التفاصيل:\n")));
     body = prefix + safeTitle + footer;
   }
   return body;
