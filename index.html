@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="redesign.css?v=7">
+  <link rel="stylesheet" href="redesign.css?v=8">
 
   <style>
     .site-top {
@@ -217,6 +217,7 @@
         <a href="#matches">المباريات</a>
         <a href="#standings">جدول الدوري</a>
         <a href="#squad">الفريق</a>
+        <a href="#availability">الإصابات والغيابات</a>
         <a href="#about">عن الموقع</a>
       </div>
     </div>
@@ -316,6 +317,32 @@
       <div id="squadGrid"></div>
     </section>
 
+    <!-- INJURIES & AVAILABILITY -->
+    <section id="availability">
+      <div class="section-heading">
+        <h2>الإصابات والغيابات</h2>
+        <span>آخر مستجدات جاهزية لاعبي سندرلاند</span>
+      </div>
+
+      <div id="availabilitySummary" class="availability-summary">
+        <p>جارٍ تحميل حالة اللاعبين...</p>
+      </div>
+
+      <div id="availabilityFilters" class="availability-filters" aria-label="تصفية حالات اللاعبين">
+        <button type="button" class="availability-filter active" data-filter="all" aria-pressed="true">الكل</button>
+        <button type="button" class="availability-filter" data-filter="injury" aria-pressed="false">إصابات</button>
+        <button type="button" class="availability-filter" data-filter="doubt" aria-pressed="false">تحت التقييم</button>
+        <button type="button" class="availability-filter" data-filter="suspension" aria-pressed="false">إيقافات</button>
+      </div>
+
+      <div id="availabilityGrid" class="availability-grid">
+        <p>جارٍ تحميل قائمة الغيابات...</p>
+      </div>
+
+      <p id="availabilityUpdated" class="availability-updated"></p>
+      <p class="availability-disclaimer">مواعيد العودة تقديرية وقابلة للتغيير، ولا تعني تأكيد مشاركة اللاعب. نعتمد التحديثات المنشورة من النادي والتقارير الصحفية، ونوضح مصدر كل حالة.</p>
+    </section>
+
     <!-- ABOUT -->
     <section id="about" class="about">
       <div class="section-heading">
@@ -343,7 +370,7 @@
   </footer>
 
   <script src="data.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 
   <script>
     const mainNav = document.getElementById("mainNav");
