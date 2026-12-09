@@ -3,33 +3,173 @@
   "updatedAt": "2026-12-09",
   "source": "https://www.safc.com/teams/Men",
   "squad": [
-    {"name": "Simon Moore", "number": 21, "role": "حارس", "image": ""},
-    {"name": "Robin Roefs", "number": 22, "role": "حارس", "image": ""},
-    {"name": "Melker Ellborg", "number": 31, "role": "حارس", "image": ""},
-    {"name": "Kevin Danso", "number": 4, "role": "مدافع", "image": ""},
-    {"name": "Dan Ballard", "number": 5, "role": "مدافع", "image": ""},
-    {"name": "Dayann Méthalie", "number": 6, "role": "مدافع", "image": ""},
-    {"name": "Thomas Meunier", "number": 12, "role": "مدافع", "image": ""},
-    {"name": "Luke O'Nien", "number": 13, "role": "مدافع", "image": ""},
-    {"name": "Omar Alderete", "number": 15, "role": "مدافع", "image": ""},
-    {"name": "Reinildo Mandava", "number": 17, "role": "مدافع", "image": ""},
-    {"name": "Nordi Mukiele", "number": 20, "role": "مدافع", "image": ""},
-    {"name": "Trai Hume", "number": 32, "role": "مدافع", "image": ""},
-    {"name": "Alan Browne", "number": 8, "role": "وسط", "image": ""},
-    {"name": "Chris Rigg", "number": 11, "role": "وسط", "image": ""},
-    {"name": "Habib Diarra", "number": 19, "role": "وسط", "image": ""},
-    {"name": "Noah Sadiki", "number": 27, "role": "وسط", "image": ""},
-    {"name": "Enzo Le Fée", "number": 28, "role": "وسط", "image": ""},
-    {"name": "Jules Ahoka", "number": 29, "role": "وسط", "image": ""},
-    {"name": "Granit Xhaka", "number": 34, "role": "وسط", "image": ""},
-    {"name": "Chemsdine Talbi", "number": 7, "role": "هجوم", "image": ""},
-    {"name": "Brian Brobbey", "number": 9, "role": "هجوم", "image": ""},
-    {"name": "Nilson Angulo", "number": 10, "role": "هجوم", "image": ""},
-    {"name": "Romaine Mundle", "number": 14, "role": "هجوم", "image": ""},
-    {"name": "Wilson Isidor", "number": 18, "role": "هجوم", "image": ""},
-    {"name": "Jocelin Ta Bi", "number": 37, "role": "هجوم", "image": ""},
-    {"name": "Malick Fofana", "number": 39, "role": "هجوم", "image": ""},
-    {"name": "Juan Riquelme", "number": 50, "role": "هجوم", "image": ""},
-    {"name": "Timur Tutierov", "number": 57, "role": "هجوم", "image": ""}
+    {
+      "name": "Simon Moore",
+      "number": 21,
+      "role": "حارس",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Simon%20Moore%2005092026%20%286%29.jpg"
+    },
+    {
+      "name": "Robin Roefs",
+      "number": 22,
+      "role": "حارس",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Robin%20Roefs%2005092026%20%286%29.jpg"
+    },
+    {
+      "name": "Melker Ellborg",
+      "number": 31,
+      "role": "حارس",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Melker%20Ellborg%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Kevin Danso",
+      "number": 4,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kevin%20Danso%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Dan Ballard",
+      "number": 5,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Daniel%20Ballard%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Dayann Méthalie",
+      "number": 6,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dayann%20Methalie%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Thomas Meunier",
+      "number": 12,
+      "role": "مدافع",
+      "image": ""
+    },
+    {
+      "name": "Luke O'Nien",
+      "number": 13,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Luke%20O%27Nien%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Omar Alderete",
+      "number": 15,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Omar%20Alderete%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Reinildo Mandava",
+      "number": 17,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Reinildo%20Mandava%2005092026%20%282%29.jpg"
+    },
+    {
+      "name": "Nordi Mukiele",
+      "number": 20,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Nordi%20Mukiele%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Trai Hume",
+      "number": 32,
+      "role": "مدافع",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Trai%20Hume%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Alan Browne",
+      "number": 8,
+      "role": "وسط",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Alan%20Browne.jpg"
+    },
+    {
+      "name": "Chris Rigg",
+      "number": 11,
+      "role": "وسط",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Chris%20Rigg%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Habib Diarra",
+      "number": 19,
+      "role": "وسط",
+      "image": ""
+    },
+    {
+      "name": "Noah Sadiki",
+      "number": 27,
+      "role": "وسط",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Noah%20Sadiki%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Enzo Le Fée",
+      "number": 28,
+      "role": "وسط",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Enzo%20Le%20F%C3%A9e%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Jules Ahoka",
+      "number": 29,
+      "role": "وسط",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Jules%20Ahoka%2001082026%20%281%29.jpg"
+    },
+    {
+      "name": "Granit Xhaka",
+      "number": 34,
+      "role": "وسط",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Granit%20Xhaka%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Chemsdine Talbi",
+      "number": 7,
+      "role": "هجوم",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Chemsdine%20Talbi%20Brazil%20V%20Morocco%2013%20June%202026-203.jpg"
+    },
+    {
+      "name": "Brian Brobbey",
+      "number": 9,
+      "role": "هجوم",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Brian%20Brobbey%2005092026%20%283%29.jpg"
+    },
+    {
+      "name": "Nilson Angulo",
+      "number": 10,
+      "role": "هجوم",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Nilson%20Angulo%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Romaine Mundle",
+      "number": 14,
+      "role": "هجوم",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Romainemundlesafcplayerawards.jpg"
+    },
+    {
+      "name": "Wilson Isidor",
+      "number": 18,
+      "role": "هجوم",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Wilson%20Isidor%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Jocelin Ta Bi",
+      "number": 37,
+      "role": "هجوم",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Jocelin%20Ta%20Bi%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Malick Fofana",
+      "number": 39,
+      "role": "هجوم",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Malick%20Fofana%2005092026%20%281%29.jpg"
+    },
+    {
+      "name": "Juan Riquelme",
+      "number": 50,
+      "role": "هجوم",
+      "image": ""
+    },
+    {
+      "name": "Timur Tutierov",
+      "number": 57,
+      "role": "هجوم",
+      "image": ""
+    }
   ]
 }
