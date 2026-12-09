@@ -845,6 +845,56 @@ jobs:
             return translated;
           }
 
+          function extractArticleImage(sourceHtml, pageUrl) {
+            const candidates = [];
+            const metaTags = sourceHtml.match(/<meta\b[^>]*>/gi) || [];
+            for (const tag of metaTags) {
+              const key = (tag.match(/\bproperty=["']([^"']+)["']/i)?.[1] || tag.match(/\bname=["']([^"']+)["']/i)?.[1] || "").toLowerCase();
+              const value = tag.match(/\bcontent=["']([^"']+)["']/i)?.[1] || "";
+              if (["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(key) && value) candidates.push(value);
+            }
+
+            for (const match of sourceHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+              try {
+                const queue = [JSON.parse(match[1].trim())];
+                while (queue.length) {
+                  const node = queue.pop();
+                  if (!node || typeof node !== "object") continue;
+                  if (node.image) {
+                    for (const image of (Array.isArray(node.image) ? node.image : [node.image])) {
+                      if (typeof image === "string") candidates.push(image);
+                      else if (image && typeof image === "object") candidates.push(image.url || image.contentUrl || "");
+                    }
+                  }
+                  if (node["@graph"]) queue.push(...node["@graph"]);
+                }
+              } catch {}
+            }
+
+            const article = sourceHtml.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ||
+              sourceHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || sourceHtml;
+            for (const match of article.matchAll(/<img\b[^>]*>/gi)) {
+              const tag = match[0];
+              const src = tag.match(/\b(?:src|data-src|data-original|data-lazy-src)=["']([^"']+)["']/i)?.[1] || "";
+              if (src) candidates.push(src);
+              const srcset = tag.match(/\b(?:srcset|data-srcset)=["']([^"']+)["']/i)?.[1] || "";
+              if (srcset) candidates.push(srcset.split(",").pop().trim().split(/\s+/)[0]);
+            }
+
+            for (const candidate of candidates) {
+              try {
+                const value = candidate.replace(/&amp;/g, "&").trim();
+                if (!value || /^(data:|blob:)/i.test(value)) continue;
+                const absolute = new URL(value, pageUrl);
+                if (!/^https?:$/.test(absolute.protocol)) continue;
+                if (/\.(?:svg|gif)(?:$|\?)/i.test(absolute.href)) continue;
+                if (/(?:logo|icon|avatar|placeholder|sprite|badge)/i.test(absolute.pathname)) continue;
+                return absolute.href;
+              } catch {}
+            }
+            return "";
+          }
+
           async function getArticleMetadata(url) {
             try {
               let html = "";
@@ -885,55 +935,7 @@ jobs:
                 articleSection.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || ""
               );
 
-              function extractArticleImage(sourceHtml, pageUrl) {
-                const candidates = [];
-                const metaTags = sourceHtml.match(/<meta\b[^>]*>/gi) || [];
-                for (const tag of metaTags) {
-                  const key = (tag.match(/\bproperty=["']([^"']+)["']/i)?.[1] || tag.match(/\bname=["']([^"']+)["']/i)?.[1] || "").toLowerCase();
-                  const value = tag.match(/\bcontent=["']([^"']+)["']/i)?.[1] || "";
-                  if (["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(key) && value) candidates.push(value);
-                }
 
-                for (const match of sourceHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-                  try {
-                    const queue = [JSON.parse(match[1].trim())];
-                    while (queue.length) {
-                      const node = queue.pop();
-                      if (!node || typeof node !== "object") continue;
-                      if (node.image) {
-                        for (const image of (Array.isArray(node.image) ? node.image : [node.image])) {
-                          if (typeof image === "string") candidates.push(image);
-                          else if (image && typeof image === "object") candidates.push(image.url || image.contentUrl || "");
-                        }
-                      }
-                      if (node["@graph"]) queue.push(...node["@graph"]);
-                    }
-                  } catch {}
-                }
-
-                const article = sourceHtml.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ||
-                  sourceHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || sourceHtml;
-                for (const match of article.matchAll(/<img\b[^>]*>/gi)) {
-                  const tag = match[0];
-                  const src = tag.match(/\b(?:src|data-src|data-original|data-lazy-src)=["']([^"']+)["']/i)?.[1] || "";
-                  if (src) candidates.push(src);
-                  const srcset = tag.match(/\b(?:srcset|data-srcset)=["']([^"']+)["']/i)?.[1] || "";
-                  if (srcset) candidates.push(srcset.split(",").pop().trim().split(/\s+/)[0]);
-                }
-
-                for (const candidate of candidates) {
-                  try {
-                    const value = candidate.replace(/&amp;/g, "&").trim();
-                    if (!value || /^(data:|blob:)/i.test(value)) continue;
-                    const absolute = new URL(value, pageUrl);
-                    if (!/^https?:$/.test(absolute.protocol)) continue;
-                    if (/\.(?:svg|gif)(?:$|\?)/i.test(absolute.href)) continue;
-                    if (/(?:logo|icon|avatar|placeholder|sprite|badge)/i.test(absolute.pathname)) continue;
-                    return absolute.href;
-                  } catch {}
-                }
-                return "";
-              }
 
               const articleParagraphs = [...articleSection.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
                 .map(match => clean(match[1]))
@@ -973,6 +975,186 @@ jobs:
               console.log("تعذر استخراج الصورة:", error.message);
               return "";
             }
+          }
+
+          function createNewsPages(news) {
+            fs.mkdirSync("news", { recursive: true });
+
+            for (const item of news) {
+              const id = crypto.createHash("sha256")
+                .update(item.url)
+                .digest("hex")
+                .slice(0, 12);
+
+              const pagePath = `news/${id}.html`;
+              const pageUrl = SITE_URL + pagePath;
+
+              item.articlePath = pagePath;
+              item.shareUrl = pageUrl;
+
+              // الملخصات القادمة من RSS قد تنتهي في منتصف الجملة؛ لا ننشر هذا الجزء.
+              item.summaryAr = getCompleteArabicSummary(item.summaryAr);
+
+              const title = escapeHTML(item.titleAr);
+              const summary = escapeHTML(item.summaryAr || "");
+              const image = escapeHTML(item.image || "");
+              const originalUrl = escapeHTML(item.url);
+
+              const paragraphs = Array.isArray(item.paragraphs)
+                ? item.paragraphs
+                : [];
+
+              const reportHTML = paragraphs.length
+                ? paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join("\n")
+                : `<p>${summary || "لم يتوفر نص المقال الكامل حاليًا. يمكنك قراءة التفاصيل من المصدر الأصلي عبر الرابط أدناه."}</p>`;
+
+              const pointsHTML =
+                Array.isArray(item.keyPoints) && item.keyPoints.length
+                  ? `
+                    <section class="key-points">
+                      <h2>أبرز النقاط</h2>
+                      <ul>
+                        ${item.keyPoints.map(p => `<li>${escapeHTML(p)}</li>`).join("")}
+                      </ul>
+                    </section>
+                  `
+                  : "";
+
+              const imageHTML = image
+                ? `<img class="article-image" src="${image}" alt="${title}">`
+                : "";
+
+              const pageHTML = `<!DOCTYPE html>
+          <html lang="ar" dir="rtl">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="theme-color" content="#ffffff">
+            <title>${title} | سندرلاند العربي</title>
+            <meta name="description" content="${summary}">
+            <meta property="og:type" content="article">
+            <meta property="og:site_name" content="سندرلاند العربي">
+            <meta property="og:title" content="${title}">
+            <meta property="og:description" content="${summary}">
+            <meta property="og:url" content="${pageUrl}">
+            ${image ? `<meta property="og:image" content="${image}">` : ""}
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="${title}">
+            <meta name="twitter:description" content="${summary}">
+            ${image ? `<meta name="twitter:image" content="${image}">` : ""}
+            <link rel="canonical" href="${pageUrl}">
+
+            <style>
+              * { box-sizing: border-box; }
+              body {
+                font-family: Arial, sans-serif;
+                direction: rtl;
+                text-align: right;
+                max-width: 820px;
+                margin: 0 auto;
+                padding: 22px;
+                line-height: 2;
+                color: #222;
+                background: #fff;
+              }
+              .brand {
+                color: #c8102e;
+                font-weight: bold;
+                margin-bottom: 25px;
+              }
+              h1 {
+                font-size: 27px;
+                line-height: 1.6;
+                margin-bottom: 20px;
+              }
+              .article-image {
+                width: 100%;
+                height: auto;
+                border-radius: 12px;
+                margin: 10px 0 20px;
+              }
+              .summary {
+                font-size: 18px;
+                font-weight: bold;
+                color: #444;
+                border-right: 4px solid #c8102e;
+                padding-right: 14px;
+                margin: 20px 0;
+              }
+              .article-body p {
+                font-size: 17px;
+                margin: 0 0 20px;
+              }
+              .key-points {
+                background: #f7f7f7;
+                padding: 15px 20px;
+                border-radius: 10px;
+                margin: 25px 0;
+              }
+              .key-points h2 { font-size: 19px; }
+              .key-points li { margin-bottom: 8px; }
+              .actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin: 25px 0;
+              }
+              .actions a {
+                text-align: center;
+                text-decoration: none;
+                color: white;
+                padding: 12px 8px;
+                border-radius: 8px;
+                font-weight: bold;
+              }
+              .x { background: #111; }
+              .wa { background: #25D366; }
+              .source {
+                display: block;
+                text-align: center;
+                background: #f3f3f3;
+                color: #555;
+                padding: 12px;
+                border-radius: 8px;
+                text-decoration: none;
+                margin-top: 15px;
+              }
+              .back {
+                display: block;
+                text-align: center;
+                color: #c8102e;
+                margin-top: 25px;
+                font-weight: bold;
+              }
+              @media(max-width:500px) {
+                body { padding: 16px; }
+                h1 { font-size: 23px; }
+                .article-body p { font-size: 16px; }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="brand">سندرلاند العربي</div>
+            <h1>${title}</h1>
+            ${imageHTML}
+            <div class="summary">${summary}</div>
+            <div class="article-body">${reportHTML}</div>
+            ${pointsHTML}
+
+            <div class="actions">
+              <a class="x" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(item.titleAr + "\n\n" + pageUrl + "\n#SAFC")}" target="_blank" rel="noopener">𝕏 مشاركة</a>
+              <a class="wa" href="https://api.whatsapp.com/send?text=${encodeURIComponent(item.titleAr + "\n\n" + pageUrl + "\n#SAFC")}" target="_blank" rel="noopener">واتساب مشاركة</a>
+            </div>
+
+            <a class="source" href="${originalUrl}" target="_blank" rel="noopener">الاطلاع على المصدر الأصلي</a>
+            <a class="back" href="${SITE_URL}">العودة إلى سندرلاند العربي</a>
+          </body>
+          </html>`;
+
+              fs.writeFileSync(pagePath, pageHTML, "utf8");
+            }
+
+            console.log("تم إنشاء صفحات الأخبار:", news.length);
           }
 
           async function main() {
