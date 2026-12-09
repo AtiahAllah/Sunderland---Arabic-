@@ -308,38 +308,6 @@ function renderBreakingNews(news) {
   `;
 }
 
-// نسخ منشور X إلى الحافظة
-async function copyXPost(button) {
-  const text = button.dataset.shareText || '';
-  if (!text) return;
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const field = document.createElement('textarea');
-      field.value = text;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      const copied = document.execCommand('copy');
-      field.remove();
-      if (!copied) throw new Error('تعذر النسخ');
-    }
-    const oldLabel = button.textContent;
-    button.textContent = 'تم النسخ ✓';
-    button.classList.add('copied');
-    setTimeout(() => {
-      button.textContent = oldLabel;
-      button.classList.remove('copied');
-    }, 1800);
-  } catch (error) {
-    alert('تعذر النسخ تلقائيًا. جرّب زر مشاركة X لفتح المنشور.');
-    console.error('Copy X post:', error);
-  }
-}
-
 // تحميل الأخبار
 async function loadNews() {
   const featured = document.getElementById('featuredNews');
@@ -431,13 +399,6 @@ async function loadNews() {
                rel="noopener noreferrer">
               𝕏 مشاركة
             </a>
-
-            <button class="share-x-copy"
-                    type="button"
-                    data-share-text="${escapeHTML(shareText)}"
-                    onclick="copyXPost(this)">
-              نسخ منشور X
-            </button>
 
             <a class="share-whatsapp-link"
                href="${escapeHTML(whatsappLink)}"
