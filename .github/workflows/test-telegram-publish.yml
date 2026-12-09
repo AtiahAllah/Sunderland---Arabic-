@@ -1,0 +1,41 @@
+name: اختبار نشر بوت تيليجرام
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-telegram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: إرسال رسالة اختبار إلى قناة سندرلاند بالعربي
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: "-1003726223187"
+        run: |
+          node <<'NODE'
+          const token = process.env.TELEGRAM_BOT_TOKEN;
+          const chatId = process.env.TELEGRAM_CHANNEL_ID;
+          if (!token) {
+            console.error("رمز البوت غير موجود في GitHub Secrets.");
+            process.exit(1);
+          }
+          (async () => {
+            const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({
+                chat_id: chatId,
+                text: "✅ تم اختبار ربط بوت سندرلاند بالعربي بنجاح. النشر التلقائي قيد التجهيز."
+              })
+            });
+            const data = await response.json();
+            if (!response.ok || data.ok !== true) {
+              console.error("فشل إرسال رسالة الاختبار:", JSON.stringify(data).slice(0, 500));
+              process.exit(1);
+            }
+            console.log("نجح النشر في القناة. Message ID:", data.result.message_id);
+          })().catch(() => {
+            console.error("حدث خطأ أثناء إرسال رسالة الاختبار.");
+            process.exit(1);
+          });
+          NODE
