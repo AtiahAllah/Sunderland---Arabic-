@@ -1,0 +1,44 @@
+name: تحديث إصابات وإيقافات سندرلاند
+
+on:
+  schedule:
+    - cron: "47 */2 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update-availability.js"
+      - ".github/workflows/update-availability.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sunderland-availability-updater
+  cancel-in-progress: false
+
+jobs:
+  update-availability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: تحميل ملفات الموقع
+        uses: actions/checkout@v5
+
+      - name: إعداد Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: تحليل آخر أخبار الإصابات والإيقافات
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update-availability.js
+
+      - name: حفظ تحديثات مركز الغيابات
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add availability.json
+          git diff --cached --quiet || git commit -m "تحديث مركز إصابات وإيقافات سندرلاند"
+          git pull --no-rebase -X ours origin main
+          git push
