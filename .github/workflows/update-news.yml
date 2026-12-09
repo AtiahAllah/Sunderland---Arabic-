@@ -56,6 +56,10 @@ jobs:
             {
               source: "SAFC Official",
               url: "https://www.safc.com/news/2026"
+            },
+            {
+              source: "SAFC Official Home",
+              url: "https://www.safc.com/?lang=en"
             }
           ];
 
@@ -1004,22 +1008,33 @@ jobs:
 
                 const xml = await fetchText(feed.url, 25000);
 
-                if (feed.source === "SAFC Official") {
+                if (feed.source.startsWith("SAFC Official")) {
+                  console.log("فحص صفحة النادي:", feed.url, "| حجم الصفحة:", xml.length);
+
                   const officialLinks = [...xml.matchAll(/<a\b[^>]*href=["']([^"']*\/news\/20\d{2}\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+                  const jsonLinks = [...xml.matchAll(/["'](?:url|href)["']\s*:\s*["']([^"']*\/news\/20\d{2}\/[^"']+)["']/gi)];
                   let officialCount = 0;
 
-                  for (const match of officialLinks) {
-                    const href = match[1];
-                    const rawTitle = clean(match[2]);
+                  console.log("روابط الأخبار في HTML:", officialLinks.length, "| روابط JSON:", jsonLinks.length);
+
+                  const candidates = [
+                    ...officialLinks.map(match => ({ href: match[1], rawTitle: match[2] })),
+                    ...jsonLinks.map(match => ({ href: match[1], rawTitle: "" }))
+                  ];
+
+                  for (const match of candidates) {
+                    const href = match.href;
+                    const rawTitle = clean(match.rawTitle);
                     const title = rawTitle.replace(/\s+(?:Men|Women|Club|Academy|Tickets)$/i, "").trim();
                     const url = new URL(href, feed.url).href;
+                    const fallbackTitle = title || decodeURIComponent(url.split("/").filter(Boolean).pop() || "").replace(/[-_]/g, " ");
 
-                    if (!title || title.length < 12 || !validUrl(url)) continue;
+                    if (!fallbackTitle || fallbackTitle.length < 12 || !validUrl(url)) continue;
 
                     const candidate = {
                       source: feed.source,
                       category: "أخبار سندرلاند",
-                      title,
+                      title: fallbackTitle,
                       summary: "",
                       url,
                       publishedAt: "",
@@ -1029,7 +1044,7 @@ jobs:
                     if (!isRelevant(candidate)) continue;
                     allNews.push(candidate);
                     officialCount++;
-                    console.log("خبر رسمي مقبول:", title);
+                    console.log("خبر رسمي مقبول:", fallbackTitle);
                   }
 
                   console.log("عدد أخبار موقع سندرلاند الرسمي المستخرجة:", officialCount);
@@ -1107,10 +1122,15 @@ jobs:
 
             console.log("إجمالي الأخبار بعد دمج الأخبار السابقة والجديدة:", unique.length);
 
-            unique.sort((a, b) =>
-              (Date.parse(b.publishedAt) || 0) -
-              (Date.parse(a.publishedAt) || 0)
-            );
+            unique.sort((a, b) => {
+              const aDate = Date.parse(a.publishedAt) || 0;
+              const bDate = Date.parse(b.publishedAt) || 0;
+
+              if (!aDate && a.source?.startsWith("SAFC Official") && bDate) return -1;
+              if (!bDate && b.source?.startsWith("SAFC Official") && aDate) return 1;
+
+              return bDate - aDate;
+            });
 
             const selected = unique.slice(0, MAX_NEWS);
 
