@@ -618,7 +618,12 @@ jobs:
               .replace(/\r/g, "")
               .split(/\n\s*\n+/)
               .map(paragraph => paragraph.replace(/\n+/g, " ").replace(/\s+/g, " ").trim())
-              .filter(paragraph => paragraph.length > 35 && !pageNoise.test(paragraph) && !isCookieConsentNoise(paragraph))
+              .filter(paragraph =>
+                paragraph.length > 35 &&
+                !pageNoise.test(paragraph) &&
+                !isCookieConsentNoise(paragraph) &&
+                !/^(?:latest news|related articles|related topics|most read|popular articles|your next read|more from|read more|subscribe|newsletter|advertisement|advertising|follow us|share this article|cookie settings|privacy notice|terms and conditions|sign up)\b/i.test(paragraph)
+              )
               .join("\n\n")
               .trim();
           }
@@ -631,8 +636,7 @@ jobs:
               words >= 120 &&
               !/content truncated|read the full article|subscribe to continue/i.test(text) &&
               !isCookieConsentNoise(text) &&
-              !/\[\s*(?:\.{2,}|…)\s*\]/.test(text) &&
-              !hasPageChromeNoise(text)
+              !/\[\s*(?:\.{2,}|…)\s*\]/.test(text)
             );
           }
 
