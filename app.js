@@ -509,6 +509,103 @@ async function loadNews() {
   }
 }
 
+// مركز إصابات وغيابات سندرلاند
+async function loadAvailability() {
+  const grid = document.getElementById('availabilityGrid');
+  if (!grid) return;
+
+  const summary = document.getElementById('availabilitySummary');
+  const updated = document.getElementById('availabilityUpdated');
+  const filters = document.getElementById('availabilityFilters');
+
+  try {
+    const response = await fetch('availability.json?v=' + Date.now());
+    if (!response.ok) throw new Error('تعذر تحميل بيانات الغيابات');
+
+    const data = await response.json();
+    if (!Array.isArray(data.players)) throw new Error('صيغة بيانات الغيابات غير صحيحة');
+
+    const players = data.players.filter(player =>
+      player && player.name && player.status && player.type
+    );
+
+    const counts = {
+      injury: players.filter(player => player.type === 'injury').length,
+      doubt: players.filter(player => player.type === 'doubt').length,
+      suspension: players.filter(player => player.type === 'suspension').length
+    };
+
+    if (summary) {
+      summary.innerHTML = `
+        <div class="availability-stat"><strong>${players.length}</strong><span>حالات مسجلة</span></div>
+        <div class="availability-stat"><strong>${counts.injury}</strong><span>إصابات</span></div>
+        <div class="availability-stat"><strong>${counts.doubt}</strong><span>تحت التقييم</span></div>
+        <div class="availability-stat"><strong>${counts.suspension}</strong><span>إيقافات</span></div>
+      `;
+    }
+
+    function render(filter = 'all') {
+      const visible = filter === 'all'
+        ? players
+        : players.filter(player => player.type === filter);
+
+      grid.innerHTML = visible.length ? visible.map(player => {
+        const statusClass = player.type === 'suspension'
+          ? 'suspension'
+          : player.type === 'doubt' ? 'doubt' : 'injury';
+
+        const sourceLink = player.sourceUrl
+          ? `<a href="${escapeHTML(player.sourceUrl)}" target="_blank" rel="noopener noreferrer">مصدر التحديث ↗</a>`
+          : '';
+
+        return `
+          <article class="availability-card">
+            <div class="availability-card-top">
+              <span class="availability-role">${escapeHTML(player.role || 'لاعب')}</span>
+              <span class="availability-status ${statusClass}">${escapeHTML(player.status)}</span>
+            </div>
+            <h3>${escapeHTML(player.name)}</h3>
+            <p class="availability-reason">${escapeHTML(player.reason)}</p>
+            <div class="availability-return">
+              <span>العودة المتوقعة</span>
+              <strong>${escapeHTML(player.returnDate || 'غير محدد')}</strong>
+            </div>
+            ${player.note ? `<p class="availability-note">${escapeHTML(player.note)}</p>` : ''}
+            <div class="availability-source">${sourceLink}</div>
+          </article>
+        `;
+      }).join('') : '<div class="availability-empty">لا توجد حالات ضمن هذا التصنيف حاليًا.</div>';
+    }
+
+    if (filters) {
+      filters.querySelectorAll('[data-filter]').forEach(button => {
+        button.addEventListener('click', () => {
+          filters.querySelectorAll('[data-filter]').forEach(item => {
+            const active = item === button;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+          render(button.dataset.filter || 'all');
+        });
+      });
+    }
+
+    render();
+    if (updated && data.updatedAt) {
+      updated.textContent = 'آخر تحقق من البيانات: ' +
+        new Date(data.updatedAt).toLocaleString('ar-SA', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+          timeZone: 'Asia/Riyadh'
+        }) + ' بتوقيت مكة';
+    }
+  } catch (error) {
+    console.error('Availability:', error);
+    if (grid) grid.innerHTML = '<p>تعذر تحميل تحديثات الإصابات والغيابات حاليًا.</p>';
+    if (summary) summary.textContent = 'بيانات الغيابات غير متاحة مؤقتًا';
+  }
+}
+
 // إنشاء بطاقة لاعب قابلة للضغط بدون عبارة عرض الملف
 function createPlayerCard(player) {
   const name = escapeHTML(player.name || 'لاعب سندرلاند');
@@ -699,6 +796,7 @@ if (year) {
 
 // تشغيل الموقع
 loadNews();
+loadAvailability();
 loadSquad();
 loadLiveTable();
 loadFixtures();
