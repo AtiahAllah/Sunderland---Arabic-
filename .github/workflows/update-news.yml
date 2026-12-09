@@ -486,7 +486,8 @@ jobs:
               console.log("تم استخراج نص المقال من JSON-LD:", words, "كلمة");
               if (
                 words >= 100 &&
-                !/content truncated|read the full article/i.test(structuredText)
+                !/content truncated|read the full article/i.test(structuredText) &&
+                !hasPageChromeNoise(structuredText)
               ) {
                 return structuredText.slice(0, 22000);
               }
