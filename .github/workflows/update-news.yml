@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/update-news.yml"
 
 permissions:
   contents: write
@@ -565,7 +568,7 @@ jobs:
             const input = items.map((item, index) => ({
               index,
               title: item.title,
-              summary: item.summary
+              summary: String(item.summary || "").slice(0, 700)
             }));
 
             const prompt = `
