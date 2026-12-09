@@ -8,7 +8,10 @@
       "role": "حارس",
       "image": "https://static.bongda24h.vn/medias/original/2025/08/19/simon-moore-1908094944.jpg",
       "heightCm": 191,
-      "weightKg": 83
+      "weightKg": 83,
+      "nationality": "إنجلترا",
+      "birthDate": "1990-05-19",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Robin Roefs",
@@ -16,7 +19,10 @@
       "role": "حارس",
       "image": "https://static.wixstatic.com/media/bc4139_85117b6f53ac4baaa0b192f65c99cb93~mv2.webp/v1/fill/w_1000%2Ch_1000%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/bc4139_85117b6f53ac4baaa0b192f65c99cb93~mv2.webp",
       "heightCm": 192,
-      "weightKg": 72
+      "weightKg": 72,
+      "nationality": "هولندا",
+      "birthDate": "2003-01-17",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Melker Ellborg",
@@ -24,7 +30,10 @@
       "role": "حارس",
       "image": "https://static.bongda24h.vn/medias/original/2026/02/02/melker-ellborg-anh-0202170728.jpg",
       "heightCm": 191,
-      "weightKg": 84
+      "weightKg": 84,
+      "nationality": "السويد",
+      "birthDate": "2003-05-22",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Kevin Danso",
@@ -32,7 +41,10 @@
       "role": "مدافع",
       "image": "https://s.yimg.com/lo/mysterio/api/59a0f286e28f67a61e15785f89bee13f42409683c7ebe36e25122924380f5dd1/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A/media.zenfs.com/en/the_northern_echo_uk_642/706f2e78cb339945b1da6ac01dcfc2cf.jpg",
       "heightCm": 190,
-      "weightKg": 75
+      "weightKg": 75,
+      "nationality": "النمسا",
+      "birthDate": "1998-09-19",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Dan Ballard",
@@ -40,7 +52,10 @@
       "role": "مدافع",
       "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/223827.png?__h=500&__w=500",
       "heightCm": 187,
-      "weightKg": 85
+      "weightKg": 85,
+      "nationality": "أيرلندا الشمالية",
+      "birthDate": "1999-09-22",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Dayann Méthalie",
@@ -48,7 +63,10 @@
       "role": "مدافع",
       "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dayann_Methalie_05092026_%281%29.jpg",
       "heightCm": 186,
-      "weightKg": 70
+      "weightKg": 70,
+      "nationality": "فرنسا",
+      "birthDate": "2006-02-15",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Thomas Meunier",
@@ -56,7 +74,10 @@
       "role": "مدافع",
       "image": "https://s.yimg.com/ny/api/res/1.2/jauaM6PsAwkjTi7Wz44VjA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTU0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/bbc_us_articles_995/fe6573f60859f4521b4cbcb421084681",
       "heightCm": 191,
-      "weightKg": 78
+      "weightKg": 78,
+      "nationality": "بلجيكا",
+      "birthDate": "1991-09-12",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Luke O'Nien",
@@ -64,7 +85,10 @@
       "role": "مدافع",
       "image": "https://cdn-img.zerozero.pt/img/jogadores/new/48/65/364865_luke_o_nien_20260114150110.png",
       "heightCm": 174,
-      "weightKg": 74
+      "weightKg": 74,
+      "nationality": "إنجلترا",
+      "birthDate": "1994-11-21",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Omar Alderete",
@@ -72,7 +96,10 @@
       "role": "مدافع",
       "image": "https://assets.sorare.com/playerpicture/ea1df3f3-ccff-47e3-a9be-a0eb1b007f4a/picture/squared-fd8b462d5c8ef7a86f0442ce73321e2e.png",
       "heightCm": 187,
-      "weightKg": 77
+      "weightKg": 77,
+      "nationality": "باراغواي",
+      "birthDate": "1996-12-26",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Reinildo Mandava",
@@ -80,7 +107,10 @@
       "role": "مدافع",
       "image": "https://www.ogol.com.br/img/jogadores/new/71/48/457148_reinildo_mandava_20240914115923.png",
       "heightCm": 180,
-      "weightKg": 74
+      "weightKg": 74,
+      "nationality": "موزمبيق",
+      "birthDate": "1994-01-21",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Nordi Mukiele",
@@ -88,7 +118,10 @@
       "role": "مدافع",
       "image": "https://static.wixstatic.com/media/bc4139_5a315d3ef8c6405195b47afc3e0232fa~mv2.webp/v1/fill/w_568%2Ch_766%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/bc4139_5a315d3ef8c6405195b47afc3e0232fa~mv2.webp",
       "heightCm": 185,
-      "weightKg": 74
+      "weightKg": 74,
+      "nationality": "فرنسا",
+      "birthDate": "1997-11-01",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Trai Hume",
@@ -96,7 +129,10 @@
       "role": "مدافع",
       "image": "https://www.ogol.com.br/img/jogadores/new/53/85/715385_trai_hume_20251212143636.png",
       "heightCm": 180,
-      "weightKg": 75
+      "weightKg": 75,
+      "nationality": "أيرلندا الشمالية",
+      "birthDate": "2002-03-18",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Alan Browne",
@@ -104,7 +140,10 @@
       "role": "وسط",
       "image": "https://cdn1.sunderlandafc.news/uploads/40/2024/09/GettyImages-2167391829-1-1536x1011.jpg",
       "heightCm": 173,
-      "weightKg": 71
+      "weightKg": 71,
+      "nationality": "جمهورية أيرلندا",
+      "birthDate": "1995-04-15",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Chris Rigg",
@@ -112,7 +151,10 @@
       "role": "وسط",
       "image": "https://www.ceroacero.es/img/jogadores/new/36/48/903648_chris_rigg_20240819233446.png",
       "heightCm": 175,
-      "weightKg": 68
+      "weightKg": 68,
+      "nationality": "إنجلترا",
+      "birthDate": "2007-06-18",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Habib Diarra",
@@ -120,7 +162,10 @@
       "role": "وسط",
       "image": "https://static.bongda24h.vn/medias/original/2025/08/19/habib-diarra-1908141307.jpg",
       "heightCm": 179,
-      "weightKg": 74
+      "weightKg": 74,
+      "nationality": "السنغال",
+      "birthDate": "2004-01-03",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Noah Sadiki",
@@ -128,7 +173,10 @@
       "role": "وسط",
       "image": "https://assets.sorare.com/playerpicture/a862377c-35dc-42f1-b2bf-9b1d67677f15/picture/squared-a9efd902588244eccc907983310be7fb.png",
       "heightCm": 173,
-      "weightKg": 67
+      "weightKg": 67,
+      "nationality": "جمهورية الكونغو الديمقراطية",
+      "birthDate": "2004-12-17",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Enzo Le Fée",
@@ -136,7 +184,10 @@
       "role": "وسط",
       "image": "https://static.bongda24h.vn/medias/original/2025/08/19/enzo-le-fee-1908152017.jpg",
       "heightCm": 170,
-      "weightKg": 58
+      "weightKg": 58,
+      "nationality": "فرنسا",
+      "birthDate": "2000-02-03",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Jules Ahoka",
@@ -144,7 +195,10 @@
       "role": "وسط",
       "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Jules_Ahoka_01082026_%281%29.jpg",
       "heightCm": 191,
-      "weightKg": 75
+      "weightKg": 75,
+      "nationality": "جمهورية الكونغو الديمقراطية",
+      "birthDate": "2006-05-08",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Granit Xhaka",
@@ -152,7 +206,10 @@
       "role": "وسط",
       "image": "https://www.playmakerstats.com/img/planteis/new/83/97/14988397_granit_xhaka_20251225232058.png",
       "heightCm": 185,
-      "weightKg": 82
+      "weightKg": 82,
+      "nationality": "سويسرا",
+      "birthDate": "1992-09-27",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Chemsdine Talbi",
@@ -160,7 +217,10 @@
       "role": "هجوم",
       "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/549912.png?__h=500&__w=500",
       "heightCm": 175,
-      "weightKg": 68
+      "weightKg": 68,
+      "nationality": "المغرب",
+      "birthDate": "2005-05-09",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Brian Brobbey",
@@ -168,7 +228,10 @@
       "role": "هجوم",
       "image": "https://assets.sorare.com/playerpicture/bea7ac7d-b837-4ea5-8892-8a79ae2ae0e9/picture/squared-685743955e85cc54b999aee471cdf49c.png",
       "heightCm": 180,
-      "weightKg": 78
+      "weightKg": 78,
+      "nationality": "هولندا",
+      "birthDate": "2002-02-01",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Nilson Angulo",
@@ -176,7 +239,10 @@
       "role": "هجوم",
       "image": "https://static.bongda24h.vn/medias/original/2026/02/24/nilson_angulo-2402143123.png",
       "heightCm": 182,
-      "weightKg": 64
+      "weightKg": 64,
+      "nationality": "الإكوادور",
+      "birthDate": "2003-06-19",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Romaine Mundle",
@@ -184,7 +250,10 @@
       "role": "هجوم",
       "image": "https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/461199.png?__h=500&__w=500",
       "heightCm": 177,
-      "weightKg": 61
+      "weightKg": 61,
+      "nationality": "إنجلترا",
+      "birthDate": "2003-04-24",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Wilson Isidor",
@@ -192,7 +261,10 @@
       "role": "هجوم",
       "image": "https://r2.thesportsdb.com/images/media/player/cutout/x53hzm1757073049.png",
       "heightCm": 180,
-      "weightKg": 70
+      "weightKg": 70,
+      "nationality": "هايتي",
+      "birthDate": "2000-08-27",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Jocelin Ta Bi",
@@ -200,7 +272,10 @@
       "role": "هجوم",
       "image": "https://static.wixstatic.com/media/bc4139_4764f140fb58445ca85c911472058d40~mv2.jpg/v1/fill/w_980%2Ch_640%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/bc4139_4764f140fb58445ca85c911472058d40~mv2.jpg",
       "heightCm": 172,
-      "weightKg": 65
+      "weightKg": 65,
+      "nationality": "ساحل العاج",
+      "birthDate": "2005-02-09",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Malick Fofana",
@@ -208,7 +283,10 @@
       "role": "هجوم",
       "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Malick_Fofana_05092026_%282%29.jpg",
       "heightCm": 169,
-      "weightKg": 61
+      "weightKg": 61,
+      "nationality": "بلجيكا",
+      "birthDate": "2005-03-31",
+      "preferredFoot": "اليمنى"
     },
     {
       "name": "Juan Riquelme",
@@ -216,7 +294,10 @@
       "role": "هجوم",
       "image": "https://www.vistazo.com/binrepository/601x742/0c0/600d600/none/12727/CQTR/juan-riquelme-angulo-es-nuevo-jugador-del-su_2732010_20260901202650.jpg",
       "heightCm": 193,
-      "weightKg": 77
+      "weightKg": 77,
+      "nationality": "الإكوادور",
+      "birthDate": "2008-01-12",
+      "preferredFoot": "اليسرى"
     },
     {
       "name": "Timur Tutierov",
@@ -224,8 +305,12 @@
       "role": "هجوم",
       "image": "https://media.api-sports.io/football/players/400033.png",
       "heightCm": 183,
-      "weightKg": 70
+      "weightKg": 70,
+      "nationality": "أوكرانيا",
+      "birthDate": "2005-06-11",
+      "preferredFoot": "اليمنى"
     }
   ],
-  "physicalDataSource": "https://www.footballsquads.co.uk/eng/2026-2027/engprem/sunder.htm"
+  "physicalDataSource": "https://www.footballsquads.co.uk/eng/2026-2027/engprem/sunder.htm",
+  "bioDataSource": "ScoutBase, Opta Analyst, Premier League, Sofascore, EnPelotas"
 }
