@@ -46,6 +46,35 @@ jobs:
           const MAX_REPORTS_PER_RUN = 5; // إعادة معالجة خمسة تقارير قديمة كحد أقصى في كل تشغيل
           // الاحتفاظ بأرشيف الأخبار كاملًا دون حد أقصى لعدد الأخبار.
 
+          // يحتفظ بالنص الكامل الوارد في RSS لاستخدامه إذا حجب الموقع صفحة المقال.
+          const rssArticleTextByUrl = new Map();
+
+          function extractRssArticleText(entry) {
+            const candidates = [
+              getTag(entry, "content:encoded"),
+              getTag(entry, "content"),
+              getTag(entry, "description"),
+              getTag(entry, "summary")
+            ].filter(Boolean);
+
+            const cleaned = candidates.map(raw => {
+              const html = decode(raw)
+                .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+                .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+                .replace(/<br\s*\/?\s*>/gi, "\n")
+                .replace(/<\/(?:p|div|li|h[1-6]|blockquote)\s*>/gi, "\n")
+                .replace(/<(?:p|div|li|h[1-6]|blockquote)\b[^>]*>/gi, "\n");
+              return html.split(/\n+/)
+                .map(part => clean(part))
+                .filter(part => part.length > 45)
+                .join("\n\n");
+            });
+
+            return cleaned
+              .filter(value => isUsableArticleText(value))
+              .sort((a, b) => b.length - a.length)[0] || "";
+          }
+
           const feeds = [
             {
               source: "Roker Report",
@@ -597,6 +626,14 @@ jobs:
 
           async function getArticle(url) {
             console.log("جلب نص المقال الأصلي:", url);
+
+            // استخدم متن RSS الكامل قبل طلب صفحة قد تحجب الوصول.
+            const rssText = rssArticleTextByUrl.get(url) || "";
+            if (rssText && isUsableArticleText(rssText)) {
+              console.log("استخدام متن المقال الكامل من RSS:", rssText.length, "حرف");
+              return rssText.slice(0, 22000);
+            }
+
             let readerTargets = [url];
 
             try {
@@ -1669,6 +1706,15 @@ jobs:
 
                   if (!title || title.length < 8 || !validUrl(url)) {
                     continue;
+                  }
+
+                  const rssArticleText = extractRssArticleText(entry);
+                  if (rssArticleText && rssArticleText.length > 700) {
+                    const previousText = rssArticleTextByUrl.get(url) || "";
+                    if (rssArticleText.length > previousText.length) {
+                      rssArticleTextByUrl.set(url, rssArticleText.slice(0, 22000));
+                      console.log("تم حفظ متن المقال الوارد في RSS:", title, rssArticleText.length, "حرف");
+                    }
                   }
 
                   const candidate = {
