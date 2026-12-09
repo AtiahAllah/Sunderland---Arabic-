@@ -1336,3 +1336,167 @@ footer p {
     gap: 4px;
   }
 }
+
+
+/* =========================================
+   READING COMFORT — OPTIONAL DARK THEME
+   ========================================= */
+.theme-toggle {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #dedee2;
+  border-radius: 8px;
+  background: #fff;
+  color: #242424;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.theme-toggle:hover { border-color: #c8102e; color: #c8102e; }
+.theme-toggle:focus-visible { outline: 3px solid rgba(200,16,46,.25); outline-offset: 2px; }
+
+html.dark-theme,
+html.dark-theme body {
+  color-scheme: dark;
+  --text: #eeeeef;
+  --muted: #a5a7ad;
+  --line: #34363d;
+  --paper: #17191f;
+  --soft: #22252c;
+  background: #17191f !important;
+  color: #eeeeef !important;
+}
+html.dark-theme header,
+html.dark-theme .site-top,
+html.dark-theme .site-header,
+html.dark-theme .main-nav,
+html.dark-theme nav,
+html.dark-theme .nav-inner,
+html.dark-theme .top-inner {
+  background: #1d2027 !important;
+  border-color: #34363d !important;
+}
+html.dark-theme .brand,
+html.dark-theme .brand > span,
+html.dark-theme .brand span:last-child,
+html.dark-theme .nav-links a,
+html.dark-theme nav a,
+html.dark-theme .main-nav a,
+html.dark-theme .top-label {
+  color: #eeeeef !important;
+}
+html.dark-theme main,
+html.dark-theme main.container,
+html.dark-theme .all-news-page {
+  color: #eeeeef;
+}
+html.dark-theme .hero,
+html.dark-theme .hero-section,
+html.dark-theme .identity-strip,
+html.dark-theme .about,
+html.dark-theme #about,
+html.dark-theme .news-tools,
+html.dark-theme .availability-stat,
+html.dark-theme .availability-return,
+html.dark-theme .news-empty-state {
+  background: #22252c !important;
+  color: #eeeeef !important;
+  border-color: #383b44 !important;
+}
+html.dark-theme section h2,
+html.dark-theme .section-title,
+html.dark-theme .hero h1,
+html.dark-theme .hero h2,
+html.dark-theme #featuredNews .featured-news h2,
+html.dark-theme #newsGrid h3,
+html.dark-theme .news-card h3,
+html.dark-theme #squadGrid h3,
+html.dark-theme .all-news-heading h1,
+html.dark-theme .standings-panel-heading,
+html.dark-theme .availability-card h3 {
+  color: #f4f4f5 !important;
+}
+html.dark-theme .hero p,
+html.dark-theme .identity-strip,
+html.dark-theme .all-news-heading p,
+html.dark-theme .news-card p,
+html.dark-theme #newsGrid p,
+html.dark-theme .availability-role,
+html.dark-theme .availability-reason,
+html.dark-theme .availability-note,
+html.dark-theme .availability-updated,
+html.dark-theme .availability-disclaimer {
+  color: #b7bac2 !important;
+}
+html.dark-theme #featuredNews .featured-news,
+html.dark-theme #featuredNews > *,
+html.dark-theme #newsGrid > *,
+html.dark-theme .news-card,
+html.dark-theme #matchCard > *,
+html.dark-theme #recentResults > *,
+html.dark-theme #upcomingFixtures > *,
+html.dark-theme #squadGrid > *,
+html.dark-theme .availability-card,
+html.dark-theme .match-card,
+html.dark-theme .fixture-card,
+html.dark-theme .result-card {
+  background: #20232a !important;
+  color: #eeeeef !important;
+  border-color: #383b44 !important;
+}
+html.dark-theme #newsGrid > .news-card {
+  background: transparent !important;
+  border-color: #383b44 !important;
+}
+html.dark-theme #standings .table-wrap {
+  background: #20232a !important;
+  border-color: #383b44 !important;
+}
+html.dark-theme #standings tbody tr,
+html.dark-theme #standings tbody tr:nth-child(even) {
+  background: #20232a !important;
+}
+html.dark-theme #standings td,
+html.dark-theme #standings td.team-cell,
+html.dark-theme #standings td.team-cell span {
+  color: #e4e5e8 !important;
+  border-color: #383b44 !important;
+}
+html.dark-theme #standings tbody tr:hover { background: #2a2e37 !important; }
+html.dark-theme #standings tbody tr.sunderland-row {
+  background: #45212a !important;
+}
+html.dark-theme #standings tbody tr.sunderland-row td,
+html.dark-theme #standings tbody tr.sunderland-row td.team-cell span {
+  color: #ffb9c5 !important;
+}
+html.dark-theme .standings-tab,
+html.dark-theme .availability-filter,
+html.dark-theme #menuToggle,
+html.dark-theme .news-tools input,
+html.dark-theme .news-tools select {
+  background: #292d35 !important;
+  color: #eeeeef !important;
+  border-color: #444852 !important;
+}
+html.dark-theme .standings-tab.active,
+html.dark-theme .availability-filter.active {
+  background: #c8102e !important;
+  border-color: #c8102e !important;
+  color: #fff !important;
+}
+html.dark-theme footer {
+  background: #101216 !important;
+}
+html.dark-theme .theme-toggle {
+  background: #292d35;
+  color: #eeeeef;
+  border-color: #444852;
+}
+html.dark-theme .theme-toggle:hover { color: #ff879b; border-color: #c8102e; }
+@media (max-width: 700px) {
+  .theme-toggle { min-height: 36px; padding: 6px 9px; font-size: 11px; }
+}

@@ -818,3 +818,47 @@ loadSquad();
 loadLiveTable();
 loadEuropaTable();
 loadFixtures();
+
+
+// أدوات تجربة القراءة: الوضع الليلي مع حفظ اختيار الزائر
+(function initReadingPreferences() {
+  const storageKey = 'sunderlandArabicTheme';
+  let savedTheme = 'light';
+
+  try {
+    savedTheme = localStorage.getItem(storageKey) || 'light';
+  } catch (error) {
+    // يستمر الزر بالعمل حتى إذا كان التخزين المحلي غير متاح
+  }
+
+  const header = document.querySelector('.top-inner, .site-header .container');
+  if (!header) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'theme-toggle';
+  button.setAttribute('aria-pressed', String(savedTheme === 'dark'));
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark-theme', isDark);
+    button.textContent = isDark ? '☀️ الوضع الفاتح' : '🌙 الوضع الليلي';
+    button.setAttribute('aria-pressed', String(isDark));
+    button.setAttribute('aria-label', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الليلي');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = isDark ? '#17191f' : '#ffffff';
+  }
+
+  button.addEventListener('click', function () {
+    const nextTheme = document.documentElement.classList.contains('dark-theme') ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem(storageKey, nextTheme);
+    } catch (error) {
+      // لا يمنع تعذر الحفظ التبديل في الصفحة الحالية
+    }
+  });
+
+  header.appendChild(button);
+  applyTheme(savedTheme);
+})();
