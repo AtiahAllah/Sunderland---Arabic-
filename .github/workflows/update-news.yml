@@ -1139,7 +1139,7 @@ jobs:
                   continue;
                 }
 
-                if (feed.source.startsWith("SAFC Official")) {
+                if (feed.source === "SAFC Official" || feed.source === "SAFC Official Home") {
                   console.log("فحص صفحة النادي:", feed.url, "| حجم الصفحة:", xml.length);
 
                   const officialLinks = [...xml.matchAll(/<a\b[^>]*href=["']([^"']*\/news\/20\d{2}\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
@@ -1163,7 +1163,7 @@ jobs:
                     if (!fallbackTitle || fallbackTitle.length < 12 || !validUrl(url)) continue;
 
                     const candidate = {
-                      source: feed.source,
+                      source: "SAFC Official",
                       category: "أخبار سندرلاند",
                       title: fallbackTitle,
                       summary: "",
@@ -1254,7 +1254,18 @@ jobs:
 
             for (const item of allNews) {
               const old = combinedByUrl.get(item.url);
-              combinedByUrl.set(item.url, { ...(old || {}), ...item });
+              const merged = { ...(old || {}), ...item };
+
+              // لا تسمح لخريطة الموقع التي لا تحمل ملخصًا بإلغاء بيانات Google News أو RSS.
+              if (item.source === "SAFC Official") {
+                if (old?.title && old.source !== "SAFC Official") merged.title = old.title;
+                if (old?.summary && !item.summary) merged.summary = old.summary;
+                if (old?.image && !item.image) merged.image = old.image;
+                if (old?.publishedAt && !item.publishedAt) merged.publishedAt = old.publishedAt;
+                if (old?.source === "SAFC Official News Search") merged.source = "SAFC Official";
+              }
+
+              combinedByUrl.set(item.url, merged);
             }
 
             const unique = Array.from(combinedByUrl.values());
@@ -1277,11 +1288,15 @@ jobs:
             const translationCandidates = selected.filter(item => {
               const old = oldByUrl.get(item.url);
 
+              const oldSummaryIsUsable =
+                validArabic(old?.summaryAr) &&
+                !String(old?.summaryAr || "").startsWith("نشر نادي سندرلاند هذا التحديث");
+
               return (
                 !old ||
                 old.title !== item.title ||
                 !validArabic(old.titleAr) ||
-                (!validArabic(old.summaryAr) && item.summary)
+                (!oldSummaryIsUsable && item.summary)
               );
             });
 
@@ -1318,7 +1333,12 @@ jobs:
                 summary: item.summary,
                 summaryAr: cleanExcerpt(
                   sameTitle
-                    ? (old?.summaryAr || translated?.summaryAr || "")
+                    ? (
+                        validArabic(old?.summaryAr) &&
+                        !String(old?.summaryAr || "").startsWith("نشر نادي سندرلاند هذا التحديث")
+                          ? old.summaryAr
+                          : (translated?.summaryAr || "")
+                      )
                     : (translated?.summaryAr || "")
                 ) || (
                   !item.summary && validArabic(
