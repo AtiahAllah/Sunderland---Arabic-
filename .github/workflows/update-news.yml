@@ -1790,6 +1790,31 @@ jobs:
               }
             }
 
+            // تنزيل صور أخبار النادي محليًا داخل الموقع لتفادي حجب الصور الخارجية في Safari.
+            fs.mkdirSync("images/news", { recursive: true });
+            for (const item of finalNews) {
+              if (!String(item.source || "").startsWith("SAFC Official") || !item.image) continue;
+              try {
+                const imageUrl = new URL(item.image);
+                const fileName = imageUrl.pathname.split("/").filter(Boolean).pop();
+                if (!fileName || !/^[a-zA-Z0-9._-]+\\.(?:jpe?g|png|webp)$/i.test(fileName)) continue;
+                const response = await fetch(item.image, { signal: AbortSignal.timeout(20000) });
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                const bytes = Buffer.from(await response.arrayBuffer());
+                const signature = bytes.subarray(0, 3).toString("hex");
+                if (bytes.length < 1000 || !["ffd8ff", "89504e"].some(prefix => signature.startsWith(prefix))) {
+                  throw new Error("استجابة الصورة ليست ملف صورة صالحًا");
+                }
+                fs.writeFileSync("images/news/" + fileName, bytes);
+                item.image = "/Sunderland---Arabic-/images/news/" + fileName;
+              } catch (error) {
+                console.log("تعذر تنزيل صورة الخبر محليًا:", error.message, item.url);
+              }
+            }
+            console.log("صور الأخبار الرسمية المحفوظة محليًا:",
+              finalNews.filter(item => String(item.source || "").startsWith("SAFC Official") &&
+                item.image.startsWith("/Sunderland---Arabic-/images/news/")).length);
+
             createNewsPages(finalNews);
 
             fs.writeFileSync(
@@ -1821,7 +1846,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add news.json news/
+          git add news.json news/ images/news/
           git diff --cached --quiet || git commit -m "تحديث تقارير سندرلاند الكاملة"
           git pull --no-rebase -X ours origin main
           git push
