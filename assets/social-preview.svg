@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b90016"/><stop offset=".48" stop-color="#310009"/><stop offset="1" stop-color="#050505"/></linearGradient>
+ <pattern id="stripes" width="90" height="630" patternUnits="userSpaceOnUse"><rect width="42" height="630" fill="#fff" opacity=".09"/><rect x="42" width="48" height="630" fill="#050505" opacity=".08"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#stripes)"/>
+<path d="M0 500 L1200 300 L1200 630 L0 630Z" fill="#050505" opacity=".72"/>
+<g transform="translate(95 120)">
+ <path d="M115 0 L250 45 L235 250 Q185 320 115 350 Q45 320 0 250 L-15 45Z" fill="#fff" stroke="#111" stroke-width="13"/>
+ <path d="M115 18 L230 57 L216 242 Q177 292 115 322 Q53 292 4 242 L-10 57Z" fill="#d00019"/>
+ <path d="M60 32 V290 M115 22 V318 M170 36 V290" stroke="#fff" stroke-width="35"/>
+ <path d="M-7 110 H232 M-2 190 H224" stroke="#111" stroke-width="8" opacity=".55"/>
+ <path d="M-15 44 Q115 -20 250 45 L250 90 Q115 34 -15 90Z" fill="#111" stroke="#fff" stroke-width="7"/>
+ <text x="115" y="76" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="bold">SUNDERLAND</text>
+ <path d="M-8 255 Q115 330 238 255 L238 310 Q115 390 -8 310Z" fill="#b90016" stroke="#fff" stroke-width="7"/>
+ <text x="115" y="310" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="bold">A.F.C.</text>
+</g>
+<text x="1080" y="250" text-anchor="end" fill="#fff" font-family="Arial,sans-serif" font-size="110" font-weight="bold" direction="rtl">سندرلاند</text>
+<text x="1080" y="365" text-anchor="end" fill="#ff1834" font-family="Arial,sans-serif" font-size="118" font-weight="bold" direction="rtl">بالعربي</text>
+<text x="1080" y="430" text-anchor="end" fill="#fff" font-family="Arial,sans-serif" font-size="34" direction="rtl">كل أخبار سندرلاند في مكان واحد</text>
+<path d="M510 470 H1110" stroke="#fff" stroke-width="2" opacity=".6"/>
+<text x="1080" y="520" text-anchor="end" fill="#fff" font-family="Arial,sans-serif" font-size="26">الأخبار  •  المباريات  •  الإحصائيات  •  اللاعبون</text>
+<rect x="520" y="555" width="590" height="54" rx="27" fill="#d00019" stroke="#ff5366" stroke-width="2"/>
+<text x="815" y="591" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="bold">sunderlandarabic.github.io</text>
+</svg>
