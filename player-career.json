@@ -1,33 +1,3453 @@
-
 {
-  "updatedAt": "2026-12-09",
-  "source": "Footbase / FBref",
+  "updatedAt": "2026-12-09T00:51:57.124058+00:00",
+  "source": "OpenFootballBase-Data",
+  "sourceVersion": "data-1.42.1",
   "players": {
     "Granit Xhaka": {
       "clubs": [
-        "FC Basel",
+        "Basel",
         "Borussia Mönchengladbach",
         "Arsenal",
         "Bayer Leverkusen",
         "Sunderland"
       ],
       "career": [
-        {"season":"2010/2011","club":"FC Basel","league":"الدوري السويسري","leagueAppearances":20,"leagueGoals":1,"allAppearances":29,"allGoals":2},
-        {"season":"2011/2012","club":"FC Basel","league":"الدوري السويسري","leagueAppearances":24,"leagueGoals":1,"allAppearances":38,"allGoals":1},
-        {"season":"2012/2013","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":22,"leagueGoals":1,"allAppearances":33,"allGoals":1},
-        {"season":"2013/2014","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":28,"leagueGoals":0,"allAppearances":29,"allGoals":0},
-        {"season":"2014/2015","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":30,"leagueGoals":2,"allAppearances":42,"allGoals":5},
-        {"season":"2015/2016","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":28,"leagueGoals":3,"allAppearances":36,"allGoals":3},
-        {"season":"2016/2017","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":32,"leagueGoals":2,"allAppearances":46,"allGoals":4},
-        {"season":"2017/2018","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":38,"leagueGoals":1,"allAppearances":48,"allGoals":3},
-        {"season":"2018/2019","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":29,"leagueGoals":4,"allAppearances":40,"allGoals":4},
-        {"season":"2019/2020","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":31,"leagueGoals":1,"allAppearances":41,"allGoals":1},
-        {"season":"2020/2021","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":31,"leagueGoals":1,"allAppearances":45,"allGoals":1},
-        {"season":"2021/2022","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":27,"leagueGoals":1,"allAppearances":30,"allGoals":1},
-        {"season":"2022/2023","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":37,"leagueGoals":7,"allAppearances":47,"allGoals":9},
-        {"season":"2023/2024","club":"Bayer Leverkusen","league":"البوندسليغا","leagueAppearances":33,"leagueGoals":3,"allAppearances":50,"allGoals":4},
-        {"season":"2024/2025","club":"Bayer Leverkusen","league":"البوندسليغا","leagueAppearances":33,"leagueGoals":2,"allAppearances":49,"allGoals":2},
-        {"season":"2025/2026","club":"Sunderland","league":"الدوري الإنجليزي","leagueAppearances":34,"leagueGoals":1,"allAppearances":36,"allGoals":1}
+        {
+          "season": "2010–2012",
+          "period": "2010–2012",
+          "club": "Basel",
+          "league": "سجل المسيرة",
+          "allAppearances": 42,
+          "allGoals": 1
+        },
+        {
+          "season": "2010–2012",
+          "period": "2010–2012",
+          "club": "Basel",
+          "league": "سجل المسيرة",
+          "allAppearances": 42,
+          "allGoals": 1
+        },
+        {
+          "season": "2010–2012",
+          "period": "2010–2012",
+          "club": "Basel",
+          "league": "سجل المسيرة",
+          "allAppearances": 42,
+          "allGoals": 1
+        },
+        {
+          "season": "2012–2016",
+          "period": "2012–2016",
+          "club": "Borussia Mönchengladbach",
+          "league": "سجل المسيرة",
+          "allAppearances": 108,
+          "allGoals": 6
+        },
+        {
+          "season": "2012–2016",
+          "period": "2012–2016",
+          "club": "Borussia Mönchengladbach",
+          "league": "سجل المسيرة",
+          "allAppearances": 108,
+          "allGoals": 6
+        },
+        {
+          "season": "2012–2016",
+          "period": "2012–2016",
+          "club": "Borussia Mönchengladbach",
+          "league": "سجل المسيرة",
+          "allAppearances": 108,
+          "allGoals": 6
+        },
+        {
+          "season": "2016–2023",
+          "period": "2016–2023",
+          "club": "Arsenal",
+          "league": "سجل المسيرة",
+          "allAppearances": 225,
+          "allGoals": 17
+        },
+        {
+          "season": "2016–2023",
+          "period": "2016–2023",
+          "club": "Arsenal",
+          "league": "سجل المسيرة",
+          "allAppearances": 225,
+          "allGoals": 17
+        },
+        {
+          "season": "2016–2023",
+          "period": "2016–2023",
+          "club": "Arsenal",
+          "league": "سجل المسيرة",
+          "allAppearances": 225,
+          "allGoals": 17
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Bayer Leverkusen",
+          "league": "سجل المسيرة",
+          "allAppearances": 66,
+          "allGoals": 5
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Bayer Leverkusen",
+          "league": "سجل المسيرة",
+          "allAppearances": 66,
+          "allGoals": 5
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Bayer Leverkusen",
+          "league": "سجل المسيرة",
+          "allAppearances": 66,
+          "allGoals": 5
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 43,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 43,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 43,
+          "allGoals": 1
+        }
+      ]
+    },
+    "Simon Moore": {
+      "clubs": [
+        "Brading Town",
+        "Farnborough",
+        "Brentford",
+        "Basingstoke Town",
+        "Cardiff City",
+        "Bristol City",
+        "Sheffield United",
+        "Coventry City",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2006–2008",
+          "period": "2006–2008",
+          "club": "Brading Town",
+          "league": "سجل المسيرة",
+          "allAppearances": 47,
+          "allGoals": 0
+        },
+        {
+          "season": "2006–2008",
+          "period": "2006–2008",
+          "club": "Brading Town",
+          "league": "سجل المسيرة",
+          "allAppearances": 47,
+          "allGoals": 0
+        },
+        {
+          "season": "2006–2008",
+          "period": "2006–2008",
+          "club": "Brading Town",
+          "league": "سجل المسيرة",
+          "allAppearances": 47,
+          "allGoals": 0
+        },
+        {
+          "season": "2008–2009",
+          "period": "2008–2009",
+          "club": "Farnborough",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2008–2009",
+          "period": "2008–2009",
+          "club": "Farnborough",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2008–2009",
+          "period": "2008–2009",
+          "club": "Farnborough",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2009–2013",
+          "period": "2009–2013",
+          "club": "Brentford",
+          "league": "سجل المسيرة",
+          "allAppearances": 64,
+          "allGoals": 0
+        },
+        {
+          "season": "2009–2013",
+          "period": "2009–2013",
+          "club": "Brentford",
+          "league": "سجل المسيرة",
+          "allAppearances": 64,
+          "allGoals": 0
+        },
+        {
+          "season": "2009–2013",
+          "period": "2009–2013",
+          "club": "Brentford",
+          "league": "سجل المسيرة",
+          "allAppearances": 64,
+          "allGoals": 0
+        },
+        {
+          "season": "2010–2011",
+          "period": "2010–2011",
+          "club": "Basingstoke Town",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 0
+        },
+        {
+          "season": "2010–2011",
+          "period": "2010–2011",
+          "club": "Basingstoke Town",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 0
+        },
+        {
+          "season": "2010–2011",
+          "period": "2010–2011",
+          "club": "Basingstoke Town",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 0
+        },
+        {
+          "season": "2013–2016",
+          "period": "2013–2016",
+          "club": "Cardiff City",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 0
+        },
+        {
+          "season": "2013–2016",
+          "period": "2013–2016",
+          "club": "Cardiff City",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 0
+        },
+        {
+          "season": "2013–2016",
+          "period": "2013–2016",
+          "club": "Cardiff City",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 0
+        },
+        {
+          "season": "2014",
+          "period": "2014",
+          "club": "Bristol City",
+          "league": "سجل المسيرة",
+          "allAppearances": 11,
+          "allGoals": 0
+        },
+        {
+          "season": "2014",
+          "period": "2014",
+          "club": "Bristol City",
+          "league": "سجل المسيرة",
+          "allAppearances": 11,
+          "allGoals": 0
+        },
+        {
+          "season": "2014",
+          "period": "2014",
+          "club": "Bristol City",
+          "league": "سجل المسيرة",
+          "allAppearances": 11,
+          "allGoals": 0
+        },
+        {
+          "season": "2016–2021",
+          "period": "2016–2021",
+          "club": "Sheffield United",
+          "league": "سجل المسيرة",
+          "allAppearances": 63,
+          "allGoals": 0
+        },
+        {
+          "season": "2016–2021",
+          "period": "2016–2021",
+          "club": "Sheffield United",
+          "league": "سجل المسيرة",
+          "allAppearances": 63,
+          "allGoals": 0
+        },
+        {
+          "season": "2016–2021",
+          "period": "2016–2021",
+          "club": "Sheffield United",
+          "league": "سجل المسيرة",
+          "allAppearances": 63,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2024",
+          "period": "2021–2024",
+          "club": "Coventry City",
+          "league": "سجل المسيرة",
+          "allAppearances": 44,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2024",
+          "period": "2021–2024",
+          "club": "Coventry City",
+          "league": "سجل المسيرة",
+          "allAppearances": 44,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2024",
+          "period": "2021–2024",
+          "club": "Coventry City",
+          "league": "سجل المسيرة",
+          "allAppearances": 44,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Robin Roefs": {
+      "clubs": [
+        "NEC",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2019–2025",
+          "period": "2019–2025",
+          "club": "NEC",
+          "league": "سجل المسيرة",
+          "allAppearances": 37,
+          "allGoals": 0
+        },
+        {
+          "season": "2019–2025",
+          "period": "2019–2025",
+          "club": "NEC",
+          "league": "سجل المسيرة",
+          "allAppearances": 37,
+          "allGoals": 0
+        },
+        {
+          "season": "2019–2025",
+          "period": "2019–2025",
+          "club": "NEC",
+          "league": "سجل المسيرة",
+          "allAppearances": 37,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 47,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 47,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 47,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Melker Ellborg": {
+      "clubs": [
+        "IFK Berga",
+        "Malmö FF",
+        "IFK Malmö",
+        "Ariana FC",
+        "Trelleborgs FF",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2017–2019",
+          "period": "2017–2019",
+          "club": "IFK Berga",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2017–2019",
+          "period": "2017–2019",
+          "club": "IFK Berga",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2017–2019",
+          "period": "2017–2019",
+          "club": "IFK Berga",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Malmö FF",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Malmö FF",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Malmö FF",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 0
+        },
+        {
+          "season": "2022",
+          "period": "2022",
+          "club": "IFK Malmö",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 0
+        },
+        {
+          "season": "2022",
+          "period": "2022",
+          "club": "IFK Malmö",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 0
+        },
+        {
+          "season": "2022",
+          "period": "2022",
+          "club": "IFK Malmö",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 0
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "Ariana FC",
+          "league": "سجل المسيرة",
+          "allAppearances": 12,
+          "allGoals": 0
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "Ariana FC",
+          "league": "سجل المسيرة",
+          "allAppearances": 12,
+          "allGoals": 0
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "Ariana FC",
+          "league": "سجل المسيرة",
+          "allAppearances": 12,
+          "allGoals": 0
+        },
+        {
+          "season": "2024",
+          "period": "2024",
+          "club": "Trelleborgs FF",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2024",
+          "period": "2024",
+          "club": "Trelleborgs FF",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2024",
+          "period": "2024",
+          "club": "Trelleborgs FF",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Kevin Danso": {
+      "clubs": [
+        "FC Augsburg II",
+        "FC Augsburg",
+        "Southampton",
+        "Fortuna Düsseldorf",
+        "Lens",
+        "Tottenham Hotspur",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2016–2018",
+          "period": "2016–2018",
+          "club": "FC Augsburg II",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2016–2018",
+          "period": "2016–2018",
+          "club": "FC Augsburg II",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2016–2018",
+          "period": "2016–2018",
+          "club": "FC Augsburg II",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2017–2021",
+          "period": "2017–2021",
+          "club": "FC Augsburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 41,
+          "allGoals": 3
+        },
+        {
+          "season": "2017–2021",
+          "period": "2017–2021",
+          "club": "FC Augsburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 41,
+          "allGoals": 3
+        },
+        {
+          "season": "2017–2021",
+          "period": "2017–2021",
+          "club": "FC Augsburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 41,
+          "allGoals": 3
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Southampton",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Southampton",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Southampton",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Fortuna Düsseldorf",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 2
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Fortuna Düsseldorf",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 2
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Fortuna Düsseldorf",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 2
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Lens",
+          "league": "سجل المسيرة",
+          "allAppearances": 112,
+          "allGoals": 4
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Lens",
+          "league": "سجل المسيرة",
+          "allAppearances": 112,
+          "allGoals": 4
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Lens",
+          "league": "سجل المسيرة",
+          "allAppearances": 112,
+          "allGoals": 4
+        },
+        {
+          "season": "2025",
+          "period": "2025",
+          "club": "Tottenham Hotspur",
+          "league": "سجل المسيرة",
+          "allAppearances": 10,
+          "allGoals": 0
+        },
+        {
+          "season": "2025",
+          "period": "2025",
+          "club": "Tottenham Hotspur",
+          "league": "سجل المسيرة",
+          "allAppearances": 10,
+          "allGoals": 0
+        },
+        {
+          "season": "2025",
+          "period": "2025",
+          "club": "Tottenham Hotspur",
+          "league": "سجل المسيرة",
+          "allAppearances": 10,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Tottenham Hotspur",
+          "league": "سجل المسيرة",
+          "allAppearances": 24,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Tottenham Hotspur",
+          "league": "سجل المسيرة",
+          "allAppearances": 24,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Tottenham Hotspur",
+          "league": "سجل المسيرة",
+          "allAppearances": 24,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Dayann Méthalie": {
+      "clubs": [
+        "Toulouse B",
+        "Toulouse",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Toulouse B",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 1
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Toulouse B",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 1
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Toulouse B",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Toulouse",
+          "league": "سجل المسيرة",
+          "allAppearances": 28,
+          "allGoals": 2
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Toulouse",
+          "league": "سجل المسيرة",
+          "allAppearances": 28,
+          "allGoals": 2
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Toulouse",
+          "league": "سجل المسيرة",
+          "allAppearances": 28,
+          "allGoals": 2
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Thomas Meunier": {
+      "clubs": [
+        "Virton",
+        "Club Brugge",
+        "Paris Saint-Germain",
+        "Borussia Dortmund",
+        "Borussia Dortmund II",
+        "Trabzonspor",
+        "Lille",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2009–2011",
+          "period": "2009–2011",
+          "club": "Virton",
+          "league": "سجل المسيرة",
+          "allAppearances": 49,
+          "allGoals": 15
+        },
+        {
+          "season": "2009–2011",
+          "period": "2009–2011",
+          "club": "Virton",
+          "league": "سجل المسيرة",
+          "allAppearances": 49,
+          "allGoals": 15
+        },
+        {
+          "season": "2009–2011",
+          "period": "2009–2011",
+          "club": "Virton",
+          "league": "سجل المسيرة",
+          "allAppearances": 49,
+          "allGoals": 15
+        },
+        {
+          "season": "2011–2016",
+          "period": "2011–2016",
+          "club": "Club Brugge",
+          "league": "سجل المسيرة",
+          "allAppearances": 149,
+          "allGoals": 15
+        },
+        {
+          "season": "2011–2016",
+          "period": "2011–2016",
+          "club": "Club Brugge",
+          "league": "سجل المسيرة",
+          "allAppearances": 149,
+          "allGoals": 15
+        },
+        {
+          "season": "2011–2016",
+          "period": "2011–2016",
+          "club": "Club Brugge",
+          "league": "سجل المسيرة",
+          "allAppearances": 149,
+          "allGoals": 15
+        },
+        {
+          "season": "2016–2020",
+          "period": "2016–2020",
+          "club": "Paris Saint-Germain",
+          "league": "سجل المسيرة",
+          "allAppearances": 84,
+          "allGoals": 8
+        },
+        {
+          "season": "2016–2020",
+          "period": "2016–2020",
+          "club": "Paris Saint-Germain",
+          "league": "سجل المسيرة",
+          "allAppearances": 84,
+          "allGoals": 8
+        },
+        {
+          "season": "2016–2020",
+          "period": "2016–2020",
+          "club": "Paris Saint-Germain",
+          "league": "سجل المسيرة",
+          "allAppearances": 84,
+          "allGoals": 8
+        },
+        {
+          "season": "2020–2024",
+          "period": "2020–2024",
+          "club": "Borussia Dortmund",
+          "league": "سجل المسيرة",
+          "allAppearances": 56,
+          "allGoals": 3
+        },
+        {
+          "season": "2020–2024",
+          "period": "2020–2024",
+          "club": "Borussia Dortmund",
+          "league": "سجل المسيرة",
+          "allAppearances": 56,
+          "allGoals": 3
+        },
+        {
+          "season": "2020–2024",
+          "period": "2020–2024",
+          "club": "Borussia Dortmund",
+          "league": "سجل المسيرة",
+          "allAppearances": 56,
+          "allGoals": 3
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "Borussia Dortmund II",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "Borussia Dortmund II",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "Borussia Dortmund II",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2024",
+          "period": "2024",
+          "club": "Trabzonspor",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 1
+        },
+        {
+          "season": "2024",
+          "period": "2024",
+          "club": "Trabzonspor",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 1
+        },
+        {
+          "season": "2024",
+          "period": "2024",
+          "club": "Trabzonspor",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 55,
+          "allGoals": 3
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 55,
+          "allGoals": 3
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 55,
+          "allGoals": 3
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 8,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 8,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 8,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Luke O'Nien": {
+      "clubs": [
+        "Watford",
+        "Wealdstone",
+        "Wycombe Wanderers",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2013–2015",
+          "period": "2013–2015",
+          "club": "Watford",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2013–2015",
+          "period": "2013–2015",
+          "club": "Watford",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2013–2015",
+          "period": "2013–2015",
+          "club": "Watford",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2014",
+          "period": "2014",
+          "club": "Wealdstone",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2014",
+          "period": "2014",
+          "club": "Wealdstone",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2014",
+          "period": "2014",
+          "club": "Wealdstone",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2014–2015",
+          "period": "2014–2015",
+          "club": "Wealdstone",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 4
+        },
+        {
+          "season": "2014–2015",
+          "period": "2014–2015",
+          "club": "Wealdstone",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 4
+        },
+        {
+          "season": "2014–2015",
+          "period": "2014–2015",
+          "club": "Wealdstone",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 4
+        },
+        {
+          "season": "2015–2018",
+          "period": "2015–2018",
+          "club": "Wycombe Wanderers",
+          "league": "سجل المسيرة",
+          "allAppearances": 101,
+          "allGoals": 15
+        },
+        {
+          "season": "2015–2018",
+          "period": "2015–2018",
+          "club": "Wycombe Wanderers",
+          "league": "سجل المسيرة",
+          "allAppearances": 101,
+          "allGoals": 15
+        },
+        {
+          "season": "2015–2018",
+          "period": "2015–2018",
+          "club": "Wycombe Wanderers",
+          "league": "سجل المسيرة",
+          "allAppearances": 101,
+          "allGoals": 15
+        },
+        {
+          "season": "2018–",
+          "period": "2018–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 280,
+          "allGoals": 21
+        },
+        {
+          "season": "2018–",
+          "period": "2018–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 280,
+          "allGoals": 21
+        },
+        {
+          "season": "2018–",
+          "period": "2018–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 280,
+          "allGoals": 21
+        }
+      ]
+    },
+    "Omar Alderete": {
+      "clubs": [
+        "Cerro Porteño",
+        "Gimnasia y Esgrima",
+        "Huracán",
+        "Basel",
+        "Hertha BSC",
+        "Valencia",
+        "Getafe",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2016–2018",
+          "period": "2016–2018",
+          "club": "Cerro Porteño",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 1
+        },
+        {
+          "season": "2016–2018",
+          "period": "2016–2018",
+          "club": "Cerro Porteño",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 1
+        },
+        {
+          "season": "2016–2018",
+          "period": "2016–2018",
+          "club": "Cerro Porteño",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 1
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Gimnasia y Esgrima",
+          "league": "سجل المسيرة",
+          "allAppearances": 22,
+          "allGoals": 1
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Gimnasia y Esgrima",
+          "league": "سجل المسيرة",
+          "allAppearances": 22,
+          "allGoals": 1
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Gimnasia y Esgrima",
+          "league": "سجل المسيرة",
+          "allAppearances": 22,
+          "allGoals": 1
+        },
+        {
+          "season": "2018–2019",
+          "period": "2018–2019",
+          "club": "Huracán",
+          "league": "سجل المسيرة",
+          "allAppearances": 8,
+          "allGoals": 1
+        },
+        {
+          "season": "2018–2019",
+          "period": "2018–2019",
+          "club": "Huracán",
+          "league": "سجل المسيرة",
+          "allAppearances": 8,
+          "allGoals": 1
+        },
+        {
+          "season": "2018–2019",
+          "period": "2018–2019",
+          "club": "Huracán",
+          "league": "سجل المسيرة",
+          "allAppearances": 8,
+          "allGoals": 1
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Basel",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 2
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Basel",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 2
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Basel",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 2
+        },
+        {
+          "season": "2020–2023",
+          "period": "2020–2023",
+          "club": "Hertha BSC",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 0
+        },
+        {
+          "season": "2020–2023",
+          "period": "2020–2023",
+          "club": "Hertha BSC",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 0
+        },
+        {
+          "season": "2020–2023",
+          "period": "2020–2023",
+          "club": "Hertha BSC",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "Valencia",
+          "league": "سجل المسيرة",
+          "allAppearances": 29,
+          "allGoals": 2
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "Valencia",
+          "league": "سجل المسيرة",
+          "allAppearances": 29,
+          "allGoals": 2
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "Valencia",
+          "league": "سجل المسيرة",
+          "allAppearances": 29,
+          "allGoals": 2
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Getafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 25,
+          "allGoals": 1
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Getafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 25,
+          "allGoals": 1
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Getafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 25,
+          "allGoals": 1
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Getafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 65,
+          "allGoals": 1
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Getafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 65,
+          "allGoals": 1
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Getafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 65,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 37,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 37,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 37,
+          "allGoals": 1
+        }
+      ]
+    },
+    "Reinildo Mandava": {
+      "clubs": [
+        "Ferroviário da Beira",
+        "GD Maputo",
+        "Benfica B",
+        "Fafe",
+        "Sporting Covilhã",
+        "B-SAD",
+        "Lille",
+        "Atlético Madrid",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2012–2014",
+          "period": "2012–2014",
+          "club": "Ferroviário da Beira",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2012–2014",
+          "period": "2012–2014",
+          "club": "Ferroviário da Beira",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2012–2014",
+          "period": "2012–2014",
+          "club": "Ferroviário da Beira",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2014–2015",
+          "period": "2014–2015",
+          "club": "GD Maputo",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2014–2015",
+          "period": "2014–2015",
+          "club": "GD Maputo",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2014–2015",
+          "period": "2014–2015",
+          "club": "GD Maputo",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2015–2018",
+          "period": "2015–2018",
+          "club": "Benfica B",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2015–2018",
+          "period": "2015–2018",
+          "club": "Benfica B",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2015–2018",
+          "period": "2015–2018",
+          "club": "Benfica B",
+          "league": "سجل المسيرة",
+          "allAppearances": 1,
+          "allGoals": 0
+        },
+        {
+          "season": "2017",
+          "period": "2017",
+          "club": "Fafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 1
+        },
+        {
+          "season": "2017",
+          "period": "2017",
+          "club": "Fafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 1
+        },
+        {
+          "season": "2017",
+          "period": "2017",
+          "club": "Fafe",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 1
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Sporting Covilhã",
+          "league": "سجل المسيرة",
+          "allAppearances": 30,
+          "allGoals": 4
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Sporting Covilhã",
+          "league": "سجل المسيرة",
+          "allAppearances": 30,
+          "allGoals": 4
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Sporting Covilhã",
+          "league": "سجل المسيرة",
+          "allAppearances": 30,
+          "allGoals": 4
+        },
+        {
+          "season": "2018–2019",
+          "period": "2018–2019",
+          "club": "B-SAD",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 0
+        },
+        {
+          "season": "2018–2019",
+          "period": "2018–2019",
+          "club": "B-SAD",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 0
+        },
+        {
+          "season": "2018–2019",
+          "period": "2018–2019",
+          "club": "B-SAD",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 0
+        },
+        {
+          "season": "2019",
+          "period": "2019",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2019",
+          "period": "2019",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2019",
+          "period": "2019",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2019–2022",
+          "period": "2019–2022",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 63,
+          "allGoals": 1
+        },
+        {
+          "season": "2019–2022",
+          "period": "2019–2022",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 63,
+          "allGoals": 1
+        },
+        {
+          "season": "2019–2022",
+          "period": "2019–2022",
+          "club": "Lille",
+          "league": "سجل المسيرة",
+          "allAppearances": 63,
+          "allGoals": 1
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Atlético Madrid",
+          "league": "سجل المسيرة",
+          "allAppearances": 74,
+          "allGoals": 2
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Atlético Madrid",
+          "league": "سجل المسيرة",
+          "allAppearances": 74,
+          "allGoals": 2
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Atlético Madrid",
+          "league": "سجل المسيرة",
+          "allAppearances": 74,
+          "allGoals": 2
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 37,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 38,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 38,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Nordi Mukiele": {
+      "clubs": [
+        "Laval B",
+        "Laval",
+        "Montpellier",
+        "RB Leipzig",
+        "Paris Saint-Germain",
+        "Bayer Leverkusen",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2014–2016",
+          "period": "2014–2016",
+          "club": "Laval B",
+          "league": "سجل المسيرة",
+          "allAppearances": 24,
+          "allGoals": 1
+        },
+        {
+          "season": "2014–2016",
+          "period": "2014–2016",
+          "club": "Laval B",
+          "league": "سجل المسيرة",
+          "allAppearances": 24,
+          "allGoals": 1
+        },
+        {
+          "season": "2014–2016",
+          "period": "2014–2016",
+          "club": "Laval B",
+          "league": "سجل المسيرة",
+          "allAppearances": 24,
+          "allGoals": 1
+        },
+        {
+          "season": "2014–2017",
+          "period": "2014–2017",
+          "club": "Laval",
+          "league": "سجل المسيرة",
+          "allAppearances": 34,
+          "allGoals": 2
+        },
+        {
+          "season": "2014–2017",
+          "period": "2014–2017",
+          "club": "Laval",
+          "league": "سجل المسيرة",
+          "allAppearances": 34,
+          "allGoals": 2
+        },
+        {
+          "season": "2014–2017",
+          "period": "2014–2017",
+          "club": "Laval",
+          "league": "سجل المسيرة",
+          "allAppearances": 34,
+          "allGoals": 2
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Montpellier",
+          "league": "سجل المسيرة",
+          "allAppearances": 50,
+          "allGoals": 0
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Montpellier",
+          "league": "سجل المسيرة",
+          "allAppearances": 50,
+          "allGoals": 0
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Montpellier",
+          "league": "سجل المسيرة",
+          "allAppearances": 50,
+          "allGoals": 0
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "RB Leipzig",
+          "league": "سجل المسيرة",
+          "allAppearances": 100,
+          "allGoals": 8
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "RB Leipzig",
+          "league": "سجل المسيرة",
+          "allAppearances": 100,
+          "allGoals": 8
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "RB Leipzig",
+          "league": "سجل المسيرة",
+          "allAppearances": 100,
+          "allGoals": 8
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Paris Saint-Germain",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Paris Saint-Germain",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Paris Saint-Germain",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Bayer Leverkusen",
+          "league": "سجل المسيرة",
+          "allAppearances": 15,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Bayer Leverkusen",
+          "league": "سجل المسيرة",
+          "allAppearances": 15,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Bayer Leverkusen",
+          "league": "سجل المسيرة",
+          "allAppearances": 15,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 3
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 3
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 3
+        }
+      ]
+    },
+    "Trai Hume": {
+      "clubs": [
+        "Linfield",
+        "Ballymena United",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2019–2022",
+          "period": "2019–2022",
+          "club": "Linfield",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 3
+        },
+        {
+          "season": "2019–2022",
+          "period": "2019–2022",
+          "club": "Linfield",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 3
+        },
+        {
+          "season": "2019–2022",
+          "period": "2019–2022",
+          "club": "Linfield",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 3
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Ballymena United",
+          "league": "سجل المسيرة",
+          "allAppearances": 34,
+          "allGoals": 5
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Ballymena United",
+          "league": "سجل المسيرة",
+          "allAppearances": 34,
+          "allGoals": 5
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Ballymena United",
+          "league": "سجل المسيرة",
+          "allAppearances": 34,
+          "allGoals": 5
+        },
+        {
+          "season": "2022–",
+          "period": "2022–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 167,
+          "allGoals": 7
+        },
+        {
+          "season": "2022–",
+          "period": "2022–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 172,
+          "allGoals": 8
+        },
+        {
+          "season": "2022–",
+          "period": "2022–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 172,
+          "allGoals": 8
+        }
+      ]
+    },
+    "Alan Browne": {
+      "clubs": [
+        "Preston North End",
+        "Sunderland",
+        "Middlesbrough"
+      ],
+      "career": [
+        {
+          "season": "2014–2024",
+          "period": "2014–2024",
+          "club": "Preston North End",
+          "league": "سجل المسيرة",
+          "allAppearances": 381,
+          "allGoals": 43
+        },
+        {
+          "season": "2014–2024",
+          "period": "2014–2024",
+          "club": "Preston North End",
+          "league": "سجل المسيرة",
+          "allAppearances": 381,
+          "allGoals": 43
+        },
+        {
+          "season": "2014–2024",
+          "period": "2014–2024",
+          "club": "Preston North End",
+          "league": "سجل المسيرة",
+          "allAppearances": 381,
+          "allGoals": 43
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 22,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 22,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 22,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Middlesbrough",
+          "league": "سجل المسيرة",
+          "allAppearances": 38,
+          "allGoals": 4
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Middlesbrough",
+          "league": "سجل المسيرة",
+          "allAppearances": 38,
+          "allGoals": 4
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Middlesbrough",
+          "league": "سجل المسيرة",
+          "allAppearances": 38,
+          "allGoals": 4
+        }
+      ]
+    },
+    "Chris Rigg": {
+      "clubs": [
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2023–",
+          "period": "2023–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 89,
+          "allGoals": 7
+        },
+        {
+          "season": "2023–",
+          "period": "2023–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 89,
+          "allGoals": 7
+        },
+        {
+          "season": "2023–",
+          "period": "2023–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 89,
+          "allGoals": 7
+        }
+      ]
+    },
+    "Habib Diarra": {
+      "clubs": [
+        "Strasbourg",
+        "Strasbourg B",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Strasbourg",
+          "league": "سجل المسيرة",
+          "allAppearances": 92,
+          "allGoals": 9
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Strasbourg",
+          "league": "سجل المسيرة",
+          "allAppearances": 92,
+          "allGoals": 9
+        },
+        {
+          "season": "2021–2025",
+          "period": "2021–2025",
+          "club": "Strasbourg",
+          "league": "سجل المسيرة",
+          "allAppearances": 92,
+          "allGoals": 9
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "Strasbourg B",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 1
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "Strasbourg B",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 1
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "Strasbourg B",
+          "league": "سجل المسيرة",
+          "allAppearances": 7,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 23,
+          "allGoals": 2
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 23,
+          "allGoals": 2
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 23,
+          "allGoals": 2
+        }
+      ]
+    },
+    "Noah Sadiki": {
+      "clubs": [
+        "Anderlecht",
+        "RSCA Futures",
+        "Union Saint-Gilloise",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Anderlecht",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Anderlecht",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Anderlecht",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "RSCA Futures",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "RSCA Futures",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "RSCA Futures",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Union Saint-Gilloise",
+          "league": "سجل المسيرة",
+          "allAppearances": 76,
+          "allGoals": 1
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Union Saint-Gilloise",
+          "league": "سجل المسيرة",
+          "allAppearances": 76,
+          "allGoals": 1
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Union Saint-Gilloise",
+          "league": "سجل المسيرة",
+          "allAppearances": 76,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 42,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 42,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 42,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Enzo Le Fée": {
+      "clubs": [
+        "Lorient B",
+        "Lorient",
+        "Rennes",
+        "Roma",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Lorient B",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 1
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Lorient B",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 1
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Lorient B",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 1
+        },
+        {
+          "season": "2019–2023",
+          "period": "2019–2023",
+          "club": "Lorient",
+          "league": "سجل المسيرة",
+          "allAppearances": 135,
+          "allGoals": 7
+        },
+        {
+          "season": "2019–2023",
+          "period": "2019–2023",
+          "club": "Lorient",
+          "league": "سجل المسيرة",
+          "allAppearances": 135,
+          "allGoals": 7
+        },
+        {
+          "season": "2019–2023",
+          "period": "2019–2023",
+          "club": "Lorient",
+          "league": "سجل المسيرة",
+          "allAppearances": 135,
+          "allGoals": 7
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Rennes",
+          "league": "سجل المسيرة",
+          "allAppearances": 25,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Rennes",
+          "league": "سجل المسيرة",
+          "allAppearances": 25,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Rennes",
+          "league": "سجل المسيرة",
+          "allAppearances": 25,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Roma",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Roma",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Roma",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2025",
+          "period": "2025",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 15,
+          "allGoals": 1
+        },
+        {
+          "season": "2025",
+          "period": "2025",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 15,
+          "allGoals": 1
+        },
+        {
+          "season": "2025",
+          "period": "2025",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 15,
+          "allGoals": 1
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 46,
+          "allGoals": 8
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 46,
+          "allGoals": 8
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 46,
+          "allGoals": 8
+        }
+      ]
+    },
+    "Jules Ahoka": {
+      "clubs": [
+        "AC Normands",
+        "Royal Antwerp",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "",
+          "period": "",
+          "club": "AC Normands",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "",
+          "period": "",
+          "club": "AC Normands",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "",
+          "period": "",
+          "club": "AC Normands",
+          "league": "سجل المسيرة",
+          "allAppearances": null,
+          "allGoals": null
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Royal Antwerp",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Royal Antwerp",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2025–2026",
+          "period": "2025–2026",
+          "club": "Royal Antwerp",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Chemsdine Talbi": {
+      "clubs": [
+        "Club NXT",
+        "Club Brugge",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Club NXT",
+          "league": "سجل المسيرة",
+          "allAppearances": 33,
+          "allGoals": 6
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Club NXT",
+          "league": "سجل المسيرة",
+          "allAppearances": 33,
+          "allGoals": 6
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Club NXT",
+          "league": "سجل المسيرة",
+          "allAppearances": 33,
+          "allGoals": 6
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Club Brugge",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 4
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Club Brugge",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 4
+        },
+        {
+          "season": "2023–2025",
+          "period": "2023–2025",
+          "club": "Club Brugge",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 4
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 4
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 4
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 4
+        }
+      ]
+    },
+    "Brian Brobbey": {
+      "clubs": [
+        "Jong Ajax",
+        "Ajax",
+        "RB Leipzig",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2018–2021",
+          "period": "2018–2021",
+          "club": "Jong Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 16
+        },
+        {
+          "season": "2018–2021",
+          "period": "2018–2021",
+          "club": "Jong Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 16
+        },
+        {
+          "season": "2018–2021",
+          "period": "2018–2021",
+          "club": "Jong Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 32,
+          "allGoals": 16
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 12,
+          "allGoals": 3
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 12,
+          "allGoals": 3
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 12,
+          "allGoals": 3
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "RB Leipzig",
+          "league": "سجل المسيرة",
+          "allAppearances": 9,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "RB Leipzig",
+          "league": "سجل المسيرة",
+          "allAppearances": 9,
+          "allGoals": 0
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "RB Leipzig",
+          "league": "سجل المسيرة",
+          "allAppearances": 9,
+          "allGoals": 0
+        },
+        {
+          "season": "2022",
+          "period": "2022",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 11,
+          "allGoals": 7
+        },
+        {
+          "season": "2022",
+          "period": "2022",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 11,
+          "allGoals": 7
+        },
+        {
+          "season": "2022",
+          "period": "2022",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 11,
+          "allGoals": 7
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 92,
+          "allGoals": 35
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 92,
+          "allGoals": 35
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "Ajax",
+          "league": "سجل المسيرة",
+          "allAppearances": 92,
+          "allGoals": 35
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 10
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 10
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 10
+        }
+      ]
+    },
+    "Nilson Angulo": {
+      "clubs": [
+        "LDU Quito",
+        "Anderlecht",
+        "RSCA Futures",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "LDU Quito",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 7
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "LDU Quito",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 7
+        },
+        {
+          "season": "2021–2022",
+          "period": "2021–2022",
+          "club": "LDU Quito",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 7
+        },
+        {
+          "season": "2022–2026",
+          "period": "2022–2026",
+          "club": "Anderlecht",
+          "league": "سجل المسيرة",
+          "allAppearances": 71,
+          "allGoals": 8
+        },
+        {
+          "season": "2022–2026",
+          "period": "2022–2026",
+          "club": "Anderlecht",
+          "league": "سجل المسيرة",
+          "allAppearances": 71,
+          "allGoals": 8
+        },
+        {
+          "season": "2022–2026",
+          "period": "2022–2026",
+          "club": "Anderlecht",
+          "league": "سجل المسيرة",
+          "allAppearances": 71,
+          "allGoals": 8
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "RSCA Futures",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 9
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "RSCA Futures",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 9
+        },
+        {
+          "season": "2022–2025",
+          "period": "2022–2025",
+          "club": "RSCA Futures",
+          "league": "سجل المسيرة",
+          "allAppearances": 31,
+          "allGoals": 9
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 1
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 1
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 16,
+          "allGoals": 1
+        }
+      ]
+    },
+    "Romaine Mundle": {
+      "clubs": [
+        "SL16 FC",
+        "Standard Liège",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "SL16 FC",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 2
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "SL16 FC",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 2
+        },
+        {
+          "season": "2023",
+          "period": "2023",
+          "club": "SL16 FC",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 2
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Standard Liège",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Standard Liège",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Standard Liège",
+          "league": "سجل المسيرة",
+          "allAppearances": 6,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 48,
+          "allGoals": 6
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 48,
+          "allGoals": 6
+        },
+        {
+          "season": "2024–",
+          "period": "2024–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 48,
+          "allGoals": 6
+        }
+      ]
+    },
+    "Wilson Isidor": {
+      "clubs": [
+        "Rennes II",
+        "Monaco II",
+        "Monaco",
+        "Laval",
+        "Laval II",
+        "Bastia-Borgo",
+        "Lokomotiv Moscow",
+        "Zenit Saint Petersburg",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Rennes II",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Rennes II",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2017–2018",
+          "period": "2017–2018",
+          "club": "Rennes II",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 0
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Monaco II",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 5
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Monaco II",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 5
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Monaco II",
+          "league": "سجل المسيرة",
+          "allAppearances": 21,
+          "allGoals": 5
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Monaco",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Monaco",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2018–2022",
+          "period": "2018–2022",
+          "club": "Monaco",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Laval",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 1
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Laval",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 1
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Laval",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 1
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Laval II",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 3
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Laval II",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 3
+        },
+        {
+          "season": "2019–2020",
+          "period": "2019–2020",
+          "club": "Laval II",
+          "league": "سجل المسيرة",
+          "allAppearances": 4,
+          "allGoals": 3
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Bastia-Borgo",
+          "league": "سجل المسيرة",
+          "allAppearances": 29,
+          "allGoals": 15
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Bastia-Borgo",
+          "league": "سجل المسيرة",
+          "allAppearances": 29,
+          "allGoals": 15
+        },
+        {
+          "season": "2020–2021",
+          "period": "2020–2021",
+          "club": "Bastia-Borgo",
+          "league": "سجل المسيرة",
+          "allAppearances": 29,
+          "allGoals": 15
+        },
+        {
+          "season": "2022–2024",
+          "period": "2022–2024",
+          "club": "Lokomotiv Moscow",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 16
+        },
+        {
+          "season": "2022–2024",
+          "period": "2022–2024",
+          "club": "Lokomotiv Moscow",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 16
+        },
+        {
+          "season": "2022–2024",
+          "period": "2022–2024",
+          "club": "Lokomotiv Moscow",
+          "league": "سجل المسيرة",
+          "allAppearances": 35,
+          "allGoals": 16
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Zenit Saint Petersburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 2
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Zenit Saint Petersburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 2
+        },
+        {
+          "season": "2023–2024",
+          "period": "2023–2024",
+          "club": "Zenit Saint Petersburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 14,
+          "allGoals": 2
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Zenit Saint Petersburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Zenit Saint Petersburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Zenit Saint Petersburg",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 1
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 26,
+          "allGoals": 9
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 26,
+          "allGoals": 9
+        },
+        {
+          "season": "2024–2025",
+          "period": "2024–2025",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 26,
+          "allGoals": 9
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 57,
+          "allGoals": 11
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 60,
+          "allGoals": 11
+        },
+        {
+          "season": "2025–",
+          "period": "2025–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 60,
+          "allGoals": 11
+        }
+      ]
+    },
+    "Jocelin Ta Bi": {
+      "clubs": [
+        "Maccabi Netanya",
+        "Hapoel Petah Tikva",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Maccabi Netanya",
+          "league": "سجل المسيرة",
+          "allAppearances": 0,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Maccabi Netanya",
+          "league": "سجل المسيرة",
+          "allAppearances": 0,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Maccabi Netanya",
+          "league": "سجل المسيرة",
+          "allAppearances": 0,
+          "allGoals": 0
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Hapoel Petah Tikva",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 7
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Hapoel Petah Tikva",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 7
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Hapoel Petah Tikva",
+          "league": "سجل المسيرة",
+          "allAppearances": 39,
+          "allGoals": 7
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 3,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Malick Fofana": {
+      "clubs": [
+        "Jong Gent",
+        "Gent",
+        "Lyon",
+        "Sunderland"
+      ],
+      "career": [
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Jong Gent",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 4
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Jong Gent",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 4
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Jong Gent",
+          "league": "سجل المسيرة",
+          "allAppearances": 13,
+          "allGoals": 4
+        },
+        {
+          "season": "2022–2024",
+          "period": "2022–2024",
+          "club": "Gent",
+          "league": "سجل المسيرة",
+          "allAppearances": 41,
+          "allGoals": 2
+        },
+        {
+          "season": "2022–2024",
+          "period": "2022–2024",
+          "club": "Gent",
+          "league": "سجل المسيرة",
+          "allAppearances": 41,
+          "allGoals": 2
+        },
+        {
+          "season": "2022–2024",
+          "period": "2022–2024",
+          "club": "Gent",
+          "league": "سجل المسيرة",
+          "allAppearances": 41,
+          "allGoals": 2
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Lyon",
+          "league": "سجل المسيرة",
+          "allAppearances": 60,
+          "allGoals": 11
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Lyon",
+          "league": "سجل المسيرة",
+          "allAppearances": 60,
+          "allGoals": 11
+        },
+        {
+          "season": "2024–2026",
+          "period": "2024–2026",
+          "club": "Lyon",
+          "league": "سجل المسيرة",
+          "allAppearances": 60,
+          "allGoals": 11
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        },
+        {
+          "season": "2026–",
+          "period": "2026–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 5,
+          "allGoals": 0
+        }
+      ]
+    },
+    "Timur Tutierov": {
+      "clubs": [
+        "Kolos Kovalivka",
+        "Sunderland",
+        "Exeter City"
+      ],
+      "career": [
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Kolos Kovalivka",
+          "league": "سجل المسيرة",
+          "allAppearances": 0,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Kolos Kovalivka",
+          "league": "سجل المسيرة",
+          "allAppearances": 0,
+          "allGoals": 0
+        },
+        {
+          "season": "2022–2023",
+          "period": "2022–2023",
+          "club": "Kolos Kovalivka",
+          "league": "سجل المسيرة",
+          "allAppearances": 0,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–",
+          "period": "2023–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–",
+          "period": "2023–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        },
+        {
+          "season": "2023–",
+          "period": "2023–",
+          "club": "Sunderland",
+          "league": "سجل المسيرة",
+          "allAppearances": 2,
+          "allGoals": 0
+        },
+        {
+          "season": "2026",
+          "period": "2026",
+          "club": "Exeter City",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 3
+        },
+        {
+          "season": "2026",
+          "period": "2026",
+          "club": "Exeter City",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 3
+        },
+        {
+          "season": "2026",
+          "period": "2026",
+          "club": "Exeter City",
+          "league": "سجل المسيرة",
+          "allAppearances": 17,
+          "allGoals": 3
+        }
       ]
     }
   }
