@@ -1457,11 +1457,7 @@ jobs:
                 oldSummaryIsUsable && (sameTitle || useOldSummary)
                   ? old.summaryAr
                   : (translated?.summaryAr || "")
-              ) || (
-                !resultSummary && validArabic(resultTitleAr)
-                  ? "نشر نادي سندرلاند هذا التحديث عبر موقعه الرسمي. للاطلاع على التفاصيل الكاملة، افتح رابط المصدر."
-                  : ""
-              );
+              ) || "";
 
               const oldIsIncomplete =
                 !old || !contentTitleMatches || isIncompleteReport(old);
