@@ -422,10 +422,58 @@ async function loadNews() {
     }
 
     if (allNewsGrid) {
-      allNewsGrid.innerHTML = validNews
-        .map(item => newsCard(item))
-        .join('');
+      const searchInput = document.getElementById('newsSearch');
+      const sourceSelect = document.getElementById('newsSource');
+      const sortSelect = document.getElementById('newsSort');
+      const resultCount = document.getElementById('newsResultCount');
 
+      const sources = [...new Set(validNews
+        .map(item => String(item.source || '').trim())
+        .filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+
+      if (sourceSelect) {
+        sourceSelect.innerHTML = '<option value="">كل المصادر</option>' +
+          sources.map(source =>
+            `<option value="${escapeHTML(source)}">${escapeHTML(source)}</option>`
+          ).join('');
+      }
+
+      function renderAllNews() {
+        const query = String(searchInput?.value || '').trim().toLocaleLowerCase('ar');
+        const selectedSource = sourceSelect?.value || '';
+        const sortOrder = sortSelect?.value || 'newest';
+
+        const filtered = validNews.filter(item => {
+          const searchable = [
+            item.titleAr,
+            item.summaryAr,
+            item.source,
+            item.category
+          ].filter(Boolean).join(' ').toLocaleLowerCase('ar');
+
+          return (!query || searchable.includes(query)) &&
+            (!selectedSource || item.source === selectedSource);
+        });
+
+        filtered.sort((a, b) => {
+          const dateA = new Date(a.publishedAt || a.date || 0).getTime() || 0;
+          const dateB = new Date(b.publishedAt || b.date || 0).getTime() || 0;
+          return sortOrder === 'oldest' ? dateA - dateB : dateB - dateA;
+        });
+
+        if (resultCount) {
+          resultCount.textContent = `عرض ${filtered.length} من أصل ${validNews.length} خبر`;
+        }
+
+        allNewsGrid.innerHTML = filtered.length
+          ? filtered.map(item => newsCard(item)).join('')
+          : '<div class="news-empty-state"><strong>ما لقينا أخبار تطابق بحثك</strong><p>جرّب كلمة ثانية أو غيّر مصدر الخبر.</p></div>';
+      }
+
+      searchInput?.addEventListener('input', renderAllNews);
+      sourceSelect?.addEventListener('change', renderAllNews);
+      sortSelect?.addEventListener('change', renderAllNews);
+      renderAllNews();
       return;
     }
 
