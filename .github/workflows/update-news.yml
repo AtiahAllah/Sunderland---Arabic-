@@ -2011,52 +2011,13 @@ jobs:
             // جميع الأخبار تدخل المعالجة والحفظ؛ ترتيب الأحدث إلى الأقدم تم أعلاه.
             const selected = unique;
 
-            // وزّع محاولات استخراج المقالات بالتناوب بين المصادر حتى لا يحتكر مصدر واحد الدفعة.
-            const reportQueues = new Map();
-            const withoutReport = [];
-            for (const item of selected) {
-              const needsReport =
-                !item.reportReady ||
-                isIncompleteReport(item) ||
-                Number(item.reportQualityVersion || 0) < REPORT_QUALITY_VERSION;
-              if (!needsReport) {
-                withoutReport.push(item);
-                continue;
-              }
-              const source = String(item.source || "مصدر آخر");
-              if (!reportQueues.has(source)) reportQueues.set(source, []);
-              reportQueues.get(source).push(item);
-            }
-
-            for (const queue of reportQueues.values()) {
-              queue.sort((a, b) => {
-                const aAttempt = Date.parse(a.reportAttemptedAt) || 0;
-                const bAttempt = Date.parse(b.reportAttemptedAt) || 0;
-                if (aAttempt !== bAttempt) return aAttempt - bAttempt;
-                // بعد إعطاء الأولوية للمحاولات الأقدم، عالج الأحدث نشرًا أولًا حتى لا تنتظر الأخبار الجديدة خلف الأرشيف القديم.
-                return (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0);
-              });
-            }
-
-            const sourceOrder = [...reportQueues.keys()].sort((a, b) => {
-              const aAttempt = Math.min(...reportQueues.get(a).map(item => Date.parse(item.reportAttemptedAt) || 0));
-              const bAttempt = Math.min(...reportQueues.get(b).map(item => Date.parse(item.reportAttemptedAt) || 0));
-              return aAttempt - bAttempt || a.localeCompare(b);
+            // معالجة الأخبار من الأحدث إلى الأقدم دون تقديم تاريخ آخر محاولة على تاريخ النشر.
+            // هذا يضمن أن الأخبار الجديدة لا تنتظر خلف أرشيف قديم لمجرد أنه أُعيدت محاولته سابقًا.
+            const processingOrder = [...selected].sort((a, b) => {
+              const aDate = Date.parse(a.publishedAt) || 0;
+              const bDate = Date.parse(b.publishedAt) || 0;
+              return bDate - aDate;
             });
-
-            const processingOrder = [];
-            let remainingReports = true;
-            while (remainingReports) {
-              remainingReports = false;
-              for (const source of sourceOrder) {
-                const item = reportQueues.get(source).shift();
-                if (item) {
-                  processingOrder.push(item);
-                  remainingReports = true;
-                }
-              }
-            }
-            processingOrder.push(...withoutReport);
 
             // طلب ترجمة واحد مجمّع بدل طلب منفصل لكل خبر
             const translationCandidates = selected.filter(item => {
