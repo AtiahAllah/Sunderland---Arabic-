@@ -496,9 +496,13 @@ jobs:
 
             // جرّب أكثر من قسم؛ بعض القوالب تضع article داخل main أو العكس.
             const sections = [];
-            const articleMatches = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/gi) || [];
-            const mainMatches = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/gi) || [];
-            sections.push(...articleMatches, ...mainMatches);
+            const articleMatches = html.match(/<article\\b[^>]*>[\\s\\S]*?<\\/article>/gi) || [];
+            const mainMatches = html.match(/<main\\b[^>]*>[\\s\\S]*?<\\/main>/gi) || [];
+            // دعم قوالب المواقع التي تضع متن الخبر داخل div/section بدل article أو main.
+            const contentMatches = html.match(
+              /<(?:div|section)\\b(?=[^>]*(?:class|id)=[\"'][^\"']*(?:article[-_]?(?:body|content)|story[-_]?(?:body|content)|post[-_]content|entry[-_]content|content__body|rich[-_]text|news[-_]article|safc[-_]article)[^\"']*[\"'])[^>]*>[\\s\\S]*?<\\/(?:div|section)>/gi
+            ) || [];
+            sections.push(...articleMatches, ...mainMatches, ...contentMatches);
 
             if (!sections.length) {
               console.log("لم يتم العثور على قسم المقال");
@@ -951,7 +955,8 @@ jobs:
 
             if (
               report.paragraphs.length < 4 ||
-              fullText.length < 1000
+              fullText.length < 1000 ||
+              !validArabic(fullText)
             ) {
               throw new Error("التقرير قصير أو غير مكتمل");
             }
@@ -1891,19 +1896,51 @@ jobs:
             // جميع الأخبار تدخل المعالجة والحفظ؛ ترتيب الأحدث إلى الأقدم تم أعلاه.
             const selected = unique;
 
-            // توزيع محاولات التقارير بعدالة: لا تتكرر المحاولات الفاشلة على أول ثلاثة أخبار كل تشغيل.
-            const processingOrder = [...selected].sort((a, b) => {
-              const aNeedsReport = !a.reportReady || isIncompleteReport(a) || Number(a.reportQualityVersion || 0) < REPORT_QUALITY_VERSION;
-              const bNeedsReport = !b.reportReady || isIncompleteReport(b) || Number(b.reportQualityVersion || 0) < REPORT_QUALITY_VERSION;
-              if (aNeedsReport !== bNeedsReport) return aNeedsReport ? -1 : 1;
-              if (!aNeedsReport) return 0;
-              const aAttempt = Date.parse(a.reportAttemptedAt) || 0;
-              const bAttempt = Date.parse(b.reportAttemptedAt) || 0;
-              if (aAttempt !== bAttempt) return aAttempt - bAttempt;
-              const aDate = Date.parse(a.publishedAt) || 0;
-              const bDate = Date.parse(b.publishedAt) || 0;
-              return aDate - bDate;
+            // وزّع محاولات استخراج المقالات بالتناوب بين المصادر حتى لا يحتكر مصدر واحد الدفعة.
+            const reportQueues = new Map();
+            const withoutReport = [];
+            for (const item of selected) {
+              const needsReport =
+                !item.reportReady ||
+                isIncompleteReport(item) ||
+                Number(item.reportQualityVersion || 0) < REPORT_QUALITY_VERSION;
+              if (!needsReport) {
+                withoutReport.push(item);
+                continue;
+              }
+              const source = String(item.source || "مصدر آخر");
+              if (!reportQueues.has(source)) reportQueues.set(source, []);
+              reportQueues.get(source).push(item);
+            }
+
+            for (const queue of reportQueues.values()) {
+              queue.sort((a, b) => {
+                const aAttempt = Date.parse(a.reportAttemptedAt) || 0;
+                const bAttempt = Date.parse(b.reportAttemptedAt) || 0;
+                if (aAttempt !== bAttempt) return aAttempt - bAttempt;
+                return (Date.parse(a.publishedAt) || 0) - (Date.parse(b.publishedAt) || 0);
+              });
+            }
+
+            const sourceOrder = [...reportQueues.keys()].sort((a, b) => {
+              const aAttempt = Math.min(...reportQueues.get(a).map(item => Date.parse(item.reportAttemptedAt) || 0));
+              const bAttempt = Math.min(...reportQueues.get(b).map(item => Date.parse(item.reportAttemptedAt) || 0));
+              return aAttempt - bAttempt || a.localeCompare(b);
             });
+
+            const processingOrder = [];
+            let remainingReports = true;
+            while (remainingReports) {
+              remainingReports = false;
+              for (const source of sourceOrder) {
+                const item = reportQueues.get(source).shift();
+                if (item) {
+                  processingOrder.push(item);
+                  remainingReports = true;
+                }
+              }
+            }
+            processingOrder.push(...withoutReport);
 
             // طلب ترجمة واحد مجمّع بدل طلب منفصل لكل خبر
             const translationCandidates = selected.filter(item => {
