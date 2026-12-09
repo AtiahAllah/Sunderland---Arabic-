@@ -42,7 +42,7 @@ jobs:
 
           const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
-          const MAX_REPORTS_PER_RUN = 1;
+          const MAX_REPORTS_PER_RUN = 3;
           const MAX_NEWS = 40;
 
           const feeds = [
@@ -397,44 +397,102 @@ jobs:
 
           // استخراج فقرات المقال الفعلية
           function extractArticleText(html) {
-            const articleMatch =
-              html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+            // بعض المواقع تضع نص المقال في بيانات JSON-LD بدل فقرات HTML.
+            function collectArticleBodies(value, output = []) {
+              if (!value) return output;
+              if (Array.isArray(value)) {
+                for (const item of value) collectArticleBodies(item, output);
+                return output;
+              }
+              if (typeof value !== "object") return output;
 
-            const mainMatch =
-              html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+              const type = value["@type"];
+              const types = Array.isArray(type) ? type : [type];
+              if (
+                types.some(item =>
+                  /Article|NewsArticle|ReportageNewsArticle|BlogPosting/i.test(String(item || ""))
+                ) &&
+                typeof value.articleBody === "string"
+              ) {
+                output.push(value.articleBody);
+              }
 
-            let content = articleMatch?.[1] || mainMatch?.[1] || "";
+              for (const child of Object.values(value)) {
+                if (child && typeof child === "object") {
+                  collectArticleBodies(child, output);
+                }
+              }
+              return output;
+            }
 
-            if (!content) {
+            const structuredBodies = [];
+            const jsonScripts =
+              html.match(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/gi) || [];
+
+            for (const script of jsonScripts) {
+              const raw = script
+                .replace(/^<script\\b[^>]*>/i, "")
+                .replace(/<\\/script>$/i, "")
+                .trim();
+              try {
+                collectArticleBodies(JSON.parse(raw), structuredBodies);
+              } catch {}
+            }
+
+            const structuredText = structuredBodies
+              .map(value => clean(value))
+              .filter(value => value.length > 300)
+              .sort((a, b) => b.length - a.length)[0] || "";
+
+            if (structuredText) {
+              const words = structuredText.split(/\\s+/).filter(Boolean).length;
+              console.log("تم استخراج نص المقال من JSON-LD:", words, "كلمة");
+              if (
+                words >= 100 &&
+                !/content truncated|read the full article/i.test(structuredText)
+              ) {
+                return structuredText.slice(0, 22000);
+              }
+            }
+
+            // جرّب أكثر من قسم؛ بعض القوالب تضع article داخل main أو العكس.
+            const sections = [];
+            const articleMatches = html.match(/<article\\b[^>]*>[\\s\\S]*?<\\/article>/gi) || [];
+            const mainMatches = html.match(/<main\\b[^>]*>[\\s\\S]*?<\\/main>/gi) || [];
+            sections.push(...articleMatches, ...mainMatches);
+
+            if (!sections.length) {
               console.log("لم يتم العثور على قسم المقال");
               return "";
             }
 
-            content = content
-              .replace(
-                /<(script|style|nav|footer|header|aside|form|button)\b[\s\S]*?<\/\1>/gi,
-                " "
-              )
-              .replace(/<!--[\s\S]*?-->/g, " ");
+            const cleanedParagraphs = [];
+            for (const section of sections) {
+              const content = section
+                .replace(
+                  /<(script|style|nav|footer|header|aside|form|button)[\\s\\S]*?<\\/\\1>/gi,
+                  " "
+                )
+                .replace(/<!--[\\s\\S]*?-->/g, " ");
 
-            const paragraphs =
-              content.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
+              const paragraphs =
+                content.match(/<p\\b[^>]*>[\\s\\S]*?<\\/p>/gi) || [];
 
-            const cleaned = paragraphs
-              .map(p => clean(p))
-              .filter(p => p.length > 55)
-              .filter(p =>
-                !/cookie|subscribe|sign in|privacy policy|newsletter|advertisement|read more/i.test(p)
-              )
-              .filter(p =>
-                !/^\s*(share|related articles|latest news)\b/i.test(p)
-              );
+              for (const paragraph of paragraphs) {
+                const value = clean(paragraph);
+                if (
+                  value.length > 55 &&
+                  !/cookie|subscribe|sign in|privacy policy|newsletter|advertisement|read more/i.test(value) &&
+                  !/^\\s*(share|related articles|latest news)\\b/i.test(value)
+                ) {
+                  cleanedParagraphs.push(value);
+                }
+              }
+            }
 
-            const unique = [...new Set(cleaned)];
-
-            const text = unique.join("\n\n").slice(0, 22000);
-
-            const wordCount = text.split(/\s+/).filter(Boolean).length;
+            const unique = [...new Set(cleanedParagraphs)];
+            const text = unique.join("\\n\\n").slice(0, 22000);
+            const wordCount = text.split(/\\s+/).filter(Boolean).length;
 
             console.log(
               "فقرات المقال:",
@@ -445,16 +503,15 @@ jobs:
               text.length
             );
 
-            // لا نقبل مقتطفًا قصيرًا باعتباره مقالًا كاملًا
-            if (unique.length < 4 || wordCount < 250 || text.length < 1400) {
+            // نقبل المقالات القصيرة الحقيقية، مع رفض المقتطفات القليلة.
+            if (unique.length < 3 || wordCount < 120 || text.length < 700) {
               console.log("المقال غير مكتمل أو النص المستخرج غير كافٍ");
               return "";
             }
 
-            // رفض النصوص التي تحمل علامات اقتطاع واضحة
             if (
-              /\[\s*\.{2,}\s*\]/.test(text) ||
-              /\[\s*…\s*\]/.test(text) ||
+              /\\[\\s*\\.{2,}\\s*\\]/.test(text) ||
+              /\\[\\s*…\\s*\\]/.test(text) ||
               /content truncated|read the full article/i.test(text)
             ) {
               console.log("تم رفض المقال لوجود علامة اختصار");
