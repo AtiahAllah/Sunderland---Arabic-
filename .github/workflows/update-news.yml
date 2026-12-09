@@ -4,7 +4,7 @@ name: تحديث أخبار سندرلاند
 
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     paths:
@@ -12,6 +12,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: sunderland-news-updater
+  cancel-in-progress: false
 
 jobs:
   update-news:
@@ -51,7 +55,7 @@ jobs:
             },
             {
               source: "SAFC Official",
-              url: "https://www.safc.com/news/rss"
+              url: "https://www.safc.com/news/2026"
             }
           ];
 
@@ -702,24 +706,31 @@ jobs:
             }
 
             for (const item of items) {
-              try {
-                const titleAr = await translateWithMyMemory(item.title);
-                const summaryAr = item.summary
-                  ? await translateWithMyMemory(String(item.summary).slice(0, 700))
-                  : "";
+              let titleAr = "";
+              let summaryAr = "";
 
-                if (validArabic(titleAr)) {
-                  translated.set(item.url, {
-                    titleAr,
-                    summaryAr: validArabic(summaryAr) ? summaryAr : ""
-                  });
-                }
+              try {
+                titleAr = await translateWithMyMemory(item.title);
               } catch (error) {
-                console.log(
-                  "توقفت ترجمة MyMemory عند هذا الخبر:",
-                  error.message
-                );
-                break;
+                console.log("تعذرت ترجمة عنوان خبر واحد عبر MyMemory:", error.message);
+              }
+
+              if (validArabic(titleAr)) {
+                translated.set(item.url, { titleAr, summaryAr: "" });
+              }
+
+              if (item.summary) {
+                try {
+                  summaryAr = await translateWithMyMemory(String(item.summary).slice(0, 700));
+                  if (validArabic(titleAr)) {
+                    translated.set(item.url, {
+                      titleAr,
+                      summaryAr: validArabic(summaryAr) ? summaryAr : ""
+                    });
+                  }
+                } catch (error) {
+                  console.log("تعذرت ترجمة ملخص خبر واحد عبر MyMemory:", error.message);
+                }
               }
             }
 
@@ -960,6 +971,38 @@ jobs:
 
                 const xml = await fetchText(feed.url, 25000);
 
+                if (feed.source === "SAFC Official") {
+                  const officialLinks = [...xml.matchAll(/<a\b[^>]*href=["']([^"']*\/news\/20\d{2}\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+                  let officialCount = 0;
+
+                  for (const match of officialLinks) {
+                    const href = match[1];
+                    const rawTitle = clean(match[2]);
+                    const title = rawTitle.replace(/\s+(?:Men|Women|Club|Academy|Tickets)$/i, "").trim();
+                    const url = new URL(href, feed.url).href;
+
+                    if (!title || title.length < 12 || !validUrl(url)) continue;
+
+                    const candidate = {
+                      source: feed.source,
+                      category: "أخبار سندرلاند",
+                      title,
+                      summary: "",
+                      url,
+                      publishedAt: "",
+                      image: ""
+                    };
+
+                    if (!isRelevant(candidate)) continue;
+                    allNews.push(candidate);
+                    officialCount++;
+                    console.log("خبر رسمي مقبول:", title);
+                  }
+
+                  console.log("عدد أخبار موقع سندرلاند الرسمي المستخرجة:", officialCount);
+                  continue;
+                }
+
                 const entries =
                   xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
 
@@ -1018,9 +1061,18 @@ jobs:
               }
             }
 
-            const unique = Array.from(
-              new Map(allNews.map(item => [item.url, item])).values()
+            const combinedByUrl = new Map(
+              oldNews.filter(item => item?.url).map(item => [item.url, item])
             );
+
+            for (const item of allNews) {
+              const old = combinedByUrl.get(item.url);
+              combinedByUrl.set(item.url, { ...(old || {}), ...item });
+            }
+
+            const unique = Array.from(combinedByUrl.values());
+
+            console.log("إجمالي الأخبار بعد دمج الأخبار السابقة والجديدة:", unique.length);
 
             unique.sort((a, b) =>
               (Date.parse(b.publishedAt) || 0) -
@@ -1072,9 +1124,17 @@ jobs:
                   ? (old?.titleAr || translated?.titleAr || "")
                   : (translated?.titleAr || ""),
                 summary: item.summary,
-                summaryAr: cleanExcerpt(sameTitle
-                  ? (old?.summaryAr || translated?.summaryAr || "")
-                  : (translated?.summaryAr || "")),
+                summaryAr: cleanExcerpt(
+                  sameTitle
+                    ? (old?.summaryAr || translated?.summaryAr || "")
+                    : (translated?.summaryAr || "")
+                ) || (
+                  !item.summary && validArabic(
+                    sameTitle ? old?.titleAr : translated?.titleAr
+                  )
+                    ? "نشر نادي سندرلاند هذا التحديث عبر موقعه الرسمي. للاطلاع على التفاصيل الكاملة، افتح رابط المصدر."
+                    : ""
+                ),
                 image: item.image || old?.image || "",
                 url: item.url,
                 publishedAt: item.publishedAt,
