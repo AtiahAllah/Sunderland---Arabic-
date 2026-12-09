@@ -42,7 +42,7 @@ jobs:
 
           const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
-          const REPORT_QUALITY_VERSION = 2; // إعادة بناء التقارير القديمة وفق معيار الترجمة الموسّع
+          const REPORT_QUALITY_VERSION = 3; // إعادة فحص التقارير وتنظيف النصوص التي تسربت إليها نوافذ الموافقة والكوكيز
           const MAX_REPORTS_PER_RUN = 5; // إعادة معالجة خمسة تقارير قديمة كحد أقصى في كل تشغيل
           // الاحتفاظ بأرشيف الأخبار كاملًا دون حد أقصى لعدد الأخبار.
 
@@ -430,11 +430,24 @@ jobs:
             }
           }
 
+          // رفض صفحات الموافقة على ملفات الارتباط وأي نصوص تتبع/خصوصية بدل متن الخبر.
+          function isCookieConsentNoise(value) {
+            const text = String(value || "").toLowerCase();
+            const markers = [
+              "نستخدم نحن وشركاؤنا", "ملفات تعريف الارتباط", "تقنيات التتبع الأخرى",
+              "معالجة البيانات الشخصية", "عنوان ip الخاص بك", "أبحاث الجمهور وتطوير الخدمات",
+              "cookie consent", "we and our partners", "strictly necessary cookies",
+              "legitimate interest", "manage your consent", "your privacy choices",
+              "partners may store and access", "personal data such as your ip address"
+            ];
+            return markers.some(marker => text.includes(marker));
+          }
+
           // استبعاد روابط المشاركة والقوائم الجانبية قبل تكوين نص المقال.
           function isArticleParagraph(paragraph) {
             const raw = String(paragraph || "");
             const value = clean(raw);
-            if (value.length < 55) return false;
+            if (value.length < 55 || isCookieConsentNoise(value)) return false;
             const links = raw.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || [];
             const linkedText = links.map(link => clean(link)).join(" ");
             const linkRatio = value.length ? linkedText.length / value.length : 0;
@@ -449,6 +462,7 @@ jobs:
 
           function hasPageChromeNoise(value) {
             const text = String(value || "").toLowerCase();
+            if (isCookieConsentNoise(text)) return true;
             if (/facebook\.com\/dialog\/share|twitter\.com\/intent|api\.whatsapp\.com|mailto:/i.test(text)) return true;
             const markers = [
               "latest news", "read this", "related articles", "most read",
@@ -604,7 +618,7 @@ jobs:
               .replace(/\r/g, "")
               .split(/\n\s*\n+/)
               .map(paragraph => paragraph.replace(/\n+/g, " ").replace(/\s+/g, " ").trim())
-              .filter(paragraph => paragraph.length > 35 && !pageNoise.test(paragraph))
+              .filter(paragraph => paragraph.length > 35 && !pageNoise.test(paragraph) && !isCookieConsentNoise(paragraph))
               .join("\n\n")
               .trim();
           }
@@ -616,6 +630,7 @@ jobs:
               text.length >= 700 &&
               words >= 120 &&
               !/content truncated|read the full article|subscribe to continue/i.test(text) &&
+              !isCookieConsentNoise(text) &&
               !/\[\s*(?:\.{2,}|…)\s*\]/.test(text) &&
               !hasPageChromeNoise(text)
             );
@@ -1010,7 +1025,7 @@ jobs:
               return true;
             }
 
-            if (text.length < 700) {
+            if (text.length < 700 || isCookieConsentNoise(text)) {
               return true;
             }
 
@@ -1399,7 +1414,10 @@ jobs:
                   ).toLowerCase();
 
                   const content = tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
-                  if (names.includes(key) && content) return clean(content);
+                  if (names.includes(key) && content) {
+                    const value = clean(content);
+                    if (!isCookieConsentNoise(value)) return value;
+                  }
                 }
                 return "";
               }
@@ -1417,7 +1435,7 @@ jobs:
 
               const articleParagraphs = [...articleSection.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
                 .map(match => clean(match[1]))
-                .filter(paragraph => paragraph.length > 45)
+                .filter(paragraph => paragraph.length > 45 && !isCookieConsentNoise(paragraph))
                 .slice(0, 3);
 
               let title = metaValue(["og:title", "twitter:title"]) || heading;
@@ -2216,7 +2234,8 @@ jobs:
                 old?.reportReady &&
                 Array.isArray(old.paragraphs) &&
                 old.paragraphs.length >= 2 &&
-                old.paragraphs.join(" ").length >= 700
+                old.paragraphs.join(" ").length >= 700 &&
+                !isCookieConsentNoise(old.paragraphs.join(" "))
               );
               const oldIsIncomplete =
                 !old ||
