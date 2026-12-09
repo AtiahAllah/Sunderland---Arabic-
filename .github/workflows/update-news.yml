@@ -1082,8 +1082,8 @@ jobs:
 
             // DeepL هو المترجم الأساسي لكل الأخبار الجديدة؛ لا نستهلك طلبات Gemini.
             const sourceParagraphs = articleText
-              .replace(/\\r\\n/g, "\\n")
-              .split(/\\n+/)
+              .replace(/\r\n/g, "\n")
+              .split(/\n+/)
               .map(p => p.trim())
               .filter(p => p.length > 45);
 
