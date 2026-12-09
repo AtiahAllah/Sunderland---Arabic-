@@ -800,7 +800,7 @@ jobs:
 
               const reportHTML = paragraphs.length
                 ? paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join("\n")
-                : `<p>${summary}</p>`;
+                : `<p>${summary || "لم يتوفر نص المقال الكامل حاليًا. يمكنك قراءة التفاصيل من المصدر الأصلي عبر الرابط أدناه."}</p>`;
 
               const pointsHTML =
                 Array.isArray(item.keyPoints) && item.keyPoints.length
