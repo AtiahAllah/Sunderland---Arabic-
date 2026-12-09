@@ -215,7 +215,7 @@
         <a href="#home">الرئيسية</a>
         <a href="#news">الأخبار</a>
         <a href="#matches">المباريات</a>
-        <a href="#standings">جدول الدوري</a>
+        <a href="#standings">ترتيب البطولات</a>
         <a href="#squad">الفريق</a>
         <a href="#availability">الإصابات والغيابات</a>
         <a href="history.html">تاريخ النادي</a>
@@ -276,35 +276,54 @@
       <div id="upcomingFixtures"></div>
     </section>
 
-    <!-- LEAGUE TABLE -->
+    <!-- COMPETITION STANDINGS -->
     <section id="standings">
       <div class="section-heading">
-        <h2>جدول الدوري</h2>
-        <span>ترتيب الفرق</span>
+        <h2>ترتيب البطولات</h2>
+        <span>موقف سندرلاند في البطولتين</span>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>المركز</th>
-              <th>الفريق</th>
-              <th>لعب</th>
-              <th>فاز</th>
-              <th>تعادل</th>
-              <th>خسر</th>
-              <th>له</th>
-              <th>عليه</th>
-              <th>الفارق</th>
-              <th>النقاط</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody">
-            <tr>
-              <td colspan="10">جارٍ تحميل جدول الدوري...</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="standings-tabs" role="tablist" aria-label="اختيار البطولة">
+        <button type="button" class="standings-tab active" id="premierTab" role="tab" aria-selected="true" aria-controls="premierPanel" data-standings-tab="premier">الدوري الإنجليزي</button>
+        <button type="button" class="standings-tab" id="europaTab" role="tab" aria-selected="false" aria-controls="europaPanel" data-standings-tab="europa">الدوري الأوروبي</button>
+      </div>
+
+      <div class="standings-panel" id="premierPanel" role="tabpanel" aria-labelledby="premierTab">
+        <div class="standings-panel-heading">
+          <strong>جدول الدوري الإنجليزي الممتاز</strong>
+          <span id="premierUpdated">ترتيب الفرق</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المركز</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>النقاط</th>
+              </tr>
+            </thead>
+            <tbody id="plTableBody">
+              <tr><td colspan="10">جارٍ تحميل جدول الدوري الإنجليزي...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="standings-panel" id="europaPanel" role="tabpanel" aria-labelledby="europaTab" hidden>
+        <div class="standings-panel-heading">
+          <strong>جدول الدوري الأوروبي – مرحلة الدوري</strong>
+          <span id="europaUpdated">جارٍ تحميل الترتيب...</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المركز</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>النقاط</th>
+              </tr>
+            </thead>
+            <tbody id="europaTableBody">
+              <tr><td colspan="10">جارٍ تحميل جدول الدوري الأوروبي...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
