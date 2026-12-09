@@ -1218,7 +1218,7 @@ jobs:
                 const attributes = record?.attributes || {};
                 const slug = attributes.postSlug || "";
                 if (!slug) continue;
-                const articlePath = new URL(slug, "https://www.safc.com").pathname.replace(/\\/+$/, "/").toLowerCase();
+                const articlePath = new URL(slug, "https://www.safc.com").pathname.replace(/\/+$/, "/").toLowerCase();
                 const image = attributes.imageData?.location ||
                   attributes.imageData?.url ||
                   attributes.heroSmallImage?.location ||
@@ -1540,7 +1540,7 @@ jobs:
               if (!String(item.source || "").startsWith("SAFC Official")) continue;
               let articlePath = "";
               try {
-                articlePath = new URL(item.url).pathname.replace(/\\/+$/, "/").toLowerCase();
+                articlePath = new URL(item.url).pathname.replace(/\/+$/, "/").toLowerCase();
               } catch {}
               const officialData = officialApiByPath.get(articlePath);
               if (!officialData) continue;
