@@ -1422,31 +1422,49 @@ jobs:
               const old = oldByUrl.get(item.url);
               const sameTitle = old?.title === item.title;
               const translated = translations.get(item.url);
+              const oldSummaryIsUsable =
+                validArabic(old?.summaryAr) &&
+                !String(old?.summaryAr || "").startsWith("نشر نادي سندرلاند هذا التحديث");
+              const newTitleIsUsable = validArabic(translated?.titleAr);
+              const newSummaryIsUsable = validArabic(translated?.summaryAr);
+
+              // إذا تعذرت ترجمة عنوان محدّث، احتفظ بالعنوان العربي القديم بدل إسقاط الخبر.
+              const useOldTitle =
+                !sameTitle && !newTitleIsUsable && old && validArabic(old.titleAr);
+              const useOldSummary =
+                !sameTitle && !newSummaryIsUsable && oldSummaryIsUsable && old?.summary;
+
+              const contentTitleMatches = sameTitle || useOldTitle;
+              const resultTitle = useOldTitle ? old.title : item.title;
+              const resultTitleAr = contentTitleMatches
+                ? (old?.titleAr || translated?.titleAr || "")
+                : (translated?.titleAr || "");
+
+              const resultSummary = useOldSummary ? old.summary : item.summary;
+              const resultSummaryAr = cleanExcerpt(
+                oldSummaryIsUsable && (sameTitle || useOldSummary)
+                  ? old.summaryAr
+                  : (translated?.summaryAr || "")
+              ) || (
+                !resultSummary && validArabic(resultTitleAr)
+                  ? "نشر نادي سندرلاند هذا التحديث عبر موقعه الرسمي. للاطلاع على التفاصيل الكاملة، افتح رابط المصدر."
+                  : ""
+              );
+
               const oldIsIncomplete =
-                !old || !sameTitle || isIncompleteReport(old);
+                !old || !contentTitleMatches || isIncompleteReport(old);
 
               const result = {
                 source: item.source,
                 category: item.category,
-                title: item.title,
-                titleAr: sameTitle
-                  ? (old?.titleAr || translated?.titleAr || "")
-                  : (translated?.titleAr || ""),
-                summary: item.summary,
-                summaryAr: cleanExcerpt(
-                  sameTitle
-                    ? (
-                        validArabic(old?.summaryAr) &&
-                        !String(old?.summaryAr || "").startsWith("نشر نادي سندرلاند هذا التحديث")
-                          ? old.summaryAr
-                          : (translated?.summaryAr || "")
-                      )
-                    : (translated?.summaryAr || "")
-                ) || "",
+                title: resultTitle,
+                titleAr: resultTitleAr,
+                summary: resultSummary,
+                summaryAr: resultSummaryAr,
                 image: item.image || old?.image || "",
                 url: item.url,
-                publishedAt: item.publishedAt,
-                date: item.publishedAt,
+                publishedAt: item.publishedAt || old?.publishedAt || "",
+                date: item.publishedAt || old?.publishedAt || "",
                 paragraphs: old?.paragraphs || [],
                 keyPoints: old?.keyPoints || [],
                 reportReady: old?.reportReady || false,
