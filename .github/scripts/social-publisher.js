@@ -51,7 +51,7 @@ async function main() {
       state.articles[id] = {url:item.url,titleAr:cleanText(item.titleAr),telegram:true,x:true,baseline:true,updatedAt:new Date().toISOString()};
     }
     fs.mkdirSync(".github",{recursive:true});
-    fs.writeFileSync(STATE_FILE,JSON.stringify(state,null,2)+"\\n","utf8");
+    fs.writeFileSync(STATE_FILE,JSON.stringify(state,null,2)+"\n","utf8");
     console.log("تم إنشاء سجل البداية للأخبار الحالية دون نشرها، لتجنب إرسال أرشيف الأخبار دفعة واحدة. ستُنشر الأخبار الجديدة في التشغيل القادم.");
     return;
   }
