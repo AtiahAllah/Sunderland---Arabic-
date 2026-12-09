@@ -9,7 +9,7 @@
   <title>كل الأخبار | سندرلاند العربي</title>
   <meta name="description" content="تابع جميع أخبار سندرلاند باللغة العربية عبر سندرلاند العربي.">
 
-  <link rel="stylesheet" href="redesign.css?v=7">
+  <link rel="stylesheet" href="redesign.css?v=8">
 
   <style>
     .all-news-page {
@@ -40,12 +40,12 @@
       font-weight: bold;
     }
 
-    #allNewsGrid {
+    .news-tools {\n      margin: 0 0 28px;\n      padding: 20px;\n      background: #f7f7f7;\n      border: 1px solid #e9e9e9;\n      border-radius: 12px;\n    }\n\n    .news-tools label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; }\n    .news-tools input, .news-tools select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #222; font: inherit; outline: none; }\n    .news-tools input:focus, .news-tools select:focus { border-color: #c8102e; box-shadow: 0 0 0 3px rgba(200,16,46,.09); }\n    .news-filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }\n    .news-result-count { margin: 14px 0 0; color: #777; font-size: 13px; }\n    .news-empty-state { grid-column: 1 / -1; padding: 42px 18px; text-align: center; background: #fafafa; border: 1px dashed #ddd; border-radius: 12px; }\n    .news-empty-state p { margin-bottom: 0; color: #777; }\n\n    #allNewsGrid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 22px;
     }
-  </style>
+    @media (max-width: 520px) { .news-filter-row { grid-template-columns: 1fr; } .news-tools { padding: 14px; } }\n  </style>
 </head>
 
 <body>
@@ -68,6 +68,32 @@
       <p>آخر أخبار سندرلاند أولاً بأول</p>
     </div>
 
+    <section class="news-tools" aria-label="البحث والفرز في الأخبار">
+      <label class="news-search-wrap">
+        <span>ابحث في الأخبار</span>
+        <input id="newsSearch" type="search" placeholder="اكتب اسم لاعب أو كلمة من عنوان الخبر..." autocomplete="off">
+      </label>
+
+      <div class="news-filter-row">
+        <label>
+          <span>المصدر</span>
+          <select id="newsSource">
+            <option value="">كل المصادر</option>
+          </select>
+        </label>
+
+        <label>
+          <span>ترتيب الأخبار</span>
+          <select id="newsSort">
+            <option value="newest">الأحدث أولاً</option>
+            <option value="oldest">الأقدم أولاً</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="newsResultCount" class="news-result-count" aria-live="polite">جاري تجهيز الأخبار...</p>
+    </section>
+
     <div id="allNewsGrid">
       <p>جاري تحميل الأخبار...</p>
     </div>
@@ -81,7 +107,7 @@
   </footer>
 
   <script src="data.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 
 </body>
 </html>
