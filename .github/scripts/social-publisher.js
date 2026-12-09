@@ -1,0 +1,68 @@
+const fs = require("node:fs");
+const crypto = require("node:crypto");
+const NEWS_FILE = "news.json";
+const STATE_FILE = ".github/social-publishing-state.json";
+const SITE_URL = "https://sunderlandarabic.github.io/";
+function readJson(path, fallback) { return fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : fallback; }
+function isArabic(value) { return typeof value === "string" && /[\u0600-\u06FF]/.test(value); }
+function validHttpUrl(value) { try { const u = new URL(value); return u.protocol === "https:" || u.protocol === "http:"; } catch { return false; } }
+function articleId(item) { return crypto.createHash("sha256").update(String(item.url || "").trim().toLowerCase().replace(/\/+$/, "")).digest("hex").slice(0, 20); }
+function cleanText(value) { return String(value || "").replace(/\s+/g, " ").trim(); }
+function xWeight(text) { let n = 0; for (const c of text) n += c.codePointAt(0) <= 0x10ff ? 1 : 2; return n; }
+function truncateForX(text, limit) { let out = "", n = 0; for (const c of text) { const w = xWeight(c); if (n + w > limit) break; out += c; n += w; } return out.trimEnd(); }
+function makeXText(item, link) {
+  const title = truncateForX(cleanText(item.titleAr), 150);
+  const suffix = "\n\n" + link + "\n#سندرلاند";
+  let summary = truncateForX(cleanText(item.summaryAr), Math.max(0, 280 - xWeight(title + suffix) - 4));
+  let body = summary ? title + "\n\n" + summary + suffix : title + suffix;
+  while (xWeight(body) > 280 && summary.length) { const shorter = truncateForX(summary, Math.max(0, xWeight(summary) - 2)); if (shorter === summary) break; summary = shorter; body = summary ? title + "\n\n" + summary + suffix : title + suffix; }
+  return xWeight(body) <= 280 ? body : truncateForX(title, Math.max(1, 280 - xWeight(suffix))) + suffix;
+}
+async function postTelegram(token, channel, message) {
+  const r = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({chat_id:channel,text:message,disable_web_page_preview:false}), signal:AbortSignal.timeout(30000) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.ok !== true) throw new Error("Telegram API " + r.status + ": " + JSON.stringify(d).slice(0,400));
+  return d.result && d.result.message_id ? d.result.message_id : true;
+}
+async function postX(token, message) {
+  const r = await fetch("https://api.x.com/2/tweets", { method:"POST", headers:{authorization:"Bearer " + token,"content-type":"application/json"}, body:JSON.stringify({text:message}), signal:AbortSignal.timeout(30000) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.data || !d.data.id) throw new Error("X API " + r.status + ": " + JSON.stringify(d).slice(0,400));
+  return d.data.id;
+}
+async function main() {
+  const tg = process.env.TELEGRAM_BOT_TOKEN, channel = process.env.TELEGRAM_CHANNEL_ID, xt = process.env.X_ACCESS_TOKEN;
+  const missing = [];
+  if (!tg) missing.push("TELEGRAM_BOT_TOKEN");
+  if (!channel) missing.push("TELEGRAM_CHANNEL_ID");
+  if (!xt) missing.push("X_ACCESS_TOKEN");
+  if (missing.length) { console.log("النشر متوقف بأمان. الأسرار الناقصة: " + missing.join(", ")); return; }
+  const news = readJson(NEWS_FILE, []);
+  const state = readJson(STATE_FILE, {version:1,articles:{}});
+  if (!Array.isArray(news)) throw new Error("news.json ليس مصفوفة أخبار");
+  if (!state.articles || typeof state.articles !== "object") state.articles = {};
+  let changed = false, failures = 0, tgCount = 0, xCount = 0;
+  const candidates = news.filter(i => i && isArabic(i.titleAr) && isArabic(i.summaryAr) && validHttpUrl(i.url) && (!i.shareUrl || validHttpUrl(i.shareUrl)));
+  console.log("الأخبار المؤهلة للنشر: " + candidates.length);
+  for (const item of candidates) {
+    const id = articleId(item), title = cleanText(item.titleAr), link = validHttpUrl(item.shareUrl) ? item.shareUrl : SITE_URL;
+    const rec = state.articles[id] || {url:item.url,telegram:false,x:false};
+    const tgText = "📰 " + title + "\n\n" + cleanText(item.summaryAr) + "\n\nاقرأ التفاصيل:\n" + link + "\n\n#سندرلاند";
+    if (!rec.telegram) {
+      try { rec.telegramMessageId = await postTelegram(tg,channel,tgText); rec.telegram = true; tgCount++; changed = true; console.log("نُشر في تيليجرام: " + title); }
+      catch(e) { failures++; console.error("فشل تيليجرام: " + e.message); }
+    }
+    if (!rec.x) {
+      try { rec.xPostId = await postX(xt,makeXText(item,link)); rec.x = true; xCount++; changed = true; console.log("نُشر في X: " + title); }
+      catch(e) { failures++; console.error("فشل X: " + e.message); }
+    }
+    rec.url = item.url; rec.titleAr = title; rec.updatedAt = new Date().toISOString(); state.articles[id] = rec;
+    await new Promise(resolve => setTimeout(resolve,350));
+  }
+  const keys = Object.keys(state.articles);
+  if (keys.length > 500) { keys.sort((a,b) => String(state.articles[a].updatedAt || "").localeCompare(String(state.articles[b].updatedAt || ""))); for (const k of keys.slice(0,keys.length-500)) delete state.articles[k]; changed = true; }
+  if (changed || !fs.existsSync(STATE_FILE)) { fs.mkdirSync(".github",{recursive:true}); fs.writeFileSync(STATE_FILE,JSON.stringify(state,null,2)+"\n","utf8"); }
+  console.log("النتيجة: تيليجرام " + tgCount + " | X " + xCount + " | إخفاقات " + failures);
+  if (failures) console.log("ستعاد محاولة النشر غير المكتمل في التشغيل القادم.");
+}
+main().catch(e => { console.error(e); process.exit(1); });
