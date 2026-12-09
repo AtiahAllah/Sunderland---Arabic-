@@ -521,23 +521,77 @@ jobs:
             return text;
           }
 
-          async function getArticle(url) {
-            try {
-              console.log("جلب نص المقال الأصلي:", url);
+          function extractReaderArticleText(value) {
+            return String(value || "")
+              .replace(/^\\uFEFF/, "")
+              .replace(/^Title:.*$/gim, " ")
+              .replace(/^URL Source:.*$/gim, " ")
+              .replace(/^Published Time:.*$/gim, " ")
+              .replace(/^Markdown Content:\\s*$/gim, " ")
+              .replace(/!\\[[^\\]]*\\]\\([^)]+\\)/g, " ")
+              .replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g, "$1")
+              .replace(/^\\s*#{1,6}\\s*/gm, "")
+              .replace(/^\\s*>\\s?/gm, "")
+              .replace(/[*_`]/g, "")
+              .replace(/\\s+/g, " ")
+              .trim();
+          }
 
+          function isUsableArticleText(value) {
+            const text = clean(value);
+            const words = text.split(/\\s+/).filter(Boolean).length;
+            return (
+              text.length >= 700 &&
+              words >= 120 &&
+              !/content truncated|read the full article|subscribe to continue/i.test(text) &&
+              !/\\[\\s*(?:\\.{2,}|…)\\s*\\]/.test(text)
+            );
+          }
+
+          async function getArticle(url) {
+            console.log("جلب نص المقال الأصلي:", url);
+
+            try {
               const html = await fetchText(url, 30000);
               const text = extractArticleText(html);
 
-              if (!text) {
-                console.log("لن يتم إنشاء تقرير من نص ناقص");
+              if (text && isUsableArticleText(text)) {
+                console.log("تم استخراج المقال مباشرة:", text.length, "حرف");
+                return text;
+              }
+
+              console.log("تعذر استخراج نص كافٍ مباشرة؛ تجربة القارئ الاحتياطي");
+            } catch (error) {
+              console.log("تعذر الجلب المباشر:", error.message, "| تجربة القارئ الاحتياطي");
+            }
+
+            try {
+              const readerUrl = "https://r.jina.ai/" + url;
+              const response = await fetch(readerUrl, {
+                headers: {
+                  "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0",
+                  "Accept": "text/plain",
+                  "X-Timeout": "30"
+                },
+                signal: AbortSignal.timeout(45000)
+              });
+
+              if (!response.ok) {
+                throw new Error("Reader HTTP " + response.status);
+              }
+
+              const raw = await response.text();
+              const text = extractReaderArticleText(raw);
+
+              if (!isUsableArticleText(text)) {
+                console.log("القارئ الاحتياطي لم يرجع مقالًا كاملًا بما يكفي");
                 return "";
               }
 
-              console.log("تم قبول المقال الكامل نسبيًا:", text.length, "حرف");
-              return text;
-
+              console.log("تم استخراج المقال عبر القارئ الاحتياطي:", text.length, "حرف");
+              return text.slice(0, 22000);
             } catch (error) {
-              console.log("تعذر جلب المقال:", error.message);
+              console.log("تعذر جلب المقال عبر القارئ الاحتياطي:", error.message);
               return "";
             }
           }
