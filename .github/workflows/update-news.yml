@@ -592,23 +592,24 @@ jobs:
           }
 
           function extractReaderArticleText(value) {
+            const pageNoise = /^(?:the echo's .*coverage is sponsored.*|sign up to our .*newsletter.*|this site is protected by recaptcha.*|your next read:.*|related topics:.*|follow us on.*|explore$|more from .*|useful links$|cookie settings$|terms and conditions$|privacy notice$|advertisement$|advertising$|©\\s*\\d{4}.*)$/i;
             return String(value || "")
-              .replace(/^\uFEFF/, "")
+              .replace(/^\\uFEFF/, "")
               .replace(/^Title:.*$/gim, "")
               .replace(/^URL Source:.*$/gim, "")
               .replace(/^Published Time:.*$/gim, "")
-              .replace(/^Markdown Content:\s*$/gim, "")
-              .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
-              .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-              .replace(/^\s*#{1,6}\s*/gm, "")
-              .replace(/^\s*>\s?/gm, "")
-              .replace(/^\s*[-*+]\s+/gm, "")
+              .replace(/^Markdown Content:\\s*$/gim, "")
+              .replace(/!\\[[^\\]]*\\]\\([^)]+\\)/g, "")
+              .replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g, "$1")
+              .replace(/^\\s*#{1,6}\\s*/gm, "")
+              .replace(/^\\s*>\\s?/gm, "")
+              .replace(/^\\s*[-*+]\\s+/gm, "")
               .replace(/[*_`]/g, "")
-              .replace(/\r/g, "")
-              .split(/\n\s*\n+/)
-              .map(paragraph => paragraph.replace(/\n+/g, " ").replace(/\s+/g, " ").trim())
-              .filter(paragraph => paragraph.length > 35)
-              .join("\n\n")
+              .replace(/\\r/g, "")
+              .split(/\\n\\s*\\n+/)
+              .map(paragraph => paragraph.replace(/\\n+/g, " ").replace(/\\s+/g, " ").trim())
+              .filter(paragraph => paragraph.length > 35 && !pageNoise.test(paragraph))
+              .join("\\n\\n")
               .trim();
           }
 
@@ -668,12 +669,28 @@ jobs:
             return unique[0] || "";
           }
 
+          function getGoogleTranslateProxyUrl(value) {
+            try {
+              const parsed = new URL(value);
+              const host = parsed.hostname.toLowerCase();
+              if (!/(?:sunderlandecho|rokerreport|safc)/i.test(host)) return "";
+              parsed.hostname = host.replace(/\\./g, "-") + ".translate.goog";
+              parsed.protocol = "https:";
+              parsed.searchParams.set("_x_tr_sl", "auto");
+              parsed.searchParams.set("_x_tr_tl", "en");
+              parsed.searchParams.set("_x_tr_hl", "en");
+              return parsed.href;
+            } catch {
+              return "";
+            }
+          }
+
           async function getArticle(url, officialApiByPath) {
             console.log("جلب نص المقال الأصلي:", url);
 
             // أولوية خاصة للموقع الرسمي: متن المقال إن كان موجودًا في بيانات Gamechanger.
             try {
-              const articlePath = new URL(url).pathname.replace(/\/+$/, "/").toLowerCase();
+              const articlePath = new URL(url).pathname.replace(/\\/+$/, "/").toLowerCase();
               const officialRecord = officialApiByPath?.get(articlePath);
               if (officialRecord?.articleText && isUsableArticleText(officialRecord.articleText)) {
                 console.log("تم استخراج متن المقال من Gamechanger:", officialRecord.articleText.length, "حرف");
@@ -690,19 +707,20 @@ jobs:
               return rssText.slice(0, 22000);
             }
 
-            let readerTargets = [url];
+            const proxyUrl = getGoogleTranslateProxyUrl(url);
+            const readerTargets = new Set([url]);
+            let directError = "";
 
+            // المحاولة الأولى: الصفحة الأصلية.
             try {
               const page = await fetchPage(url, 30000);
               const html = page.html;
               let canonicalUrl = page.finalUrl || url;
 
-              // بعض روابط Roker Report في RSS تستخدم ?p=ID؛ نلتقط الرابط الدائم
-              // من التحويل أو وسم canonical قبل تمريره إلى القارئ الاحتياطي.
-              const linkTags = html.match(/<link\b[^>]*>/gi) || [];
+              const linkTags = html.match(/<link\\b[^>]*>/gi) || [];
               for (const tag of linkTags) {
-                if (!/\brel=["']canonical["']/i.test(tag)) continue;
-                const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
+                if (!/\\brel=["']canonical["']/i.test(tag)) continue;
+                const href = tag.match(/\\bhref=["']([^"']+)["']/i)?.[1];
                 if (!href) continue;
                 try {
                   canonicalUrl = new URL(decode(href), page.finalUrl || url).href;
@@ -710,25 +728,40 @@ jobs:
                 } catch {}
               }
 
-              if (canonicalUrl !== url) {
-                console.log("تم تحديد الرابط الدائم للمقال:", canonicalUrl);
-              }
-
-              readerTargets = [...new Set([canonicalUrl, page.finalUrl, url].filter(Boolean))];
+              readerTargets.add(canonicalUrl);
+              readerTargets.add(page.finalUrl || url);
 
               const text = extractArticleText(html);
               if (text && isUsableArticleText(text)) {
                 console.log("تم استخراج المقال مباشرة:", text.length, "حرف");
-                return text;
+                return text.slice(0, 22000);
               }
-
-              console.log("تعذر استخراج نص كافٍ مباشرة؛ تجربة القارئ الاحتياطي");
+              console.log("الصفحة الأصلية وصلت لكن متنها لم يجتز فحص الجودة");
             } catch (error) {
-              console.log("تعذر الجلب المباشر:", error.message, "| تجربة القارئ الاحتياطي");
+              directError = error.message;
+              console.log("تعذر الجلب المباشر:", directError);
             }
 
-            // جرّب الرابط الدائم أولًا، ثم رابط التحويل، ثم رابط RSS الأصلي.
-            for (const target of readerTargets) {
+            // المحاولة الثانية: نسخة Google Translate Proxy؛ مسار مستقل عند رفض المصدر 403.
+            if (proxyUrl) {
+              try {
+                console.log("تجربة مسار Google Translate الاحتياطي:", proxyUrl);
+                const proxyPage = await fetchPage(proxyUrl, 35000);
+                const proxyText = extractArticleText(proxyPage.html);
+                readerTargets.add(proxyUrl);
+
+                if (proxyText && isUsableArticleText(proxyText)) {
+                  console.log("تم استخراج المقال عبر Google Translate Proxy:", proxyText.length, "حرف");
+                  return proxyText.slice(0, 22000);
+                }
+                console.log("وصلت نسخة Google Translate لكن النص لم يجتز فحص الجودة");
+              } catch (error) {
+                console.log("تعذر مسار Google Translate الاحتياطي:", error.message);
+              }
+            }
+
+            // المحاولة الثالثة: Jina على الرابط الأصلي ثم رابط البروكسي.
+            for (const target of [...readerTargets]) {
               try {
                 const readerUrl = "https://r.jina.ai/" + target;
                 const response = await fetch(readerUrl, {
@@ -740,26 +773,26 @@ jobs:
                   signal: AbortSignal.timeout(45000)
                 });
 
-                if (!response.ok) {
-                  throw new Error("Reader HTTP " + response.status);
-                }
+                if (!response.ok) throw new Error("Reader HTTP " + response.status);
 
                 const raw = await response.text();
-                const text = extractReaderArticleText(raw);
+                const readerText = extractReaderArticleText(raw);
+                const words = readerText.split(/\\s+/).filter(Boolean).length;
+                console.log("نتيجة Jina:", target, "|", readerText.length, "حرف |", words, "كلمة");
 
-                if (!isUsableArticleText(text)) {
-                  console.log("القارئ الاحتياطي لم يرجع مقالًا كاملًا لهذا الرابط:", target);
+                if (!isUsableArticleText(readerText)) {
+                  console.log("رفض نص Jina بعد التنظيف وفحص الاكتمال:", target);
                   continue;
                 }
 
-                console.log("تم استخراج المقال عبر القارئ الاحتياطي:", text.length, "حرف");
-                return text.slice(0, 22000);
+                console.log("تم استخراج المقال عبر Jina:", readerText.length, "حرف");
+                return readerText.slice(0, 22000);
               } catch (error) {
-                console.log("تعذر جلب المقال عبر القارئ الاحتياطي:", error.message);
+                console.log("تعذر جلب المقال عبر Jina:", error.message);
               }
             }
 
-            console.log("فشلت جميع محاولات استخراج المقال");
+            console.log("فشلت جميع محاولات استخراج المقال:", url, "| direct:", directError || "no direct error");
             return "";
           }
 
