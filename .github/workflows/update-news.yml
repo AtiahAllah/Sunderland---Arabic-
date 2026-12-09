@@ -788,17 +788,17 @@ jobs:
           async function getArticleMetadata(url) {
             try {
               const html = await fetchText(url, 15000);
-              const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+              const tags = html.match(/<meta\b[^>]*>/gi) || [];
 
               function metaValue(names) {
                 for (const tag of tags) {
                   const key = (
-                    tag.match(/\\bproperty=["']([^"']+)["']/i)?.[1] ||
-                    tag.match(/\\bname=["']([^"']+)["']/i)?.[1] ||
+                    tag.match(/\bproperty=["']([^"']+)["']/i)?.[1] ||
+                    tag.match(/\bname=["']([^"']+)["']/i)?.[1] ||
                     ""
                   ).toLowerCase();
 
-                  const content = tag.match(/\\bcontent=["']([^"']*)["']/i)?.[1] || "";
+                  const content = tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
                   if (names.includes(key) && content) return clean(content);
                 }
                 return "";
@@ -806,10 +806,10 @@ jobs:
 
               let title = metaValue(["og:title", "twitter:title"]);
               if (!title) {
-                title = clean(html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] || "");
+                title = clean(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
               }
 
-              title = title.replace(/\\s*[|–-]\\s*Sunderland AFC\\s*$/i, "").trim();
+              title = title.replace(/\s*[|–-]\s*Sunderland AFC\s*$/i, "").trim();
 
               return {
                 title,
