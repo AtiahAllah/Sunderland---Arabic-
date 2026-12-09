@@ -10,13 +10,28 @@ function articleId(item) { return crypto.createHash("sha256").update(String(item
 function cleanText(value) { return String(value || "").replace(/\s+/g, " ").trim(); }
 function xWeight(text) { let n = 0; for (const c of text) n += c.codePointAt(0) <= 0x10ff ? 1 : 2; return n; }
 function truncateForX(text, limit) { let out = "", n = 0; for (const c of text) { const w = xWeight(c); if (n + w > limit) break; out += c; n += w; } return out.trimEnd(); }
-function makeXText(item, link) {
-  const title = truncateForX(cleanText(item.titleAr), 150);
-  const suffix = "\n\n" + link + "\n#سندرلاند";
-  let summary = truncateForX(cleanText(item.summaryAr), Math.max(0, 280 - xWeight(title + suffix) - 4));
-  let body = summary ? title + "\n\n" + summary + suffix : title + suffix;
-  while (xWeight(body) > 280 && summary.length) { const shorter = truncateForX(summary, Math.max(0, xWeight(summary) - 2)); if (shorter === summary) break; summary = shorter; body = summary ? title + "\n\n" + summary + suffix : title + suffix; }
-  return xWeight(body) <= 280 ? body : truncateForX(title, Math.max(1, 280 - xWeight(suffix))) + suffix;
+function makePostText(item, link, platform) {
+  const prefix = "📰 ";
+  const title = cleanText(item.titleAr);
+  const summary = cleanText(item.summaryAr);
+  const footer = "\\n\\nاقرأ التفاصيل:\\n" + link;
+  if (platform !== "x") return prefix + title + "\\n\\n" + summary + footer;
+
+  // Keep the same title/summary/link structure on X, shortening only the text when needed.
+  const urlWeight = 23; // X converts links to a fixed t.co length.
+  const available = 280 - xWeight(prefix) - urlWeight - xWeight("\\n\\nاقرأ التفاصيل:\\n");
+  let safeTitle = truncateForX(title, Math.min(150, Math.max(1, available - 2)));
+  let safeSummary = truncateForX(summary, Math.max(0, available - xWeight(safeTitle) - xWeight("\\n\\n")));
+  let body = prefix + safeTitle + (safeSummary ? "\\n\\n" + safeSummary : "") + footer;
+  while (xWeight(prefix + safeTitle + (safeSummary ? "\\n\\n" + safeSummary : "")) + urlWeight + xWeight("\\n\\nاقرأ التفاصيل:\\n") > 280 && safeSummary.length) {
+    safeSummary = truncateForX(safeSummary, Math.max(0, xWeight(safeSummary) - 2));
+    body = prefix + safeTitle + (safeSummary ? "\\n\\n" + safeSummary : "") + footer;
+  }
+  if (xWeight(prefix + safeTitle) + urlWeight + xWeight("\\n\\nاقرأ التفاصيل:\\n") > 280) {
+    safeTitle = truncateForX(safeTitle, Math.max(1, 280 - xWeight(prefix) - urlWeight - xWeight("\\n\\nاقرأ التفاصيل:\\n")));
+    body = prefix + safeTitle + footer;
+  }
+  return body;
 }
 async function postTelegram(token, channel, message) {
   const r = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({chat_id:channel,text:message,disable_web_page_preview:false}), signal:AbortSignal.timeout(30000) });
@@ -57,13 +72,13 @@ async function main() {
   for (const item of candidates) {
     const id = articleId(item), title = cleanText(item.titleAr), link = validHttpUrl(item.shareUrl) ? item.shareUrl : SITE_URL;
     const rec = state.articles[id] || {url:item.url,telegram:false,x:false};
-    const tgText = "📰 " + title + "\n\n" + cleanText(item.summaryAr) + "\n\nاقرأ التفاصيل:\n" + link + "\n\n#سندرلاند";
+    const tgText = makePostText(item, link, "telegram");
     if (tg && channel && !rec.telegram) {
       try { rec.telegramMessageId = await postTelegram(tg,channel,tgText); rec.telegram = true; tgCount++; changed = true; console.log("نُشر في تيليجرام: " + title); }
       catch(e) { failures++; console.error("فشل تيليجرام: " + e.message); }
     }
     if (xt && !rec.x) {
-      try { rec.xPostId = await postX(xt,makeXText(item,link)); rec.x = true; xCount++; changed = true; console.log("نُشر في X: " + title); }
+      try { rec.xPostId = await postX(xt,makePostText(item,link,"x")); rec.x = true; xCount++; changed = true; console.log("نُشر في X: " + title); }
       catch(e) { failures++; console.error("فشل X: " + e.message); }
     }
     rec.url = item.url; rec.titleAr = title; rec.updatedAt = new Date().toISOString(); state.articles[id] = rec;
