@@ -4,7 +4,7 @@ name: تحديث أخبار سندرلاند
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -41,7 +41,7 @@ jobs:
 
           const SITE_URL = "https://atiahallah.github.io/Sunderland---Arabic-/";
           const MODEL = "gemini-3.8-flash";
-          const MAX_REPORTS_PER_RUN = 2;
+          const MAX_REPORTS_PER_RUN = 1;
           const MAX_NEWS = 40;
 
           const feeds = [
@@ -478,6 +478,51 @@ jobs:
             );
           }
 
+          // مزود ترجمة احتياطي مستقل عند تعطل Gemini أو MyMemory.
+          async function translateWithGoogle(text) {
+            const source = String(text || "").trim();
+            if (!source) return "";
+
+            const chunks = [];
+            let remaining = source;
+
+            while (remaining.length) {
+              let end = Math.min(400, remaining.length);
+              if (end < remaining.length) {
+                const boundary = remaining.lastIndexOf(" ", end);
+                if (boundary > 160) end = boundary;
+              }
+              chunks.push(remaining.slice(0, end).trim());
+              remaining = remaining.slice(end).trim();
+            }
+
+            const translated = [];
+            for (const chunk of chunks) {
+              const url = new URL("https://translate.googleapis.com/translate_a/single");
+              url.searchParams.set("client", "gtx");
+              url.searchParams.set("sl", "en");
+              url.searchParams.set("tl", "ar");
+              url.searchParams.set("dt", "t");
+              url.searchParams.set("q", chunk);
+
+              const response = await fetch(url, {
+                headers: { "Accept": "application/json" },
+                signal: AbortSignal.timeout(20000)
+              });
+
+              if (!response.ok) throw new Error("Google Translate HTTP " + response.status);
+              const data = await response.json();
+              const value = Array.isArray(data?.[0])
+                ? data[0].map(part => part?.[0] || "").join("")
+                : "";
+
+              if (!validArabic(value)) throw new Error("Google Translate returned no Arabic text");
+              translated.push(value);
+            }
+
+            return translated.join(" ");
+          }
+
           // اكتشاف التقارير القديمة المختصرة
           function isIncompleteReport(item) {
             const paragraphs = Array.isArray(item?.paragraphs)
@@ -549,7 +594,41 @@ jobs:
           }
           `;
 
-            const report = await askGemini(prompt);
+            let report;
+
+            try {
+              report = await askGemini(prompt);
+            } catch (error) {
+              console.log("Gemini غير متاح لإنشاء التقرير؛ تجربة الترجمة الاحتياطية:", error.message);
+
+              const sourceParagraphs = articleText
+                .split(/\n{2,}/)
+                .map(p => p.trim())
+                .filter(p => p.length > 45)
+                .slice(0, 16);
+
+              const translatedParagraphs = [];
+              for (const paragraph of sourceParagraphs) {
+                try {
+                  const translated = await translateWithGoogle(paragraph);
+                  if (validArabic(translated)) translatedParagraphs.push(translated);
+                } catch (fallbackError) {
+                  console.log("تعذرت ترجمة فقرة من التقرير:", fallbackError.message);
+                }
+              }
+
+              const titleAr = await translateWithGoogle(item.title);
+              const summaryAr = translatedParagraphs.length
+                ? translatedParagraphs[0].slice(0, 500)
+                : "";
+
+              report = {
+                titleAr,
+                summaryAr,
+                paragraphs: translatedParagraphs,
+                keyPoints: []
+              };
+            }
 
             if (
               !validArabic(report.titleAr) ||
@@ -589,7 +668,7 @@ jobs:
           // MyMemory احتياطي مجاني لترجمة العناوين والملخصات عند تعطل Gemini أو نفاد حصته.
           // نستخدم 10000 حرف لكل تشغيل مجدول؛ أربع تشغيلات يوميًا تستهلك بحد أقصى 40000 حرف.
           let myMemoryCharsUsed = 0;
-          const MYMEMORY_RUN_LIMIT = 10000;
+          const MYMEMORY_RUN_LIMIT = 4000;
           const MYMEMORY_CHUNK_SIZE = 450;
 
           async function translateWithMyMemory(text) {
@@ -651,59 +730,11 @@ jobs:
           }
 
           // Gemini أولًا، ثم MyMemory تلقائيًا عند فشل الترجمة الجماعية.
+          // ترجمة مستقلة عن Gemini لتجنب استهلاك حصته المحدودة.
+          // MyMemory أولاً، ثم Google Translate كخطة احتياطية لكل نص على حدة.
           async function translateShortTexts(items) {
             const translated = new Map();
             if (!items.length) return translated;
-
-            const input = items.map((item, index) => ({
-              index,
-              title: item.title,
-              summary: String(item.summary || "").slice(0, 700)
-            }));
-
-            const prompt = `
-          ترجم عناوين وملخصات أخبار نادي سندرلاند التالية إلى العربية بأسلوب صحفي واضح.
-          لا تضف أي معلومات غير موجودة ولا تغيّر ترتيب العناصر.
-          أعد JSON فقط بهذا الشكل:
-          {
-            "translations": [
-              {
-                "index": 0,
-                "titleAr": "العنوان العربي",
-                "summaryAr": "الملخص العربي"
-              }
-            ]
-          }
-
-          الأخبار:
-          ${JSON.stringify(input)}
-          `;
-
-            try {
-              const response = await askGemini(prompt);
-              const rows = Array.isArray(response?.translations)
-                ? response.translations
-                : [];
-
-              for (const row of rows) {
-                const index = Number(row.index);
-                if (
-                  Number.isInteger(index) &&
-                  index >= 0 &&
-                  index < items.length
-                ) {
-                  translated.set(items[index].url, row);
-                }
-              }
-
-              if (translated.size) return translated;
-              throw new Error("Gemini لم يُرجع ترجمات صالحة");
-            } catch (error) {
-              console.log(
-                "تعذر Gemini للترجمة المختصرة؛ الانتقال تلقائيًا إلى MyMemory:",
-                error.message
-              );
-            }
 
             for (const item of items) {
               let titleAr = "";
@@ -712,35 +743,37 @@ jobs:
               try {
                 titleAr = await translateWithMyMemory(item.title);
               } catch (error) {
-                console.log("تعذرت ترجمة عنوان خبر واحد عبر MyMemory:", error.message);
-              }
-
-              if (validArabic(titleAr)) {
-                translated.set(item.url, { titleAr, summaryAr: "" });
+                console.log("تعذرت ترجمة العنوان عبر MyMemory؛ تجربة Google:", error.message);
+                try {
+                  titleAr = await translateWithGoogle(item.title);
+                } catch (fallbackError) {
+                  console.log("تعذرت ترجمة العنوان عبر Google أيضًا:", fallbackError.message);
+                }
               }
 
               if (item.summary) {
                 try {
                   summaryAr = await translateWithMyMemory(String(item.summary).slice(0, 700));
-                  if (validArabic(titleAr)) {
-                    translated.set(item.url, {
-                      titleAr,
-                      summaryAr: validArabic(summaryAr) ? summaryAr : ""
-                    });
-                  }
                 } catch (error) {
-                  console.log("تعذرت ترجمة ملخص خبر واحد عبر MyMemory:", error.message);
+                  console.log("تعذرت ترجمة الملخص عبر MyMemory؛ تجربة Google:", error.message);
+                  try {
+                    summaryAr = await translateWithGoogle(String(item.summary).slice(0, 700));
+                  } catch (fallbackError) {
+                    console.log("تعذرت ترجمة الملخص عبر Google أيضًا:", fallbackError.message);
+                  }
                 }
+              }
+
+              if (validArabic(titleAr)) {
+                translated.set(item.url, {
+                  titleAr,
+                  summaryAr: validArabic(summaryAr) ? summaryAr : ""
+                });
               }
             }
 
-            console.log(
-              "ترجمات MyMemory الاحتياطية:",
-              translated.size,
-              "| الأحرف المستخدمة:",
-              myMemoryCharsUsed
-            );
-
+            console.log("ترجمات الأخبار المكتملة:", translated.size);
+            console.log("أحرف MyMemory المستخدمة:", myMemoryCharsUsed);
             return translated;
           }
 
