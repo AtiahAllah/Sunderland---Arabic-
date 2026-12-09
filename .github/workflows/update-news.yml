@@ -1208,6 +1208,15 @@ jobs:
           async function main() {
             const allNews = [];
 
+            // تشخيص واجهة الأخبار الجديدة في Gamechanger واكتشاف حقول الصور الفعلية.
+            try {
+              const apiUrl = "https://news.cms.web.gc.safcservices.com/v2/search?page.size=5&page.number=1&sort=publishedDateTime%3Adesc";
+              const apiText = await fetchText(apiUrl, 20000);
+              console.log("Gamechanger news API sample:", apiText.slice(0, 5000));
+            } catch (error) {
+              console.log("تعذر الوصول إلى Gamechanger news API:", error.message);
+            }
+
             for (const feed of feeds) {
               try {
                 console.log("جلب أخبار:", feed.source);
@@ -1276,6 +1285,8 @@ jobs:
 
                 if (feed.source === "SAFC Official" || feed.source === "SAFC Official Home") {
                   console.log("فحص صفحة النادي:", feed.url, "| حجم الصفحة:", xml.length);
+                  console.log("تشخيص HTML النادي:", xml.slice(0, 1200));
+                  console.log("روابط CDN للصور في HTML:", (xml.match(/images\\.gc\\.safcservices\\.com/gi) || []).length);
 
                   const officialLinks = [...xml.matchAll(/<a\b[^>]*href=["']([^"']*\/news\/20\d{2}\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
                   const jsonLinks = [...xml.matchAll(/["'](?:url|href)["']\s*:\s*["']([^"']*\/news\/20\d{2}\/[^"']+)["']/gi)];
