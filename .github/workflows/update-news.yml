@@ -785,6 +785,44 @@ jobs:
             return translated;
           }
 
+          async function getArticleMetadata(url) {
+            try {
+              const html = await fetchText(url, 15000);
+              const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+
+              function metaValue(names) {
+                for (const tag of tags) {
+                  const key = (
+                    tag.match(/\\bproperty=["']([^"']+)["']/i)?.[1] ||
+                    tag.match(/\\bname=["']([^"']+)["']/i)?.[1] ||
+                    ""
+                  ).toLowerCase();
+
+                  const content = tag.match(/\\bcontent=["']([^"']*)["']/i)?.[1] || "";
+                  if (names.includes(key) && content) return clean(content);
+                }
+                return "";
+              }
+
+              let title = metaValue(["og:title", "twitter:title"]);
+              if (!title) {
+                title = clean(html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] || "");
+              }
+
+              title = title.replace(/\\s*[|–-]\\s*Sunderland AFC\\s*$/i, "").trim();
+
+              return {
+                title,
+                summary: metaValue(["og:description", "description", "twitter:description"]),
+                image: metaValue(["og:image", "og:image:url", "twitter:image"]),
+                publishedAt: metaValue(["article:published_time", "datePublished"])
+              };
+            } catch (error) {
+              console.log("تعذر استخراج بيانات الخبر الرسمي:", error.message);
+              return { title: "", summary: "", image: "", publishedAt: "" };
+            }
+          }
+
           async function getArticleImage(url) {
             try {
               const html = await fetchText(url, 15000);
@@ -1340,6 +1378,47 @@ jobs:
               throw new Error(
                 "لم يتم العثور على تقارير مكتملة. لم يتم تغيير news.json"
               );
+            }
+
+            // استكمال عنوان وملخص وصورة أخبار النادي الرسمية من صفحات المقالات نفسها.
+            const officialItems = finalNews.filter(item =>
+              String(item.source || "").startsWith("SAFC Official")
+            );
+
+            for (let index = 0; index < officialItems.length; index += 5) {
+              const batch = officialItems.slice(index, index + 5);
+
+              await Promise.all(batch.map(async item => {
+                const metadata = await getArticleMetadata(item.url);
+
+                if (metadata.title && metadata.title.length > 8) {
+                  item.title = metadata.title;
+                  try {
+                    const translatedTitle = await translateWithGoogle(metadata.title);
+                    if (validArabic(translatedTitle)) item.titleAr = translatedTitle;
+                  } catch (error) {
+                    console.log("تعذرت ترجمة عنوان الخبر الرسمي من بيانات الصفحة:", error.message);
+                  }
+                }
+
+                if (metadata.summary && metadata.summary.length > 20) {
+                  item.summary = metadata.summary;
+                  try {
+                    const translatedSummary = await translateWithGoogle(metadata.summary);
+                    if (validArabic(translatedSummary)) item.summaryAr = translatedSummary;
+                  } catch (error) {
+                    console.log("تعذرت ترجمة ملخص الخبر الرسمي من بيانات الصفحة:", error.message);
+                  }
+                }
+
+                if (metadata.image) {
+                  try {
+                    item.image = new URL(metadata.image, item.url).href;
+                  } catch {}
+                }
+
+                if (metadata.publishedAt) item.publishedAt = metadata.publishedAt;
+              }));
             }
 
             for (const item of finalNews) {
