@@ -1447,7 +1447,7 @@ jobs:
                   try {
                     const listingHtml = await fetchText(feed.listingUrl, 25000);
                     const listingLinks = [...listingHtml.matchAll(
-                      /<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi
+                      /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi
                     )];
                     let fallbackCount = 0;
                     const seenListingUrls = new Set();
@@ -1464,29 +1464,29 @@ jobs:
                       seenListingUrls.add(url);
 
                       const parsedUrl = new URL(url);
-                      const host = parsedUrl.hostname.replace(/^www\\./i, "");
+                      const host = parsedUrl.hostname.replace(/^www\./i, "");
                       const title = clean(match[2])
-                        .replace(/\\s+(?:Read more|Read full story)$/i, "")
+                        .replace(/\s+(?:Read more|Read full story)$/i, "")
                         .trim();
 
                       if (feed.source === "Sunderland Echo") {
                         if (
                           host !== "sunderlandecho.com" ||
                           !parsedUrl.pathname.includes("/sport/football/sunderland-afc/") ||
-                          !/\\d{6,}$/.test(parsedUrl.pathname.split("/").filter(Boolean).pop() || "")
+                          !/\d{6,}$/.test(parsedUrl.pathname.split("/").filter(Boolean).pop() || "")
                         ) continue;
                       } else if (feed.source === "Roker Report") {
                         if (
                           host !== "rokerreport.sbnation.com" ||
-                          !(/[?&]p=\\d+/.test(parsedUrl.search) ||
-                            /^\\/\\d{4}\\/\\d{1,2}\\//.test(parsedUrl.pathname))
+                          !(/[?&]p=\d+/.test(parsedUrl.search) ||
+                            /^\/\d{4}\/\d{1,2}\//.test(parsedUrl.pathname))
                         ) continue;
                       } else {
                         continue;
                       }
 
                       const slug = decodeURIComponent(parsedUrl.pathname.split("/").filter(Boolean).pop() || "")
-                        .replace(/-\\d{6,}$/, "")
+                        .replace(/-\d{6,}$/, "")
                         .replace(/[-_]/g, " ");
                       const fallbackTitle = title.length >= 12 ? title : slug;
 
