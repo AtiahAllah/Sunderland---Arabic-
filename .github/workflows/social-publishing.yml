@@ -31,9 +31,9 @@ jobs:
           node-version: 22
       - name: نشر الأخبار الجديدة على المنصتين
         env:
-          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL_ID: \${{ secrets.TELEGRAM_CHANNEL_ID }}
-          X_ACCESS_TOKEN: \${{ secrets.X_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
         run: node .github/scripts/social-publisher.js
       - name: حفظ سجل النشر ومنع التكرار
         run: |
