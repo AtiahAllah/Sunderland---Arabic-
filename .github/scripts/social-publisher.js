@@ -53,6 +53,19 @@ async function main() {
   let changed = false, failures = 0, tgCount = 0, xCount = 0;
   const candidates = news.filter(i => i && isArabic(i.titleAr) && validHttpUrl(i.url) && (!i.shareUrl || validHttpUrl(i.shareUrl)));
   console.log("الأخبار المؤهلة للنشر: " + candidates.length);
+  if (state.telegramBackfillAll) {
+    for (const item of candidates) {
+      const id = articleId(item);
+      const rec = state.articles[id] || {url:item.url,titleAr:cleanText(item.titleAr),x:true};
+      rec.telegram = false;
+      rec.x = true;
+      rec.backfillPending = true;
+      state.articles[id] = rec;
+    }
+    state.telegramBackfillAll = false;
+    changed = true;
+    console.log("تم تجهيز " + candidates.length + " خبرًا للنشر التاريخي على تيليجرام فقط.");
+  }
   if (firstRun) {
     for (const item of candidates) {
       const id = articleId(item);
@@ -75,7 +88,7 @@ async function main() {
       try { rec.xPostId = await postX(xt,makePostText(item,link,"x")); rec.x = true; xCount++; changed = true; console.log("نُشر في X: " + title); }
       catch(e) { failures++; console.error("فشل X: " + e.message); }
     }
-    rec.url = item.url; rec.titleAr = title; rec.updatedAt = new Date().toISOString(); state.articles[id] = rec;
+    rec.url = item.url; rec.titleAr = title; rec.backfillPending = false; rec.updatedAt = new Date().toISOString(); state.articles[id] = rec;
     await new Promise(resolve => setTimeout(resolve,350));
   }
   const keys = Object.keys(state.articles);
