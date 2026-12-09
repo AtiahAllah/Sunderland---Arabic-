@@ -573,7 +573,7 @@
     "keyPoints": [],
     "reportReady": true,
     "reportQualityVersion": 0,
-    "reportAttemptedAt": "",
+    "reportAttemptedAt": "2026-12-09T09:28:03.936Z",
     "breaking": true,
     "articlePath": "news/a873f2c8a98e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/a873f2c8a98e.html"
@@ -753,7 +753,7 @@
     "keyPoints": [],
     "reportReady": false,
     "reportQualityVersion": 0,
-    "reportAttemptedAt": "",
+    "reportAttemptedAt": "2026-12-09T09:27:55.530Z",
     "breaking": false,
     "articlePath": "news/90b5f9ac2720.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/90b5f9ac2720.html"
@@ -773,7 +773,7 @@
     "keyPoints": [],
     "reportReady": false,
     "reportQualityVersion": 0,
-    "reportAttemptedAt": "",
+    "reportAttemptedAt": "2026-12-09T09:28:36.931Z",
     "breaking": false,
     "articlePath": "news/cfb88845dc19.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cfb88845dc19.html"
@@ -3573,7 +3573,7 @@
     "keyPoints": [],
     "reportReady": false,
     "reportQualityVersion": 0,
-    "reportAttemptedAt": "",
+    "reportAttemptedAt": "2026-12-09T09:28:37.599Z",
     "breaking": false,
     "articlePath": "news/b13bfa946a59.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b13bfa946a59.html"
@@ -3741,6 +3741,26 @@
   {
     "source": "SAFC Official",
     "category": "أخبار سندرلاند",
+    "title": "Every Word R Gis Le Bris Said After Chelsea Win",
+    "titleAr": "كل كلمة قالها R Gis Le Bris بعد فوز تشيلسي",
+    "summary": "",
+    "summaryAr": "",
+    "image": "",
+    "url": "https://www.safc.com/news/2026/november/09/every-word-r-gis-le-bris-said-after-chelsea-win/",
+    "publishedAt": "2026-11-09",
+    "date": "2026-11-09",
+    "paragraphs": [],
+    "keyPoints": [],
+    "reportReady": false,
+    "reportQualityVersion": 0,
+    "reportAttemptedAt": "2026-12-09T09:27:56.977Z",
+    "breaking": false,
+    "articlePath": "news/cefd66524f11.html",
+    "shareUrl": "https://sunderlandarabic.github.io/news/cefd66524f11.html"
+  },
+  {
+    "source": "SAFC Official",
+    "category": "أخبار سندرلاند",
     "title": "Vote For Nordi For Player Of The Week",
     "titleAr": "التصويت لنوردي كأفضل لاعب في الأسبوع",
     "summary": "",
@@ -3837,25 +3857,5 @@
     "breaking": false,
     "articlePath": "news/cfe4396061e3.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cfe4396061e3.html"
-  },
-  {
-    "source": "SAFC Official",
-    "category": "أخبار سندرلاند",
-    "title": "Every Word R Gis Le Bris Said After Chelsea Win",
-    "titleAr": "كل كلمة قالها R Gis Le Bris بعد فوز تشيلسي",
-    "summary": "",
-    "summaryAr": "",
-    "image": "",
-    "url": "https://www.safc.com/news/2026/november/09/every-word-r-gis-le-bris-said-after-chelsea-win/",
-    "publishedAt": "2026-11-09",
-    "date": "2026-11-09",
-    "paragraphs": [],
-    "keyPoints": [],
-    "reportReady": false,
-    "reportQualityVersion": 0,
-    "reportAttemptedAt": "",
-    "breaking": false,
-    "articlePath": "news/cefd66524f11.html",
-    "shareUrl": "https://sunderlandarabic.github.io/news/cefd66524f11.html"
   }
 ]
