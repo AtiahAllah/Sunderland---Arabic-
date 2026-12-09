@@ -338,12 +338,13 @@ jobs:
             return false;
           }
 
-          async function fetchText(url, timeout = 20000) {
+          async function fetchPage(url, timeout = 20000) {
             const response = await fetch(url, {
               headers: {
                 "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0",
                 "Accept": "text/html,application/rss+xml,application/xml,*/*"
               },
+              redirect: "follow",
               signal: AbortSignal.timeout(timeout)
             });
 
@@ -351,7 +352,15 @@ jobs:
               throw new Error("HTTP " + response.status);
             }
 
-            return await response.text();
+            return {
+              html: await response.text(),
+              finalUrl: response.url || url
+            };
+          }
+
+          async function fetchText(url, timeout = 20000) {
+            const page = await fetchPage(url, timeout);
+            return page.html;
           }
 
           // Google News RSS indexes the official SAFC articles; resolve its redirect
@@ -555,11 +564,33 @@ jobs:
 
           async function getArticle(url) {
             console.log("جلب نص المقال الأصلي:", url);
+            let readerTargets = [url];
 
             try {
-              const html = await fetchText(url, 30000);
-              const text = extractArticleText(html);
+              const page = await fetchPage(url, 30000);
+              const html = page.html;
+              let canonicalUrl = page.finalUrl || url;
 
+              // بعض روابط Roker Report في RSS تستخدم ?p=ID؛ نلتقط الرابط الدائم
+              // من التحويل أو وسم canonical قبل تمريره إلى القارئ الاحتياطي.
+              const linkTags = html.match(/<link\\b[^>]*>/gi) || [];
+              for (const tag of linkTags) {
+                if (!/\\brel=["']canonical["']/i.test(tag)) continue;
+                const href = tag.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+                if (!href) continue;
+                try {
+                  canonicalUrl = new URL(decode(href), page.finalUrl || url).href;
+                  break;
+                } catch {}
+              }
+
+              if (canonicalUrl !== url) {
+                console.log("تم تحديد الرابط الدائم للمقال:", canonicalUrl);
+              }
+
+              readerTargets = [...new Set([canonicalUrl, page.finalUrl, url].filter(Boolean))];
+
+              const text = extractArticleText(html);
               if (text && isUsableArticleText(text)) {
                 console.log("تم استخراج المقال مباشرة:", text.length, "حرف");
                 return text;
@@ -570,35 +601,40 @@ jobs:
               console.log("تعذر الجلب المباشر:", error.message, "| تجربة القارئ الاحتياطي");
             }
 
-            try {
-              const readerUrl = "https://r.jina.ai/" + url;
-              const response = await fetch(readerUrl, {
-                headers: {
-                  "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0",
-                  "Accept": "text/plain",
-                  "X-Timeout": "30"
-                },
-                signal: AbortSignal.timeout(45000)
-              });
+            // جرّب الرابط الدائم أولًا، ثم رابط التحويل، ثم رابط RSS الأصلي.
+            for (const target of readerTargets) {
+              try {
+                const readerUrl = "https://r.jina.ai/" + target;
+                const response = await fetch(readerUrl, {
+                  headers: {
+                    "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0",
+                    "Accept": "text/plain",
+                    "X-Timeout": "30"
+                  },
+                  signal: AbortSignal.timeout(45000)
+                });
 
-              if (!response.ok) {
-                throw new Error("Reader HTTP " + response.status);
+                if (!response.ok) {
+                  throw new Error("Reader HTTP " + response.status);
+                }
+
+                const raw = await response.text();
+                const text = extractReaderArticleText(raw);
+
+                if (!isUsableArticleText(text)) {
+                  console.log("القارئ الاحتياطي لم يرجع مقالًا كاملًا لهذا الرابط:", target);
+                  continue;
+                }
+
+                console.log("تم استخراج المقال عبر القارئ الاحتياطي:", text.length, "حرف");
+                return text.slice(0, 22000);
+              } catch (error) {
+                console.log("تعذر جلب المقال عبر القارئ الاحتياطي:", error.message);
               }
-
-              const raw = await response.text();
-              const text = extractReaderArticleText(raw);
-
-              if (!isUsableArticleText(text)) {
-                console.log("القارئ الاحتياطي لم يرجع مقالًا كاملًا بما يكفي");
-                return "";
-              }
-
-              console.log("تم استخراج المقال عبر القارئ الاحتياطي:", text.length, "حرف");
-              return text.slice(0, 22000);
-            } catch (error) {
-              console.log("تعذر جلب المقال عبر القارئ الاحتياطي:", error.message);
-              return "";
             }
+
+            console.log("فشلت جميع محاولات استخراج المقال");
+            return "";
           }
 
           async function askGemini(prompt) {
