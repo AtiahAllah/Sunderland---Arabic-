@@ -32,29 +32,42 @@ jobs:
 
           async function main() {
             const now = new Date();
-            const seasonYear = now.getUTCMonth() >= 6
-              ? now.getUTCFullYear() + 1
-              : now.getUTCFullYear();
+            const seasonCandidates = [
+              now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1,
+              now.getUTCMonth() >= 6 ? now.getUTCFullYear() + 1 : now.getUTCFullYear()
+            ];
 
-            const url = new URL('https://standings.uefa.com/v1/standings');
-            url.searchParams.set('competitionId', '3');
-            url.searchParams.set('seasonYear', String(seasonYear));
+            let payload = null;
+            let seasonYear = null;
+            let lastStatus = null;
 
-            const response = await fetch(url, {
-              headers: {
-                'accept': 'application/json, text/plain, */*',
-                'origin': 'https://www.uefa.com',
-                'referer': 'https://www.uefa.com/',
-                'user-agent': 'Mozilla/5.0 SunderlandArabic standings updater'
-              },
-              signal: AbortSignal.timeout(30000)
-            });
+            for (const candidate of seasonCandidates) {
+              const url = new URL('https://standings.uefa.com/v1/standings');
+              url.searchParams.set('competitionId', '3');
+              url.searchParams.set('seasonYear', String(candidate));
 
-            if (!response.ok) {
-              throw new Error('UEFA API HTTP ' + response.status);
+              const response = await fetch(url, {
+                headers: {
+                  'accept': 'application/json, text/plain, */*',
+                  'origin': 'https://www.uefa.com',
+                  'referer': 'https://www.uefa.com/',
+                  'user-agent': 'Mozilla/5.0 SunderlandArabic standings updater'
+                },
+                signal: AbortSignal.timeout(30000)
+              });
+
+              lastStatus = response.status;
+              if (response.ok) {
+                payload = await response.json();
+                seasonYear = candidate;
+                break;
+              }
+              console.log('UEFA standings seasonYear', candidate, 'returned HTTP', response.status);
             }
 
-            const payload = await response.json();
+            if (!payload) {
+              throw new Error('UEFA API لم يُرجع بيانات لأي موسم. آخر حالة HTTP: ' + lastStatus);
+            }
             const standings = Array.isArray(payload)
               ? payload
               : (payload.standings || payload.data || []);
