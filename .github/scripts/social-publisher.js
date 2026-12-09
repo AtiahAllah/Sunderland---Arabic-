@@ -38,12 +38,23 @@ async function main() {
   if (!xt) missing.push("X_ACCESS_TOKEN");
   if (missing.length) { console.log("النشر متوقف بأمان. الأسرار الناقصة: " + missing.join(", ")); return; }
   const news = readJson(NEWS_FILE, []);
+  const firstRun = !fs.existsSync(STATE_FILE);
   const state = readJson(STATE_FILE, {version:1,articles:{}});
   if (!Array.isArray(news)) throw new Error("news.json ليس مصفوفة أخبار");
   if (!state.articles || typeof state.articles !== "object") state.articles = {};
   let changed = false, failures = 0, tgCount = 0, xCount = 0;
   const candidates = news.filter(i => i && isArabic(i.titleAr) && isArabic(i.summaryAr) && validHttpUrl(i.url) && (!i.shareUrl || validHttpUrl(i.shareUrl)));
   console.log("الأخبار المؤهلة للنشر: " + candidates.length);
+  if (firstRun) {
+    for (const item of candidates) {
+      const id = articleId(item);
+      state.articles[id] = {url:item.url,titleAr:cleanText(item.titleAr),telegram:true,x:true,baseline:true,updatedAt:new Date().toISOString()};
+    }
+    fs.mkdirSync(".github",{recursive:true});
+    fs.writeFileSync(STATE_FILE,JSON.stringify(state,null,2)+"\\n","utf8");
+    console.log("تم إنشاء سجل البداية للأخبار الحالية دون نشرها، لتجنب إرسال أرشيف الأخبار دفعة واحدة. ستُنشر الأخبار الجديدة في التشغيل القادم.");
+    return;
+  }
   for (const item of candidates) {
     const id = articleId(item), title = cleanText(item.titleAr), link = validHttpUrl(item.shareUrl) ? item.shareUrl : SITE_URL;
     const rec = state.articles[id] || {url:item.url,telegram:false,x:false};
