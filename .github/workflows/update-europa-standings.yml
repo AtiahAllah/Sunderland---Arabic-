@@ -25,111 +25,110 @@ jobs:
         with:
           ref: main
 
-      - name: جلب ترتيب الدوري الأوروبي من UEFA
+      - name: جلب ترتيب الدوري الأوروبي
         run: |
           node <<'NODE'
           const fs = require('fs');
 
           async function main() {
-            const now = new Date();
-            const seasonCandidates = [
-              now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1,
-              now.getUTCMonth() >= 6 ? now.getUTCFullYear() + 1 : now.getUTCFullYear()
+            const endpoints = [
+              'https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings',
+              'https://site.web.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings'
             ];
 
             let payload = null;
-            let seasonYear = null;
-            let lastStatus = null;
-
-            for (const candidate of seasonCandidates) {
-              const url = new URL('https://standings.uefa.com/v1/standings');
-              url.searchParams.set('competitionId', '3');
-              url.searchParams.set('seasonYear', String(candidate));
-
-              const response = await fetch(url, {
-                headers: {
-                  'accept': 'application/json, text/plain, */*',
-                  'origin': 'https://www.uefa.com',
-                  'referer': 'https://www.uefa.com/',
-                  'user-agent': 'Mozilla/5.0 SunderlandArabic standings updater'
-                },
+            let source = null;
+            for (const endpoint of endpoints) {
+              const response = await fetch(endpoint, {
+                headers: { 'accept': 'application/json', 'user-agent': 'Mozilla/5.0 SunderlandArabic' },
                 signal: AbortSignal.timeout(30000)
               });
-
-              lastStatus = response.status;
+              console.log('Standings provider response:', response.status, endpoint);
               if (response.ok) {
-                payload = await response.json();
-                seasonYear = candidate;
-                break;
+                const candidate = await response.json();
+                if (candidate && typeof candidate === 'object') {
+                  payload = candidate;
+                  source = endpoint;
+                  break;
+                }
               }
-              console.log('UEFA standings seasonYear', candidate, 'returned HTTP', response.status);
             }
 
-            if (!payload) {
-              throw new Error('UEFA API لم يُرجع بيانات لأي موسم. آخر حالة HTTP: ' + lastStatus);
+            if (!payload) throw new Error('تعذر جلب ترتيب الدوري الأوروبي من مصادر البيانات');
+
+            const entries = [];
+            const seenArrays = new Set();
+            function collect(node) {
+              if (!node || typeof node !== 'object') return;
+              if (Array.isArray(node)) {
+                for (const child of node) collect(child);
+                return;
+              }
+              if (Array.isArray(node.entries) && !seenArrays.has(node.entries)) {
+                seenArrays.add(node.entries);
+                for (const entry of node.entries) {
+                  if (entry && entry.team && Array.isArray(entry.stats)) entries.push(entry);
+                }
+              }
+              for (const [key, value] of Object.entries(node)) {
+                if (key !== 'entries') collect(value);
+              }
             }
-            const standings = Array.isArray(payload)
-              ? payload
-              : (payload.standings || payload.data || []);
+            collect(payload);
 
-            const active = standings.find(item =>
-              item.round?.active === true && Array.isArray(item.items) && item.items.length
-            ) || standings.find(item =>
-              Array.isArray(item.items) && item.items.length
-            );
+            const stat = (entry, names) => {
+              const found = entry.stats.find(item => names.includes(item.name) || names.includes(item.abbreviation));
+              if (!found) return 0;
+              const value = found.value ?? found.displayValue ?? found.summary;
+              const number = Number(value);
+              return Number.isFinite(number) ? number : 0;
+            };
 
-            if (!active) {
-              throw new Error('لم يتم العثور على جدول مرحلة الدوري في استجابة UEFA');
-            }
-
-            const table = active.items.map(item => {
-              const team = item.team || {};
-              const name = team.internationalName ||
-                team.translations?.displayName?.en ||
-                team.translations?.displayName?.gb ||
-                team.teamCode;
-
+            const table = entries.map(entry => {
+              const team = entry.team || {};
+              const name = team.displayName || team.name || team.shortDisplayName || '';
+              const logo = team.logos?.find(item => item.href)?.href || team.logo || '';
               return {
-                pos: item.rank,
+                pos: stat(entry, ['rank', 'leagueRank', 'playoffRank']),
                 team: name,
-                crest: team.logoUrl || team.mediumLogoUrl || team.bigLogoUrl || '',
-                played: item.played,
-                won: item.won,
-                draw: item.drawn,
-                lost: item.lost,
-                goalsFor: item.goalsFor,
-                goalsAgainst: item.goalsAgainst,
-                gd: item.goalDifference,
-                pts: item.points,
-                sunderland: /sunderland/i.test(String(name)) ||
-                  /sunderland/i.test(String(team.translations?.displayOfficialName?.en || ''))
+                crest: logo,
+                played: stat(entry, ['gamesPlayed', 'played']),
+                won: stat(entry, ['wins', 'won']),
+                draw: stat(entry, ['ties', 'draws', 'drawn']),
+                lost: stat(entry, ['losses', 'lost']),
+                goalsFor: stat(entry, ['pointsFor', 'goalsFor']),
+                goalsAgainst: stat(entry, ['pointsAgainst', 'goalsAgainst']),
+                gd: stat(entry, ['pointDifferential', 'goalDifference', 'goalsDiff']),
+                pts: stat(entry, ['points']),
+                sunderland: /sunderland/i.test(name)
               };
-            }).filter(team => team.team && Number.isFinite(Number(team.pos)));
+            }).filter(team => team.team && Number(team.pos) > 0);
 
             if (table.length < 30 || !table.some(team => team.sunderland)) {
-              throw new Error('جدول UEFA غير مكتمل أو لا يحتوي على سندرلاند؛ لن نستبدل البيانات الحالية');
+              const keys = Object.keys(payload);
+              throw new Error('بيانات ESPN لم تتضمن جدولًا كاملًا أو سندرلاند. entries=' + entries.length + ', top-level=' + keys.join(','));
             }
 
             table.sort((a, b) => Number(a.pos) - Number(b.pos));
-
+            const season = payload.season?.year || new Date().getUTCFullYear();
             const output = {
-              updatedAt: now.toISOString(),
+              updatedAt: new Date().toISOString(),
               competition: 'UEFA Europa League',
-              season: seasonYear - 1 + '/' + String(seasonYear).slice(-2),
-              phase: active.round?.metaData?.name || 'League phase',
-              source: 'UEFA',
+              season,
+              phase: 'League phase',
+              source: 'ESPN',
               sourceUrl: 'https://www.uefa.com/uefaeuropaleague/standings/',
               table
             };
 
             fs.writeFileSync('europa-data.json', JSON.stringify(output, null, 2) + '\n');
             const sunderland = table.find(team => team.sunderland);
-            console.log('تم تحديث ترتيب الدوري الأوروبي من UEFA:', {
+            console.log('تم تحديث ترتيب الدوري الأوروبي:', {
               teams: table.length,
               sunderlandPosition: sunderland.pos,
               played: sunderland.played,
               points: sunderland.pts,
-              seasonYear
+              season
             });
           }
 
