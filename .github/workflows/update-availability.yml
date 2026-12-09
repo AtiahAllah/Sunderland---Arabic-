@@ -2,7 +2,7 @@ name: تحديث إصابات وإيقافات سندرلاند
 
 on:
   schedule:
-    - cron: "47 */2 * * *"
+    - cron: "0 6 * * *"
   workflow_dispatch:
   push:
     paths:
