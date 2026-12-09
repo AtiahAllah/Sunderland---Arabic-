@@ -1,4 +1,4 @@
-name: تحديث إصابات وإيقافات سندرلاند
+name: مراجعة أخبار إصابات وإيقافات سندرلاند
 
 on:
   schedule:
@@ -10,14 +10,14 @@ on:
       - ".github/workflows/update-availability.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sunderland-availability-updater
   cancel-in-progress: false
 
 jobs:
-  update-availability:
+  review-availability:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -29,16 +29,5 @@ jobs:
         with:
           node-version: 22
 
-      - name: تحليل آخر أخبار الإصابات والإيقافات
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: فحص أخبار النادي والصحيفة ورصد الحالات المحتملة للمراجعة
         run: node scripts/update-availability.js
-
-      - name: حفظ تحديثات مركز الغيابات
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+users.noreply.github.com"
-          git add availability.json
-          git diff --cached --quiet || git commit -m "تحديث مركز إصابات وإيقافات سندرلاند"
-          git pull --no-rebase -X ours origin main
-          git push
