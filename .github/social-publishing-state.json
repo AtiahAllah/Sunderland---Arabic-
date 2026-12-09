@@ -7,7 +7,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:13.041Z",
+      "updatedAt": "2026-12-09T18:39:24.120Z",
       "backfillPending": false,
       "telegramMessageId": 9
     },
@@ -17,7 +17,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:13.392Z",
+      "updatedAt": "2026-12-09T18:39:24.471Z",
       "backfillPending": false,
       "telegramMessageId": 10
     },
@@ -27,7 +27,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:13.743Z",
+      "updatedAt": "2026-12-09T18:39:24.822Z",
       "backfillPending": false,
       "telegramMessageId": 11
     },
@@ -37,7 +37,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:14.093Z",
+      "updatedAt": "2026-12-09T18:39:25.171Z",
       "backfillPending": false,
       "telegramMessageId": 12
     },
@@ -47,7 +47,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:14.444Z",
+      "updatedAt": "2026-12-09T18:39:25.522Z",
       "backfillPending": false,
       "telegramMessageId": 13
     },
@@ -57,7 +57,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:14.794Z",
+      "updatedAt": "2026-12-09T18:39:25.873Z",
       "backfillPending": false,
       "telegramMessageId": 14
     },
@@ -67,7 +67,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:15.145Z",
+      "updatedAt": "2026-12-09T18:39:26.223Z",
       "backfillPending": false,
       "telegramMessageId": 15
     },
@@ -77,7 +77,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:15.496Z",
+      "updatedAt": "2026-12-09T18:39:26.574Z",
       "backfillPending": false,
       "telegramMessageId": 16
     },
@@ -87,7 +87,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:15.846Z",
+      "updatedAt": "2026-12-09T18:39:26.925Z",
       "backfillPending": false,
       "telegramMessageId": 17
     },
@@ -97,7 +97,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:16.197Z",
+      "updatedAt": "2026-12-09T18:39:27.274Z",
       "backfillPending": false,
       "telegramMessageId": 18
     },
@@ -107,7 +107,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:16.548Z",
+      "updatedAt": "2026-12-09T18:39:27.625Z",
       "backfillPending": false,
       "telegramMessageId": 19
     },
@@ -117,17 +117,17 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:16.899Z",
+      "updatedAt": "2026-12-09T18:39:27.976Z",
       "backfillPending": false,
       "telegramMessageId": 20
     },
     "b8a14dd3fea40d1c0b5c": {
       "url": "https://rokerreport.sbnation.com/?p=161730",
-      "titleAr": "فرحة يوم الديربي في سندرلاند: يوم آخر للاستمتاع",
+      "titleAr": "بهجة ديربي تاين-وير تتجدد: سندرلاند يكرس تفوقه التاريخي ويسقط نيوكاسل في عقر داره",
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:17.250Z",
+      "updatedAt": "2026-12-09T18:39:28.326Z",
       "backfillPending": false,
       "telegramMessageId": 21
     },
@@ -137,7 +137,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:17.601Z",
+      "updatedAt": "2026-12-09T18:39:28.677Z",
       "backfillPending": false,
       "telegramMessageId": 22
     },
@@ -147,7 +147,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:17.951Z",
+      "updatedAt": "2026-12-09T18:39:29.027Z",
       "backfillPending": false,
       "telegramMessageId": 23
     },
@@ -157,7 +157,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:18.652Z",
+      "updatedAt": "2026-12-09T18:39:29.729Z",
       "backfillPending": false,
       "telegramMessageId": 25
     },
@@ -167,7 +167,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:19.003Z",
+      "updatedAt": "2026-12-09T18:39:30.079Z",
       "backfillPending": false,
       "telegramMessageId": 26
     },
@@ -177,7 +177,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:19.354Z",
+      "updatedAt": "2026-12-09T18:39:30.430Z",
       "backfillPending": false,
       "telegramMessageId": 27
     },
@@ -187,7 +187,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:19.704Z",
+      "updatedAt": "2026-12-09T18:39:30.781Z",
       "backfillPending": false,
       "telegramMessageId": 28
     },
@@ -197,7 +197,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:20.055Z",
+      "updatedAt": "2026-12-09T18:39:31.131Z",
       "backfillPending": false,
       "telegramMessageId": 36
     },
@@ -207,7 +207,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:20.406Z",
+      "updatedAt": "2026-12-09T18:39:31.482Z",
       "backfillPending": false,
       "telegramMessageId": 37
     },
@@ -217,7 +217,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:20.756Z",
+      "updatedAt": "2026-12-09T18:39:31.833Z",
       "backfillPending": false,
       "telegramMessageId": 38
     },
@@ -227,7 +227,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:21.107Z",
+      "updatedAt": "2026-12-09T18:39:32.183Z",
       "backfillPending": false,
       "telegramMessageId": 39
     },
@@ -237,7 +237,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:21.808Z",
+      "updatedAt": "2026-12-09T18:39:32.885Z",
       "backfillPending": false,
       "telegramMessageId": 41
     },
@@ -247,7 +247,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:22.159Z",
+      "updatedAt": "2026-12-09T18:39:33.235Z",
       "backfillPending": false,
       "telegramMessageId": 42
     },
@@ -257,7 +257,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:22.510Z",
+      "updatedAt": "2026-12-09T18:39:33.586Z",
       "backfillPending": false,
       "telegramMessageId": 43
     },
@@ -267,7 +267,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:22.860Z",
+      "updatedAt": "2026-12-09T18:39:33.937Z",
       "backfillPending": false,
       "telegramMessageId": 44
     },
@@ -277,7 +277,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:23.211Z",
+      "updatedAt": "2026-12-09T18:39:34.287Z",
       "backfillPending": false,
       "telegramMessageId": 45
     },
@@ -287,7 +287,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:23.561Z",
+      "updatedAt": "2026-12-09T18:39:34.638Z",
       "backfillPending": false,
       "telegramMessageId": 46
     },
@@ -297,7 +297,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:23.912Z",
+      "updatedAt": "2026-12-09T18:39:34.988Z",
       "backfillPending": false,
       "telegramMessageId": 47
     },
@@ -307,7 +307,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:24.263Z",
+      "updatedAt": "2026-12-09T18:39:35.339Z",
       "backfillPending": false,
       "telegramMessageId": 48
     },
@@ -317,7 +317,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:24.613Z",
+      "updatedAt": "2026-12-09T18:39:35.690Z",
       "backfillPending": false,
       "telegramMessageId": 50
     },
@@ -327,7 +327,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:24.964Z",
+      "updatedAt": "2026-12-09T18:39:36.040Z",
       "backfillPending": false,
       "telegramMessageId": 51
     },
@@ -337,7 +337,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:25.665Z",
+      "updatedAt": "2026-12-09T18:39:36.742Z",
       "backfillPending": false,
       "telegramMessageId": 53
     },
@@ -347,7 +347,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:26.016Z",
+      "updatedAt": "2026-12-09T18:39:37.092Z",
       "backfillPending": false,
       "telegramMessageId": 54
     },
@@ -357,7 +357,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:26.366Z",
+      "updatedAt": "2026-12-09T18:39:37.443Z",
       "backfillPending": false,
       "telegramMessageId": 55
     },
@@ -367,7 +367,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T18:12:26.717Z",
+      "updatedAt": "2026-12-09T18:39:37.794Z",
       "backfillPending": false,
       "telegramMessageId": 56
     },
@@ -378,7 +378,7 @@
       "telegram": true,
       "backfillPending": false,
       "telegramMessageId": 24,
-      "updatedAt": "2026-12-09T18:12:18.302Z"
+      "updatedAt": "2026-12-09T18:39:29.378Z"
     },
     "25cbebb5b88bebbea4e4": {
       "url": "https://www.safc.com/news/2026/december/07/what-s-in-this-week-s-membership-monday-/",
@@ -386,7 +386,7 @@
       "x": true,
       "telegram": true,
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:21.458Z",
+      "updatedAt": "2026-12-09T18:39:32.534Z",
       "telegramMessageId": 40
     },
     "a42ac24ad00d50bdeea1": {
@@ -395,7 +395,7 @@
       "x": true,
       "telegram": true,
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:25.315Z",
+      "updatedAt": "2026-12-09T18:39:36.391Z",
       "telegramMessageId": 52
     },
     "cc53e1b14edec93aee9f": {
@@ -405,7 +405,7 @@
       "telegramMessageId": 29,
       "titleAr": "رجي لِ بريس يوجه رسالة مثيرة لجولس أهوكا ويشرح مفتاح نجاحه في سندرلاند حتى الآن",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:08.759Z"
+      "updatedAt": "2026-12-09T18:39:20.263Z"
     },
     "a5e2fccd31084465e5d6": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/noah-sadiki-sunderland-dressing-room-stanxe-9489822",
@@ -414,7 +414,7 @@
       "telegramMessageId": 30,
       "titleAr": "نواه صاديكي يوضح موقف غرفة ملابس سندرلاند بشأن ريجيس لو بريس بعد الانتقادات السابقة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:09.110Z"
+      "updatedAt": "2026-12-09T18:39:20.614Z"
     },
     "a4dccaa0b482c5b3675a": {
       "url": "https://rokerreport.sbnation.com/?p=161786",
@@ -423,7 +423,7 @@
       "telegramMessageId": 31,
       "titleAr": "في مثل هذا اليوم (9/12/1961): سحر هاري هوبر يؤدي إلى هزيمة سندرلاند بسبعة أهداف",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:09.460Z"
+      "updatedAt": "2026-12-09T18:39:20.965Z"
     },
     "c7498df44fb3d2774d8c": {
       "url": "https://rokerreport.sbnation.com/?p=161799",
@@ -432,7 +432,7 @@
       "telegramMessageId": 32,
       "titleAr": "هل يمكن أن يكون نجاح الديربي نقطة انطلاق لسندرلاند؟",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:09.811Z"
+      "updatedAt": "2026-12-09T18:39:21.315Z"
     },
     "2d70ca0254c791783be1": {
       "url": "https://rokerreport.sbnation.com/?p=161827",
@@ -441,7 +441,7 @@
       "telegramMessageId": 33,
       "titleAr": "من دوري الدرجة الأولى إلى سان سيرو – لقاء لم يتوقعه أي منهما",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:10.161Z"
+      "updatedAt": "2026-12-09T18:39:21.666Z"
     },
     "ef542970eceab368e86f": {
       "url": "https://rokerreport.sbnation.com/?p=161826",
@@ -450,7 +450,7 @@
       "telegramMessageId": 34,
       "titleAr": "ضبابية سندرلاند بعد الديربي تذوب في حلم ميلانو",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:10.863Z"
+      "updatedAt": "2026-12-09T18:39:22.367Z"
     },
     "d89b5ae86378c13b7a0f": {
       "url": "https://rokerreport.sbnation.com/?p=161825",
@@ -459,7 +459,7 @@
       "telegramMessageId": 35,
       "titleAr": "يجب أن تكون مهمة سندرلاند في ميلان أكثر من مجرد ضربة مجانية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:10.512Z"
+      "updatedAt": "2026-12-09T18:39:22.017Z"
     },
     "e301c1af2f305b059dd7": {
       "url": "https://rokerreport.sbnation.com/?p=161793",
@@ -468,7 +468,7 @@
       "telegramMessageId": 49,
       "titleAr": "بودكاست هاواي | من ماغز إلى ميلان! | جيسون جونز عن الأسبوع الرائع لسندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:08.409Z"
+      "updatedAt": "2026-12-09T18:39:19.912Z"
     },
     "7a9e22f4ee6d92686cda": {
       "url": "https://www.safc.com/news/2026/december/04/sunderland-and-newcastle-set-for-historic-250th-derby-meeting/",
@@ -477,7 +477,7 @@
       "telegramMessageId": 57,
       "titleAr": "صندرلاند ونيوكاسل يستعدان لمباراة الديربي التاريخية الـ250",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:27.068Z"
+      "updatedAt": "2026-12-09T18:39:38.144Z"
     },
     "489f3fc801233cc519de": {
       "url": "https://www.safc.com/news/2026/december/04/76-yards-christmas-hull-city/",
@@ -486,7 +486,7 @@
       "telegramMessageId": 58,
       "titleAr": "76 ياردة هال سيتي بمناسبة الكريسماس",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:27.418Z"
+      "updatedAt": "2026-12-09T18:39:38.495Z"
     },
     "b2a74179fb71585928f6": {
       "url": "https://www.safc.com/news/2026/december/04/legacy-a-tribute-to-where-it-all-began/",
@@ -495,7 +495,7 @@
       "telegramMessageId": 59,
       "titleAr": "ليجاسي: تكريم للمكان الذي بدأ فيه كل شيء",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:27.769Z"
+      "updatedAt": "2026-12-09T18:39:38.845Z"
     },
     "5b8b5e504ba5f919419a": {
       "url": "https://www.safc.com/news/2026/december/04/team-news--newcastle-vs-sunderland/",
@@ -504,7 +504,7 @@
       "telegramMessageId": 60,
       "titleAr": "أخبار الفريق نيوكاسل ضد سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:28.120Z"
+      "updatedAt": "2026-12-09T18:39:39.196Z"
     },
     "10351a97eaa7a11e76bb": {
       "url": "https://www.safc.com/news/2026/december/04/preview--the-derby-at-st--james--park/",
@@ -513,7 +513,7 @@
       "telegramMessageId": 61,
       "titleAr": "استعراض ديربي سانت جيمس بارك",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:28.470Z"
+      "updatedAt": "2026-12-09T18:39:39.547Z"
     },
     "179b83128bccfaec5184": {
       "url": "https://www.safc.com/news/2026/december/04/foundation-of-light-s-12-shirts-of-christmas/",
@@ -522,7 +522,7 @@
       "telegramMessageId": 62,
       "titleAr": "قمصان مؤسسة لايت إس 12 لعيد الميلاد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:28.821Z"
+      "updatedAt": "2026-12-09T18:39:39.897Z"
     },
     "63ab308a1f275c486868": {
       "url": "https://www.safc.com/news/2026/december/03/watch--the-history-of-the-tyne-wear-derby/",
@@ -531,7 +531,7 @@
       "telegramMessageId": 63,
       "titleAr": "شاهد تاريخ ديربي تاين وير",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:29.172Z"
+      "updatedAt": "2026-12-09T18:39:40.248Z"
     },
     "2126824f294129a707ac": {
       "url": "https://www.safc.com/news/2026/december/03/le-bris-on-the-sunderland-spirit/",
@@ -540,7 +540,7 @@
       "telegramMessageId": 64,
       "titleAr": "لو بريس على روح سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:29.522Z"
+      "updatedAt": "2026-12-09T18:39:40.599Z"
     },
     "e447b4c311749d62af0e": {
       "url": "https://www.safc.com/news/2026/december/03/full-sunderland-injury-update-ahead-of-derby-day/",
@@ -549,7 +549,7 @@
       "telegramMessageId": 65,
       "titleAr": "تحديث كامل لإصابة سندرلاند قبل يوم الديربي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:29.873Z"
+      "updatedAt": "2026-12-09T18:39:40.949Z"
     },
     "063960b2367f28c4af1a": {
       "url": "https://www.safc.com/news/2026/december/03/hume--we-ll-be-ready-for-newcastle/",
@@ -558,7 +558,7 @@
       "telegramMessageId": 66,
       "titleAr": "هيوم سنكون جاهزين لنيوكاسل",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:30.223Z"
+      "updatedAt": "2026-12-09T18:39:41.300Z"
     },
     "f9914fa28053e6df2e1b": {
       "url": "https://www.safc.com/news/2026/december/02/isidor--we-can-build-on-our-anfield-display/",
@@ -567,7 +567,7 @@
       "telegramMessageId": 67,
       "titleAr": "إيزيدور يمكننا البناء على عرضنا في آنفيلد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:30.574Z"
+      "updatedAt": "2026-12-09T18:39:41.650Z"
     },
     "2f41a0cb2da4c5908938": {
       "url": "https://www.safc.com/news/2026/december/02/nordi-mukiele-injury-update-after-liverpool-clash/",
@@ -576,7 +576,7 @@
       "telegramMessageId": 68,
       "titleAr": "تحديث إصابة نوردي موكييلي بعد مباراة ليفربول",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:30.925Z"
+      "updatedAt": "2026-12-09T18:39:42.001Z"
     },
     "98899c248bf61a721efe": {
       "url": "https://www.safc.com/news/2026/december/02/under-21s-defeated-by-anderlecht/",
@@ -584,7 +584,7 @@
       "x": false,
       "titleAr": "تحت 21 سنة خسر أمام أندرلخت",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:31.275Z",
+      "updatedAt": "2026-12-09T18:39:42.352Z",
       "telegramMessageId": 130
     },
     "09b2a24dfdd871fe7b53": {
@@ -593,7 +593,7 @@
       "x": false,
       "titleAr": "حسرة على سندرلاند في آنفيلد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:31.626Z",
+      "updatedAt": "2026-12-09T18:39:42.702Z",
       "telegramMessageId": 89
     },
     "458f610a1b0bdcd5c3fe": {
@@ -602,7 +602,7 @@
       "x": false,
       "titleAr": "لو بريس يعين سندرلاند الحادي عشر لمواجهة ليفربول",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:31.977Z",
+      "updatedAt": "2026-12-09T18:39:43.053Z",
       "telegramMessageId": 90
     },
     "928dcdee729f034af6fc": {
@@ -611,7 +611,7 @@
       "x": false,
       "titleAr": "كرادوك يمتدح أقل من 21 عامًا قبل اختبار أندرلخت",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:32.327Z",
+      "updatedAt": "2026-12-09T18:39:43.404Z",
       "telegramMessageId": 91
     },
     "45fd142cf5e4c2cc3df8": {
@@ -620,7 +620,7 @@
       "x": false,
       "titleAr": "جولة سندرلاند الدولية للسيدات يوم الثلاثاء",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:32.678Z",
+      "updatedAt": "2026-12-09T18:39:43.754Z",
       "telegramMessageId": 92
     },
     "e2344b1ac7c74ca69503": {
@@ -629,7 +629,7 @@
       "x": false,
       "titleAr": "دليل أنصار ميلان",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:33.029Z",
+      "updatedAt": "2026-12-09T18:39:44.105Z",
       "telegramMessageId": 93
     },
     "8f83aaa6412449c5f326": {
@@ -638,7 +638,7 @@
       "x": false,
       "titleAr": "تمت إعادة جدولة اجتماع Safc Women S Wsl2 مع الغابة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:33.379Z",
+      "updatedAt": "2026-12-09T18:39:44.456Z",
       "telegramMessageId": 94
     },
     "1ad9e1d079515ada9163": {
@@ -647,7 +647,7 @@
       "x": false,
       "titleAr": "أخبار الفريق ليفربول ضد سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:33.730Z",
+      "updatedAt": "2026-12-09T18:39:44.806Z",
       "telegramMessageId": 95
     },
     "6d1d1ceb85dee13e7940": {
@@ -656,7 +656,7 @@
       "x": false,
       "titleAr": "معاينة سفر سندرلاند إلى أنفيلد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:34.079Z",
+      "updatedAt": "2026-12-09T18:39:45.157Z",
       "telegramMessageId": 96
     },
     "5480dfeba92fcae8acf3": {
@@ -665,7 +665,7 @@
       "x": false,
       "titleAr": "شاهد تفاصيل الحفلة المؤكدة للديربي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:34.430Z",
+      "updatedAt": "2026-12-09T18:39:45.508Z",
       "telegramMessageId": 97
     },
     "496757d5b30154793e39": {
@@ -674,7 +674,7 @@
       "x": false,
       "titleAr": "وفر 25 دولارًا على دورات كرة القدم الخفيفة لعيد الميلاد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:34.781Z",
+      "updatedAt": "2026-12-09T18:39:45.858Z",
       "telegramMessageId": 98
     },
     "a10dab67153612873d04": {
@@ -683,7 +683,7 @@
       "x": false,
       "titleAr": "Ahoka تفاضل مثير للاهتمام في Fpl",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:35.131Z",
+      "updatedAt": "2026-12-09T18:39:46.209Z",
       "telegramMessageId": 99
     },
     "0bd4d59c4e279178f157": {
@@ -692,7 +692,7 @@
       "x": false,
       "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:35.482Z",
+      "updatedAt": "2026-12-09T18:39:46.559Z",
       "telegramMessageId": 100
     },
     "c510c88560da76955c6a": {
@@ -701,7 +701,7 @@
       "x": false,
       "titleAr": "جوسلين، أفضل لاعب في الجولة في كأس كاراباو",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:35.833Z",
+      "updatedAt": "2026-12-09T18:39:46.910Z",
       "telegramMessageId": 101
     },
     "3e10e9609147cd98f5a0": {
@@ -710,7 +710,7 @@
       "x": false,
       "titleAr": "لو بريس في سندرلاند يتقبل التحدي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:36.183Z",
+      "updatedAt": "2026-12-09T18:39:47.261Z",
       "telegramMessageId": 102
     },
     "1ff47fa29272bf63d1a0": {
@@ -719,7 +719,7 @@
       "x": false,
       "titleAr": "تذاكر مانشستر يونايتد الخارجية معروضة للبيع يوم الثلاثاء 1 ديسمبر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:36.534Z",
+      "updatedAt": "2026-12-09T18:39:47.611Z",
       "telegramMessageId": 103
     },
     "1736b84d3a4f24bcdaef": {
@@ -728,7 +728,7 @@
       "x": false,
       "titleAr": "Rlb يعطي تحديثًا لإصابة الرسوم",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:36.884Z",
+      "updatedAt": "2026-12-09T18:39:47.962Z",
       "telegramMessageId": 104
     },
     "1da6b726a7aee71098bc": {
@@ -737,7 +737,7 @@
       "x": false,
       "titleAr": "التذاكر في ديسمبر التواريخ الرئيسية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:37.235Z",
+      "updatedAt": "2026-12-09T18:39:48.313Z",
       "telegramMessageId": 105
     },
     "ebd6c66dd614936f559a": {
@@ -746,7 +746,7 @@
       "x": false,
       "titleAr": "ما هو الطقم الذي سيرتديه سندرلاند ضد ليفربول؟",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:37.586Z",
+      "updatedAt": "2026-12-09T18:39:48.663Z",
       "telegramMessageId": 106
     },
     "71aef80225ba13ef6ff3": {
@@ -755,7 +755,7 @@
       "x": false,
       "titleAr": "متى يكون ريجيس لو بريس ليفربول",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:37.936Z",
+      "updatedAt": "2026-12-09T18:39:49.014Z",
       "telegramMessageId": 107
     },
     "b2bd73b64e9a8fe09e7f": {
@@ -764,7 +764,7 @@
       "x": false,
       "titleAr": "موكييلي علينا أن نبقي رؤوسنا مرفوعة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:38.287Z",
+      "updatedAt": "2026-12-09T18:39:49.364Z",
       "telegramMessageId": 108
     },
     "8b5763d49429367d1485": {
@@ -773,7 +773,7 @@
       "x": false,
       "titleAr": "حبر إنزو لو إف إي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:38.638Z",
+      "updatedAt": "2026-12-09T18:39:49.715Z",
       "telegramMessageId": 131
     },
     "37a9f303fa654e3ed02c": {
@@ -782,7 +782,7 @@
       "x": false,
       "titleAr": "سندرلاند يتلقى هزيمة على أرضه أمام توتنهام",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:38.988Z",
+      "updatedAt": "2026-12-09T18:39:50.066Z",
       "telegramMessageId": 132
     },
     "be570d8a51356d1acca3": {
@@ -791,7 +791,7 @@
       "x": false,
       "titleAr": "لوبريس يعلن عن تشكيلة سندرلاند لمواجهة توتنهام هوتسبير",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:39.339Z",
+      "updatedAt": "2026-12-09T18:39:50.416Z",
       "telegramMessageId": 133
     },
     "662d7b0b17c4dfeb8c82": {
@@ -800,7 +800,7 @@
       "x": false,
       "titleAr": "تحت 18 عامًا، عودة مذهلة للتغلب على ليستر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:39.689Z",
+      "updatedAt": "2026-12-09T18:39:50.767Z",
       "telegramMessageId": 134
     },
     "cb42e784a5228caeb8ec": {
@@ -809,7 +809,7 @@
       "x": false,
       "titleAr": "ما هو في برنامج Matchday هذا الأسبوع",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:40.040Z",
+      "updatedAt": "2026-12-09T18:39:51.118Z",
       "telegramMessageId": 135
     },
     "953faac3c66a76005515": {
@@ -818,7 +818,7 @@
       "x": false,
       "titleAr": "مشاهدة مباراة سندرلاند وتوتنهام على ملعب النور",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:40.391Z",
+      "updatedAt": "2026-12-09T18:39:51.468Z",
       "telegramMessageId": 136
     },
     "6dc41a8c54db84f6742d": {
@@ -827,7 +827,7 @@
       "x": false,
       "titleAr": "يشرح لو بريس أهمية التناوب",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:40.741Z",
+      "updatedAt": "2026-12-09T18:39:51.819Z",
       "telegramMessageId": 137
     },
     "9f035eb681397c603d48": {
@@ -836,7 +836,7 @@
       "x": false,
       "titleAr": "إلى أين تذهب للحصول على تغطية حية وأبرز أحداث مباراة سندرلاند وتوتنهام",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:41.092Z",
+      "updatedAt": "2026-12-09T18:39:52.170Z",
       "telegramMessageId": 138
     },
     "a590299d5497422d9e0f": {
@@ -845,7 +845,7 @@
       "x": false,
       "titleAr": "لماذا سينطلق سندرلاند في الساعة 14:05 مساءً بتوقيت جرينتش",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:41.443Z",
+      "updatedAt": "2026-12-09T18:39:52.520Z",
       "telegramMessageId": 139
     },
     "34875c97e019775301d9": {
@@ -854,7 +854,7 @@
       "x": false,
       "titleAr": "لو بريس يعطي تحديثًا كاملاً عن الإصابة قبل توتنهام",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:41.793Z",
+      "updatedAt": "2026-12-09T18:39:52.871Z",
       "telegramMessageId": 140
     },
     "ead7f2bfca5c447a7cdd": {
@@ -863,7 +863,7 @@
       "x": false,
       "titleAr": "ترشيحان لجائزة Wsl2 لشهر نوفمبر لنساء Safc",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:42.144Z",
+      "updatedAt": "2026-12-09T18:39:53.222Z",
       "telegramMessageId": 141
     },
     "dc024e66311fb0abc64f": {
@@ -872,7 +872,7 @@
       "x": false,
       "titleAr": "لماذا يجب على مديري Fpl أن ينظروا إلى Mukiele",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:42.495Z",
+      "updatedAt": "2026-12-09T18:39:53.572Z",
       "telegramMessageId": 142
     },
     "cac5cf200d9e16f4733a": {
@@ -881,7 +881,7 @@
       "x": false,
       "titleAr": "مسابقة القطط السوداء الذين لعبوا لتوتنهام",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:42.845Z",
+      "updatedAt": "2026-12-09T18:39:53.923Z",
       "telegramMessageId": 143
     },
     "a935d9005cbf9b58066a": {
@@ -890,7 +890,7 @@
       "x": false,
       "titleAr": "يا نين حول الخطأ الذي حدث ضد جاجيلونيا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:43.196Z",
+      "updatedAt": "2026-12-09T18:39:54.274Z",
       "telegramMessageId": 144
     },
     "4cd853e57241980a906c": {
@@ -899,7 +899,7 @@
       "x": false,
       "titleAr": "احصل على مجموعة النسخ المتماثلة الخاصة بك في تخفيضات الجمعة السوداء",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:43.547Z",
+      "updatedAt": "2026-12-09T18:39:54.624Z",
       "telegramMessageId": 145
     },
     "d9357ddb6f6fff57629d": {
@@ -908,7 +908,7 @@
       "x": false,
       "titleAr": "عندما يكون المؤتمر الصحفي لـ R Gis Le Bris Spurs",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:43.897Z",
+      "updatedAt": "2026-12-09T18:39:54.975Z",
       "telegramMessageId": 146
     },
     "50a19fcf178e0c421204": {
@@ -918,7 +918,7 @@
       "telegramMessageId": 69,
       "titleAr": "أخطاء Le Bris غير القسرية تؤذينا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:44.248Z"
+      "updatedAt": "2026-12-09T18:39:55.325Z"
     },
     "cc05453366650575abf8": {
       "url": "https://www.safc.com/news/2026/november/26/le-bris-provides-alderete-update/",
@@ -927,7 +927,7 @@
       "telegramMessageId": 70,
       "titleAr": "يوفر Le Bris تحديث Alderete",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:44.599Z"
+      "updatedAt": "2026-12-09T18:39:55.676Z"
     },
     "cf58f9f7e6d5cc104ca8": {
       "url": "https://www.safc.com/news/2026/november/26/sunderland-held-in-the-europa-league/",
@@ -936,7 +936,7 @@
       "telegramMessageId": 71,
       "titleAr": "سندرلاند في الدوري الأوروبي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:44.949Z"
+      "updatedAt": "2026-12-09T18:39:56.027Z"
     },
     "81f4481abae7c29a4571": {
       "url": "https://www.safc.com/news/2026/november/26/sunderland-s-team-to-face-jagiellonia-bia-ystok-confirmed/",
@@ -945,7 +945,7 @@
       "telegramMessageId": 72,
       "titleAr": "تأكيد تشكيل فريق سندرلاند لمواجهة جاجيلونيا بيا يستوك",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:45.300Z"
+      "updatedAt": "2026-12-09T18:39:56.377Z"
     },
     "b965063d9bb953df7fde": {
       "url": "https://www.safc.com/news/2026/november/26/get-your-limited-edition-/",
@@ -954,7 +954,7 @@
       "telegramMessageId": 73,
       "titleAr": "احصل على نسختك المحدودة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:45.650Z"
+      "updatedAt": "2026-12-09T18:39:56.728Z"
     },
     "2ea076ab7422ea611d8b": {
       "url": "https://www.safc.com/news/2026/november/26/rlb-s-message-to-fofana/",
@@ -963,7 +963,7 @@
       "telegramMessageId": 74,
       "titleAr": "رسالة Rlb S إلى فوفانا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:46.001Z"
+      "updatedAt": "2026-12-09T18:39:57.078Z"
     },
     "4a6e612c317e53db7f46": {
       "url": "https://www.safc.com/news/2026/november/26/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-jagiellonia/",
@@ -972,7 +972,7 @@
       "telegramMessageId": 75,
       "titleAr": "إلى أين تذهب للحصول على تغطية حية وأبرز أحداث مباراة سندرلاند ضد جاجيلونيا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:46.352Z"
+      "updatedAt": "2026-12-09T18:39:57.429Z"
     },
     "5b4542130928ec56310c": {
       "url": "https://www.safc.com/news/2026/november/26/black-friday-deals-at-sunderland-afc/",
@@ -981,7 +981,7 @@
       "telegramMessageId": 76,
       "titleAr": "عروض الجمعة السوداء في سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:46.702Z"
+      "updatedAt": "2026-12-09T18:39:57.780Z"
     },
     "93d1849a858ae7c56a24": {
       "url": "https://www.safc.com/news/2026/november/25/reinildo-s-message-to-sunderland-s-young-players/",
@@ -990,7 +990,7 @@
       "telegramMessageId": 77,
       "titleAr": "رسالة رينيلدو إلى لاعبي سندرلاند الشباب",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:47.053Z"
+      "updatedAt": "2026-12-09T18:39:58.130Z"
     },
     "c3a297f69c0b3b160a47": {
       "url": "https://www.safc.com/news/2026/november/25/all-you-need-to-know-about-jagiellonia-bia-ystok/",
@@ -999,7 +999,7 @@
       "telegramMessageId": 78,
       "titleAr": "كل ما تحتاج لمعرفته حول جاجيلونيا بيا يستوك",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:47.403Z"
+      "updatedAt": "2026-12-09T18:39:58.481Z"
     },
     "a69ca63b748267efa978": {
       "url": "https://www.safc.com/news/2026/november/25/preview--sunderland-vs-jagiellonia/",
@@ -1008,7 +1008,7 @@
       "telegramMessageId": 79,
       "titleAr": "تقديم مباراة سندرلاند ضد جاجيلونيا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:47.754Z"
+      "updatedAt": "2026-12-09T18:39:58.832Z"
     },
     "0b1fce5e81e9cec58de3": {
       "url": "https://www.safc.com/news/2026/november/25/newcastle-and-milan-away-watch-parties/",
@@ -1017,7 +1017,7 @@
       "telegramMessageId": 80,
       "titleAr": "نيوكاسل وميلانو يشاهدان الحفلات خارج أرضهما",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:48.105Z"
+      "updatedAt": "2026-12-09T18:39:59.182Z"
     },
     "17814a21a0fbd61f8b23": {
       "url": "https://www.safc.com/news/2026/november/25/le-bris-provides-team-news-ahead-of-jagiellonia/",
@@ -1026,7 +1026,7 @@
       "telegramMessageId": 81,
       "titleAr": "يقدم Le Bris أخبار الفريق قبل Jagiellonia",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:48.455Z"
+      "updatedAt": "2026-12-09T18:39:59.533Z"
     },
     "cd830896aae54c771a37": {
       "url": "https://www.safc.com/news/2026/november/25/sunderland-s-fa-youth-cup-fixture-date-confirmed/",
@@ -1035,7 +1035,7 @@
       "telegramMessageId": 82,
       "titleAr": "تم تأكيد موعد مباراة كأس سندرلاند لكرة القدم للشباب",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:48.806Z"
+      "updatedAt": "2026-12-09T18:39:59.883Z"
     },
     "d5a34c2ce9f0cbbe645c": {
       "url": "https://www.safc.com/news/2026/november/25/safc-women-s-fa-cup-tie-scheduled-for-tv-broadcast/",
@@ -1044,7 +1044,7 @@
       "telegramMessageId": 83,
       "titleAr": "مباراة كأس الاتحاد الإنجليزي للسيدات Safc مقررة للبث التلفزيوني",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:49.156Z"
+      "updatedAt": "2026-12-09T18:40:00.234Z"
     },
     "7f6d8c1c694ee27eb6bf": {
       "url": "https://www.safc.com/news/2026/november/24/under-21s-on-wrong-end-of-thriller/",
@@ -1053,7 +1053,7 @@
       "telegramMessageId": 84,
       "titleAr": "أقل من 21 عامًا في نهاية خاطئة للإثارة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:49.507Z"
+      "updatedAt": "2026-12-09T18:40:00.585Z"
     },
     "4a454d08ece9bdc29dfb": {
       "url": "https://www.safc.com/news/2026/november/24/o-nien--really-proud--of-sunderland-teammate/",
@@ -1062,7 +1062,7 @@
       "telegramMessageId": 85,
       "titleAr": "يا نين فخور حقًا بزميله في فريق سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:49.857Z"
+      "updatedAt": "2026-12-09T18:40:00.935Z"
     },
     "129f0d4fb4306c8625c7": {
       "url": "https://www.safc.com/news/2026/november/24/when-are-le-bris-and-reinildo-speaking-ahead-of-jagiellonia-bia-ystok-/",
@@ -1071,7 +1071,7 @@
       "telegramMessageId": 86,
       "titleAr": "متى يتحدث لو بريس ورينيلدو قبل جاجيلونيا بيا يستوك",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:50.208Z"
+      "updatedAt": "2026-12-09T18:40:01.286Z"
     },
     "f9e6a24d3686658c316b": {
       "url": "https://www.safc.com/news/2026/november/23/crystal-palace-away-tickets-on-sale-tuesday-24-november-/",
@@ -1080,7 +1080,7 @@
       "telegramMessageId": 87,
       "titleAr": "تذاكر كريستال بالاس الخارجية معروضة للبيع الثلاثاء 24 نوفمبر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:50.559Z"
+      "updatedAt": "2026-12-09T18:40:01.637Z"
     },
     "db42c65b303de7e8bd07": {
       "url": "https://www.safc.com/news/2026/november/23/everton-away-tickets-on-sale-tuesday-24-november/",
@@ -1089,7 +1089,7 @@
       "telegramMessageId": 88,
       "titleAr": "تذاكر إيفرتون الخارجية معروضة للبيع الثلاثاء 24 نوفمبر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:50.909Z"
+      "updatedAt": "2026-12-09T18:40:01.987Z"
     },
     "39f6ec866d143d79957a": {
       "url": "https://www.safc.com/news/2026/november/23/ticket-information-all-in-one-place/",
@@ -1097,7 +1097,7 @@
       "x": false,
       "titleAr": "معلومات التذاكر كلها في مكان واحد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:51.260Z",
+      "updatedAt": "2026-12-09T18:40:02.338Z",
       "telegramMessageId": 147
     },
     "2b58578582372e85165e": {
@@ -1106,7 +1106,7 @@
       "x": false,
       "titleAr": "على الطريق مباشر الآن",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:51.611Z",
+      "updatedAt": "2026-12-09T18:40:02.689Z",
       "telegramMessageId": 148
     },
     "61bd1c24b44dac9828ff": {
@@ -1115,7 +1115,7 @@
       "x": false,
       "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:51.961Z",
+      "updatedAt": "2026-12-09T18:40:03.039Z",
       "telegramMessageId": 149
     },
     "1e4b786d235d72ab31ff": {
@@ -1124,7 +1124,7 @@
       "x": false,
       "titleAr": "ملعب النور ضمن القائمة المختصرة لكأس العالم للسيدات 2035",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:52.312Z",
+      "updatedAt": "2026-12-09T18:40:03.390Z",
       "telegramMessageId": 150
     },
     "61deec6caa36c7bf9405": {
@@ -1133,7 +1133,7 @@
       "x": false,
       "titleAr": "معاينة السفر تحت 21 عامًا إلى سالفورد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:52.662Z",
+      "updatedAt": "2026-12-09T18:40:03.740Z",
       "telegramMessageId": 151
     },
     "b365cf0290b70843757e": {
@@ -1142,7 +1142,7 @@
       "x": false,
       "titleAr": "لا تفوت ليلة الخميس في العمل الأوروبي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:53.013Z",
+      "updatedAt": "2026-12-09T18:40:04.091Z",
       "telegramMessageId": 152
     },
     "ddf727d9206ac465df46": {
@@ -1151,7 +1151,7 @@
       "x": false,
       "titleAr": "لو بريس يتحدث عن سبب قدرة أهوكا على الوصول إلى المستوى العالي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:53.364Z",
+      "updatedAt": "2026-12-09T18:40:04.442Z",
       "telegramMessageId": 153
     },
     "37f1c4cdaafd748b7677": {
@@ -1160,7 +1160,7 @@
       "x": false,
       "titleAr": "تقرير Kitching Fires SAFC Women للفوز بكأس اللاعبين على بيرنلي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:53.714Z",
+      "updatedAt": "2026-12-09T18:40:04.792Z",
       "telegramMessageId": 154
     },
     "c1eda315b22394cf9cc6": {
@@ -1169,7 +1169,7 @@
       "x": false,
       "titleAr": "لو بريس نحن من الصعب التغلب عليه",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:54.065Z",
+      "updatedAt": "2026-12-09T18:40:05.143Z",
       "telegramMessageId": 155
     },
     "1abf02a48ad711fe61e9": {
@@ -1178,7 +1178,7 @@
       "x": false,
       "titleAr": "منير أهوكا لا يصدق",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:54.416Z",
+      "updatedAt": "2026-12-09T18:40:05.494Z",
       "telegramMessageId": 156
     },
     "1d783d00a1ac8bae2dc2": {
@@ -1187,7 +1187,7 @@
       "x": false,
       "titleAr": "سندرلاند يضمن النقطة التي حصل عليها بشق الأنفس في أستون فيلا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:54.766Z",
+      "updatedAt": "2026-12-09T18:40:05.844Z",
       "telegramMessageId": 157
     },
     "1e6efaf6644b0a2a8fcd": {
@@ -1196,7 +1196,7 @@
       "x": false,
       "titleAr": "الكشف عن تشكيلة سندرلاند لمواجهة أستون فيلا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:55.117Z",
+      "updatedAt": "2026-12-09T18:40:06.195Z",
       "telegramMessageId": 158
     },
     "a76ca2808d050d12ef1d": {
@@ -1205,7 +1205,7 @@
       "x": false,
       "titleAr": "لماذا يعتبر Luke O Nien أحد الأشخاص الذين يجب مشاهدتهم في Fpl",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:55.467Z",
+      "updatedAt": "2026-12-09T18:40:06.546Z",
       "telegramMessageId": 159
     },
     "2b6bc378cde78812e4fa": {
@@ -1214,7 +1214,7 @@
       "x": false,
       "titleAr": "سندرلاند AFC V Jagiellonia Bia Ystok إشعار حضور مؤيد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:55.817Z",
+      "updatedAt": "2026-12-09T18:40:06.896Z",
       "telegramMessageId": 160
     },
     "7366a954d7c61af82076": {
@@ -1223,7 +1223,7 @@
       "x": false,
       "titleAr": "تقرير قروض الأكاديمية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:56.168Z",
+      "updatedAt": "2026-12-09T18:40:07.247Z",
       "telegramMessageId": 161
     },
     "0ffdd033748fadaff622": {
@@ -1232,7 +1232,7 @@
       "x": false,
       "titleAr": "إلى أين تذهب للحصول على تغطية حية وأبرز أحداث مباراة أستون فيلا وسندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:56.519Z",
+      "updatedAt": "2026-12-09T18:40:07.597Z",
       "telegramMessageId": 162
     },
     "cccdfa95d17fe6601956": {
@@ -1241,7 +1241,7 @@
       "x": false,
       "titleAr": "هدية لتجربة مميزة تبلغ 76 ياردة في عيد الميلاد هذا العام",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:56.869Z",
+      "updatedAt": "2026-12-09T18:40:07.949Z",
       "telegramMessageId": 163
     },
     "caf9bafd466aeefdbef6": {
@@ -1250,7 +1250,7 @@
       "x": false,
       "titleAr": "معاينة سندرلاند يعود في ذلك ضد فيلا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:57.220Z",
+      "updatedAt": "2026-12-09T18:40:08.299Z",
       "telegramMessageId": 164
     },
     "81bcde3405413d8e89ff": {
@@ -1259,7 +1259,7 @@
       "x": false,
       "titleAr": "معاينة SAFC للسيدات تستضيف بيرنلي في كأس لاعبي مترو الأنفاق",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:57.571Z",
+      "updatedAt": "2026-12-09T18:40:08.650Z",
       "telegramMessageId": 165
     },
     "779ba33c930b643d064f": {
@@ -1268,7 +1268,7 @@
       "x": false,
       "titleAr": "كل كلمة قالها Le Bris في Brobbey Ahoka وVilla",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:57.921Z",
+      "updatedAt": "2026-12-09T18:40:09.000Z",
       "telegramMessageId": 166
     },
     "749b5646d49f9f1d5689": {
@@ -1277,7 +1277,7 @@
       "x": false,
       "titleAr": "تم نقل مباراتين من مباريات سندرلاند لتغطية تلفزيونية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:58.272Z",
+      "updatedAt": "2026-12-09T18:40:09.351Z",
       "telegramMessageId": 167
     },
     "79d993060efba94b02be": {
@@ -1286,7 +1286,7 @@
       "x": false,
       "titleAr": "تحديث بروبي وشاكا من لو بريس",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:58.622Z",
+      "updatedAt": "2026-12-09T18:40:09.702Z",
       "telegramMessageId": 168
     },
     "a1a5fd9f3a5e8ea721d6": {
@@ -1295,7 +1295,7 @@
       "x": false,
       "titleAr": "يوم في حياة توماس مونييه",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:58.973Z",
+      "updatedAt": "2026-12-09T18:40:10.052Z",
       "telegramMessageId": 169
     },
     "2a61808db3dad663edf0": {
@@ -1304,7 +1304,7 @@
       "x": false,
       "titleAr": "عندما يكون المؤتمر الصحفي لـ R Gis Le Bris أستون فيلا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:59.324Z",
+      "updatedAt": "2026-12-09T18:40:10.403Z",
       "telegramMessageId": 170
     },
     "101eabaa0cdcdf161c79": {
@@ -1313,7 +1313,7 @@
       "x": false,
       "titleAr": "نعي رالف براند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:59.674Z",
+      "updatedAt": "2026-12-09T18:40:10.753Z",
       "telegramMessageId": 171
     },
     "0d03cb619546bd0eb84e": {
@@ -1322,7 +1322,7 @@
       "x": false,
       "titleAr": "هيوم يقود الأمة للفوز التاريخي بجولة سندرلاند الدولية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:00.025Z",
+      "updatedAt": "2026-12-09T18:40:11.104Z",
       "telegramMessageId": 172
     },
     "250cd964d6deaccce824": {
@@ -1331,7 +1331,7 @@
       "x": false,
       "titleAr": "صديقي يبرز للدكتور الكونغو",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:00.375Z",
+      "updatedAt": "2026-12-09T18:40:11.455Z",
       "telegramMessageId": 173
     },
     "13198fdcec1b78908959": {
@@ -1340,7 +1340,7 @@
       "x": false,
       "titleAr": "تم الكشف عن المنافسين في الدور الثالث لكأس الاتحاد الإنجليزي لكرة القدم للسيدات",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:00.726Z",
+      "updatedAt": "2026-12-09T18:40:11.805Z",
       "telegramMessageId": 174
     },
     "c4f9fece25e300d97e98": {
@@ -1349,7 +1349,7 @@
       "x": false,
       "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:01.077Z",
+      "updatedAt": "2026-12-09T18:40:12.156Z",
       "telegramMessageId": 175
     },
     "83d9dbb27462c69dbbb8": {
@@ -1358,7 +1358,7 @@
       "x": false,
       "titleAr": "حدث حصري للأعضاء قبل الجمعة السوداء في المتجر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:01.427Z",
+      "updatedAt": "2026-12-09T18:40:12.506Z",
       "telegramMessageId": 176
     },
     "b02718a592f03849d772": {
@@ -1367,7 +1367,7 @@
       "x": false,
       "titleAr": "سندرلاند S أرقام Fpl الأساسية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:01.778Z",
+      "updatedAt": "2026-12-09T18:40:12.857Z",
       "telegramMessageId": 177
     },
     "2d8c739fb728b18407c2": {
@@ -1376,7 +1376,7 @@
       "x": false,
       "titleAr": "مسابقة اسم كل مدرب سندرلاند منذ عام 2000",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:02.129Z",
+      "updatedAt": "2026-12-09T18:40:13.208Z",
       "telegramMessageId": 178
     },
     "2483e2e10b3cb4c7723e": {
@@ -1385,7 +1385,7 @@
       "x": false,
       "titleAr": "التذاكر هذا الأسبوع",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:02.479Z",
+      "updatedAt": "2026-12-09T18:40:13.558Z",
       "telegramMessageId": 109
     },
     "8388dcef8348ba7998cd": {
@@ -1394,7 +1394,7 @@
       "x": false,
       "titleAr": "سندرلاند يتعلم منافسي كأس الاتحاد الانجليزي للشباب",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:02.830Z",
+      "updatedAt": "2026-12-09T18:40:13.909Z",
       "telegramMessageId": 110
     },
     "385d4a327beaf7095d7b": {
@@ -1403,7 +1403,7 @@
       "x": false,
       "titleAr": "تقرير سيدات SAFC يتعادلن سلبيًا في اللاسيكو",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:03.180Z",
+      "updatedAt": "2026-12-09T18:40:14.260Z",
       "telegramMessageId": 111
     },
     "79376ed5f3cbe9daee6d": {
@@ -1412,7 +1412,7 @@
       "x": false,
       "titleAr": "اسم Safc للسيدات يبدأ من 11 لـ Wsl2 El Lassico Clash",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:03.531Z",
+      "updatedAt": "2026-12-09T18:40:14.610Z",
       "telegramMessageId": 112
     },
     "ec1de5f155c6e911bbaa": {
@@ -1421,7 +1421,7 @@
       "x": false,
       "titleAr": "اكتشف كيف كان أداء لاعبي سندرلاند إس في الواجبات الدولية حتى الآن",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:03.882Z",
+      "updatedAt": "2026-12-09T18:40:14.961Z",
       "telegramMessageId": 113
     },
     "85d4d3cd9cf9a81dfb58": {
@@ -1430,7 +1430,7 @@
       "x": false,
       "titleAr": "سندرلاند ضد جاجيلونيا بيا يستوك لا يوجد أنصار خارج أرضهم",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:04.232Z",
+      "updatedAt": "2026-12-09T18:40:15.311Z",
       "telegramMessageId": 114
     },
     "fa2e2c7caf067676ea19": {
@@ -1439,7 +1439,7 @@
       "x": false,
       "titleAr": "معاينة مجموعة Safc للسيدات لـ Wsl2 Wear Tyne Derby في Sol",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:04.583Z",
+      "updatedAt": "2026-12-09T18:40:15.662Z",
       "telegramMessageId": 115
     },
     "3b29152a7f57ec0b3fa3": {
@@ -1448,7 +1448,7 @@
       "x": false,
       "titleAr": "ميل راي نريد سد الفجوة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:04.933Z",
+      "updatedAt": "2026-12-09T18:40:16.012Z",
       "telegramMessageId": 116
     },
     "0755f5d6200a99e69fd1": {
@@ -1457,7 +1457,7 @@
       "x": false,
       "titleAr": "يتطلع لو بريس إلى مباريات سندرلاند القادمة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:05.284Z",
+      "updatedAt": "2026-12-09T18:40:16.363Z",
       "telegramMessageId": 117
     },
     "bc475e28438778138e44": {
@@ -1466,7 +1466,7 @@
       "x": false,
       "titleAr": "مشكلات البريد الإلكتروني لتأكيد Microsoft",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:05.635Z",
+      "updatedAt": "2026-12-09T18:40:16.714Z",
       "telegramMessageId": 118
     },
     "2dbf69b724e170f7e480": {
@@ -1475,7 +1475,7 @@
       "x": false,
       "titleAr": "الجولة الدولية الخميس 12 نوفمبر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:05.985Z",
+      "updatedAt": "2026-12-09T18:40:17.415Z",
       "telegramMessageId": 119
     },
     "e5716b5115e4315bb083": {
@@ -1484,7 +1484,7 @@
       "x": false,
       "titleAr": "سندرلاند AFC يطلق تطبيق النادي الجديد",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:06.336Z",
+      "updatedAt": "2026-12-09T18:40:17.766Z",
       "telegramMessageId": 120
     },
     "947270112be4ae1967a8": {
@@ -1493,7 +1493,7 @@
       "x": false,
       "titleAr": "مسابقة قم بتسمية كل لاعب من لاعبي سندرلاند الذين شاركوا في كأس العالم 2026",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:06.687Z",
+      "updatedAt": "2026-12-09T18:40:17.064Z",
       "telegramMessageId": 121
     },
     "72c5fc99b110b9236322": {
@@ -1502,7 +1502,7 @@
       "x": false,
       "titleAr": "أبلغ عن معاناة سيدات SAFC من هزيمة كأس اللاعبين أمام برمنغهام",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:07.037Z",
+      "updatedAt": "2026-12-09T18:40:18.116Z",
       "telegramMessageId": 122
     },
     "ac32b9eb79db21da7b93": {
@@ -1511,7 +1511,7 @@
       "x": false,
       "titleAr": "أقل من 21 عامًا وضعوا أربعة أهداف في مرمى باريس سان جيرمان",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:07.388Z",
+      "updatedAt": "2026-12-09T18:40:18.467Z",
       "telegramMessageId": 123
     },
     "b8050ac3602971cbbf8e": {
@@ -1520,7 +1520,7 @@
       "x": false,
       "titleAr": "لو بريس يمتدح أهوكا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:07.739Z",
+      "updatedAt": "2026-12-09T18:40:18.818Z",
       "telegramMessageId": 124
     },
     "cb24ada41712825997f9": {
@@ -1529,7 +1529,7 @@
       "x": false,
       "titleAr": "توم بروكتور",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:08.089Z",
+      "updatedAt": "2026-12-09T18:40:19.168Z",
       "telegramMessageId": 125
     },
     "50c800275db8232cb096": {
@@ -1538,7 +1538,7 @@
       "x": false,
       "titleAr": "معاينة أقل من 21 عامًا مرحبًا بـ Psg في Wearside",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:08.440Z",
+      "updatedAt": "2026-12-09T18:40:19.519Z",
       "telegramMessageId": 126
     },
     "fb7c45ed3c53d4195c62": {
@@ -1547,7 +1547,7 @@
       "x": false,
       "titleAr": "تكريم يوم الذكرى الذي تدفعه أكاديمية Safc",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:08.790Z",
+      "updatedAt": "2026-12-09T18:40:19.870Z",
       "telegramMessageId": 127
     },
     "4c35ad3c569bf2d1b3fd": {
@@ -1556,7 +1556,7 @@
       "x": false,
       "titleAr": "الوصول إلى جميع المناطق مقابل تشيلسي مباشر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:09.141Z",
+      "updatedAt": "2026-12-09T18:40:20.220Z",
       "telegramMessageId": 128
     },
     "9bcc01cc84ad3310a33b": {
@@ -1565,7 +1565,7 @@
       "x": false,
       "titleAr": "متى وأين سيلعب لاعبو سندرلاند خلال فترة التوقف الدولي؟",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:09.492Z",
+      "updatedAt": "2026-12-09T18:40:20.571Z",
       "telegramMessageId": 179
     },
     "6612d12d0ee6632c9703": {
@@ -1574,7 +1574,7 @@
       "x": false,
       "titleAr": "50 لصالح جرانيت تشاكا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:09.842Z",
+      "updatedAt": "2026-12-09T18:40:20.922Z",
       "telegramMessageId": 180
     },
     "995fdad4004b177962df": {
@@ -1583,7 +1583,7 @@
       "x": false,
       "titleAr": "تم تأكيد تنشيط Safc Women V Nufc Women Fanzone",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:10.193Z",
+      "updatedAt": "2026-12-09T18:40:21.272Z",
       "telegramMessageId": 181
     },
     "973b3fb2a3085e3c5f78": {
@@ -1592,7 +1592,7 @@
       "x": false,
       "titleAr": "سندرلاند يؤكد ترتيبات السفر ليوم الديربي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:10.543Z",
+      "updatedAt": "2026-12-09T18:40:21.623Z",
       "telegramMessageId": 182
     },
     "af4bb299d280fce28d11": {
@@ -1601,7 +1601,7 @@
       "x": false,
       "titleAr": "تذاكر نيوكاسل خارج أرضه معروضة للبيع الثلاثاء 10 نوفمبر",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:10.894Z",
+      "updatedAt": "2026-12-09T18:40:21.973Z",
       "telegramMessageId": 183
     },
     "5d789ee3a5d37a8e67ac": {
@@ -1610,7 +1610,7 @@
       "x": false,
       "titleAr": "أو نين يشيد باثنين من زملائه في فريق سندرلاند بعد الفوز على تشيلسي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:11.244Z",
+      "updatedAt": "2026-12-09T18:40:22.324Z",
       "telegramMessageId": 184
     },
     "d127ddcca8db8796f097": {
@@ -1619,7 +1619,7 @@
       "x": false,
       "titleAr": "بروبي وشاكا ينسحبان من الواجب الدولي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:11.595Z",
+      "updatedAt": "2026-12-09T18:40:22.675Z",
       "telegramMessageId": 185
     },
     "b7a0c4fa8a3674327fd0": {
@@ -1628,7 +1628,7 @@
       "x": false,
       "titleAr": "معاينة نساء SAFC يزورن برمنغهام في كأس لاعبي مترو الأنفاق",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:11.946Z",
+      "updatedAt": "2026-12-09T18:40:23.025Z",
       "telegramMessageId": 186
     },
     "2e84320c1aff66d2cd7e": {
@@ -1637,7 +1637,7 @@
       "x": false,
       "titleAr": "التصويت لنوردي كأفضل لاعب في الأسبوع",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:12.296Z",
+      "updatedAt": "2026-12-09T18:40:23.376Z",
       "telegramMessageId": 187
     },
     "a3e5d4b98348f4092731": {
@@ -1646,7 +1646,7 @@
       "x": false,
       "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:12.647Z",
+      "updatedAt": "2026-12-09T18:40:23.727Z",
       "telegramMessageId": 188
     },
     "831fa66ce71c76063b2c": {
@@ -1655,7 +1655,7 @@
       "x": false,
       "titleAr": "الأرقام وراء عرض أهوكا إس بوتم ضد تشيلسي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:12.997Z",
+      "updatedAt": "2026-12-09T18:40:24.077Z",
       "telegramMessageId": 190
     },
     "01bb0072bd7ffd6edcb9": {
@@ -1664,7 +1664,7 @@
       "x": false,
       "titleAr": "معًا من أجل الأطفال فوستر مع الشمال الشرقي لرعاية El Lassico",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:13.348Z",
+      "updatedAt": "2026-12-09T18:40:24.428Z",
       "telegramMessageId": 191
     },
     "692c2a075fb34dee9455": {
@@ -1673,7 +1673,7 @@
       "x": false,
       "titleAr": "تظل باقات الضيافة Wsl2 Wear Tyne Derby متاحة",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:13.699Z",
+      "updatedAt": "2026-12-09T18:40:24.778Z",
       "telegramMessageId": 192
     },
     "0576c18d11caa13b0a2b": {
@@ -1682,7 +1682,7 @@
       "x": false,
       "titleAr": "كل كلمة قالها R Gis Le Bris بعد فوز تشيلسي",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:13:14.049Z",
+      "updatedAt": "2026-12-09T18:40:25.129Z",
       "telegramMessageId": 193
     },
     "1596e5141258188ddde0": {
@@ -1692,7 +1692,7 @@
       "telegramMessageId": 129,
       "titleAr": "أعلن مدافع سندرلاند وليفربول السابق اعتزاله عن عمر يناهز 36 عامًا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:07.708Z"
+      "updatedAt": "2026-12-09T18:39:19.211Z"
     },
     "b16a9d64f103fc6f39ad": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/florent-ghisolfi-sunderland-transfer-9494502",
@@ -1701,7 +1701,7 @@
       "telegramMessageId": 189,
       "titleAr": "ارتبط فلوران غيسولفي بصفقة انتقال ثلاثية بقيمة 68 مليون جنيه إسترليني مع تبلور خطط سندرلاند لشهر يناير",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:08.059Z"
+      "updatedAt": "2026-12-09T18:39:19.561Z"
     },
     "c74d5c9910b02ebe6195": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/luke-modric-sunderland-ac-milan-team-news-9494217",
@@ -1710,7 +1710,7 @@
       "telegramMessageId": 194,
       "titleAr": "ذكرت التقارير أن لوكا مودريتش سيغيب عن مواجهة سندرلاند مع ظهور أخبار فريق ميلان وقرارات الاختيار الرئيسية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:07.357Z"
+      "updatedAt": "2026-12-09T18:39:18.860Z"
     },
     "c154b7144d05d3dac1f3": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/kuke-onien-sunderland-liverpool-dan-burn-newcastle-united-9495113",
@@ -1719,7 +1719,7 @@
       "telegramMessageId": 195,
       "titleAr": "\"السخرية لم تفُتني\" – لوك أونين يعلق على الجدل الدائر حول نيوكاسل يونايتد ونقطة الخلاف مع دان بيرن بعد فوز سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:07.007Z"
+      "updatedAt": "2026-12-09T18:39:18.509Z"
     },
     "43523aa07f35fca7cb14": {
       "url": "https://www.safc.com/news/2026/december/09/the-roker-hero-who-almost-stunned-milan/",
@@ -1728,7 +1728,7 @@
       "telegramMessageId": 196,
       "titleAr": "بطل روكير الذي كاد أن يصعق ميلان",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:11.214Z"
+      "updatedAt": "2026-12-09T18:39:22.718Z"
     },
     "a147aaa344b838b00bb3": {
       "url": "https://www.safc.com/news/2026/december/09/borini-backs-sunderland-to-shine-at-san-siro/",
@@ -1737,7 +1737,7 @@
       "telegramMessageId": 197,
       "titleAr": "بوريني يدعم سندرلاند للتألق في سان سيرو",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:11.564Z"
+      "updatedAt": "2026-12-09T18:39:23.069Z"
     },
     "e0ee62552a1430df27f6": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-europa-league-progression-ac-milan-9495042",
@@ -1746,7 +1746,7 @@
       "telegramMessageId": 198,
       "titleAr": "تقييم آفاق تقدم سندرلاند في الدوري الأوروبي قبل زيارة إيه سي ميلان الأسطورية",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:06.305Z"
+      "updatedAt": "2026-12-09T18:39:17.808Z"
     },
     "bf8543af8116e1341668": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/champions-league-final-referee-ac-milan-sunderland-9495304",
@@ -1755,7 +1755,7 @@
       "telegramMessageId": 199,
       "titleAr": "الحكم الذي أدار نهائي دوري أبطال أوروبا سيتولى إدارة مباراة سندرلاند في الدوري الأوروبي أمام ميلان",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:06.656Z"
+      "updatedAt": "2026-12-09T18:39:18.158Z"
     },
     "d07e1029eefd3bb157d9": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/italian-media-sunderland-milan-invasion-newcastle-united-taunt-9495384",
@@ -1764,7 +1764,7 @@
       "telegramMessageId": 200,
       "titleAr": "وسائل الإعلام الإيطالية مستعدة لـ \"غزو\" ميلان من قبل سندرلاند بينما تم شرح سخرية نيوكاسل يونايتد بشكل رائع",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:05.955Z"
+      "updatedAt": "2026-12-09T18:39:17.457Z"
     },
     "0743859851eae67e5ed2": {
       "url": "https://www.safc.com/news/2026/december/09/watch--sunderland-christmas-snack-wars/",
@@ -1773,7 +1773,7 @@
       "telegramMessageId": 201,
       "titleAr": "شاهد مسابقة سندرلاند لأشهى أطباق الكريسماس",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:11.915Z"
+      "updatedAt": "2026-12-09T18:39:23.419Z"
     },
     "bbff31f01e8fc9089f64": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/luke-onien-sunderland-newcastle-9495403",
@@ -1782,15 +1782,16 @@
       "telegramMessageId": 202,
       "titleAr": "يكشف لوك أونين عما قاله له مشجعو سندرلاند قبل فوز نيوكاسل يونايتد ويشيد بتراي هيوم",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:05.604Z"
+      "updatedAt": "2026-12-09T18:39:17.106Z"
     },
     "39d8fefb697946de4bac": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-afc-news-regis-le-bris-ac-milan-9496713",
-      "telegram": false,
+      "telegram": true,
       "x": false,
       "titleAr": "يؤكد ريجيس لو بريس أخبار فريق سندرلاند لمباراة إيه سي ميلان ويلمح إلى نوتنغهام فورست",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:04.407Z"
+      "updatedAt": "2026-12-09T18:39:16.405Z",
+      "telegramMessageId": 205
     },
     "018d5e1911ffc92ac63b": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-ac-milan-news-europa-league-9496584",
@@ -1799,7 +1800,7 @@
       "telegramMessageId": 203,
       "titleAr": "روبن أموريم يلمح إلى تشكيلة ميلان ويشرح رسالة سندرلاند للاعبيه",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:05.254Z"
+      "updatedAt": "2026-12-09T18:39:16.756Z"
     },
     "5d3979ea3944792d2e75": {
       "url": "https://www.safc.com/news/2026/december/09/le-bris--san-siro-occasion-an-important-step-in-our-journey/",
@@ -1808,7 +1809,7 @@
       "telegramMessageId": 204,
       "titleAr": "لو بريس مباراة سان سيرو خطوة مهمة في رحلتنا",
       "backfillPending": false,
-      "updatedAt": "2026-12-09T18:12:12.691Z"
+      "updatedAt": "2026-12-09T18:39:23.770Z"
     }
   },
   "telegramBackfillAll": false
