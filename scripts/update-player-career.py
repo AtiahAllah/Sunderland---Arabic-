@@ -6,6 +6,7 @@ import tempfile
 import urllib.request
 import unicodedata
 from pathlib import PurePosixPath
+from datetime import datetime, timezone
 
 import duckdb
 
@@ -21,7 +22,9 @@ def normalize_name(name):
         char for char in name
         if unicodedata.category(char) != "Mn"
     )
-    return "".join(char.casefold() for char in name if char.isalnum())
+    return "".join(
+        char.casefold() for char in name if char.isalnum()
+    )
 
 
 def get_json(url):
@@ -44,8 +47,10 @@ def download_database(url, destination):
         with open(destination, "wb") as output:
             while True:
                 chunk = response.read(1024 * 1024)
+
                 if not chunk:
                     break
+
                 output.write(chunk)
 
 
@@ -77,8 +82,30 @@ def extract_career_files(archive_path, temp_dir):
     return files
 
 
+def remove_duplicates(rows):
+    unique = {}
+
+    for row in rows:
+        player, years, club, apps, goals, seq = row
+
+        key = (
+            normalize_name(player),
+            str(years or "").strip(),
+            str(club or "").strip().casefold(),
+            apps,
+            goals
+        )
+
+        if key not in unique:
+            unique[key] = row
+
+    return list(unique.values())
+
+
 def update_player_career():
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__))
+    )
 
     squad_path = os.path.join(root, "squad.json")
     output_path = os.path.join(root, "player-career.json")
@@ -123,12 +150,14 @@ def update_player_career():
         archive_path = os.path.join(temp_dir, "database.tar.gz")
 
         print("جاري تحميل قاعدة البيانات...")
+
         download_database(
             asset["browser_download_url"],
             archive_path
         )
 
         print("جاري استخراج بيانات المسيرة...")
+
         career_files = extract_career_files(
             archive_path,
             temp_dir
@@ -156,7 +185,13 @@ def update_player_career():
 
             all_rows.extend(rows)
 
-        print("عدد سجلات المسيرة المحمّلة:", len(all_rows))
+        connection.close()
+
+        print("عدد السجلات قبل إزالة التكرار:", len(all_rows))
+
+        all_rows = remove_duplicates(all_rows)
+
+        print("عدد السجلات بعد إزالة التكرار:", len(all_rows))
 
         matched_count = 0
 
@@ -220,17 +255,13 @@ def update_player_career():
                 f"{len(career)} سجل، {len(clubs)} أندية"
             )
 
-        connection.close()
-
     if matched_count == 0:
         raise RuntimeError(
             "لم يتم العثور على أي لاعب. لم يتم تغيير الملف."
         )
 
     output = {
-        "updatedAt": __import__("datetime").datetime.now(
-            __import__("datetime").timezone.utc
-        ).isoformat(),
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
         "source": "OpenFootballBase-Data",
         "sourceVersion": release.get("tag_name"),
         "players": players_data
