@@ -624,8 +624,51 @@ jobs:
             );
           }
 
-          async function getArticle(url) {
-            console.log("جلب نص المقال الأصلي:", url);
+          // استخراج متن الخبر من سجل Gamechanger الذي يغذي موقع SAFC الرسمي.
+          // بعض إصدارات واجهة النادي تعيد المحتوى داخل كتل JSON بدل HTML ظاهر.
+          function extractGamechangerArticleText(record) {
+            const candidates = [];
+            const bodyKey = /^(?:articlebody|body|postbody|postcontent|content|contenthtml|fulltext|fullcontent|richtext|paragraphs|sections|contentblocks|postcontentblocks|storybody|text)$/i;
+
+            function visit(value, key = "", insideBody = false, depth = 0) {
+              if (depth > 12 || value == null) return;
+
+              if (typeof value === "string") {
+                const raw = value.trim();
+                if (!raw || !(insideBody || bodyKey.test(key))) return;
+
+                // إذا كان الحقل HTML، استخدم مستخرج الفقرات نفسه مع فلاتر الضوضاء.
+                if (/<(?:p|article|div|section)\\b/i.test(raw)) {
+                  const htmlText = extractArticleText(raw);
+                  if (htmlText && isUsableArticleText(htmlText)) candidates.push(htmlText);
+                }
+
+                const plain = clean(raw);
+                if (isUsableArticleText(plain)) candidates.push(plain);
+                return;
+              }
+
+              if (Array.isArray(value)) {
+                for (const child of value) visit(child, key, insideBody || bodyKey.test(key), depth + 1);
+                return;
+              }
+
+              if (typeof value === "object") {
+                for (const [childKey, child] of Object.entries(value)) {
+                  visit(child, childKey, insideBody || bodyKey.test(childKey), depth + 1);
+                }
+              }
+            }
+
+            visit(record);
+            const unique = [...new Set(candidates)]
+              .filter(isUsableArticleText)
+              .sort((a, b) => b.length - a.length);
+
+            return unique[0] || "";
+          }
+
+          async function getArticle(url, officialApiByPath) {\n            console.log("جلب نص المقال الأصلي:", url);\n\n            // أولوية خاصة للموقع الرسمي: متن المقال إن كان موجودًا في بيانات Gamechanger.\n            try {\n              const articlePath = new URL(url).pathname.replace(/\\/+$/, "/").toLowerCase();\n              const officialRecord = officialApiByPath?.get(articlePath);\n              if (officialRecord?.articleText && isUsableArticleText(officialRecord.articleText)) {\n                console.log("تم استخراج متن المقال من Gamechanger:", officialRecord.articleText.length, "حرف");\n                return officialRecord.articleText.slice(0, 22000);\n              }\n            } catch (error) {\n              console.log("تعذر مطابقة سجل Gamechanger بالمقال:", error.message);\n            }
 
             // استخدم متن RSS الكامل قبل طلب صفحة قد تحجب الوصول.
             const rssText = rssArticleTextByUrl.get(url) || "";
@@ -1525,15 +1568,21 @@ jobs:
                 const image = fileName && /\.(?:jpe?g|png|webp)$/i.test(fileName)
                   ? "https://images.gc.safcservices.com/fit-in/1200x675/" + fileName
                   : "";
+                const articleText = extractGamechangerArticleText(attributes);
                 officialApiByPath.set(articlePath, {
                   title: attributes.postTitle || "",
                   summary: attributes.description || "",
                   publishedAt: attributes.publishedDateTime || "",
-                  image
+                  image,
+                  articleText
                 });
               }
               console.log("أخبار Gamechanger المستخرجة:", apiArticles.length,
-                "| أخبار بصور:", [...officialApiByPath.values()].filter(item => item.image).length);
+                "| أخبار بصور:", [...officialApiByPath.values()].filter(item => item.image).length,
+                "| سجلات تتضمن متنًا كاملًا:", [...officialApiByPath.values()].filter(item => item.articleText).length);
+              if (apiArticles[0]?.attributes) {
+                console.log("حقول سجل Gamechanger:", Object.keys(apiArticles[0].attributes).join(", "));
+              }
             } catch (error) {
               console.log("تعذر جلب بيانات صور Gamechanger:", error.message);
             }
@@ -2105,7 +2154,7 @@ jobs:
                 // عندما يحجب المصدر النص الكامل أو لا يعرض فقرات قابلة للاستخراج.
                 reportsAttempted++;
                 result.reportAttemptedAt = new Date().toISOString();
-                const articleText = await getArticle(item.url);
+                const articleText = await getArticle(item.url, officialApiByPath);
 
                 if (articleText) {
                   try {
