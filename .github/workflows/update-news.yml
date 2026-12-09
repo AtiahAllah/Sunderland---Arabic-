@@ -3,7 +3,7 @@ name: تحديث أخبار سندرلاند
 
 on:
   schedule:
-    - cron: "23 */2 * * *"
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
 
           const SITE_URL = "https://atiahallah.github.io/Sunderland---Arabic-/";
           const MODEL = "gemini-3.8-flash";
-          const MAX_REPORTS_PER_RUN = 5;
+          const MAX_REPORTS_PER_RUN = 2;
           const MAX_NEWS = 40;
 
           const feeds = [
@@ -556,19 +556,54 @@ jobs:
             return report;
           }
 
-          async function translateShortText(item) {
+          // ترجمة عناوين وملخصات الأخبار دفعة واحدة لتقليل استهلاك الحصة
+          async function translateShortTexts(items) {
+            const translated = new Map();
+
+            if (!items.length) return translated;
+
+            const input = items.map((item, index) => ({
+              index,
+              title: item.title,
+              summary: item.summary
+            }));
+
             const prompt = `
-          ترجم عنوان الخبر وملخصه إلى العربية بأسلوب صحفي واضح.
-          لا تضف أي معلومات غير موجودة.
+          ترجم عناوين وملخصات أخبار نادي سندرلاند التالية إلى العربية بأسلوب صحفي واضح.
+          لا تضف أي معلومات غير موجودة ولا تغيّر ترتيب العناصر.
+          أعد JSON فقط بهذا الشكل:
+          {
+            "translations": [
+              {
+                "index": 0,
+                "titleAr": "العنوان العربي",
+                "summaryAr": "الملخص العربي"
+              }
+            ]
+          }
 
-          العنوان: ${item.title}
-          الملخص: ${item.summary}
-
-          أعد JSON فقط:
-          {"titleAr":"العنوان العربي","summaryAr":"الملخص العربي"}
+          الأخبار:
+          ${JSON.stringify(input)}
           `;
 
-            return await askGemini(prompt);
+            const response = await askGemini(prompt);
+            const rows = Array.isArray(response?.translations)
+              ? response.translations
+              : [];
+
+            for (const row of rows) {
+              const index = Number(row.index);
+
+              if (
+                Number.isInteger(index) &&
+                index >= 0 &&
+                index < items.length
+              ) {
+                translated.set(items[index].url, row);
+              }
+            }
+
+            return translated;
           }
 
           async function getArticleImage(url) {
@@ -851,6 +886,29 @@ jobs:
             );
 
             const selected = unique.slice(0, MAX_NEWS);
+
+            // طلب ترجمة واحد مجمّع بدل طلب منفصل لكل خبر
+            const translationCandidates = selected.filter(item => {
+              const old = oldByUrl.get(item.url);
+
+              return (
+                !old ||
+                old.title !== item.title ||
+                !validArabic(old.titleAr) ||
+                (!validArabic(old.summaryAr) && item.summary)
+              );
+            });
+
+            let translations = new Map();
+
+            if (translationCandidates.length) {
+              try {
+                translations = await translateShortTexts(translationCandidates);
+                console.log("تمت ترجمة الأخبار في طلب مجمّع:", translations.size);
+              } catch (error) {
+                console.log("تعذرت الترجمة المجمّعة، سيتم الاحتفاظ بالترجمات السابقة:", error.message);
+              }
+            }
             const finalNews = [];
             let reportsCreated = 0;
 
@@ -858,15 +916,22 @@ jobs:
 
             for (const item of selected) {
               const old = oldByUrl.get(item.url);
-              const oldIsIncomplete = old ? isIncompleteReport(old) : true;
+              const sameTitle = old?.title === item.title;
+              const translated = translations.get(item.url);
+              const oldIsIncomplete =
+                !old || !sameTitle || isIncompleteReport(old);
 
               const result = {
                 source: item.source,
                 category: item.category,
                 title: item.title,
-                titleAr: old?.titleAr || "",
+                titleAr: sameTitle
+                  ? (old?.titleAr || translated?.titleAr || "")
+                  : (translated?.titleAr || ""),
                 summary: item.summary,
-                summaryAr: old?.summaryAr || "",
+                summaryAr: sameTitle
+                  ? (old?.summaryAr || translated?.summaryAr || "")
+                  : (translated?.summaryAr || ""),
                 image: item.image || old?.image || "",
                 url: item.url,
                 publishedAt: item.publishedAt,
@@ -888,38 +953,6 @@ jobs:
                 result.paragraphs = [];
                 result.keyPoints = [];
                 result.reportReady = false;
-              }
-
-              if (!validArabic(result.titleAr) || old?.title !== item.title) {
-                try {
-                  const translated = await translateShortText(item);
-
-                  if (validArabic(translated.titleAr)) {
-                    result.titleAr = translated.titleAr;
-                  }
-
-                  if (validArabic(translated.summaryAr)) {
-                    result.summaryAr = translated.summaryAr;
-                  }
-
-                } catch (error) {
-                  console.log("تعذرت ترجمة العنوان:", error.message);
-                }
-              }
-
-              if (!validArabic(result.titleAr)) {
-                console.log("استبعاد خبر بلا عنوان عربي:", item.title);
-                continue;
-              }
-
-              if (!validArabic(result.summaryAr) && item.summary) {
-                try {
-                  const translated = await translateShortText(item);
-
-                  if (validArabic(translated.summaryAr)) {
-                    result.summaryAr = translated.summaryAr;
-                  }
-                } catch {}
               }
 
               // إعادة فحص الخبر بعد توفر العنوان والملخص العربيين
