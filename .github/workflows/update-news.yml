@@ -1081,11 +1081,49 @@ jobs:
           `;
 
             // DeepL هو المترجم الأساسي لكل الأخبار الجديدة؛ لا نستهلك طلبات Gemini.
-            const sourceParagraphs = articleText
-              .replace(/\r\n/g, "\n")
-              .split(/\n+/)
-              .map(p => p.trim())
-              .filter(p => p.length > 45);
+            // بعض مستخرجات المواقع تعيد المقال كله كسطر واحد؛ نقسمه إلى وحدات
+            // ترجمة متماسكة عند نهايات الجمل ثم نجمعها في فقرات متوسطة الطول.
+            const sourceParagraphs = (() => {
+              const normalized = String(articleText || "")
+                .replace(/\r\n?/g, "\n")
+                .replace(/[ \t]+/g, " ")
+                .trim();
+
+              const blocks = normalized
+                .split(/\n+/)
+                .map(block => block.trim())
+                .filter(block => block.length > 45);
+
+              const sentenceBlocks = [];
+              for (const block of blocks) {
+                if (block.length <= 850) {
+                  sentenceBlocks.push(block);
+                  continue;
+                }
+
+                const sentences = block
+                  .split(/(?<=[.!?])\s+(?=[“"‘'A-Z0-9])/)
+                  .map(sentence => sentence.trim())
+                  .filter(Boolean);
+
+                if (sentences.length < 3) {
+                  sentenceBlocks.push(block);
+                  continue;
+                }
+
+                let group = "";
+                for (const sentence of sentences) {
+                  if (group && group.length + sentence.length + 1 > 650) {
+                    sentenceBlocks.push(group);
+                    group = "";
+                  }
+                  group = group ? group + " " + sentence : sentence;
+                }
+                if (group) sentenceBlocks.push(group);
+              }
+
+              return sentenceBlocks.filter(block => block.length > 45);
+            })();
 
             const translatedParagraphs = [];
             for (const paragraph of sourceParagraphs) {
