@@ -416,21 +416,9 @@
   </footer>
 
   <script src="data.js"></script>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 
   <script>
-    const mainNav = document.getElementById("mainNav");
-
-    if (mainNav) {
-      mainNav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          mainNav.classList.remove("open");
-          document.getElementById("menuToggle")
-            ?.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
