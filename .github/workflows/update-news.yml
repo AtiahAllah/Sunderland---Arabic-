@@ -1144,7 +1144,7 @@ jobs:
                       if (title.length < 12) continue;
 
                       allNews.push({
-                        source: feed.source,
+                        source: "SAFC Official",
                         category: "أخبار سندرلاند",
                         title,
                         summary: "",
@@ -1511,9 +1511,13 @@ jobs:
               // إذا تعذر التقرير الكامل، ننشر موجزًا عربيًا بدل إسقاط الخبر.
               // تبقى صفحة الخبر صالحة ويظهر رابط المصدر الأصلي للقارئ.
               if (!result.reportReady || isIncompleteReport(result)) {
+                const canPublishOfficialTitleOnly =
+                  String(result.source || "").startsWith("SAFC Official") &&
+                  validArabic(result.titleAr);
+
                 if (
                   validArabic(result.titleAr) &&
-                  validArabic(result.summaryAr)
+                  (validArabic(result.summaryAr) || canPublishOfficialTitleOnly)
                 ) {
                   result.paragraphs = [];
                   result.keyPoints = [];
