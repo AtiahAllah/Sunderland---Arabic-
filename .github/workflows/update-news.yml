@@ -2220,10 +2220,8 @@ jobs:
                 .filter(item => !item.deeplShortTextBackfilledAt)
                 .map(item => item.url)
             );
-            // قدّم دفعة الأرشيف على الأخبار الأحدث الجديدة حتى لا تتوقف معالجة الـ40 خبرًا.
-            processingOrder.sort((a, b) =>
-              Number(articleBackfillUrls.has(b.url)) - Number(articleBackfillUrls.has(a.url))
-            );
+            // الأولوية دائمًا للأخبار الأحدث حسب تاريخ النشر؛ لا تجعل إعادة معالجة الأرشيف
+            // الأخبار الجديدة تنتظر. تبقى معالجة الأرشيف ضمن حد التقارير لكل تشغيل.
             console.log("الأخبار الناقصة ضمن أحدث 40 خبرًا:", latest40WithoutArticle.length);
             console.log("أخبار الدفعة الحالية لإعادة استخراج المقال الكامل:", articleBackfillUrls.size);
             console.log("أخبار الأرشيف التي ستعاد ترجمة عناوينها وملخصاتها عبر DeepL:", forceDeepLBackfillUrls.size);
