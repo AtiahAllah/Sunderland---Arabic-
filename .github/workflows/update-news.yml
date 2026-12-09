@@ -2206,6 +2206,7 @@ jobs:
               return !item.reportReady || paragraphs.length < 2 || paragraphs.join(" ").length < 700;
             });
             const backfillCooldownMs = 6 * 60 * 60 * 1000;
+            const latest40IncompleteUrls = new Set(latest40WithoutArticle.map(item => item.url));
             const articleBackfillUrls = new Set(
               latest40WithoutArticle
                 .filter(item => {
@@ -2344,11 +2345,13 @@ jobs:
                 !existingCompleteArticle &&
                 (
                   articleBackfillUrls.has(item.url) ||
-                  (!forceDeepLBackfill && (
-                    !result.reportReady ||
-                    isIncompleteReport(result) ||
-                    result.reportQualityVersion < REPORT_QUALITY_VERSION
-                  ))
+                  (!latest40IncompleteUrls.has(item.url) &&
+                    !forceDeepLBackfill &&
+                    (
+                      !result.reportReady ||
+                      isIncompleteReport(result) ||
+                      result.reportQualityVersion < REPORT_QUALITY_VERSION
+                    ))
                 );
 
               if (needsReport && reportsAttempted < MAX_REPORTS_PER_RUN) {
