@@ -1239,7 +1239,8 @@ jobs:
                     (
                       title.toLowerCase() === "google news" ||
                       /comprehensive up-to-date news coverage/i.test(cleanSummary) ||
-                      (publisherUrl && !/safc\.com/i.test(publisherUrl))
+                      /^(?:from safc\\.com|-\\s*sunderland afc|sunderland afc|1 york \\(york\\)|-)$/.test(title.toLowerCase()) ||
+                      (publisherUrl && !/safc\\.com/i.test(publisherUrl))
                     )
                   ) {
                     continue;
@@ -1308,7 +1309,7 @@ jobs:
 
             for (const searchItem of officialSearchItems) {
               const searchTitle = normalizeOfficialTitle(searchItem.title);
-              if (!searchTitle || !searchItem.summary) continue;
+              if (!searchTitle) continue;
 
               const match = officialSitemapItems.find(siteItem => {
                 const slug = new URL(siteItem.url).pathname.split("/").filter(Boolean).pop() || "";
@@ -1320,7 +1321,7 @@ jobs:
 
               if (match) {
                 match.title = searchItem.title;
-                match.summary = searchItem.summary;
+                if (searchItem.summary) match.summary = searchItem.summary;
                 match.publishedAt = searchItem.publishedAt || match.publishedAt;
                 match.image = searchItem.image || match.image;
                 searchItem.matchedToSitemap = true;
@@ -1334,7 +1335,16 @@ jobs:
             }
 
             const combinedByUrl = new Map(
-              oldNews.filter(item => item?.url).map(item => [item.url, item])
+              oldNews.filter(item =>
+                item?.url &&
+                !(
+                  /news\\.google\\.com/i.test(item.url) &&
+                  (
+                    String(item.title || "").trim().toLowerCase() === "google news" ||
+                    /comprehensive up-to-date news coverage/i.test(item.summary || "")
+                  )
+                )
+              ).map(item => [item.url, item])
             );
 
             for (const item of allNews) {
