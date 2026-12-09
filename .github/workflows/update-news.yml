@@ -340,7 +340,7 @@ jobs:
           // Google News RSS indexes the official SAFC articles; resolve its redirect
           // so the published source link points directly to safc.com.
           async function resolveOfficialNewsUrl(url) {
-            if (!/news\\.google\\.com\\/rss\\/articles\\//i.test(url)) return url;
+            if (!/news\.google\.com\/rss\/articles\//i.test(url)) return url;
 
             try {
               const response = await fetch(url, {
@@ -350,7 +350,7 @@ jobs:
               });
               const finalUrl = response.url || url;
               try { await response.body?.cancel(); } catch {}
-              return /^https?:\\/\\/www\\.safc\\.com\\/news\\//i.test(finalUrl)
+              return /^https?:\/\/www\.safc\.com\/news\//i.test(finalUrl)
                 ? finalUrl
                 : url;
             } catch (error) {
@@ -1189,7 +1189,7 @@ jobs:
                   let title = clean(getTag(entry, "title"));
 
                   if (feed.source === "SAFC Official News Search") {
-                    title = title.replace(/\\s+[-–|]\\s+Sunderland AFC\\s*$/i, "").trim();
+                    title = title.replace(/\s+[-–|]\s+Sunderland AFC\s*$/i, "").trim();
                   }
 
                   const summary = clean(
