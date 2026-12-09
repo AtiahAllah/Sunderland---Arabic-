@@ -2236,3 +2236,4 @@ jobs:
           git diff --cached --quiet || git commit -m "تحديث تقارير سندرلاند الكاملة"
           git pull --no-rebase -X ours origin main
           git push
+# تشغيل فحص استثنائي بعد التحقق من تأخر التقاط الأخبار
