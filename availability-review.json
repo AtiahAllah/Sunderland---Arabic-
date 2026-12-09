@@ -1,16 +1,6 @@
 {
-  "updatedAt": "2026-12-09T04:21:37.018Z",
+  "updatedAt": "2026-12-09T04:25:23.406Z",
   "updatedLabel": "٩ ديسمبر ٢٠٢٦",
   "note": "هذه مرشحات من مصادر صحفية وليست حالات معتمدة. راجع الرابط قبل إضافتها إلى مركز الغيابات.",
-  "candidates": [
-    {
-      "name": "روبن روفس",
-      "type": "injury",
-      "source": "Roker Report",
-      "title": "2 Up, 2 Down: Hume The Hero As Sunderland Win On Tyneside",
-      "sourceUrl": "https://rokerreport.sbnation.com/?p=161611",
-      "sourceDate": "2026-12-07T01:00:00-05:00",
-      "excerpt": "بوطًا: هيوم البطل مع فوز سندرلاند في تاينسايد John Wade says… Three points from the Mags once again! Form goes out the window, all the cliches come out to play, but what a result! Robin Roefs, take a bow A superb performance. He commanded his box and claimed everything. His distribution was superb and he made a great block in injury time. A يقول جون وايد... ثلاث نقاط من ماغز مرة أخرى! يخرج الأداء من النافذة، وتظهر جم"
-    }
-  ]
+  "candidates": []
 }
