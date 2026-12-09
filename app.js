@@ -640,6 +640,10 @@ function createPlayerCard(player) {
       <span class="squad-player-number">${number}</span>
       <h3>${name}</h3>
       <p>${role}</p>
+      <small class="squad-player-physical">
+        الطول: ${player.heightCm ? escapeHTML(player.heightCm + ' سم') : '—'}
+        · الوزن: ${player.weightKg ? escapeHTML(player.weightKg + ' كجم') : '—'}
+      </small>
     </a>
   `;
 }
