@@ -1759,15 +1759,38 @@ jobs:
                   ? "https://images.gc.safcservices.com/fit-in/1200x675/" + fileName
                   : "";
                 const articleText = extractGamechangerArticleText(attributes);
-                officialApiByPath.set(articlePath, {
+                const officialRecord = {
                   title: attributes.postTitle || "",
                   summary: attributes.description || "",
                   publishedAt: attributes.publishedDateTime || "",
                   image,
                   articleText
-                });
+                };
+                officialApiByPath.set(articlePath, officialRecord);
+
+                // Gamechanger هو مصدر الأخبار المباشر الذي يغذي موقع النادي؛
+                // أضف أحدث الأخبار منه بدل استخدامه للصور فقط.
+                const articleUrl = new URL(slug, "https://www.safc.com").href;
+                const officialCandidate = {
+                  source: "SAFC Official",
+                  category: "أخبار سندرلاند",
+                  title: officialRecord.title,
+                  summary: cleanExcerpt(officialRecord.summary).slice(0, 2500),
+                  url: articleUrl,
+                  publishedAt: officialRecord.publishedAt,
+                  image: officialRecord.image,
+                  officialGamechanger: true
+                };
+                if (
+                  officialCandidate.title.length >= 8 &&
+                  validUrl(articleUrl) &&
+                  isRelevant(officialCandidate)
+                ) {
+                  allNews.push(officialCandidate);
+                }
               }
               console.log("أخبار Gamechanger المستخرجة:", apiArticles.length,
+                "| أخبار رسمية أضيفت مباشرة:", allNews.filter(item => item.officialGamechanger).length,
                 "| أخبار بصور:", [...officialApiByPath.values()].filter(item => item.image).length,
                 "| سجلات تتضمن متنًا كاملًا:", [...officialApiByPath.values()].filter(item => item.articleText).length);
               if (apiArticles[0]?.attributes) {
@@ -2162,16 +2185,9 @@ jobs:
             }
             console.log("مطابقة أخبار النادي مع Gamechanger:", officialApiMatches);
 
-            const unique = Array.from(combinedByUrl.values()).filter(item => {
-              const badGoogleNews =
-                /news\.google\.com/i.test(item.url || "") ||
-                String(item.title || "").trim().toLowerCase() === "google news";
-              if (badGoogleNews) {
-                console.log("استبعاد سجل Google News غير الصالح:", item.url);
-                return false;
-              }
-              return true;
-            });
+            const unique = Array.from(combinedByUrl.values()).filter(item =>
+              String(item.title || "").trim().toLowerCase() !== "google news"
+            );
 
             console.log("إجمالي الأخبار بعد دمج الأخبار السابقة والجديدة:", unique.length);
 
