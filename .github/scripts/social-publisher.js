@@ -14,25 +14,19 @@ function makePostText(item, link, platform) {
   const prefix = "📰 ";
   const title = cleanText(item.titleAr);
   const summary = cleanText(item.summaryAr);
-  const footer = "\n\nاقرأ التفاصيل:\n" + link;
-  if (platform !== "x") return prefix + title + "\n\n" + summary + footer;
+  if (platform !== "x") {
+    return prefix + title + "\n\n" + summary + "\n\nاقرأ التفاصيل:\n" + link;
+  }
 
-  // Keep the same title/summary/link structure on X, shortening only the text when needed.
-  const urlWeight = 23; // X converts links to a fixed t.co length.
-  const available = 280 - xWeight(prefix) - urlWeight - xWeight("\n\nاقرأ التفاصيل:\n");
-  let safeTitle = truncateForX(title, Math.min(150, Math.max(1, available - 2)));
-  let safeSummary = truncateForX(summary, Math.max(0, available - xWeight(safeTitle) - xWeight("\n\n")));
-  let body = prefix + safeTitle + (safeSummary ? "\n\n" + safeSummary : "") + footer;
-  while (xWeight(prefix + safeTitle + (safeSummary ? "\n\n" + safeSummary : "")) + urlWeight + xWeight("\n\nاقرأ التفاصيل:\n") > 280 && safeSummary.length) {
-    safeSummary = truncateForX(safeSummary, Math.max(0, xWeight(safeSummary) - 2));
-    body = prefix + safeTitle + (safeSummary ? "\n\n" + safeSummary : "") + footer;
-  }
-  if (xWeight(prefix + safeTitle) + urlWeight + xWeight("\n\nاقرأ التفاصيل:\n") > 280) {
-    safeTitle = truncateForX(safeTitle, Math.max(1, 280 - xWeight(prefix) - urlWeight - xWeight("\n\nاقرأ التفاصيل:\n")));
-    body = prefix + safeTitle + footer;
-  }
-  return body;
+  // Short X format for unverified accounts: concise headline, summary, then link.
+  const footer = "\n\nالتفاصيل:\n" + link;
+  const fixedWeight = xWeight(prefix) + 23 + xWeight("\n\nالتفاصيل:\n");
+  const safeTitle = truncateForX(title, 100);
+  const summaryLimit = Math.max(0, 280 - fixedWeight - xWeight(safeTitle) - xWeight("\n\n"));
+  const safeSummary = truncateForX(summary, summaryLimit);
+  return prefix + safeTitle + (safeSummary ? "\n\n" + safeSummary : "") + footer;
 }
+
 async function postTelegram(token, channel, message) {
   const r = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({chat_id:channel,text:message,disable_web_page_preview:false}), signal:AbortSignal.timeout(30000) });
   const d = await r.json().catch(() => ({}));
