@@ -234,7 +234,7 @@
     .career-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 850px;
+      min-width: 520px;
       text-align: center;
       font-size: 13px;
     }
@@ -275,6 +275,7 @@
       color: var(--gray);
       font-size: 12px;
       margin-top: 10px;
+      line-height: 1.8;
     }
 
     .not-found {
@@ -474,34 +475,60 @@
       if (!Array.isArray(career) || !career.length) {
         return `
           <div class="stats-placeholder">
-            لا تتوفر بيانات موثوقة عن مواسم اللاعب السابقة حتى الآن.
+            لا تتوفر بيانات موثوقة عن مسيرة اللاعب حتى الآن.
           </div>
         `;
       }
 
+      const validAppearances = career
+        .map(item => Number(item.allAppearances))
+        .filter(value => Number.isFinite(value) && value >= 0);
+
+      const validGoals = career
+        .map(item => Number(item.allGoals))
+        .filter(value => Number.isFinite(value) && value >= 0);
+
+      const totalAppearances = validAppearances.length
+        ? validAppearances.reduce((sum, value) => sum + value, 0)
+        : null;
+
+      const totalGoals = validGoals.length
+        ? validGoals.reduce((sum, value) => sum + value, 0)
+        : null;
+
       return `
+        <div class="stats-grid" style="margin-bottom:15px;">
+          <div class="stat-card">
+            <span class="stat-value">
+              ${displayValue(totalAppearances)}
+            </span>
+            <span class="stat-label">المشاركات المسجلة</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-value">
+              ${displayValue(totalGoals)}
+            </span>
+            <span class="stat-label">الأهداف المسجلة</span>
+          </div>
+        </div>
+
         <div class="table-wrap">
           <table class="career-table">
             <thead>
               <tr>
-                <th>الموسم</th>
+                <th>الفترة</th>
                 <th>النادي</th>
-                <th>البطولة</th>
-                <th>مشاركات الدوري</th>
-                <th>أهداف الدوري</th>
-                <th>مشاركات جميع البطولات</th>
-                <th>أهداف جميع البطولات</th>
+                <th>المشاركات</th>
+                <th>الأهداف</th>
               </tr>
             </thead>
 
             <tbody>
               ${career.map(item => `
                 <tr>
-                  <td>${displayValue(item.season)}</td>
+                  <td>${displayValue(item.period || item.season)}</td>
                   <td>${displayValue(item.club)}</td>
-                  <td>${displayValue(item.league || item.competition)}</td>
-                  <td>${displayValue(item.leagueAppearances ?? item.appearances)}</td>
-                  <td>${displayValue(item.leagueGoals ?? item.goals)}</td>
                   <td>${displayValue(item.allAppearances)}</td>
                   <td>${displayValue(item.allGoals)}</td>
                 </tr>
@@ -511,8 +538,8 @@
         </div>
 
         <p class="section-note">
-          الأرقام المعروضة تعتمد على الحقول المتوفرة في سجل كل موسم.
-          — تعني أن البيانات غير متوفرة.
+          البيانات حسب سجل المسيرة المتاح من المصدر،
+          وقد لا تشمل جميع مشاركات اللاعب وأهدافه.
         </p>
       `;
     }
@@ -521,7 +548,7 @@
       let clubNames = [];
 
       if (Array.isArray(clubs)) {
-        clubNames = clubs;
+        clubNames = [...clubs];
       }
 
       if (Array.isArray(career)) {
@@ -617,7 +644,7 @@
         <h2 class="section-title">إحصائيات موسم ${escapeHTML(season)}</h2>
         ${renderCurrentStats(currentSeason, player.role)}
 
-        <h2 class="section-title">إحصائيات المسيرة الكروية</h2>
+        <h2 class="section-title">سجل المسيرة الكروية</h2>
         ${renderCareerTable(career)}
 
         <h2 class="section-title">الأندية التي لعب لها</h2>
