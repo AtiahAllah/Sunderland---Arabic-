@@ -40,7 +40,7 @@ jobs:
           const fs = require("fs");
           const crypto = require("crypto");
 
-          const SITE_URL = "https://atiahallah.github.io/Sunderland---Arabic-/";
+          const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
           const MAX_REPORTS_PER_RUN = 1;
           const MAX_NEWS = 40;
@@ -1806,14 +1806,14 @@ jobs:
                   throw new Error("استجابة الصورة ليست ملف صورة صالحًا");
                 }
                 fs.writeFileSync("images/news/" + fileName, bytes);
-                item.image = "/Sunderland---Arabic-/images/news/" + fileName;
+                item.image = "/images/news/" + fileName;
               } catch (error) {
                 console.log("تعذر تنزيل صورة الخبر محليًا:", error.message, item.url);
               }
             }
             console.log("صور الأخبار الرسمية المحفوظة محليًا:",
               finalNews.filter(item => String(item.source || "").startsWith("SAFC Official") &&
-                item.image.startsWith("/Sunderland---Arabic-/images/news/")).length);
+                item.image.startsWith("/images/news/")).length);
 
             createNewsPages(finalNews);
 
