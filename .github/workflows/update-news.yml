@@ -1797,7 +1797,7 @@ jobs:
               try {
                 const imageUrl = new URL(item.image);
                 const fileName = imageUrl.pathname.split("/").filter(Boolean).pop();
-                if (!fileName || !/^[a-zA-Z0-9._-]+\\.(?:jpe?g|png|webp)$/i.test(fileName)) continue;
+                if (!fileName || !/^[a-zA-Z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(fileName)) continue;
                 const response = await fetch(item.image, { signal: AbortSignal.timeout(20000) });
                 if (!response.ok) throw new Error("HTTP " + response.status);
                 const bytes = Buffer.from(await response.arrayBuffer());
