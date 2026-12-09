@@ -1,0 +1,27 @@
+
+name: اختبار مصدر المسيرة الكروية
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-career:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل ملفات المشروع
+        uses: actions/checkout@v5
+
+      - name: إعداد Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: تثبيت DuckDB
+        run: pip install duckdb
+
+      - name: اختبار مصدر المسيرة
+        run: python scripts/test-career-source.py
