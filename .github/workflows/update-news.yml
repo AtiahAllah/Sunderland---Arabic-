@@ -835,7 +835,19 @@ jobs:
 
           async function getArticleMetadata(url) {
             try {
-              const html = await fetchText(url, 15000);
+              let html = "";
+
+              for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                  html = await fetchText(url, 15000);
+                  break;
+                } catch (error) {
+                  if (!/HTTP 429/.test(error.message) || attempt === 2) throw error;
+                  console.log("موقع النادي يطلب تهدئة الجلب؛ إعادة المحاولة:", attempt + 1);
+                  await new Promise(resolve => setTimeout(resolve, 1500 * (attempt + 1)));
+                }
+              }
+
               const tags = html.match(/<meta\b[^>]*>/gi) || [];
 
               function metaValue(names) {
@@ -1561,8 +1573,8 @@ jobs:
               String(item.source || "").startsWith("SAFC Official")
             );
 
-            for (let index = 0; index < officialItems.length; index += 5) {
-              const batch = officialItems.slice(index, index + 5);
+            for (let index = 0; index < officialItems.length; index += 1) {
+              const batch = officialItems.slice(index, index + 1);
 
               await Promise.all(batch.map(async item => {
                 const metadata = await getArticleMetadata(item.url);
@@ -1595,6 +1607,10 @@ jobs:
 
                 if (metadata.publishedAt) item.publishedAt = metadata.publishedAt;
               }));
+
+              if (index + 1 < officialItems.length) {
+                await new Promise(resolve => setTimeout(resolve, 800));
+              }
             }
 
             for (const item of finalNews) {
