@@ -592,24 +592,24 @@ jobs:
           }
 
           function extractReaderArticleText(value) {
-            const pageNoise = /^(?:the echo's .*coverage is sponsored.*|sign up to our .*newsletter.*|this site is protected by recaptcha.*|your next read:.*|related topics:.*|follow us on.*|explore$|more from .*|useful links$|cookie settings$|terms and conditions$|privacy notice$|advertisement$|advertising$|©\\s*\\d{4}.*)$/i;
+            const pageNoise = /^(?:the echo's .*coverage is sponsored.*|sign up to our .*newsletter.*|this site is protected by recaptcha.*|your next read:.*|related topics:.*|follow us on.*|explore$|more from .*|useful links$|cookie settings$|terms and conditions$|privacy notice$|advertisement$|advertising$|©\s*\d{4}.*)$/i;
             return String(value || "")
-              .replace(/^\\uFEFF/, "")
+              .replace(/^\uFEFF/, "")
               .replace(/^Title:.*$/gim, "")
               .replace(/^URL Source:.*$/gim, "")
               .replace(/^Published Time:.*$/gim, "")
-              .replace(/^Markdown Content:\\s*$/gim, "")
-              .replace(/!\\[[^\\]]*\\]\\([^)]+\\)/g, "")
-              .replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g, "$1")
-              .replace(/^\\s*#{1,6}\\s*/gm, "")
-              .replace(/^\\s*>\\s?/gm, "")
-              .replace(/^\\s*[-*+]\\s+/gm, "")
+              .replace(/^Markdown Content:\s*$/gim, "")
+              .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+              .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+              .replace(/^\s*#{1,6}\s*/gm, "")
+              .replace(/^\s*>\s?/gm, "")
+              .replace(/^\s*[-*+]\s+/gm, "")
               .replace(/[*_`]/g, "")
-              .replace(/\\r/g, "")
-              .split(/\\n\\s*\\n+/)
-              .map(paragraph => paragraph.replace(/\\n+/g, " ").replace(/\\s+/g, " ").trim())
+              .replace(/\r/g, "")
+              .split(/\n\s*\n+/)
+              .map(paragraph => paragraph.replace(/\n+/g, " ").replace(/\s+/g, " ").trim())
               .filter(paragraph => paragraph.length > 35 && !pageNoise.test(paragraph))
-              .join("\\n\\n")
+              .join("\n\n")
               .trim();
           }
 
