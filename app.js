@@ -374,8 +374,7 @@ async function loadNews() {
         xTitle,
         '',
         'التفاصيل:',
-        articlePage,
-        '#SAFC'
+        articlePage
       ].join('\n');
 
       const shareLink =
