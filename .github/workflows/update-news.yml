@@ -914,6 +914,7 @@ jobs:
             }
             const finalNews = [];
             let reportsCreated = 0;
+            let reportsAttempted = 0;
 
             console.log("عدد الأخبار المقبولة بعد الفلترة:", selected.length);
 
@@ -965,11 +966,12 @@ jobs:
                 !result.reportReady ||
                 isIncompleteReport(result);
 
-              if (needsReport && reportsCreated < MAX_REPORTS_PER_RUN) {
+              if (needsReport && reportsAttempted < MAX_REPORTS_PER_RUN) {
                 const articleText = await getArticle(item.url);
 
                 if (articleText) {
                   try {
+                    reportsAttempted++;
                     console.log("إنشاء التقرير العربي:", item.title);
 
                     const report = await createArabicReport(item, articleText);
@@ -1030,6 +1032,7 @@ jobs:
             );
 
             console.log("عدد الأخبار المحفوظة:", finalNews.length);
+            console.log("محاولات إنشاء التقارير:", reportsAttempted);
             console.log("التقارير الجديدة:", reportsCreated);
             console.log(
               "الأخبار التي لديها تقارير مكتملة:",
