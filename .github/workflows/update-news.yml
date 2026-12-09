@@ -404,6 +404,34 @@ jobs:
             }
           }
 
+          // استبعاد روابط المشاركة والقوائم الجانبية قبل تكوين نص المقال.
+          function isArticleParagraph(paragraph) {
+            const raw = String(paragraph || "");
+            const value = clean(raw);
+            if (value.length < 55) return false;
+            const links = raw.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || [];
+            const linkedText = links.map(link => clean(link)).join(" ");
+            const linkRatio = value.length ? linkedText.length / value.length : 0;
+            if (
+              links.length >= 3 ||
+              (links.length > 0 && linkRatio > 0.22) ||
+              /facebook\.com\/dialog\/share|twitter\.com\/intent|api\.whatsapp\.com|mailto:/i.test(raw)
+            ) return false;
+            if (/latest news|read this|related articles|most read|popular articles|subscribe to|newsletter|advertisement|advertising|public notices|digital edition|homes and gardens|traffic and travel/i.test(value)) return false;
+            return true;
+          }
+
+          function hasPageChromeNoise(value) {
+            const text = String(value || "").toLowerCase();
+            if (/facebook\.com\/dialog\/share|twitter\.com\/intent|api\.whatsapp\.com|mailto:/i.test(text)) return true;
+            const markers = [
+              "latest news", "read this", "related articles", "most read",
+              "subscribe to", "newsletter", "advertisement", "public notices",
+              "digital edition", "homes and gardens", "traffic and travel"
+            ];
+            return markers.filter(marker => text.includes(marker)).length >= 2;
+          }
+
           // استخراج فقرات المقال الفعلية
           function extractArticleText(html) {
             // بعض المواقع تضع نص المقال في بيانات JSON-LD بدل فقرات HTML.
@@ -458,7 +486,8 @@ jobs:
               console.log("تم استخراج نص المقال من JSON-LD:", words, "كلمة");
               if (
                 words >= 100 &&
-                !/content truncated|read the full article/i.test(structuredText)
+                !/content truncated|read the full article/i.test(structuredText) &&
+                !hasPageChromeNoise(structuredText)
               ) {
                 return structuredText.slice(0, 22000);
               }
@@ -489,11 +518,7 @@ jobs:
 
               for (const paragraph of paragraphs) {
                 const value = clean(paragraph);
-                if (
-                  value.length > 55 &&
-                  !/cookie|subscribe|sign in|privacy policy|newsletter|advertisement|read more/i.test(value) &&
-                  !/^\s*(share|related articles|latest news)\b/i.test(value)
-                ) {
+                if (isArticleParagraph(paragraph)) {
                   cleanedParagraphs.push(value);
                 }
               }
@@ -558,7 +583,8 @@ jobs:
               text.length >= 700 &&
               words >= 120 &&
               !/content truncated|read the full article|subscribe to continue/i.test(text) &&
-              !/\[\s*(?:\.{2,}|…)\s*\]/.test(text)
+              !/\[\s*(?:\.{2,}|…)\s*\]/.test(text) &&
+              !hasPageChromeNoise(text)
             );
           }
 
@@ -937,6 +963,14 @@ jobs:
               /\[\s*…\s*\]/.test(fullText)
             ) {
               throw new Error("التقرير يحتوي على علامة اختصار");
+            }
+
+            if (
+              hasPageChromeNoise(fullText) ||
+              /facebook\.com|twitter\.com|whatsapp\.com|mailto:/i.test(fullText) ||
+              /آخر الأخبار|اقرأ هذا|النشرة الإخبارية|الإعلانات العامة|الصحيفة الإلكترونية|حركة المرور والسفر/i.test(fullText)
+            ) {
+              throw new Error("تم رفض التقرير لاحتوائه على قوائم الموقع أو روابط المشاركة");
             }
 
             if (!validArabic(report.summaryAr)) {
