@@ -1233,17 +1233,22 @@ jobs:
               }
               console.log("أخبار Gamechanger المستخرجة:", apiArticles.length,
                 "| أخبار بصور:", [...officialApiByPath.values()].filter(item => item.image).length);
-              const sampleImage = [...officialApiByPath.values()].find(item => item.image)?.image;
-              if (sampleImage) {
-                try {
-                  const imageResponse = await fetch(sampleImage, {
-                    method: "HEAD",
-                    headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
-                    signal: AbortSignal.timeout(12000)
-                  });
-                  console.log("اختبار رابط صورة Gamechanger:", imageResponse.status, sampleImage);
-                } catch (error) {
-                  console.log("تعذر اختبار رابط صورة Gamechanger:", error.message);
+              const sampleRecord = apiArticles.find(record => record?.attributes?.imageData?.location);
+              if (sampleRecord) {
+                const imageData = sampleRecord.attributes.imageData;
+                const fileName = imageData.key || imageData.location.split("/").pop();
+                for (const size of ["800x450", "800x800", "1200x675", "2000x1125"]) {
+                  const candidate = "https://images.gc.safcservices.com/fit-in/" + size + "/" + fileName;
+                  try {
+                    const imageResponse = await fetch(candidate, {
+                      method: "HEAD",
+                      headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
+                      signal: AbortSignal.timeout(12000)
+                    });
+                    console.log("اختبار CDN صورة Gamechanger:", size, imageResponse.status, imageResponse.headers.get("content-type"), candidate);
+                  } catch (error) {
+                    console.log("تعذر اختبار CDN صورة Gamechanger:", size, error.message);
+                  }
                 }
               }
             } catch (error) {
