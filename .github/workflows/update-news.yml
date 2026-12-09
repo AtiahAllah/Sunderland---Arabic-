@@ -674,7 +674,7 @@ jobs:
               const parsed = new URL(value);
               const host = parsed.hostname.toLowerCase();
               if (!/(?:sunderlandecho|rokerreport|safc)/i.test(host)) return "";
-              parsed.hostname = host.replace(/\\./g, "-") + ".translate.goog";
+              parsed.hostname = host.replace(/\./g, "-") + ".translate.goog";
               parsed.protocol = "https:";
               parsed.searchParams.set("_x_tr_sl", "auto");
               parsed.searchParams.set("_x_tr_tl", "en");
@@ -690,7 +690,7 @@ jobs:
 
             // أولوية خاصة للموقع الرسمي: متن المقال إن كان موجودًا في بيانات Gamechanger.
             try {
-              const articlePath = new URL(url).pathname.replace(/\\/+$/, "/").toLowerCase();
+              const articlePath = new URL(url).pathname.replace(/\/+$/, "/").toLowerCase();
               const officialRecord = officialApiByPath?.get(articlePath);
               if (officialRecord?.articleText && isUsableArticleText(officialRecord.articleText)) {
                 console.log("تم استخراج متن المقال من Gamechanger:", officialRecord.articleText.length, "حرف");
@@ -717,10 +717,10 @@ jobs:
               const html = page.html;
               let canonicalUrl = page.finalUrl || url;
 
-              const linkTags = html.match(/<link\\b[^>]*>/gi) || [];
+              const linkTags = html.match(/<link\b[^>]*>/gi) || [];
               for (const tag of linkTags) {
-                if (!/\\brel=["']canonical["']/i.test(tag)) continue;
-                const href = tag.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+                if (!/\brel=["']canonical["']/i.test(tag)) continue;
+                const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
                 if (!href) continue;
                 try {
                   canonicalUrl = new URL(decode(href), page.finalUrl || url).href;
@@ -777,7 +777,7 @@ jobs:
 
                 const raw = await response.text();
                 const readerText = extractReaderArticleText(raw);
-                const words = readerText.split(/\\s+/).filter(Boolean).length;
+                const words = readerText.split(/\s+/).filter(Boolean).length;
                 console.log("نتيجة Jina:", target, "|", readerText.length, "حرف |", words, "كلمة");
 
                 if (!isUsableArticleText(readerText)) {
