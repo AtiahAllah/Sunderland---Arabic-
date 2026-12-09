@@ -1225,9 +1225,9 @@ jobs:
                   attributes.listingImage?.location ||
                   "";
                 const imagePath = validUrl(rawImage) ? new URL(rawImage).pathname : "";
-                const fileName = attributes.imageData?.key ||
-                  imagePath.split("/").filter(Boolean).pop() ||
-                  "";
+                // Use the actual filename from the image URL. The API key can be
+                // an internal storage identifier and may not match the CDN asset.
+                const fileName = imagePath.split("/").filter(Boolean).pop() || "";
                 const image = fileName && /\.(?:jpe?g|png|webp)$/i.test(fileName)
                   ? "https://images.gc.safcservices.com/fit-in/1200x675/" + fileName
                   : "";
