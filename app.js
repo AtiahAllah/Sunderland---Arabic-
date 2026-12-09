@@ -1,7 +1,7 @@
 
 const data = window.SITE_DATA || {};
 
-const SITE_URL = 'https://atiahallah.github.io/Sunderland---Arabic-/';
+const SITE_URL = 'https://sunderlandarabic.github.io/';
 
 // حماية النصوص
 function escapeHTML(value) {
