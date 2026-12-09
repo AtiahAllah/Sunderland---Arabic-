@@ -7,7 +7,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.770Z"
+      "updatedAt": "2026-12-09T06:55:02.846Z",
+      "backfillPending": false,
+      "telegramMessageId": 9
     },
     "c816716a089cb930abcb": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-newcastle-united-analysis-kevin-danso-9493190",
@@ -15,7 +17,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:03.430Z",
+      "backfillPending": false,
+      "telegramMessageId": 10
     },
     "9f94a9b46f809a6f2c2f": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-newcastle-united-derby-sam-allardyce-9493950",
@@ -23,7 +27,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:04.027Z",
+      "backfillPending": false,
+      "telegramMessageId": 11
     },
     "214df438569700ec0a49": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/chris-rigg-sunderland-newcastle-united-ac-milan-9491647",
@@ -31,7 +37,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:04.622Z",
+      "backfillPending": false,
+      "telegramMessageId": 12
     },
     "5d8d54ff0c2cfbe39579": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/ac-milan-sunderland-tv-explainer-everything-9491914",
@@ -39,7 +47,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:05.227Z",
+      "backfillPending": false,
+      "telegramMessageId": 13
     },
     "235b82b35c11f32917fd": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-analysis-phil-smith-regis-le-bris-9493595",
@@ -47,7 +57,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:08.868Z",
+      "backfillPending": false,
+      "telegramMessageId": 14
     },
     "14a125446191bd75692c": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/kyril-louis-dreyfus-sunderland-newcastle-united-9492920",
@@ -55,7 +67,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:09.482Z",
+      "backfillPending": false,
+      "telegramMessageId": 15
     },
     "2af6b71e5c5b631f3b12": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/ac-milan-sunderland-alcohol-9491903",
@@ -63,7 +77,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:10.160Z",
+      "backfillPending": false,
+      "telegramMessageId": 16
     },
     "5bd78fedb3e1feb1a131": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-linked-with-ps48m-double-transfer-swoop-as-january-twist-emerges-amid-arsenal-and-celtic-interest-9491870",
@@ -71,7 +87,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:10.747Z",
+      "backfillPending": false,
+      "telegramMessageId": 17
     },
     "4b7d78c34aca160caab3": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/noah-sadiki-jukes-ahoka-sunderland-derby-day-9489844",
@@ -79,7 +97,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:11.351Z",
+      "backfillPending": false,
+      "telegramMessageId": 18
     },
     "a873f2c8a98ebd329f14": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/ac-milan-suffer-major-injury-blow-ahead-of-sunderland-europa-league-clash-as-update-issued-9491919",
@@ -87,7 +107,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:14.990Z",
+      "backfillPending": false,
+      "telegramMessageId": 19
     },
     "a6f6897d0a1a47f397b4": {
       "url": "https://rokerreport.sbnation.com/?p=161760",
@@ -95,7 +117,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:15.636Z",
+      "backfillPending": false,
+      "telegramMessageId": 20
     },
     "b8a14dd3fea40d1c0b5c": {
       "url": "https://rokerreport.sbnation.com/?p=161730",
@@ -103,7 +127,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:16.251Z",
+      "backfillPending": false,
+      "telegramMessageId": 21
     },
     "618c7def0d33d7691233": {
       "url": "https://rokerreport.sbnation.com/?p=161703",
@@ -111,7 +137,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:16.952Z",
+      "backfillPending": false,
+      "telegramMessageId": 22
     },
     "30eef8db80fd1ec7c45b": {
       "url": "https://rokerreport.sbnation.com/?p=161764",
@@ -119,7 +147,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:17.653Z",
+      "backfillPending": false,
+      "telegramMessageId": 23
     },
     "5c908dc255a4664cd81f": {
       "url": "https://www.safc.com/news/2026/december/08/when-are-le-bris-and-roefs-speaking-ahead-of-ac-milan-/",
@@ -127,7 +157,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:21.847Z",
+      "backfillPending": false,
+      "telegramMessageId": 25
     },
     "8f1b2aab17c19c63a88a": {
       "url": "https://www.safc.com/news/2026/december/08/sunderland-trio-celebrate-landmarks-in-derby-win/",
@@ -135,7 +167,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:22.464Z",
+      "backfillPending": false,
+      "telegramMessageId": 26
     },
     "afde044d67b52a582579": {
       "url": "https://rokerreport.sbnation.com/?p=161747",
@@ -143,7 +177,9 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:23.129Z",
+      "backfillPending": false,
+      "telegramMessageId": 27
     },
     "90b5f9ac2720bb4da6fa": {
       "url": "https://rokerreport.sbnation.com/?p=161351",
@@ -151,152 +187,197 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:23.815Z",
+      "backfillPending": false,
+      "telegramMessageId": 28
     },
     "cfb88845dc19aa81bf61": {
       "url": "https://rokerreport.sbnation.com/?p=161577",
       "titleAr": "نقاط للمناقشة: سندرلاند يعيد الجيورديز إلى ديارهم باكين مرة أخرى",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:24.337Z",
+      "backfillPending": false
     },
     "799af2b0f53481e4567d": {
       "url": "https://rokerreport.sbnation.com/?p=161611",
       "titleAr": "2 صعودًا، 2 هبوطًا: هيوم البطل مع فوز سندرلاند في تاينسايد",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:24.872Z",
+      "backfillPending": false
     },
     "ab386ca8ca18816927c2": {
       "url": "https://rokerreport.sbnation.com/?p=161678",
       "titleAr": "تأملات يوم المباراة: \"مرة أخرى بشغف\" كما فعل سندرلاند مرة أخرى",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:25.398Z",
+      "backfillPending": false
     },
     "c7adeb69715badbf370f": {
       "url": "https://www.safc.com/news/2026/december/07/sunderland-to-host-middlesbrough-in-emirates-fa-cup-third-round/",
       "titleAr": "سندرلاند يستضيف ميدلزبره في الدور الثالث من كأس الاتحاد الإنجليزي لكرة القدم",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:25.931Z",
+      "backfillPending": false
     },
     "66777fb7febc0afa5145": {
       "url": "https://www.safc.com/news/2026/december/07/le-bris-calls-for-more-after-newcastle-win/",
       "titleAr": "لو بريس يطالب بالمزيد بعد فوز نيوكاسل",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:26.981Z",
+      "backfillPending": false
     },
     "264f474245a1aee616f3": {
       "url": "https://www.safc.com/news/2026/december/07/fa-cup-third-round-draw-details/",
       "titleAr": "تفاصيل قرعة الدور الثالث من كأس الاتحاد الإنجليزي",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:27.516Z",
+      "backfillPending": false
     },
     "0d875b39e4ff1de0b840": {
       "url": "https://www.safc.com/news/2026/december/07/important-information-for-supporters-travelling-to-milan/",
       "titleAr": "معلومات مهمة للمشجعين المسافرين إلى ميلانو",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:28.045Z",
+      "backfillPending": false
     },
     "78650bc33f2e6ded5f90": {
       "url": "https://www.safc.com/news/2026/december/07/what-s-on-at-sunderland-this-week-/",
       "titleAr": "ما الذي يحدث في سندرلاند هذا الأسبوع",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:28.579Z",
+      "backfillPending": false
     },
     "f2bab2f7b48946045e90": {
       "url": "https://www.safc.com/news/2026/december/07/o-nien-hails-match-winner-trai-hume/",
       "titleAr": "أونين يهنيء تري هوم بالفوز في المباراة",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:29.116Z",
+      "backfillPending": false
     },
     "16a8ba79001ea46cd776": {
       "url": "https://www.safc.com/news/2026/december/06/what-le-bris-said-about-ahoka--roefs--danso-and-more/",
       "titleAr": "ما قاله لو بريس عن أهوكا وروفس ودانسو وغيرهم",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:29.638Z",
+      "backfillPending": false
     },
     "929d8d0f45e5cdb49004": {
       "url": "https://www.safc.com/news/2026/december/06/hume--hopefully-this-can-be-the-turning-point/",
       "titleAr": "هوم نأمل أن تكون هذه هي نقطة التحول",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:30.195Z",
+      "backfillPending": false
     },
     "98544c02585c8e3b8a7d": {
       "url": "https://www.safc.com/news/2026/december/06/sunderland-win-tyne-wear-derby-again/",
       "titleAr": "فوز سندرلاند في ديربي تاين وير مرة أخرى",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:30.720Z",
+      "backfillPending": false
     },
     "856ca8a12e6299610127": {
       "url": "https://www.safc.com/news/2026/december/06/sunderland-s-tyne-wear-derby-team-confirmed-/",
       "titleAr": "تم تأكيد فريق ديربي سندرلاند ساوث تاين وير",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:31.270Z",
+      "backfillPending": false
     },
     "ecbc738d90c696fbb8b9": {
       "url": "https://www.safc.com/news/2026/december/05/safc-u18-lose-out-in-fa-youth-cup-tie/",
       "titleAr": "خسارة فريق سندرلاند تحت 18 عامًا في مباراة كأس الاتحاد الإنجليزي للشباب",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:31.809Z",
+      "backfillPending": false
     },
     "ff87af20e71b1162bb77": {
       "url": "https://www.safc.com/news/2026/december/05/vote-for-your-favourite-safc-christmas-card-/",
       "titleAr": "صوّت لبطاقة عيد الميلاد المفضلة لديك من نادي الشباب السعودي",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:32.948Z",
+      "backfillPending": false
     },
     "586422c47733114fee80": {
       "url": "https://www.safc.com/news/2026/december/05/foundation-of-light-take-walking-football-derby-honours/",
       "titleAr": "فريق مؤسسة لايت يفوز بلقب ديربي كرة القدم للمشي",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:33.498Z",
+      "backfillPending": false
     },
     "4280c89ed810e4732909": {
       "url": "https://www.safc.com/news/2026/december/04/o-nien-one-to-watch-in-fpl/",
       "titleAr": "أوين هو اللاعب الذي يجب مشاهدته في الدوري الإنجليزي الممتاز لكرة القدم الخيالية",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:34.054Z",
+      "backfillPending": false
     },
     "db49f0302e71019986a5": {
       "url": "https://www.safc.com/news/2026/december/04/under-18s-ready-for-stellar-fa-youth-cup-tie/",
       "titleAr": "فريق تحت 18 عامًا جاهز لمباراة كأس ستيلار فا للشباب",
-      "telegram": true,
+      "telegram": false,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-09T06:43:43.771Z"
+      "updatedAt": "2026-12-09T06:55:34.676Z",
+      "backfillPending": false
+    },
+    "99d3b462afb414f32a2b": {
+      "url": "https://rokerreport.sbnation.com/?p=161627",
+      "titleAr": "نوردي موكيلي: أعظم مدافع في عصر الدوري الإنجليزي الممتاز في سندرلاند",
+      "x": true,
+      "telegram": true,
+      "backfillPending": false,
+      "telegramMessageId": 24,
+      "updatedAt": "2026-12-09T06:55:21.275Z"
+    },
+    "25cbebb5b88bebbea4e4": {
+      "url": "https://www.safc.com/news/2026/december/07/what-s-in-this-week-s-membership-monday-/",
+      "titleAr": "ما الذي يتضمنه \"إثنين العضوية\" لهذا الأسبوع",
+      "x": true,
+      "telegram": false,
+      "backfillPending": false,
+      "updatedAt": "2026-12-09T06:55:26.453Z"
+    },
+    "a42ac24ad00d50bdeea1": {
+      "url": "https://www.safc.com/news/2026/december/05/where-to-go-for-live-coverage-and-highlights-of-newcastle-united-vs-sunderland/",
+      "titleAr": "أين يمكنك مشاهدة التغطية المباشرة وأبرز أحداث مباراة نيوكاسل يونايتد ضد سندرلاند",
+      "x": true,
+      "telegram": false,
+      "backfillPending": false,
+      "updatedAt": "2026-12-09T06:55:32.383Z"
     }
   },
-  "telegramBackfillAll": true
+  "telegramBackfillAll": false
 }
