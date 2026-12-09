@@ -108,21 +108,20 @@ jobs:
 
           function clean(text) {
             return decode(text)
-              .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
-              .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-              .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+              .replace(/<script[\s\S]*?<\/script>/gi, " ")
+              .replace(/<style[\s\S]*?<\/style>/gi, " ")
               .replace(/<[^>]*>/g, " ")
-              .replace(/\\s+/g, " ")
+              .replace(/\s+/g, " ")
               .trim();
           }
 
           // إزالة علامات اقتطاع الملخصات مثل […] و[...]
           function cleanExcerpt(value) {
             return String(value || "")
-              .replace(/\\s*\\[\\s*(?:\\.{2,}|… )\\s*\\]\\s*/g, " ")
-              .replace(/\\s*\\[\\s*…\\s*\\]\\s*/g, " ")
-              .replace(/\\s*(?:…|\\.{3,})\\s*$/g, "")
-              .replace(/\\s+/g, " ")
+              .replace(/\s*\[\s*(?:\.{2,}|…)\s*\]\s*/g, " ")
+              .replace(/\s*(?:…|\.{3,})\s*$/g, "")
+              .replace(/\s+/g, " ")
               .trim();
           }
 
