@@ -37,22 +37,22 @@ jobs:
               }
             }
             const fs = require("node:fs");
-            let summary = "## نتيجة فحص قناة تيليجرام\\n";
+            let summary = "## نتيجة فحص قناة تيليجرام\n";
             if (!chats.size) {
               const hookResponse = await fetch(`https://api.telegram.org/bot${token}/getWebhookInfo`);
               const hookData = await hookResponse.json();
-              summary += "لم يصل تحديث منشور قناة إلى البوت حتى الآن.\\n";
+              summary += "لم يصل تحديث منشور قناة إلى البوت حتى الآن.\n";
               if (hookData.ok && hookData.result?.url) {
-                summary += "يوجد Webhook مفعّل للبوت، وهذا يمنع getUpdates من جلب التحديثات.\\n";
+                summary += "يوجد Webhook مفعّل للبوت، وهذا يمنع getUpdates من جلب التحديثات.\n";
               } else {
-                summary += "لم يُعثر على منشورات قناة في التحديثات المتاحة. تأكد من نشر رسالة جديدة بعد إضافة البوت كمشرف.\\n";
+                summary += "لم يُعثر على منشورات قناة في التحديثات المتاحة. تأكد من نشر رسالة جديدة بعد إضافة البوت كمشرف.\n";
               }
               console.log(summary);
             } else {
               for (const [id, title] of chats) {
-                summary += `- CHANNEL_ID=${id} | CHANNEL_TITLE=${title}\\n`;
+                summary += `- CHANNEL_ID=${id} | CHANNEL_TITLE=${title}\n`;
                 console.log(`CHANNEL_ID=${id} | CHANNEL_TITLE=${title}`);
-                fs.writeFileSync("telegram-channel-id.txt", `${id}\\n`);
+                fs.writeFileSync("telegram-channel-id.txt", `${id}\n`);
               }
             }
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
