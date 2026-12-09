@@ -21,9 +21,7 @@
       --border: #e9e9e9;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -58,9 +56,7 @@
       font-weight: 800;
     }
 
-    .brand span {
-      color: var(--red);
-    }
+    .brand span { color: var(--red); }
 
     .back-link {
       color: var(--red);
@@ -258,17 +254,9 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .career-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .career-table tr:nth-child(even) {
-      background: #fafafa;
-    }
-
-    .career-table td:first-child {
-      font-weight: 700;
-    }
+    .career-table tr:last-child td { border-bottom: none; }
+    .career-table tr:nth-child(even) { background: #fafafa; }
+    .career-table td:first-child { font-weight: 700; }
 
     .club-list {
       display: flex;
@@ -298,9 +286,7 @@
       padding: 40px 20px;
     }
 
-    .not-found h2 {
-      color: var(--red);
-    }
+    .not-found h2 { color: var(--red); }
 
     .home-button {
       display: inline-block;
@@ -327,41 +313,21 @@
         padding: 15px;
       }
 
-      .player-photo {
-        height: 300px;
-      }
-
-      .player-info {
-        text-align: center;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .details-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .header {
-        min-height: 65px;
-      }
-
-      .brand {
-        font-size: 18px;
-      }
+      .player-photo { height: 300px; }
+      .player-info { text-align: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .details-grid { grid-template-columns: repeat(2, 1fr); }
+      .header { min-height: 65px; }
+      .brand { font-size: 18px; }
     }
 
     @media (max-width: 380px) {
-      .details-grid {
-        grid-template-columns: 1fr;
-      }
+      .details-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body>
-
   <div class="top-line"></div>
 
   <header class="header">
@@ -375,7 +341,6 @@
   </header>
 
   <main>
-
     <div class="breadcrumb">
       <a href="./">الرئيسية</a>
       ←
@@ -389,7 +354,6 @@
         جارٍ تحميل بيانات اللاعب...
       </div>
     </div>
-
   </main>
 
   <footer>
@@ -399,8 +363,6 @@
   <script>
     const SITE_URL =
       'https://atiahallah.github.io/Sunderland---Arabic-/';
-
-    const CURRENT_SEASON = '2026/2027';
 
     function escapeHTML(value) {
       return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -444,12 +406,11 @@
       `;
     }
 
-    function renderCurrentStats(stats) {
+    function renderCurrentStats(stats, role) {
       if (!stats || typeof stats !== 'object') {
         return `
           <div class="stats-placeholder">
-            لم تتم إضافة إحصائيات هذا الموسم حتى الآن.
-            ستظهر الأرقام هنا بعد ربط مصدر البيانات.
+            لا تتوفر إحصائيات موثوقة لهذا اللاعب في مصدر البيانات الحالي.
           </div>
         `;
       }
@@ -460,10 +421,15 @@
         ['الدقائق', stats.minutes],
         ['الأهداف', stats.goals],
         ['التمريرات الحاسمة', stats.assists],
-        ['الشباك النظيفة', stats.cleanSheets],
-        ['الأهداف المستقبلة', stats.goalsConceded],
-        ['التصديات', stats.saves]
+        ['الشباك النظيفة', stats.cleanSheets]
       ];
+
+      if (role === 'حارس') {
+        items.push(
+          ['الأهداف المستقبلة', stats.goalsConceded],
+          ['التصديات', stats.saves]
+        );
+      }
 
       const hasStats = items.some(([, value]) =>
         value !== null &&
@@ -551,9 +517,7 @@
       if (Array.isArray(clubs)) {
         clubNames = clubs;
       } else if (Array.isArray(career)) {
-        clubNames = career
-          .map(item => item.club)
-          .filter(Boolean);
+        clubNames = career.map(item => item.club).filter(Boolean);
       }
 
       clubNames = [...new Set(clubNames)];
@@ -575,7 +539,7 @@
       `;
     }
 
-    function showPlayer(player, playerStats = {}) {
+    function showPlayer(player, playerStats = {}, season = '2026/2027') {
       const content = document.getElementById('playerContent');
 
       const name = escapeHTML(player.name);
@@ -605,71 +569,43 @@
             SAFC
           </div>
         `
-        : `
-          <div class="photo-placeholder">SAFC</div>
-        `;
+        : `<div class="photo-placeholder">SAFC</div>`;
 
       document.title = player.name + ' | سندرلاند العربي';
 
       content.innerHTML = `
         <section class="player-hero">
-
           <div class="player-photo">
             ${photo}
           </div>
 
           <div class="player-info">
-
-            <span class="player-number">
-              رقم ${number}
-            </span>
-
-            <h1 class="player-name">
-              ${name}
-            </h1>
-
-            <p class="player-role">
-              ${role}
-            </p>
-
+            <span class="player-number">رقم ${number}</span>
+            <h1 class="player-name">${name}</h1>
+            <p class="player-role">${role}</p>
             <p class="player-description">
-              الملف الشخصي للاعب ${name} ضمن قائمة
-              نادي سندرلاند، مع معلوماته وإحصائياته ومسيرته الكروية.
+              الملف الشخصي للاعب ${name} ضمن قائمة نادي سندرلاند،
+              مع معلوماته وإحصائياته ومسيرته الكروية.
             </p>
-
           </div>
-
         </section>
 
-        <h2 class="section-title">
-          معلومات اللاعب
-        </h2>
-
+        <h2 class="section-title">معلومات اللاعب</h2>
         ${renderDetails(player, bio)}
 
-        <h2 class="section-title">
-          إحصائيات موسم ${CURRENT_SEASON}
-        </h2>
+        <h2 class="section-title">إحصائيات موسم ${escapeHTML(season)}</h2>
+        ${renderCurrentStats(currentSeason, player.role)}
 
-        ${renderCurrentStats(currentSeason)}
-
-        <h2 class="section-title">
-          إحصائيات المسيرة الكروية
-        </h2>
-
+        <h2 class="section-title">إحصائيات المسيرة الكروية</h2>
         ${renderCareerTable(career)}
 
-        <h2 class="section-title">
-          الأندية التي لعب لها
-        </h2>
-
+        <h2 class="section-title">الأندية التي لعب لها</h2>
         ${renderClubs(career, clubs)}
       `;
     }
 
     async function loadPlayer() {
       const content = document.getElementById('playerContent');
-
       const params = new URLSearchParams(window.location.search);
       const playerName = params.get('name');
 
@@ -678,18 +614,17 @@
           <div class="not-found">
             <h2>لم يتم تحديد اللاعب</h2>
             <p>ارجع إلى قائمة الفريق واختر لاعبًا.</p>
-            <a href="./#squad" class="home-button">
-              قائمة اللاعبين
-            </a>
+            <a href="./#squad" class="home-button">قائمة اللاعبين</a>
           </div>
         `;
         return;
       }
 
       try {
-        const squadResponse = await fetch(
-          new URL('squad.json?v=' + Date.now(), SITE_URL)
-        );
+        const [squadResponse, statsResponse] = await Promise.all([
+          fetch(new URL('squad.json?v=' + Date.now(), SITE_URL)),
+          fetch(new URL('player-stats.json?v=' + Date.now(), SITE_URL))
+        ]);
 
         if (!squadResponse.ok) {
           throw new Error('تعذر تحميل بيانات الفريق');
@@ -707,35 +642,22 @@
             <div class="not-found">
               <h2>اللاعب غير موجود</h2>
               <p>لم نعثر على اللاعب المطلوب في قائمة الفريق.</p>
-              <a href="./#squad" class="home-button">
-                العودة إلى الفريق
-              </a>
+              <a href="./#squad" class="home-button">العودة إلى الفريق</a>
             </div>
           `;
           return;
         }
 
-        let playerStats = {};
+        let statsData = {};
 
-        try {
-          const statsResponse = await fetch(
-            new URL('player-stats.json?v=' + Date.now(), SITE_URL)
-          );
-
-          if (statsResponse.ok) {
-            const statsData = await statsResponse.json();
-
-            playerStats =
-              statsData.players?.[player.name] || {};
-          }
-        } catch (statsError) {
-          console.warn(
-            'لم تتوفر بيانات الإحصائيات:',
-            statsError
-          );
+        if (statsResponse.ok) {
+          statsData = await statsResponse.json();
         }
 
-        showPlayer(player, playerStats);
+        const playerStats = statsData.players?.[player.name] || {};
+        const season = statsData.season || '2026/2027';
+
+        showPlayer(player, playerStats, season);
 
       } catch (error) {
         console.error('Player:', error);
@@ -744,9 +666,7 @@
           <div class="not-found">
             <h2>تعذر تحميل بيانات اللاعب</h2>
             <p>حاول تحديث الصفحة مرة أخرى.</p>
-            <a href="./#squad" class="home-button">
-              العودة إلى الفريق
-            </a>
+            <a href="./#squad" class="home-button">العودة إلى الفريق</a>
           </div>
         `;
       }
@@ -754,6 +674,5 @@
 
     loadPlayer();
   </script>
-
 </body>
 </html>
