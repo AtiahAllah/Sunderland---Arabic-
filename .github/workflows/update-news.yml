@@ -1224,16 +1224,13 @@ jobs:
                   attributes.heroSmallImage?.location ||
                   attributes.listingImage?.location ||
                   "";
-                let image = "";
-                if (validUrl(rawImage)) {
-                  try {
-                    const imagePath = new URL(rawImage).pathname;
-                    const fileName = imagePath.split("/").filter(Boolean).pop();
-                    if (fileName && /\\.(?:jpe?g|png|webp)$/i.test(fileName)) {
-                      image = "https://images.gc.safcservices.com/fit-in/1200x675/" + fileName;
-                    }
-                  } catch {}
-                }
+                const imagePath = validUrl(rawImage) ? new URL(rawImage).pathname : "";
+                const fileName = attributes.imageData?.key ||
+                  imagePath.split("/").filter(Boolean).pop() ||
+                  "";
+                const image = fileName && /\.(?:jpe?g|png|webp)$/i.test(fileName)
+                  ? "https://images.gc.safcservices.com/fit-in/1200x675/" + fileName
+                  : "";
                 officialApiByPath.set(articlePath, {
                   title: attributes.postTitle || "",
                   summary: attributes.description || "",
@@ -1243,24 +1240,6 @@ jobs:
               }
               console.log("أخبار Gamechanger المستخرجة:", apiArticles.length,
                 "| أخبار بصور:", [...officialApiByPath.values()].filter(item => item.image).length);
-              const sampleRecord = apiArticles.find(record => record?.attributes?.imageData?.location);
-              if (sampleRecord) {
-                const imageData = sampleRecord.attributes.imageData;
-                const fileName = imageData.key || imageData.location.split("/").pop();
-                for (const size of ["800x450", "800x800", "1200x675", "2000x1125"]) {
-                  const candidate = "https://images.gc.safcservices.com/fit-in/" + size + "/" + fileName;
-                  try {
-                    const imageResponse = await fetch(candidate, {
-                      method: "HEAD",
-                      headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
-                      signal: AbortSignal.timeout(12000)
-                    });
-                    console.log("اختبار CDN صورة Gamechanger:", size, imageResponse.status, imageResponse.headers.get("content-type"), candidate);
-                  } catch (error) {
-                    console.log("تعذر اختبار CDN صورة Gamechanger:", size, error.message);
-                  }
-                }
-              }
             } catch (error) {
               console.log("تعذر جلب بيانات صور Gamechanger:", error.message);
             }
@@ -1559,7 +1538,7 @@ jobs:
               } catch {}
               const officialData = officialApiByPath.get(articlePath);
               if (!officialData) continue;
-              if (!item.image && officialData.image) item.image = officialData.image;
+              if (officialData.image) item.image = officialData.image;
               if (!item.summary && officialData.summary) item.summary = officialData.summary;
               if (!item.publishedAt && officialData.publishedAt) item.publishedAt = officialData.publishedAt;
               officialApiMatches++;
