@@ -496,11 +496,11 @@ jobs:
 
             // جرّب أكثر من قسم؛ بعض القوالب تضع article داخل main أو العكس.
             const sections = [];
-            const articleMatches = html.match(/<article\\b[^>]*>[\\s\\S]*?<\\/article>/gi) || [];
-            const mainMatches = html.match(/<main\\b[^>]*>[\\s\\S]*?<\\/main>/gi) || [];
+            const articleMatches = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/gi) || [];
+            const mainMatches = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/gi) || [];
             // دعم قوالب المواقع التي تضع متن الخبر داخل div/section بدل article أو main.
             const contentMatches = html.match(
-              /<(?:div|section)\\b(?=[^>]*(?:class|id)=[\"'][^\"']*(?:article[-_]?(?:body|content)|story[-_]?(?:body|content)|post[-_]content|entry[-_]content|content__body|rich[-_]text|news[-_]article|safc[-_]article)[^\"']*[\"'])[^>]*>[\\s\\S]*?<\\/(?:div|section)>/gi
+              /<(?:div|section)\b(?=[^>]*(?:class|id)=["'][^"']*(?:article[-_]?(?:body|content)|story[-_]?(?:body|content)|post[-_]content|entry[-_]content|content__body|rich[-_]text|news[-_]article|safc[-_]article)[^"']*["'])[^>]*>[\s\S]*?<\/(?:div|section)>/gi
             ) || [];
             sections.push(...articleMatches, ...mainMatches, ...contentMatches);
 
