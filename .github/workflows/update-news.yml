@@ -1014,9 +1014,9 @@ jobs:
 
                 if (feed.source === "SAFC Official Sitemap") {
                   const sitemapDocs = [xml];
-                  const childSitemaps = [...xml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)]
+                  const childSitemaps = [...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
                     .map(match => clean(match[1]))
-                    .filter(url => /\\.xml(?:$|\\?)/i.test(url))
+                    .filter(url => /\.xml(?:$|\?)/i.test(url))
                     .slice(0, 10);
 
                   for (const childUrl of childSitemaps) {
@@ -1031,17 +1031,17 @@ jobs:
                   const seenOfficial = new Set();
 
                   for (const document of sitemapDocs) {
-                    const blocks = document.match(/<(?:url|sitemap)\\b[\\s\\S]*?<\\/(?:url|sitemap)>/gi) || [];
+                    const blocks = document.match(/<(?:url|sitemap)\b[\s\S]*?<\/(?:url|sitemap)>/gi) || [];
                     const locations = blocks.length
                       ? blocks.map(block => ({
                           url: clean(getTag(block, "loc")),
                           date: clean(getTag(block, "lastmod"))
                         }))
-                      : [...document.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)]
+                      : [...document.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
                           .map(match => ({ url: clean(match[1]), date: "" }));
 
                     for (const location of locations) {
-                      if (!/safc\\.com\\/news\\/20\\d{2}\\//i.test(location.url)) continue;
+                      if (!/safc\.com\/news\/20\d{2}\//i.test(location.url)) continue;
                       const url = new URL(location.url, feed.url).href;
                       if (seenOfficial.has(url)) continue;
                       seenOfficial.add(url);
@@ -1049,7 +1049,7 @@ jobs:
                       const slug = new URL(url).pathname.split("/").filter(Boolean).pop() || "";
                       const title = decodeURIComponent(slug)
                         .replace(/[-_]/g, " ")
-                        .replace(/\\b\\w/g, letter => letter.toUpperCase());
+                        .replace(/\b\w/g, letter => letter.toUpperCase());
 
                       if (title.length < 12) continue;
 
