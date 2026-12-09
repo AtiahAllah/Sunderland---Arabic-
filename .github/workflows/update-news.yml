@@ -1206,7 +1206,7 @@ jobs:
               const value = String(paragraph || "").trim();
               return (
                 isCookieConsentNoise(value) ||
-                (value.length < 180 && /^(?:latest news|read this|related articles|most read|popular articles|subscribe to|newsletter|advertisement|advertising|share this article|follow us|آخر الأخبار|اقرأ هذا|النشرة الإخبارية|الإعلانات العامة|الصحيفة الإلكترونية|حركة المرور والسفر|مشاركة المقال|تابعنا)(?:\\b|\\s|$)/i.test(value))
+                (value.length < 180 && /^(?:latest news|read this|related articles|most read|popular articles|subscribe to|newsletter|advertisement|advertising|share this article|follow us|آخر الأخبار|اقرأ هذا|النشرة الإخبارية|الإعلانات العامة|الصحيفة الإلكترونية|حركة المرور والسفر|مشاركة المقال|تابعنا)(?:\b|\s|$)/i.test(value))
               );
             });
 
