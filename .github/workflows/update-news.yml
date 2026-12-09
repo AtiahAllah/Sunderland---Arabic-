@@ -108,11 +108,21 @@ jobs:
 
           function clean(text) {
             return decode(text)
-              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-              .replace(/<script[\s\S]*?<\/script>/gi, " ")
-              .replace(/<style[\s\S]*?<\/style>/gi, " ")
+              .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+              .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+              .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
               .replace(/<[^>]*>/g, " ")
-              .replace(/\s+/g, " ")
+              .replace(/\\s+/g, " ")
+              .trim();
+          }
+
+          // إزالة علامات اقتطاع الملخصات مثل […] و[...]
+          function cleanExcerpt(value) {
+            return String(value || "")
+              .replace(/\\s*\\[\\s*(?:\\.{2,}|… )\\s*\\]\\s*/g, " ")
+              .replace(/\\s*\\[\\s*…\\s*\\]\\s*/g, " ")
+              .replace(/\\s*(?:…|\\.{3,})\\s*$/g, "")
+              .replace(/\\s+/g, " ")
               .trim();
           }
 
@@ -948,7 +958,9 @@ jobs:
                     getTag(entry, "content:encoded") ||
                     getTag(entry, "summary") ||
                     getTag(entry, "content")
-                  ).slice(0, 2500);
+                  );
+
+                  const cleanSummary = cleanExcerpt(summary).slice(0, 2500);
 
                   const url = clean(
                     getTag(entry, "link") ||
@@ -970,7 +982,7 @@ jobs:
                     source: feed.source,
                     category: "أخبار سندرلاند",
                     title,
-                    summary,
+                    summary: cleanSummary,
                     url,
                     publishedAt,
                     image: getImage(entry)
@@ -1047,9 +1059,9 @@ jobs:
                   ? (old?.titleAr || translated?.titleAr || "")
                   : (translated?.titleAr || ""),
                 summary: item.summary,
-                summaryAr: sameTitle
+                summaryAr: cleanExcerpt(sameTitle
                   ? (old?.summaryAr || translated?.summaryAr || "")
-                  : (translated?.summaryAr || ""),
+                  : (translated?.summaryAr || "")),
                 image: item.image || old?.image || "",
                 url: item.url,
                 publishedAt: item.publishedAt,
