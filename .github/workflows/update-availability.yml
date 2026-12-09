@@ -1,4 +1,4 @@
-name: مراجعة أخبار إصابات وإيقافات سندرلاند
+name: مراجعة وتحديث إصابات وإيقافات سندرلاند
 
 on:
   schedule:
@@ -10,14 +10,14 @@ on:
       - ".github/workflows/update-availability.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sunderland-availability-updater
   cancel-in-progress: false
 
 jobs:
-  review-availability:
+  update-availability:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -29,5 +29,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: فحص أخبار النادي والصحيفة ورصد الحالات المحتملة للمراجعة
+      - name: مراجعة الأخبار الرسمية والصحفية
         run: node scripts/update-availability.js
+
+      - name: حفظ الحالات الرسمية وقائمة المراجعة
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add availability.json availability-review.json
+          git diff --cached --quiet || git commit -m "تحديث مركز الغيابات وقائمة المراجعة"
+          git pull --no-rebase -X ours origin main
+          git push
