@@ -1520,11 +1520,13 @@ jobs:
                 isIncompleteReport(result);
 
               if (needsReport && reportsAttempted < MAX_REPORTS_PER_RUN) {
+                // احتساب المحاولة قبل جلب المقال حتى لا نعيد طلب عشرات الصفحات
+                // عندما يحجب المصدر النص الكامل أو لا يعرض فقرات قابلة للاستخراج.
+                reportsAttempted++;
                 const articleText = await getArticle(item.url);
 
                 if (articleText) {
                   try {
-                    reportsAttempted++;
                     console.log("إنشاء التقرير العربي:", item.title);
 
                     const report = await createArabicReport(item, articleText);
