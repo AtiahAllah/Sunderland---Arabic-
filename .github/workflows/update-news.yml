@@ -604,6 +604,7 @@ jobs:
               const url = new URL("https://api.mymemory.translated.net/get");
               url.searchParams.set("q", chunk);
               url.searchParams.set("langpair", "en|ar");
+              url.searchParams.set("de", "sooz990099@gmail.com");
 
               const response = await fetch(url, {
                 headers: { "Accept": "application/json" },
