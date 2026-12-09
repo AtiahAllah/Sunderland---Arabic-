@@ -21,6 +21,7 @@
     "reportReady": true,
     "reportQualityVersion": 3,
     "reportAttemptedAt": "2026-12-09T21:16:45.855Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.774Z",
     "articlePath": "news/a433feabc991.html",
@@ -47,6 +48,7 @@
     "reportReady": true,
     "reportQualityVersion": 3,
     "reportAttemptedAt": "2026-12-09T21:16:50.851Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.774Z",
     "articlePath": "news/39d8fefb6979.html",
@@ -81,6 +83,7 @@
     "reportReady": true,
     "reportQualityVersion": 2,
     "reportAttemptedAt": "2026-12-09T20:21:38.442Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:28:14.411Z",
     "articlePath": "news/018d5e1911ff.html",
@@ -110,6 +113,7 @@
     "reportReady": true,
     "reportQualityVersion": 3,
     "reportAttemptedAt": "2026-12-09T21:16:54.200Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/bbff31f01e8f.html",
@@ -137,6 +141,7 @@
     "reportReady": true,
     "reportQualityVersion": 3,
     "reportAttemptedAt": "2026-12-09T21:17:00.437Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/d07e1029eefd.html",
@@ -164,6 +169,7 @@
     "reportReady": true,
     "reportQualityVersion": 3,
     "reportAttemptedAt": "2026-12-09T21:17:05.109Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/e0ee62552a14.html",
@@ -175,16 +181,24 @@
     "title": "Champions League final referee to take charge of Sunderland’s Europa League tie at AC Milan",
     "titleAr": "الحكم الذي أدار نهائي دوري أبطال أوروبا سيتولى إدارة مباراة سندرلاند في الدوري الأوروبي أمام ميلان",
     "summary": "A high profile referee has been appointed to take charge of Sunderland’s Europa League tie against Serie A giants AC Milan.",
-    "summaryAr": "تم تعيين حكم بارز لإدارة مباراة ساندرلاند في الدوري الأوروبي ضد عملاق الدوري الإيطالي، نادي إيه سي ميلان.",
+    "summaryAr": "سيتولى دانيال سيبرت، الحكم السابق في دوري أبطال أوروبا، إدارة مباراة سندرلاند في الدوري الأوروبي ضد عملاق الدوري الإيطالي «إيه سي ميلان» على ملعب سان سيرو مساء الخميس.  وقد حقق هذا الحكم الألماني، البالغ من العمر 42 عامًا، بالفعل بعض الإنجازات البارزة خلال مسيرته المهنية، بما في ذلك إدارة 31 مباراة في دوري أبطال أوروبا، ومن بينها المباراة النهائية العام الماضي التي عانى فيها أرسنال من هزيمة مؤلمة بركلات الترجيح أمام باريس سان جيرمان، بطل الدوري الفرنسي.",
     "image": "https://www.sunderlandecho.com/jpim-static/image/2026/05/29/10/35/Daniel-Siebert.jpeg?width=1200&auto=webp&crop=3%3A2",
     "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/champions-league-final-referee-ac-milan-sunderland-9495304",
     "publishedAt": "Wed, 09 Dec 2026 13:24:23 GMT",
     "date": "Wed, 09 Dec 2026 13:24:23 GMT",
-    "paragraphs": [],
+    "paragraphs": [
+      "سيتولى دانيال سيبرت، الحكم السابق في دوري أبطال أوروبا، إدارة مباراة سندرلاند في الدوري الأوروبي ضد عملاق الدوري الإيطالي «إيه سي ميلان» على ملعب سان سيرو مساء الخميس. وقد حقق هذا الحكم الألماني، البالغ من العمر 42 عامًا، بالفعل بعض الإنجازات البارزة خلال مسيرته المهنية، بما في ذلك إدارة 31 مباراة في دوري أبطال أوروبا، ومن بينها المباراة النهائية العام الماضي التي عانى فيها أرسنال من هزيمة مؤلمة بركلات الترجيح أمام باريس سان جيرمان، بطل الدوري الفرنسي.",
+      "تعرض سيبرت لانتقادات من مدرب «الغانرز» ميكيل أرتيتا بعد أن امتنع عن احتساب ركلة جزاء لفريقه بسبب ما اعتبره مخالفات على نوني مادويكي وكريستيان موسكيرا. وقال الإسباني: \"شاهدت الإعادة ويمكن أن تكون ركلة جزاء بسهولة\"، وأضاف: \"خاصةً إذا ما قارناها بركلة الجزاء التي منحوها لنا هذا العام في البطولة. في هذا الموسم، اتخذ الحكم قرارًا، ثم اتخذ قرارًا مختلفًا في حالة كريستيان موسكيرا، وهذا أمر مهم. لقد شاهدت جميع ركلات الجزاء في البطولة خلال الـ72 ساعة الماضية لفهم ما الذي يعتبر ركلة جزاء وما الذي لا يعتبر كذلك، وكان من الممكن بسهولة احتساب ركلة جزاء في هذه الحالة\".",
+      "«إذا لم يكن هذا ما حدث، فهذا هو الأمر. لذا علينا أن نبذل جهدًا أكبر، وسيتعين علينا التحسين وإيجاد سبل أخرى لتحقيق النتيجة التي نريدها». كما تولى سيبرت مسؤولية إدارة نهائي كأس ألمانيا (DFB-Pokal) في عام 2023، الذي فاز فيه نادي آر بي لايبزيغ على نادي أينتراخت فرانكفورت، بالإضافة إلى نهائي كأس الملك السعودي بين نادي الهلال ونادي الخلود في مايو.",
+      "على الرغم من أن مباراة ليلة الخميس في ملعب سان سيرو ستكون أول مباراة لسيبرت مع فريق سندرلاند، إلا أن الألماني سبق له أن أدار مباراتين لفريق ميلان، حيث كان الحكم الرئيسي في هزيمتهم 2-0 على أرضهم أمام تشيلسي في مباراة بدوري أبطال أوروبا في أكتوبر 2022، وفي فوزهم في الدوري الأوروبي على سبارتا براغ قبل ذلك بعامين. أدار سيبرت 15 مباراة خلال النصف الأول من الموسم الحالي، ووزع 57 بطاقة صفراء وبطاقة حمراء واحدة، بالإضافة إلى احتساب أربع ركلات جزاء. وتم تعيين يان سيدل ورافائيل فولتين كمساعدين لسيبرت في هذه المباراة، بينما سيتولى ماكس بوردا مهام الحكم الرابع.",
+      "تم تعيين المسؤول البولندي توماش كوياتكوفسكي في منصب الحكم المساعد بالفيديو، وسيكون مساعده الإسباني كارلوس ديل سيرو غراندي. تتم تغطية صحيفة «إيكو» لمباريات الدوري الأوروبي برعاية شركة «موبيلتي كير سولوشنز» (Mobility Care Solutions) — مزود خدمات التنقل الحائز على جوائز في سندرلاند والمناطق المحيطة بها (شركة العام 2026 في مجال خدمات التنقل من مجلة «هيلثكير ماترز»). للحصول على الدراجات الكهربائية المساعدة على التنقل، وأدوات المساعدة على العيش، وتعديلات المركبات، فإن «Mobility Care Solutions» هنا لتقديم يد العون لجعل الحياة اليومية أسهل قليلاً. تفضل بزيارة صالة العرض الخاصة بنا اليوم.",
+      "قراءتك التالية عن سندرلاند: تقارير تفيد بأن لوكا مودريتش سيغيب عن مباراة سندرلاند، مع ظهور أخبار تشكيلة فريق ميلان وقرارات اختيار رئيسية"
+    ],
     "keyPoints": [],
-    "reportReady": false,
-    "reportQualityVersion": 0,
-    "reportAttemptedAt": "2026-12-09T16:52:14.803Z",
+    "reportReady": true,
+    "reportQualityVersion": 3,
+    "reportAttemptedAt": "2026-12-09T21:29:02.015Z",
+    "articleBackfillAttemptedAt": "2026-12-09T21:29:02.015Z",
     "breaking": true,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/bf8543af8116.html",
@@ -196,16 +210,23 @@
     "title": "‘The irony is not lost on me’ – Luke O’Nien addresses Newcastle United controversy and Dan Burn flashpoint after Sunderland win",
     "titleAr": "\"أدرك تمامًا مدى المفارقة\" – لوك أونين يتطرق إلى الجدل الدائر حول نيوكاسل يونايتد والحادث المثير للجدل مع دان بيرن عقب الفوز على سندرلاند",
     "summary": "Luke O’Nien has delivered his verdict on two controversial incidents during Sunderland’s derby victory.",
-    "summaryAr": "أبدى لوك أونين رأيه بشأن حادثتين مثيرتين للجدل خلال فوز سندرلاند في مباراة الديربي.",
+    "summaryAr": "اعترف لوك أونين بأنه أدرك المفارقة بعد أن استفاد سندرلاند من قرار مثير للجدل خلال فوزه 1-0 على نيوكاسل يونايتد، وذلك بعد أيام قليلة فقط من تعرضه لموقف محبط أمام ليفربول.  وأثيرت تساؤلات حول ما إذا كانت الكرة قد خرجت من الملعب قبل أن يتعرض ويلسون إيسيدور لعرقلة من قبل أمار ديديتش، قبل أن يسجل تراي هيوم الهدف من ركلة جزاء.  وكان سندرلاند قد تعرض لموقف مثير للجدل مماثل في أنفيلد يوم الأربعاء، عندما تم احتساب الهدف الأول لليفربول على الرغم من وجود مؤشرات على خروج الكرة من الملعب.",
     "image": "https://www.sunderlandecho.com/jpim-static/image/2026/12/06/16/20/Luke-ONien-celebrates-Sunderlands-win-at-Newcastle-United-e8a273bd.jpeg?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
     "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/kuke-onien-sunderland-liverpool-dan-burn-newcastle-united-9495113",
     "publishedAt": "Wed, 09 Dec 2026 11:16:32 GMT",
     "date": "Wed, 09 Dec 2026 11:16:32 GMT",
-    "paragraphs": [],
+    "paragraphs": [
+      "اعترف لوك أونين بأنه أدرك المفارقة بعد أن استفاد سندرلاند من قرار مثير للجدل خلال فوزه 1-0 على نيوكاسل يونايتد، وذلك بعد أيام قليلة فقط من تعرضه لموقف محبط أمام ليفربول. وأثيرت تساؤلات حول ما إذا كانت الكرة قد خرجت من الملعب قبل أن يتعرض ويلسون إيسيدور لعرقلة من قبل أمار ديديتش، قبل أن يسجل تراي هيوم الهدف من ركلة جزاء. وكان سندرلاند قد تعرض لموقف مثير للجدل مماثل في أنفيلد يوم الأربعاء، عندما تم احتساب الهدف الأول لليفربول على الرغم من وجود مؤشرات على خروج الكرة من الملعب. وقال أونين: «بصراحة، لا تفوتني هذه المفارقة».",
+      "«لا أعرف ماذا عن الآخرين. قلت بعد مباراة ليفربول إننا لا نستطيع الجدال في مثل هذه الأمور. علينا فقط أن ننظر إلى المباراة بحد ذاتها. وكانت كلماتي الأخيرة: «عادةً ما تتوازن الأمور على مدار الموسم». ولم أكن أعلم أن ذلك سيحدث بعد ثلاثة أو أربعة أيام. لذا، نعم، اسمعوا، عليكم فقط أن تلعبوا حتى صافرة النهاية. مرة أخرى، لحظات حاسمة. لا أعرف إن كانت الكرة دخلت أم لا. لا أعرف إن كانت خارجة. أنا متأكد من أن الأمر سيكون متداولاً على وسائل التواصل الاجتماعي، لكن لحسن الحظ، كانت النتيجة في صالحنا في تلك اللحظة.",
+      "«كان ويلسون في وضع جيد، وتمكن تراي من تسجيل الهدف». كما تورط أو'نين في حادثة مثيرة للجدل في الطرف المقابل من الملعب، حيث أثيرت تساؤلات حول اشتباكه الجسدي مع مدافع نيوكاسل دان بيرن داخل منطقة جزاء سندرلاند. «لا أعرف عن أي موقف تتحدث»، أجاب أو’نين في البداية. «إنها لعبة تتسم بالاحتكاك. كنت أراقب الموقف عن كثب. هل أصابتني الكرة في الرأس؟\" وعندما سُئل عما إذا كان قد أمسك ببيرن، أضاف أوينين: \"نعم، أعتقد أنه كان يمسك بي أيضًا. اسمع، الحكام موجودون لاتخاذ القرار. إنها مباراة صعبة. إنه رجل ضخم بعض الشيء.\"",
+      "لقد رأيتم مدى تميز مسيرته في الدوري الإنجليزي الممتاز، وهو لاعب يصعب مراقبته. لقد حالفنا الحظ اليوم بفارق ضئيل. لا أعرف. أنا متأكد من أن وسائل التواصل الاجتماعي ستخبرني لاحقًا من هو المخطئ ومن هو المحق. لكن، نعم، تمكنا من الحفاظ على شباكنا نظيفة هنا، وحصدنا ثلاث نقاط، ونحن فخورون جدًا جدًا بذلك.\" تغطية صحيفة «إيكو» لدوري أوروبا برعاية «موبيلتي كير سولوشنز» - مزود خدمات التنقل الحائز على جوائز في سندرلاند والمناطق المحيطة بها (شركة العام 2026 في مجال خدمات التنقل من «هيلثكير ماترز»).",
+      "فيما يتعلق بدراجات التنقل الكهربائية وأدوات المساعدة اليومية وتعديلات المركبات، فإن شركة «موبيلتي كير سولوشنز» هنا لتقديم يد العون من أجل جعل الحياة اليومية أسهل قليلاً. تفضل بزيارة صالة العرض الخاصة بنا اليوم. مقالتك التالية: 70 صورة رائعة لمشجعي سندرلاند وهم يحتفلون بفوزهم في مباراة الديربي ويستفزون مشجعي نيوكاسل يونايتد في ملعب سانت جيمس بارك"
+    ],
     "keyPoints": [],
-    "reportReady": false,
-    "reportQualityVersion": 0,
-    "reportAttemptedAt": "2026-12-09T16:50:11.855Z",
+    "reportReady": true,
+    "reportQualityVersion": 3,
+    "reportAttemptedAt": "2026-12-09T21:29:06.684Z",
+    "articleBackfillAttemptedAt": "2026-12-09T21:29:06.684Z",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/c154b7144d05.html",
@@ -217,16 +238,22 @@
     "title": "Luka Modric reportedly set to miss Sunderland clash as AC Milan team news and major selection decisions emerge",
     "titleAr": "تشير التقارير إلى أن لوكا مودريتش سيغيب عن مباراة ساندرلاند، في الوقت الذي تظهر فيه أخبار تشكيلة فريق ميلان وقرارات اختيار اللاعبين الرئيسية",
     "summary": "Reports in Italy suggest AC Milan are planning several changes for Thursday’s clash with Sunderland",
-    "summaryAr": "تشير تقارير إيطالية إلى أن نادي ميلان يخطط لإجراء عدة تغييرات استعدادًا لمباراة الخميس ضد سندرلاند",
+    "summaryAr": "من المتوقع أن يحصل لاعب خط وسط ميلان لوكا مودريتش على راحة في مباراة الدوري الأوروبي يوم الخميس ضد سندرلاند على ملعب سان سيرو، وفقًا لتقارير إيطالية.  ويُذكر أن روبن أموريم يستعد لإجراء تغييرات في التشكيلة الأساسية لمواجهة «القطط السوداء»، حيث يواجه «الروسونيري» مباراة صعبة في الدوري الإيطالي خارج أرضه أمام نابولي بعد ثلاثة أيام فقط.",
     "image": "https://www.sunderlandecho.com/jpim-static/image/2026/06/17/09/v2-image-production-9947909e6233e8463ee4cad1b0d5bad7Y29udGVudHNlYXJjaGFwaSwxNzgxNzYzNzk2-2.84979856.jpg?width=1200&auto=webp&crop=3%3A2",
     "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/luke-modric-sunderland-ac-milan-team-news-9494217",
     "publishedAt": "Wed, 09 Dec 2026 09:00:23 GMT",
     "date": "Wed, 09 Dec 2026 09:00:23 GMT",
-    "paragraphs": [],
+    "paragraphs": [
+      "من المتوقع أن يحصل لاعب خط وسط ميلان لوكا مودريتش على راحة في مباراة الدوري الأوروبي يوم الخميس ضد سندرلاند على ملعب سان سيرو، وفقًا لتقارير إيطالية. ويُذكر أن روبن أموريم يستعد لإجراء تغييرات في التشكيلة الأساسية لمواجهة «القطط السوداء»، حيث يواجه «الروسونيري» مباراة صعبة في الدوري الإيطالي خارج أرضه أمام نابولي بعد ثلاثة أيام فقط. ووفقًا لصحيفة «لا غازيتا ديلو سبورت»، كما نقل موقع «ميلان نيوز»، فإن مودريتش، الفائز السابق بجائزة الكرة الذهبية، من بين اللاعبين الذين من المتوقع أن يحصلوا على فترة راحة، مع توقع مشاركة أردون جاشاري ويونس موساه معًا في خط الوسط.",
+      "انضم إلى قناة «إيكو» على واتساب الخاصة بنادي ساندرلاند (SAFC) للحصول على آخر الأخبار ومستجدات الفريق والإصابات مباشرةً على هاتفك. ما عليك سوى النقر على هذا الرابط للانضمام. وتشير التقارير أيضًا إلى أن أموريم يفكر في إراحة لاعب واحد على الأقل من كريستيان بوليسيتش ودييغو موريرا، في حين يُتوقع أن يحظى أوماري هاتشينسون وألفادجو سيسيه بفرصة المشاركة في التشكيلة الأساسية في المباراة ضد ساندرلاند. وعلى الرغم من التغييرات المتوقعة، لا يزال مدرب ميلان مصممًا على حصد النقاط الثلاث وتعزيز فرص فريقه في التأهل إلى الأدوار الإقصائية من الدوري الأوروبي.",
+      "ومن المتوقع أيضًا أن يغيب عن ميلان لاعب الوسط المؤثر أدريان رابيو، بعد أن تعرض اللاعب الدولي الفرنسي لإصابة في أوتار الركبة خلال مباراة الأحد ضد بارما. من ناحية أخرى، يتوجه سندرلاند إلى إيطاليا مدعومًا بفوزه 1-0 على نيوكاسل يونايتد في ملعب سانت جيمس بارك، حيث يأمل ريجيس لو بريس في عودة العديد من اللاعبين المصابين إلى التشكيلة. ومن المتوقع أن يتوافد آلاف من مشجعي سندرلاند إلى ميلانو هذا الأسبوع، في الوقت الذي يستعد فيه «القطط السوداء» لمواجهة الفريق الحائز على لقب دوري أبطال أوروبا سبع مرات.",
+      "تتم رعاية تغطية صحيفة «إيكو» لمباريات الدوري الأوروبي من قبل شركة «موبيليتي كير سولوشنز» — مزود خدمات التنقل الحائز على جوائز في سندرلاند والمناطق المحيطة بها (شركة العام في مجال التنقل لعام 2026 من مجلة «هيلثكير ماترز»). سواء كنت بحاجة إلى دراجات كهربائية للمساعدة على التنقل أو أدوات مساعدة للحياة اليومية أو تعديلات على المركبات، فإن «Mobility Care Solutions» هنا لتقديم يد العون من أجل جعل حياتك اليومية أسهل قليلاً. تفضل بزيارة صالة العرض الخاصة بنا اليوم. مقالتك التالية: 70 صورة رائعة لمشجعي سندرلاند وهم يحتفلون بفوزهم في الديربي ويستفزون مشجعي نيوكاسل يونايتد في ملعب سانت جيمس بارك"
+    ],
     "keyPoints": [],
-    "reportReady": false,
-    "reportQualityVersion": 0,
-    "reportAttemptedAt": "2026-12-09T16:36:32.845Z",
+    "reportReady": true,
+    "reportQualityVersion": 3,
+    "reportAttemptedAt": "2026-12-09T21:29:11.632Z",
+    "articleBackfillAttemptedAt": "2026-12-09T21:29:11.632Z",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/c74d5c9910b0.html",
@@ -238,16 +265,23 @@
     "title": "Former Sunderland and Liverpool defender announces retirement decision at the age of 36",
     "titleAr": "مدافع «سندرلاند» و«ليفربول» السابق يعلن قرار اعتزاله عن عمر يناهز 36 عامًا",
     "summary": "Former Sunderland and Liverpool defender Sebastian Coates has announced his retirement from professional football",
-    "summaryAr": "أعلن سيباستيان كواتيس، المدافع السابق في فريقي سندرلاند وليفربول، اعتزاله كرة القدم الاحترافية",
+    "summaryAr": "أعلن المدافع السابق لفريق سندرلاند، سيباستيان كواتيس، اعتزاله كرة القدم الاحترافية عن عمر يناهز 36 عامًا، ليضع بذلك حدًا لمسيرة ناجحة امتدت لما يقرب من عقدين من الزمن.  وكان اللاعب الأوروغواياني قد انضم في البداية إلى سندرلاند على سبيل الإعارة لمدة موسم واحد قادمًا من ليفربول في سبتمبر 2014، ليلعب تحت قيادة مواطنه غوس بوييت في «استاد أوف لايت».",
     "image": "https://www.sunderlandecho.com/jpim-static/image/2025/03/23/12/18/GettyImages-461015538.jpeg?width=1200&auto=webp&trim=2%2C0%2C3%2C0",
     "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/former-sunderland-and-liverpool-defender-announces-retirement-decision-at-the-age-of-36-9494213",
     "publishedAt": "Wed, 09 Dec 2026 08:55:56 GMT",
     "date": "Wed, 09 Dec 2026 08:55:56 GMT",
-    "paragraphs": [],
+    "paragraphs": [
+      "أعلن المدافع السابق لفريق سندرلاند، سيباستيان كواتيس، اعتزاله كرة القدم الاحترافية عن عمر يناهز 36 عامًا، ليضع بذلك حدًا لمسيرة ناجحة امتدت لما يقرب من عقدين من الزمن. وكان اللاعب الأوروغواياني قد انضم في البداية إلى سندرلاند على سبيل الإعارة لمدة موسم واحد قادمًا من ليفربول في سبتمبر 2014، ليلعب تحت قيادة مواطنه غوس بوييت في «استاد أوف لايت». ورغم أن فرص المشاركة كانت محدودة في البداية، إلا أن كواتس أصبح لاعباً أساسياً تحت قيادة ديك أدفوكات في المراحل الأخيرة من الموسم، حيث لعب كل دقيقة من المباريات الست الأخيرة لساندرلاند في الدوري الإنجليزي الممتاز، مما ساعد «القطط السوداء» على البقاء في الدوري.",
+      "وقد أهّلته أدائه المتميز للانتقال بشكل نهائي إلى «ويرسايد» في يوليو 2015، على الرغم من أنه انضم لاحقًا إلى نادي «سبورتينغ لشبونة» على سبيل الإعارة في يناير 2016 قبل أن يكمل انتقاله بشكل نهائي في العام التالي. وقد قضى كوتس أكثر فترات مسيرته الأوروبية نجاحًا في البرتغال، حيث تولى شارة قيادة فريق سبورتينغ وساعد النادي على إنهاء انتظار دام 19 عامًا للفوز بلقب الدوري تحت قيادة روبن أموريم في عام 2021. وعاد المدافع إلى نادي طفولته «ناسيونال» في صيف عام 2024، بعد أن أمضى ثماني سنوات ونصف مع «سبورتينغ».",
+      "قبل انضمامه إلى سندرلاند، خاض كوتس 24 مباراة مع ليفربول، وفاز بكأس الرابطة في عام 2012، وسجل هدفًا رائعًا بضربة رأسية أكروباتية لا تُنسى في مرمى كوينز بارك رينجرز. انضم إلى قناة «إيكو» على واتساب المخصصة لنادي ساندرلاند (SAFC) لتتلقى آخر الأخبار ومستجدات الفريق والإصابات مباشرةً على هاتفك. ما عليك سوى النقر على هذا الرابط للانضمام. كما تمتع كوتس بمسيرة دولية متميزة، حيث خاض 51 مباراة دولية مع منتخب أوروغواي وساعد بلاده على الفوز بكأس أمريكا الجنوبية عام 2011، عندما حصل على لقب أفضل لاعب شاب في البطولة.",
+      "أعلن نادي ليفربول يوم الثلاثاء عن اعتزال مدافعه السابق، حيث يختتم كواتس مسيرته التي قادته من أوروغواي إلى إنجلترا والبرتغال قبل أن يعود إلى وطنه. تغطية صحيفة «إيكو» لدوري أوروبا برعاية «موبيلتي كير سولوشنز» - مزود خدمات التنقل الحائز على جوائز في سندرلاند والمناطق المحيطة بها (شركة العام 2026 في مجال خدمات التنقل من «هيلثكير ماترز»). للحصول على الدراجات البخارية المخصصة للتنقل، وأدوات المساعدة على العيش، وتعديلات المركبات، فإن «Mobility Care Solutions» هنا لتقديم يد العون لجعل الحياة اليومية أسهل قليلاً. تفضل بزيارة صالة العرض الخاصة بنا اليوم.",
+      "قراءتك التالية: 70 صورة رائعة لمشجعي سندرلاند وهم يحتفلون بفوزهم في الديربي ويستفزون مشجعي نيوكاسل يونايتد في ملعب سانت جيمس بارك"
+    ],
     "keyPoints": [],
-    "reportReady": false,
-    "reportQualityVersion": 0,
-    "reportAttemptedAt": "2026-12-09T08:05:08.306Z",
+    "reportReady": true,
+    "reportQualityVersion": 3,
+    "reportAttemptedAt": "2026-12-09T21:29:15.544Z",
+    "articleBackfillAttemptedAt": "2026-12-09T21:29:15.544Z",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/1596e5141258.html",
@@ -278,6 +312,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T08:46:25.594Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b16a9d64f103.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b16a9d64f103.html"
@@ -293,11 +328,25 @@
     "url": "https://rokerreport.sbnation.com/?p=161793",
     "publishedAt": "2026-12-09T02:38:42-05:00",
     "date": "2026-12-09T02:38:42-05:00",
-    "paragraphs": [],
+    "paragraphs": [
+      "ما زلنا نحتفل بفوزنا في مباراة الديربي تلك، لكن هناك مناسبة كبرى أخرى على الأبواب، حيث يستعد سندرلاند لمواجهة إيه سي ميلان في ملعب سان سيرو!",
+      "ينضم إلى جاف جيسون جونز من صحيفة «ساندرلاند إيكو» لاستعراض فوز نيوكاسل، والتطلع بحماس إلى مغامرة الخميس الأوروبية، ومناقشة إنجاز بارز آخر حققه لوك أونين.",
+      "🔴 ما مدى شعورك بالسعادة الآن بعد الفوز على «المغز»؟",
+      "🔴 لوك أونين يصل إلى 300 مباراة أساسية – يا لها من رحلة!",
+      "🇮🇹 أونين يستعد الآن لقيادة فريق سندرلاند في ملعب سان سيرو",
+      "لا تفوت أي حلقة أخرى من برنامجنا اليومي المجاني عن نادي سندرلاند.",
+      "📱 وسائل التواصل الاجتماعي: يمكنكم متابعتنا على @RokerReport على معظم المنصات.",
+      "🌐 للاطلاع على المحتوى اليومي الذي يكتبه مشجعو نادي نيوكاسل يونايتد (SAFC)، تفضل بزيارة الموقع https://rokerreport.sbnation.com",
+      "يُقدَّم لكم هذا الحلقة بالتعاون مع الفريق الرائع في «ANDY’S MAN CLUB SUNDERLAND».",
+      "«ANDY’S MAN CLUB» هي مؤسسة خيرية تعنى بالوقاية من الانتحار بين الرجال، وتقدم مجموعات دعم مجانية تعتمد على التفاعل بين الأقران في جميع أنحاء المملكة المتحدة وعبر الإنترنت، وتساعد في القضاء على الوصمة المرتبطة بالصحة النفسية للرجال من خلال قوة الحوار.",
+      "تُعقد اجتماعات ساندرلاند كل يوم اثنين في الساعة 7 مساءً (باستثناء أيام العطلات الرسمية). ولا حاجة إلى إحالة أو تسجيل، كما لا يوجد أي ضغط للتحدث.",
+      "📍 ابحث عن المجموعة الأقرب إليك: https://andysmanclub.co.uk/groups/"
+    ],
     "keyPoints": [],
-    "reportReady": false,
-    "reportQualityVersion": 0,
-    "reportAttemptedAt": "2026-12-09T09:56:32.007Z",
+    "reportReady": true,
+    "reportQualityVersion": 3,
+    "reportAttemptedAt": "2026-12-09T21:29:19.677Z",
+    "articleBackfillAttemptedAt": "2026-12-09T21:29:19.677Z",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/e301c1af2f30.html",
@@ -319,6 +368,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:47:44.505Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/cc53e1b14ede.html",
@@ -340,6 +390,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T07:55:15.898Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/a5e2fccd3108.html",
@@ -361,6 +412,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T11:42:07.525Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/a4dccaa0b482.html",
@@ -382,6 +434,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T13:08:36.595Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/c7498df44fb3.html",
@@ -403,6 +456,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T15:07:53.451Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/2d70ca0254c7.html",
@@ -449,6 +503,7 @@
     "reportReady": true,
     "reportQualityVersion": 2,
     "reportAttemptedAt": "2026-12-09T16:50:43.769Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/d89b5ae86378.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/d89b5ae86378.html"
@@ -485,6 +540,7 @@
     "reportReady": true,
     "reportQualityVersion": 2,
     "reportAttemptedAt": "2026-12-09T16:33:55.106Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ef542970ecea.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ef542970ecea.html"
@@ -505,6 +561,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:45:52.907Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/969c0e16675a.html",
@@ -526,6 +583,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:47:36.523Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.775Z",
     "articlePath": "news/e4c2851a63df.html",
@@ -547,6 +605,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:32:20.502Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.776Z",
     "articlePath": "news/3597342900f2.html",
@@ -568,6 +627,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:33:56.418Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.776Z",
     "articlePath": "news/90be785fa279.html",
@@ -589,6 +649,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.776Z",
     "articlePath": "news/3142781608ab.html",
@@ -621,6 +682,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:56:29.398Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/265471a738a8.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/265471a738a8.html"
@@ -653,6 +715,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T16:33:22.476Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/c816716a089c.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/c816716a089c.html"
@@ -680,6 +743,7 @@
     "reportReady": true,
     "reportQualityVersion": 2,
     "reportAttemptedAt": "2026-12-09T15:08:37.099Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/9f94a9b46f80.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/9f94a9b46f80.html"
@@ -712,6 +776,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T15:07:21.224Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/214df4385697.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/214df4385697.html"
@@ -749,6 +814,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T13:09:51.066Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/5d8d54ff0c2c.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/5d8d54ff0c2c.html"
@@ -782,6 +848,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T13:08:19.490Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/235b82b35c11.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/235b82b35c11.html"
@@ -814,6 +881,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T11:43:24.704Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/14a125446191.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/14a125446191.html"
@@ -844,6 +912,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T11:41:34.858Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/2af6b71e5c5b.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/2af6b71e5c5b.html"
@@ -876,6 +945,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:56:31.494Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/5bd78fedb3e1.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/5bd78fedb3e1.html"
@@ -906,6 +976,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:34:48.990Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4b7d78c34aca.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4b7d78c34aca.html"
@@ -936,6 +1007,7 @@
     "reportReady": true,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:28:03.936Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": true,
     "articlePath": "news/a873f2c8a98e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/a873f2c8a98e.html"
@@ -973,6 +1045,7 @@
     "reportReady": true,
     "reportQualityVersion": 2,
     "reportAttemptedAt": "2026-12-09T18:07:57.266Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/a6f6897d0a1a.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/a6f6897d0a1a.html"
@@ -993,6 +1066,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:46:27.179Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/618c7def0d33.html",
@@ -1014,6 +1088,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T08:38:25.788Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/30eef8db80fd.html",
@@ -1035,6 +1110,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T08:48:37.789Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/99d3b462afb4.html",
@@ -1071,6 +1147,7 @@
     "reportReady": true,
     "reportQualityVersion": 2,
     "reportAttemptedAt": "2026-12-09T18:32:21.569Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b8a14dd3fea4.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b8a14dd3fea4.html"
@@ -1091,6 +1168,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T08:48:38.428Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/337c36d09113.html",
@@ -1112,6 +1190,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T08:48:39.491Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/5da35388a14a.html",
@@ -1133,6 +1212,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T08:48:40.364Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/afde044d67b5.html",
@@ -1154,6 +1234,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:27:55.530Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/90b5f9ac2720.html",
@@ -1175,6 +1256,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:28:36.931Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/cfb88845dc19.html",
@@ -1196,6 +1278,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:34:32.199Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/799af2b0f534.html",
@@ -1217,6 +1300,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:35:22.052Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/ab386ca8ca18.html",
@@ -1238,6 +1322,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/dd25c36b3311.html",
@@ -1259,6 +1344,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/73374828feb1.html",
@@ -1280,6 +1366,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/79927348d5c3.html",
@@ -1301,6 +1388,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/28fc57921d59.html",
@@ -1322,6 +1410,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/58cbe716c717.html",
@@ -1343,6 +1432,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/b82adbaa9931.html",
@@ -1364,6 +1454,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.777Z",
     "articlePath": "news/e1088a48db73.html",
@@ -1385,6 +1476,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.778Z",
     "articlePath": "news/2ac63765f649.html",
@@ -1406,6 +1498,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.778Z",
     "articlePath": "news/ece245aec6f4.html",
@@ -1427,6 +1520,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T20:28:14.416Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "deeplShortTextBackfilledAt": "2026-12-09T20:36:20.778Z",
     "articlePath": "news/7eebc5056333.html",
@@ -1448,6 +1542,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T20:36:20.778Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/cbafc863136f.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cbafc863136f.html"
@@ -1468,6 +1563,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T20:36:59.267Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/6f8f2501d337.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/6f8f2501d337.html"
@@ -1488,6 +1584,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T20:37:31.711Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/15e01b59544b.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/15e01b59544b.html"
@@ -1508,6 +1605,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T20:38:04.185Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/d00105600354.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/d00105600354.html"
@@ -1528,6 +1626,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T20:38:36.254Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/02514dd4f253.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/02514dd4f253.html"
@@ -1548,6 +1647,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/8c62a94d337c.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/8c62a94d337c.html"
@@ -1568,6 +1668,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/490599cfffcb.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/490599cfffcb.html"
@@ -1588,6 +1689,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/93f8aa5dbee5.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/93f8aa5dbee5.html"
@@ -1608,6 +1710,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/9c0cd6e468b4.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/9c0cd6e468b4.html"
@@ -1628,6 +1731,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/d76dbfd248f0.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/d76dbfd248f0.html"
@@ -1648,6 +1752,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/f98626d394c7.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/f98626d394c7.html"
@@ -1668,6 +1773,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/712dc11ff777.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/712dc11ff777.html"
@@ -1688,6 +1794,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/8baaf686847c.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/8baaf686847c.html"
@@ -1708,6 +1815,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/3b460776c450.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/3b460776c450.html"
@@ -1728,6 +1836,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4df6c9792f52.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4df6c9792f52.html"
@@ -1748,6 +1857,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/2f52d37327a2.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/2f52d37327a2.html"
@@ -1768,6 +1878,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/016bc5a0b622.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/016bc5a0b622.html"
@@ -1788,6 +1899,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/a4d1f3fef636.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/a4d1f3fef636.html"
@@ -1808,6 +1920,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/503f3b54ea86.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/503f3b54ea86.html"
@@ -1828,6 +1941,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/727bf243b6bf.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/727bf243b6bf.html"
@@ -1848,6 +1962,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/7e35d5523f8e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/7e35d5523f8e.html"
@@ -1868,6 +1983,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/6b6139133e63.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/6b6139133e63.html"
@@ -1888,6 +2004,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/29800cf38efe.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/29800cf38efe.html"
@@ -1908,6 +2025,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ec50a98bf87a.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ec50a98bf87a.html"
@@ -1928,6 +2046,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/9f0555327497.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/9f0555327497.html"
@@ -1948,6 +2067,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/f5da7fc225aa.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/f5da7fc225aa.html"
@@ -1968,6 +2088,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/40d33a865b70.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/40d33a865b70.html"
@@ -1988,6 +2109,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b77b04c512aa.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b77b04c512aa.html"
@@ -2008,6 +2130,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/8003bb9ca724.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/8003bb9ca724.html"
@@ -2028,6 +2151,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/6cd8075cf2fc.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/6cd8075cf2fc.html"
@@ -2048,6 +2172,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b0223bd07496.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b0223bd07496.html"
@@ -2068,6 +2193,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/3344b9a6e007.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/3344b9a6e007.html"
@@ -2088,6 +2214,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/f6a849715111.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/f6a849715111.html"
@@ -2108,6 +2235,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/aec4132b3fc4.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/aec4132b3fc4.html"
@@ -2128,6 +2256,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/e4f86fe2f0cf.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/e4f86fe2f0cf.html"
@@ -2148,6 +2277,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/5c17794a55fe.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/5c17794a55fe.html"
@@ -2168,6 +2298,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/0da8e054b8df.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/0da8e054b8df.html"
@@ -2188,6 +2319,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/647595397cdb.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/647595397cdb.html"
@@ -2208,6 +2340,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/bbe2198dccc9.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/bbe2198dccc9.html"
@@ -2228,6 +2361,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b0a9b3eeed77.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b0a9b3eeed77.html"
@@ -2248,6 +2382,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/3cd5ebae19a1.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/3cd5ebae19a1.html"
@@ -2268,6 +2403,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/0f6fe3c45fa8.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/0f6fe3c45fa8.html"
@@ -2288,6 +2424,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/7b23f4278baa.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/7b23f4278baa.html"
@@ -2308,6 +2445,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/86e27df6bb80.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/86e27df6bb80.html"
@@ -2328,6 +2466,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/23dc653695c9.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/23dc653695c9.html"
@@ -2348,6 +2487,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ab201611470e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ab201611470e.html"
@@ -2368,6 +2508,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/09fff9c7d8f5.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/09fff9c7d8f5.html"
@@ -2388,6 +2529,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/a81991a6005f.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/a81991a6005f.html"
@@ -2408,6 +2550,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/593b1b496baa.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/593b1b496baa.html"
@@ -2428,6 +2571,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/5997a4414d2f.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/5997a4414d2f.html"
@@ -2448,6 +2592,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/35b2a8cc2300.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/35b2a8cc2300.html"
@@ -2468,6 +2613,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/fd557ee0a2c5.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/fd557ee0a2c5.html"
@@ -2488,6 +2634,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/e0df65efb411.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/e0df65efb411.html"
@@ -2508,6 +2655,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/64b3cb202d12.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/64b3cb202d12.html"
@@ -2528,6 +2676,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/2caaaff0dd1d.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/2caaaff0dd1d.html"
@@ -2548,6 +2697,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/477a3c14a8f5.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/477a3c14a8f5.html"
@@ -2568,6 +2718,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/f88fb5ce4a2f.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/f88fb5ce4a2f.html"
@@ -2588,6 +2739,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/7a18c1cb4661.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/7a18c1cb4661.html"
@@ -2608,6 +2760,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/0a6d8fdc071e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/0a6d8fdc071e.html"
@@ -2628,6 +2781,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/cc8dee5db1a8.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cc8dee5db1a8.html"
@@ -2648,6 +2802,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/55e69eb58be9.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/55e69eb58be9.html"
@@ -2668,6 +2823,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/dec8ddbdd6c2.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/dec8ddbdd6c2.html"
@@ -2688,6 +2844,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/2623c6f7538b.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/2623c6f7538b.html"
@@ -2708,6 +2865,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/92547c68e432.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/92547c68e432.html"
@@ -2728,6 +2886,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ab4a1b56dbef.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ab4a1b56dbef.html"
@@ -2748,6 +2907,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/031c0dd4b024.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/031c0dd4b024.html"
@@ -2768,6 +2928,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/2e7a0cd3d66b.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/2e7a0cd3d66b.html"
@@ -2788,6 +2949,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b0b2b28c9bf2.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b0b2b28c9bf2.html"
@@ -2808,6 +2970,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4114e4f6d632.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4114e4f6d632.html"
@@ -2828,6 +2991,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/6da2979aaa5b.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/6da2979aaa5b.html"
@@ -2848,6 +3012,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/8ad6fbf7affa.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/8ad6fbf7affa.html"
@@ -2868,6 +3033,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/42d0617d9bc8.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/42d0617d9bc8.html"
@@ -2888,6 +3054,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/331ba912d280.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/331ba912d280.html"
@@ -2908,6 +3075,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/108e8a8c680e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/108e8a8c680e.html"
@@ -2928,6 +3096,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/9d5cec1c3be7.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/9d5cec1c3be7.html"
@@ -2948,6 +3117,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/d21400002f78.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/d21400002f78.html"
@@ -2968,6 +3138,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/6aa743206a60.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/6aa743206a60.html"
@@ -2988,6 +3159,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/16822f26b840.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/16822f26b840.html"
@@ -3008,6 +3180,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/727f60ed6f84.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/727f60ed6f84.html"
@@ -3028,6 +3201,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/80139a6782bc.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/80139a6782bc.html"
@@ -3048,6 +3222,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ec54c018fe24.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ec54c018fe24.html"
@@ -3068,6 +3243,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/316f9b9bf5c5.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/316f9b9bf5c5.html"
@@ -3088,6 +3264,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ee2b91a99158.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ee2b91a99158.html"
@@ -3108,6 +3285,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ed9559e4a65c.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ed9559e4a65c.html"
@@ -3128,6 +3306,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/c681950aeb56.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/c681950aeb56.html"
@@ -3148,6 +3327,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/3c20362fdb43.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/3c20362fdb43.html"
@@ -3168,6 +3348,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b046f0b468cf.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b046f0b468cf.html"
@@ -3188,6 +3369,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/2cd50f361ce6.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/2cd50f361ce6.html"
@@ -3208,6 +3390,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/c51acb65964d.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/c51acb65964d.html"
@@ -3228,6 +3411,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b1674d5787b2.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b1674d5787b2.html"
@@ -3248,6 +3432,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/f13c43598c18.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/f13c43598c18.html"
@@ -3268,6 +3453,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/9d78c7599e1a.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/9d78c7599e1a.html"
@@ -3288,6 +3474,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4b0c477b5c94.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4b0c477b5c94.html"
@@ -3308,6 +3495,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/7209feee51a7.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/7209feee51a7.html"
@@ -3328,6 +3516,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4e527ca67699.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4e527ca67699.html"
@@ -3348,6 +3537,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b584cdbcbfc0.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b584cdbcbfc0.html"
@@ -3368,6 +3558,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/374a8eb094f3.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/374a8eb094f3.html"
@@ -3388,6 +3579,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b30b70504a0f.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b30b70504a0f.html"
@@ -3408,6 +3600,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b6ed92cef4f9.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b6ed92cef4f9.html"
@@ -3428,6 +3621,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/61f46816248b.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/61f46816248b.html"
@@ -3448,6 +3642,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/16e77b43921d.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/16e77b43921d.html"
@@ -3468,6 +3663,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/a9451d8b7757.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/a9451d8b7757.html"
@@ -3488,6 +3684,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/0f0809a9166c.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/0f0809a9166c.html"
@@ -3508,6 +3705,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/adf6a1c0d2d2.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/adf6a1c0d2d2.html"
@@ -3528,6 +3726,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/f3498958a085.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/f3498958a085.html"
@@ -3548,6 +3747,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/efb1d8b1e444.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/efb1d8b1e444.html"
@@ -3568,6 +3768,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/77f13c6bb64a.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/77f13c6bb64a.html"
@@ -3588,6 +3789,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/1cfea1b11ae1.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/1cfea1b11ae1.html"
@@ -3608,6 +3810,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4a2b9e08583a.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4a2b9e08583a.html"
@@ -3628,6 +3831,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/333a9d2c83f0.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/333a9d2c83f0.html"
@@ -3648,6 +3852,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/ca6a20ed5da3.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/ca6a20ed5da3.html"
@@ -3668,6 +3873,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/d18d59f952db.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/d18d59f952db.html"
@@ -3688,6 +3894,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/3ffb62cfb065.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/3ffb62cfb065.html"
@@ -3708,6 +3915,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/cddcba1201a3.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cddcba1201a3.html"
@@ -3728,6 +3936,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/d4df8a5d2338.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/d4df8a5d2338.html"
@@ -3748,6 +3957,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/6dee55fe2633.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/6dee55fe2633.html"
@@ -3768,6 +3978,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4856abf97127.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4856abf97127.html"
@@ -3788,6 +3999,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/f41703936f94.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/f41703936f94.html"
@@ -3808,6 +4020,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/1ae376cfa85a.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/1ae376cfa85a.html"
@@ -3828,6 +4041,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:07:16.525Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/10b56a375306.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/10b56a375306.html"
@@ -3848,6 +4062,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T18:08:17.544Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/877cafb46099.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/877cafb46099.html"
@@ -3868,6 +4083,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T15:07:11.057Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/1ce782eff039.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/1ce782eff039.html"
@@ -3888,6 +4104,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T15:08:24.303Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/5ce1cb14aaa4.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/5ce1cb14aaa4.html"
@@ -3908,6 +4125,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T16:33:14.629Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/2643a4ddb733.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/2643a4ddb733.html"
@@ -3928,6 +4146,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T16:36:21.357Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/61dd7f3b3917.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/61dd7f3b3917.html"
@@ -3948,6 +4167,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T16:50:03.315Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/e98d1e63f7c5.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/e98d1e63f7c5.html"
@@ -3968,6 +4188,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T16:52:06.653Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/70a09d30716e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/70a09d30716e.html"
@@ -3988,6 +4209,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:28:37.599Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/b13bfa946a59.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/b13bfa946a59.html"
@@ -4008,6 +4230,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:34:42.292Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/cc33145582b4.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cc33145582b4.html"
@@ -4028,6 +4251,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:35:22.956Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/bf3bf3884de2.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/bf3bf3884de2.html"
@@ -4048,6 +4272,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:56:30.707Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/6d91639ce882.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/6d91639ce882.html"
@@ -4068,6 +4293,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:57:07.666Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/baaa892b86bd.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/baaa892b86bd.html"
@@ -4088,6 +4314,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T11:41:27.201Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/04488ef92792.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/04488ef92792.html"
@@ -4108,6 +4335,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T11:43:16.341Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/28ebdd987306.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/28ebdd987306.html"
@@ -4128,6 +4356,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T13:08:05.202Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/c570b61ae4f4.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/c570b61ae4f4.html"
@@ -4148,6 +4377,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T13:09:43.396Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/db0718293b99.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/db0718293b99.html"
@@ -4168,6 +4398,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:06:17.313Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4b14f71fbd5c.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4b14f71fbd5c.html"
@@ -4188,6 +4419,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:06:25.333Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/4e5c8f749535.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/4e5c8f749535.html"
@@ -4208,6 +4440,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:06:36.503Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/9500a0c34e66.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/9500a0c34e66.html"
@@ -4228,6 +4461,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:06:50.918Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/aeca45265a6e.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/aeca45265a6e.html"
@@ -4248,6 +4482,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:07:03.101Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/cfe4396061e3.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cfe4396061e3.html"
@@ -4268,6 +4503,7 @@
     "reportReady": false,
     "reportQualityVersion": 0,
     "reportAttemptedAt": "2026-12-09T09:27:56.977Z",
+    "articleBackfillAttemptedAt": "",
     "breaking": false,
     "articlePath": "news/cefd66524f11.html",
     "shareUrl": "https://sunderlandarabic.github.io/news/cefd66524f11.html"
