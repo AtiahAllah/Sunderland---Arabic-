@@ -523,28 +523,28 @@ jobs:
 
           function extractReaderArticleText(value) {
             return String(value || "")
-              .replace(/^\\uFEFF/, "")
+              .replace(/^\uFEFF/, "")
               .replace(/^Title:.*$/gim, " ")
               .replace(/^URL Source:.*$/gim, " ")
               .replace(/^Published Time:.*$/gim, " ")
-              .replace(/^Markdown Content:\\s*$/gim, " ")
-              .replace(/!\\[[^\\]]*\\]\\([^)]+\\)/g, " ")
-              .replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g, "$1")
-              .replace(/^\\s*#{1,6}\\s*/gm, "")
-              .replace(/^\\s*>\\s?/gm, "")
+              .replace(/^Markdown Content:\s*$/gim, " ")
+              .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+              .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+              .replace(/^\s*#{1,6}\s*/gm, "")
+              .replace(/^\s*>\s?/gm, "")
               .replace(/[*_`]/g, "")
-              .replace(/\\s+/g, " ")
+              .replace(/\s+/g, " ")
               .trim();
           }
 
           function isUsableArticleText(value) {
             const text = clean(value);
-            const words = text.split(/\\s+/).filter(Boolean).length;
+            const words = text.split(/\s+/).filter(Boolean).length;
             return (
               text.length >= 700 &&
               words >= 120 &&
               !/content truncated|read the full article|subscribe to continue/i.test(text) &&
-              !/\\[\\s*(?:\\.{2,}|…)\\s*\\]/.test(text)
+              !/\[\s*(?:\.{2,}|…)\s*\]/.test(text)
             );
           }
 
