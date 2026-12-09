@@ -1238,16 +1238,6 @@ jobs:
                   image
                 });
               }
-              // تحقق فعلي من استجابة CDN لصور الأخبار الرسمية.
-              const imageSamples = [...officialApiByPath.values()].filter(item => item.image).slice(0, 5);
-              for (const sample of imageSamples) {
-                try {
-                  const response = await fetch(sample.image, { method: "HEAD", signal: AbortSignal.timeout(12000) });
-                  console.log("اختبار صورة CDN:", response.status, response.headers.get("content-type"), sample.image);
-                } catch (error) {
-                  console.log("فشل اختبار صورة CDN:", error.message, sample.image);
-                }
-              }
               console.log("أخبار Gamechanger المستخرجة:", apiArticles.length,
                 "| أخبار بصور:", [...officialApiByPath.values()].filter(item => item.image).length);
             } catch (error) {
