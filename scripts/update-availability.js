@@ -76,7 +76,9 @@ async function main() {
       const context = contextFor(article, englishName);
       if (!context) continue;
 
-      const type = SUSPENSION.test(context) ? "suspension" : INJURY.test(context) ? "injury" : "";
+      // "injury time" describes match time, not a player injury.
+      const injuryContext = context.replace(/\binjury\s+time\b/gi, "");
+      const type = SUSPENSION.test(context) ? "suspension" : INJURY.test(injuryContext) ? "injury" : "";
       if (!type) continue;
 
       const candidate = {
