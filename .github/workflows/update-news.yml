@@ -505,8 +505,10 @@ jobs:
             sections.push(...articleMatches, ...mainMatches, ...contentMatches);
 
             if (!sections.length) {
-              console.log("لم يتم العثور على قسم المقال");
-              return "";
+              // بعض صفحات SAFC لا تستخدم article/main أو أسماء أقسام ثابتة؛
+              // استخرج الفقرات من الصفحة كاملة ثم دع مرشحات الفقرات والضوضاء تعزل متن الخبر.
+              console.log("لم يتم العثور على قسم محدد؛ تجربة استخراج فقرات الصفحة مع الفلترة");
+              sections.push(html);
             }
 
             const cleanedParagraphs = [];
@@ -604,10 +606,10 @@ jobs:
 
               // بعض روابط Roker Report في RSS تستخدم ?p=ID؛ نلتقط الرابط الدائم
               // من التحويل أو وسم canonical قبل تمريره إلى القارئ الاحتياطي.
-              const linkTags = html.match(/<link\\b[^>]*>/gi) || [];
+              const linkTags = html.match(/<link\b[^>]*>/gi) || [];
               for (const tag of linkTags) {
-                if (!/\\brel=["']canonical["']/i.test(tag)) continue;
-                const href = tag.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+                if (!/\brel=["']canonical["']/i.test(tag)) continue;
+                const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
                 if (!href) continue;
                 try {
                   canonicalUrl = new URL(decode(href), page.finalUrl || url).href;
