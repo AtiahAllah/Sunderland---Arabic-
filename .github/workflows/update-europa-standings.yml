@@ -117,7 +117,8 @@ jobs:
               season,
               phase: 'League phase',
               source: 'ESPN',
-              sourceUrl: 'https://www.uefa.com/uefaeuropaleague/standings/',
+              sourceUrl: source,
+              officialSourceUrl: 'https://www.uefa.com/uefaeuropaleague/standings/',
               table
             };
 
