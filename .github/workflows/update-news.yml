@@ -303,6 +303,13 @@ jobs:
               return false;
             }
 
+            if (
+              host === "news.google.com" &&
+              item.source === "SAFC Official"
+            ) {
+              return true;
+            }
+
             if (host === "rokerreport.sbnation.com") {
               return true;
             }
@@ -342,17 +349,36 @@ jobs:
           async function resolveOfficialNewsUrl(url) {
             if (!/news\.google\.com\/rss\/articles\//i.test(url)) return url;
 
+            const isOfficial = value =>
+              /^https?:\/\/(?:www\.)?safc\.com\/news\//i.test(value || "");
+
             try {
+              const token = url.match(/\/articles\/([^?]+)/i)?.[1] || "";
+              if (token) {
+                const decoded = Buffer.from(token, "base64url").toString("utf8");
+                const embedded = decoded.match(/https?:\/\/(?:www\.)?safc\.com\/news\/[A-Za-z0-9/_-]+/i)?.[0];
+                if (isOfficial(embedded)) return embedded;
+              }
+
               const response = await fetch(url, {
                 headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
                 redirect: "follow",
                 signal: AbortSignal.timeout(15000)
               });
+
               const finalUrl = response.url || url;
-              try { await response.body?.cancel(); } catch {}
-              return /^https?:\/\/www\.safc\.com\/news\//i.test(finalUrl)
-                ? finalUrl
-                : url;
+              const html = await response.text();
+
+              if (isOfficial(finalUrl)) return finalUrl;
+
+              const canonical = html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
+              if (isOfficial(canonical)) return canonical;
+
+              const embedded = html.match(/https?:\\/\\/(?:www\\.)?safc\\.com\\/news\\/[A-Za-z0-9/_-]+/i)?.[0]
+                ?.replace(/\\\\\//g, "/");
+              if (isOfficial(embedded)) return embedded;
+
+              return url;
             } catch (error) {
               console.log("تعذر تحويل رابط Google News إلى رابط النادي:", error.message);
               return url;
@@ -1257,13 +1283,15 @@ jobs:
               const merged = { ...(old || {}), ...item };
 
               // لا تسمح لخريطة الموقع التي لا تحمل ملخصًا بإلغاء بيانات Google News أو RSS.
-              if (item.source === "SAFC Official") {
-                if (old?.title && old.source !== "SAFC Official") merged.title = old.title;
-                if (old?.summary && !item.summary) merged.summary = old.summary;
-                if (old?.image && !item.image) merged.image = old.image;
-                if (old?.publishedAt && !item.publishedAt) merged.publishedAt = old.publishedAt;
-                if (old?.source === "SAFC Official News Search") merged.source = "SAFC Official";
+              if (!item.summary && old?.summary) {
+                merged.title = old.title || item.title;
+                merged.summary = old.summary;
+                merged.titleAr = old.titleAr || merged.titleAr;
+                merged.summaryAr = old.summaryAr || merged.summaryAr;
               }
+
+              if (!item.image && old?.image) merged.image = old.image;
+              if (!item.publishedAt && old?.publishedAt) merged.publishedAt = old.publishedAt;
 
               combinedByUrl.set(item.url, merged);
             }
