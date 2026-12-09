@@ -895,6 +895,42 @@ jobs:
             return "";
           }
 
+          // استخراج صورة بطاقة الخبر من صفحة النادي الرئيسية حول رابط المقال.
+          // منصة Gamechanger قد تضع الصورة خارج رابط العنوان داخل بطاقة الخبر.
+          function extractNearbyOfficialImage(sourceHtml, articleHref, baseUrl) {
+            try {
+              const absoluteUrl = new URL(articleHref, baseUrl);
+              const variants = [articleHref, absoluteUrl.href, absoluteUrl.pathname].filter(Boolean);
+              let index = -1;
+              for (const value of variants) {
+                index = sourceHtml.indexOf(value);
+                if (index >= 0) break;
+              }
+              if (index < 0) return "";
+
+              const region = sourceHtml.slice(
+                Math.max(0, index - 7000),
+                Math.min(sourceHtml.length, index + 12000)
+              );
+              const cdnImages = [
+                ...region.matchAll(/https?:\\?\/\\?\/images\.gc\.safcservices\.com\/[^"'\s<>\\]+/gi)
+              ].map(match => match[0].replace(/\\\//g, "/"));
+              const parsed = extractArticleImage(region, baseUrl);
+
+              for (const candidate of [...cdnImages, parsed].filter(Boolean)) {
+                try {
+                  const image = new URL(candidate, baseUrl);
+                  if (
+                    /^https?:$/.test(image.protocol) &&
+                    /images\.gc\.safcservices\.com/i.test(image.hostname) &&
+                    !/(?:logo|icon|avatar|placeholder|sprite|badge)/i.test(image.pathname)
+                  ) return image.href;
+                } catch {}
+              }
+            } catch {}
+            return "";
+          }
+
           async function getArticleMetadata(url) {
             try {
               let html = "";
@@ -1164,6 +1200,9 @@ jobs:
             }
 
             console.log("تم إنشاء صفحات الأخبار:", news.length);
+            console.log("أخبار النادي التي لديها صورة:", news.filter(item =>
+              String(item.source || "").startsWith("SAFC Official") && validUrl(item.image)
+            ).length);
           }
 
           async function main() {
@@ -1198,7 +1237,8 @@ jobs:
                     const locations = blocks.length
                       ? blocks.map(block => ({
                           url: clean(getTag(block, "loc")),
-                          date: clean(getTag(block, "lastmod"))
+                          date: clean(getTag(block, "lastmod")),
+                          image: clean(getTag(block, "image:loc"))
                         }))
                       : [...document.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)]
                           .map(match => ({ url: clean(match[1]), date: "" }));
@@ -1223,7 +1263,7 @@ jobs:
                         summary: "",
                         url,
                         publishedAt: location.date,
-                        image: ""
+                        image: validUrl(location.image) ? location.image : ""
                       });
 
                       officialCount++;
@@ -1244,8 +1284,16 @@ jobs:
                   console.log("روابط الأخبار في HTML:", officialLinks.length, "| روابط JSON:", jsonLinks.length);
 
                   const candidates = [
-                    ...officialLinks.map(match => ({ href: match[1], rawTitle: match[2] })),
-                    ...jsonLinks.map(match => ({ href: match[1], rawTitle: "" }))
+                    ...officialLinks.map(match => ({
+                      href: match[1],
+                      rawTitle: match[2],
+                      image: extractNearbyOfficialImage(xml, match[1], feed.url)
+                    })),
+                    ...jsonLinks.map(match => ({
+                      href: match[1],
+                      rawTitle: "",
+                      image: extractNearbyOfficialImage(xml, match[1], feed.url)
+                    }))
                   ];
 
                   for (const match of candidates) {
@@ -1264,7 +1312,7 @@ jobs:
                       summary: "",
                       url,
                       publishedAt: "",
-                      image: "",
+                      image: match.image || "",
                       officialSitemap: true
                     };
 
