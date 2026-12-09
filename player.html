@@ -397,16 +397,24 @@
     }
 
     function renderDetails(player, bio = {}) {
+      const birthDate = player.birthDate
+        ? new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(new Date(player.birthDate + 'T00:00:00'))
+        : bio.birthDate;
+
       const details = [
         ['اسم اللاعب', player.name],
         ['رقم القميص', player.number],
         ['المركز', player.role],
         ['النادي الحالي', 'سندرلاند'],
-        ['الجنسية', bio.nationality],
-        ['تاريخ الميلاد', bio.birthDate],
+        ['الجنسية', player.nationality || bio.nationality],
+        ['تاريخ الميلاد', birthDate],
         ['الطول', player.heightCm ? `${player.heightCm} سم` : bio.height],
         ['الوزن', player.weightKg ? `${player.weightKg} كجم` : bio.weight],
-        ['القدم المفضلة', bio.preferredFoot]
+        ['القدم المفضلة', player.preferredFoot || bio.preferredFoot]
       ];
 
       return `
