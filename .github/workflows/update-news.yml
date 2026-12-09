@@ -1208,13 +1208,46 @@ jobs:
           async function main() {
             const allNews = [];
 
-            // تشخيص واجهة الأخبار الجديدة في Gamechanger واكتشاف حقول الصور الفعلية.
+            // مصدر الصور الرسمي: واجهة Gamechanger التي تستخدمها صفحة safc.com.
+            const officialApiByPath = new Map();
             try {
-              const apiUrl = "https://news.cms.web.gc.safcservices.com/v2/search?page.size=5&page.number=1&sort=publishedDateTime%3Adesc";
-              const apiText = await fetchText(apiUrl, 20000);
-              console.log("Gamechanger news API sample:", apiText.slice(0, 5000));
+              const apiUrl = "https://news.cms.web.gc.safcservices.com/v2/search?page.size=100&page.number=1&sort=publishedDateTime%3Adesc";
+              const apiPayload = JSON.parse(await fetchText(apiUrl, 25000));
+              const apiArticles = Array.isArray(apiPayload.data) ? apiPayload.data : [];
+              for (const record of apiArticles) {
+                const attributes = record?.attributes || {};
+                const slug = attributes.postSlug || "";
+                if (!slug) continue;
+                const articlePath = new URL(slug, "https://www.safc.com").pathname.replace(/\\/+$/, "/").toLowerCase();
+                const image = attributes.imageData?.location ||
+                  attributes.imageData?.url ||
+                  attributes.heroSmallImage?.location ||
+                  attributes.listingImage?.location ||
+                  "";
+                officialApiByPath.set(articlePath, {
+                  title: attributes.postTitle || "",
+                  summary: attributes.description || "",
+                  publishedAt: attributes.publishedDateTime || "",
+                  image: validUrl(image) ? image : ""
+                });
+              }
+              console.log("أخبار Gamechanger المستخرجة:", apiArticles.length,
+                "| أخبار بصور:", [...officialApiByPath.values()].filter(item => item.image).length);
+              const sampleImage = [...officialApiByPath.values()].find(item => item.image)?.image;
+              if (sampleImage) {
+                try {
+                  const imageResponse = await fetch(sampleImage, {
+                    method: "HEAD",
+                    headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
+                    signal: AbortSignal.timeout(12000)
+                  });
+                  console.log("اختبار رابط صورة Gamechanger:", imageResponse.status, sampleImage);
+                } catch (error) {
+                  console.log("تعذر اختبار رابط صورة Gamechanger:", error.message);
+                }
+              }
             } catch (error) {
-              console.log("تعذر الوصول إلى Gamechanger news API:", error.message);
+              console.log("تعذر جلب بيانات صور Gamechanger:", error.message);
             }
 
             for (const feed of feeds) {
@@ -1285,8 +1318,6 @@ jobs:
 
                 if (feed.source === "SAFC Official" || feed.source === "SAFC Official Home") {
                   console.log("فحص صفحة النادي:", feed.url, "| حجم الصفحة:", xml.length);
-                  console.log("تشخيص HTML النادي:", xml.slice(0, 1200));
-                  console.log("روابط CDN للصور في HTML:", (xml.match(/images\\.gc\\.safcservices\\.com/gi) || []).length);
 
                   const officialLinks = [...xml.matchAll(/<a\b[^>]*href=["']([^"']*\/news\/20\d{2}\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
                   const jsonLinks = [...xml.matchAll(/["'](?:url|href)["']\s*:\s*["']([^"']*\/news\/20\d{2}\/[^"']+)["']/gi)];
@@ -1502,6 +1533,23 @@ jobs:
 
               combinedByUrl.set(item.url, merged);
             }
+
+            // ربط كل خبر رسمي بسجل Gamechanger المطابق لمسار المقال، واستخدام صورته الأصلية.
+            let officialApiMatches = 0;
+            for (const item of combinedByUrl.values()) {
+              if (!String(item.source || "").startsWith("SAFC Official")) continue;
+              let articlePath = "";
+              try {
+                articlePath = new URL(item.url).pathname.replace(/\\/+$/, "/").toLowerCase();
+              } catch {}
+              const officialData = officialApiByPath.get(articlePath);
+              if (!officialData) continue;
+              if (!item.image && officialData.image) item.image = officialData.image;
+              if (!item.summary && officialData.summary) item.summary = officialData.summary;
+              if (!item.publishedAt && officialData.publishedAt) item.publishedAt = officialData.publishedAt;
+              officialApiMatches++;
+            }
+            console.log("مطابقة أخبار النادي مع Gamechanger:", officialApiMatches);
 
             const unique = Array.from(combinedByUrl.values()).filter(item => {
               const badGoogleNews =
