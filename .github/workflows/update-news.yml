@@ -62,10 +62,6 @@ jobs:
               url: "https://www.safc.com/?lang=en"
             },
             {
-              source: "SAFC Official News Search",
-              url: "https://news.google.com/rss/search?q=site%3Asafc.com%2Fnews%2F2026&hl=en-GB&gl=GB&ceid=GB%3Aen"
-            },
-            {
               source: "SAFC Official Sitemap",
               url: "https://www.safc.com/sitemap.xml"
             }
@@ -1365,7 +1361,16 @@ jobs:
               combinedByUrl.set(item.url, merged);
             }
 
-            const unique = Array.from(combinedByUrl.values());
+            const unique = Array.from(combinedByUrl.values()).filter(item => {
+              const badGoogleNews =
+                /news\.google\.com/i.test(item.url || "") ||
+                String(item.title || "").trim().toLowerCase() === "google news";
+              if (badGoogleNews) {
+                console.log("استبعاد سجل Google News غير الصالح:", item.url);
+                return false;
+              }
+              return true;
+            });
 
             console.log("إجمالي الأخبار بعد دمج الأخبار السابقة والجديدة:", unique.length);
 
@@ -1437,13 +1442,7 @@ jobs:
                           : (translated?.summaryAr || "")
                       )
                     : (translated?.summaryAr || "")
-                ) || (
-                  !item.summary && validArabic(
-                    sameTitle ? old?.titleAr : translated?.titleAr
-                  )
-                    ? "نشر نادي سندرلاند هذا التحديث عبر موقعه الرسمي. للاطلاع على التفاصيل الكاملة، افتح رابط المصدر."
-                    : ""
-                ),
+                ) || "",
                 image: item.image || old?.image || "",
                 url: item.url,
                 publishedAt: item.publishedAt,
