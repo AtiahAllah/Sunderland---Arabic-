@@ -1254,3 +1254,29 @@ footer p {
   .availability-filters { gap: 6px; }
   .availability-filter { padding: 7px 12px; font-size: 12px; }
 }
+
+
+/* نسخ منشور X */
+.news-actions .share-x-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 43px;
+  margin: 0;
+  padding: 10px 8px;
+  border: 1px solid #c8102e;
+  border-radius: 8px;
+  background: #fff;
+  color: #c8102e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.news-actions .share-x-copy:hover,
+.news-actions .share-x-copy.copied {
+  background: #c8102e;
+  color: #fff;
+}
