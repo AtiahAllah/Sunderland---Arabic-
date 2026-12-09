@@ -141,8 +141,10 @@ async function main() {
   }).format(now);
 
   availability.players = [...current.values()];
-  availability.note = "تُحدّث الحالات تلقائيًا من أخبار نادي سندرلاند الرسمية الواضحة؛ وتُرفع أخبار الصحف للمراجعة فقط. لا تُغلق الإصابة أو الإيقاف إلا بإعلان رسمي صريح عن التعافي أو انتهاء الإيقاف."
-  if (published > 0 || cleared > 0) {
+  const availabilityNote = "تُحدّث الحالات تلقائيًا من أخبار نادي سندرلاند الرسمية الواضحة؛ وتُرفع أخبار الصحف للمراجعة فقط. لا تُغلق الإصابة أو الإيقاف إلا بإعلان رسمي صريح عن التعافي أو انتهاء الإيقاف.";
+  const noteChanged = availability.note !== availabilityNote;
+  availability.note = availabilityNote;
+  if (published > 0 || cleared > 0 || noteChanged) {
     availability.updatedAt = now.toISOString();
     availability.updatedLabel = label;
     fs.writeFileSync(AVAILABILITY_FILE, JSON.stringify(availability, null, 2) + "\n", "utf8");
