@@ -29,6 +29,16 @@
       font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
     html.dark-theme .theme-toggle { background:#292d36!important; color:#fff!important; border-color:#4a5060!important; }
     @media(max-width:600px){ .theme-toggle{font-size:11px;padding:7px 9px;min-height:36px} }
+    .back-to-top { position:fixed; right:18px; bottom:18px; z-index:100; width:44px; height:44px;
+      display:grid; place-items:center; border:1px solid #dedee2; border-radius:50%;
+      background:#c8102e; color:#fff; font-size:21px; font-weight:800; cursor:pointer;
+      box-shadow:0 6px 20px rgba(0,0,0,.18); opacity:0; visibility:hidden;
+      transform:translateY(8px); transition:opacity .2s ease, transform .2s ease, visibility .2s; }
+    .back-to-top.visible { opacity:1; visibility:visible; transform:translateY(0); }
+    .back-to-top:hover { background:#970b22; }
+    .back-to-top:focus-visible { outline:3px solid rgba(200,16,46,.3); outline-offset:3px; }
+    html.dark-theme .back-to-top { border-color:#555b68; }
+    @media(max-width:600px){ .back-to-top { right:12px; bottom:12px; width:42px; height:42px; } }
   `;
   (document.head || root).appendChild(style);
   function apply(theme) {
@@ -59,6 +69,24 @@
       }
     }
     apply(saved);
+    let topButton = document.querySelector('.back-to-top');
+    if (!topButton) {
+      topButton = document.createElement('button');
+      topButton.type = 'button';
+      topButton.className = 'back-to-top';
+      topButton.setAttribute('aria-label', 'العودة إلى أعلى الصفحة');
+      topButton.setAttribute('title', 'العودة إلى الأعلى');
+      topButton.textContent = '↑';
+      topButton.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.body.appendChild(topButton);
+    }
+    const updateTopButton = function () {
+      topButton.classList.toggle('visible', window.scrollY > 420);
+    };
+    window.addEventListener('scroll', updateTopButton, { passive: true });
+    updateTopButton();
   }
   apply(saved);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once:true });
