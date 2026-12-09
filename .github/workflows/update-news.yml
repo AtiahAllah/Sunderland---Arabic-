@@ -42,7 +42,7 @@ jobs:
 
           const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
-          const MAX_REPORTS_PER_RUN = 3;
+          const MAX_REPORTS_PER_RUN = 5; // معالجة خمسة أخبار ناقصة في كل تشغيل لتسريع استكمال الأرشيف
           // الاحتفاظ بأرشيف الأخبار كاملًا دون حد أقصى لعدد الأخبار.
 
           const feeds = [
