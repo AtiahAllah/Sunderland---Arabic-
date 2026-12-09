@@ -760,6 +760,16 @@ jobs:
             return "";
           }
 
+          // لا نعرض نهاية مقتطف RSS المبتورة؛ نحتفظ بالجمل المكتملة فقط.
+          function getCompleteArabicSummary(value) {
+            const text = String(value || "").replace(/\\s+/g, " ").trim();
+            if (!text) return "";
+
+            const matches = text.match(/[^.!؟?]+[.!؟?]+[»”\"')\\]]*/g) || [];
+            const complete = matches.join(" ").trim();
+            return complete.length >= 20 ? complete : "";
+          }
+
           function createNewsPages(news) {
             fs.mkdirSync("news", { recursive: true });
 
@@ -774,6 +784,9 @@ jobs:
 
               item.articlePath = pagePath;
               item.shareUrl = pageUrl;
+
+              // الملخصات القادمة من RSS قد تنتهي في منتصف الجملة؛ لا ننشر هذا الجزء.
+              item.summaryAr = getCompleteArabicSummary(item.summaryAr);
 
               const title = escapeHTML(item.titleAr);
               const summary = escapeHTML(item.summaryAr || "");
