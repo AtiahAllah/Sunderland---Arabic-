@@ -1195,7 +1195,8 @@ jobs:
                       summary: "",
                       url,
                       publishedAt: "",
-                      image: ""
+                      image: "",
+                      officialSitemap: true
                     };
 
                     if (!isRelevant(candidate)) continue;
@@ -1215,7 +1216,11 @@ jobs:
                   let title = clean(getTag(entry, "title"));
 
                   if (feed.source === "SAFC Official News Search") {
-                    title = title.replace(/\s+[-–|]\s+Sunderland AFC\s*$/i, "").trim();
+                    title = title
+                      .replace(/\s+[-–|]\s+Sunderland AFC\s*$/i, "")
+                      .replace(/\s+(?:Men|Women|Club|Academy|Tickets)\s*\|.*$/i, "")
+                      .replace(/\s+-\s*SAFC(?:\.com)?(?:\s+-\s*SAFC)?$/i, "")
+                      .trim();
                   }
 
                   const summary = clean(
@@ -1226,6 +1231,19 @@ jobs:
                   );
 
                   const cleanSummary = cleanExcerpt(summary).slice(0, 2500);
+                  const publisherUrl =
+                    entry.match(/<source\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
+
+                  if (
+                    feed.source === "SAFC Official News Search" &&
+                    (
+                      title.toLowerCase() === "google news" ||
+                      /comprehensive up-to-date news coverage/i.test(cleanSummary) ||
+                      (publisherUrl && !/safc\.com/i.test(publisherUrl))
+                    )
+                  ) {
+                    continue;
+                  }
 
                   let url = clean(
                     getTag(entry, "link") ||
@@ -1254,7 +1272,8 @@ jobs:
                     summary: cleanSummary,
                     url,
                     publishedAt,
-                    image: getImage(entry)
+                    image: getImage(entry),
+                    officialNewsSearch: feed.source === "SAFC Official News Search"
                   };
 
                   if (!isRelevant(candidate)) {
@@ -1272,6 +1291,46 @@ jobs:
                   error.message
                 );
               }
+            }
+
+            // ربط نتائج Google News بمقالات خريطة النادي حتى يبقى رابط SAFC الأصلي.
+            const officialSitemapItems = allNews.filter(item => item.officialSitemap);
+            const officialSearchItems = allNews.filter(item => item.officialNewsSearch);
+
+            function normalizeOfficialTitle(value) {
+              return String(value || "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, " ")
+                .replace(/\b(?:s|sunderland|afc|men|women|club|academy|tickets)\b/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+            }
+
+            for (const searchItem of officialSearchItems) {
+              const searchTitle = normalizeOfficialTitle(searchItem.title);
+              if (!searchTitle || !searchItem.summary) continue;
+
+              const match = officialSitemapItems.find(siteItem => {
+                const slug = new URL(siteItem.url).pathname.split("/").filter(Boolean).pop() || "";
+                const siteTitle = normalizeOfficialTitle(slug.replace(/[-_]/g, " "));
+                return siteTitle === searchTitle ||
+                  (siteTitle.length > 18 && searchTitle.includes(siteTitle)) ||
+                  (searchTitle.length > 18 && siteTitle.includes(searchTitle));
+              });
+
+              if (match) {
+                match.title = searchItem.title;
+                match.summary = searchItem.summary;
+                match.publishedAt = searchItem.publishedAt || match.publishedAt;
+                match.image = searchItem.image || match.image;
+                searchItem.matchedToSitemap = true;
+              }
+            }
+
+            for (let index = allNews.length - 1; index >= 0; index--) {
+              if (allNews[index].matchedToSitemap) allNews.splice(index, 1);
+              delete allNews[index]?.officialSitemap;
+              delete allNews[index]?.officialNewsSearch;
             }
 
             const combinedByUrl = new Map(
