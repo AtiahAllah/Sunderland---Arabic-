@@ -628,7 +628,7 @@ jobs:
           // بعض إصدارات واجهة النادي تعيد المحتوى داخل كتل JSON بدل HTML ظاهر.
           function extractGamechangerArticleText(record) {
             const candidates = [];
-            const bodyKey = /^(?:articlebody|body|postbody|postcontent|content|contenthtml|fulltext|fullcontent|richtext|paragraphs|sections|contentblocks|postcontentblocks|storybody|text)$/i;
+            const bodyKey = /^(?:articlebody|body|postbody|postcontent|content|contenthtml|fulltext|fullcontent|richtext|paragraphs|sections|contentblocks|postcontentblocks|storybody|text|texttovoice)$/i;
 
             function visit(value, key = "", insideBody = false, depth = 0) {
               if (depth > 12 || value == null) return;
@@ -1402,6 +1402,11 @@ jobs:
               const reportHTML = paragraphs.length
                 ? paragraphs.map(p => `<p>${escapeHTML(p)}</p>`).join("\n")
                 : `<p>${summary || "لم يتوفر نص المقال الكامل حاليًا. يمكنك قراءة التفاصيل من المصدر الأصلي عبر الرابط أدناه."}</p>`;
+              const contentLabelHTML = paragraphs.length
+                ? ""
+                : summary
+                  ? '<div class="content-label">ملخص الخبر</div>'
+                  : '<div class="content-label">المقال الكامل غير متاح حاليًا</div>';
 
               const pointsHTML =
                 Array.isArray(item.keyPoints) && item.keyPoints.length
@@ -1476,6 +1481,16 @@ jobs:
                 padding-right: 14px;
                 margin: 20px 0;
               }
+              .content-label {
+                display: inline-block;
+                margin: 18px 0 10px;
+                padding: 4px 12px;
+                border-radius: 6px;
+                background: #fff1f2;
+                color: #b4233b;
+                font-size: 13px;
+                font-weight: bold;
+              }
               .article-body p {
                 font-size: 17px;
                 margin: 0 0 20px;
@@ -1533,6 +1548,7 @@ jobs:
             <h1>${title}</h1>
             ${imageHTML}
             <div class="summary">${summary}</div>
+            ${contentLabelHTML}
             <div class="article-body">${reportHTML}</div>
             ${pointsHTML}
 
