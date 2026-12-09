@@ -404,7 +404,8 @@
         ['النادي الحالي', 'سندرلاند'],
         ['الجنسية', bio.nationality],
         ['تاريخ الميلاد', bio.birthDate],
-        ['الطول', bio.height],
+        ['الطول', player.heightCm ? `${player.heightCm} سم` : bio.height],
+        ['الوزن', player.weightKg ? `${player.weightKg} كجم` : bio.weight],
         ['القدم المفضلة', bio.preferredFoot]
       ];
 
