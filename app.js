@@ -696,35 +696,23 @@ async function loadSquad() {
   }
 }
 
-// جدول الدوري
-function renderTable(rows) {
-  const body = document.getElementById('tableBody');
-
+// جداول ترتيب البطولات
+function renderStandingsTable(rows, bodyId) {
+  const body = document.getElementById(bodyId);
   if (!body) return;
 
   if (!Array.isArray(rows) || !rows.length) {
-    body.innerHTML = `
-      <tr>
-        <td colspan="10">لا توجد بيانات للترتيب حاليًا</td>
-      </tr>
-    `;
+    body.innerHTML = '<tr><td colspan="10">لا توجد بيانات للترتيب حاليًا</td></tr>';
     return;
   }
 
   body.innerHTML = rows.map(team => `
     <tr class="${team.sunderland ? 'sunderland-row' : ''}">
       <td>${escapeHTML(team.pos)}</td>
-
       <td class="team-cell">
-        <img class="club-crest"
-          src="${escapeHTML(team.crest || '')}"
-          alt="${escapeHTML(team.team)}"
-          loading="lazy"
-          onerror="this.style.display='none'">
-
+        <img class="club-crest" src="${escapeHTML(team.crest || '')}" alt="${escapeHTML(team.team)}" loading="lazy" onerror="this.style.display='none'">
         <span>${escapeHTML(team.team)}</span>
       </td>
-
       <td>${escapeHTML(team.played)}</td>
       <td>${escapeHTML(team.won)}</td>
       <td>${escapeHTML(team.draw)}</td>
@@ -737,47 +725,73 @@ function renderTable(rows) {
   `).join('');
 }
 
-// عرض الجدول المحلي مؤقتًا
+function renderTable(rows) {
+  renderStandingsTable(rows, 'plTableBody');
+}
+
+// عرض جدول الدوري الإنجليزي المحلي مؤقتًا
 renderTable(data.table || []);
 
-// تحديث جدول الدوري
+function formatStandingsUpdate(value) {
+  if (!value) return 'ترتيب الفرق';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'ترتيب الفرق';
+  return 'آخر تحديث: ' + new Intl.DateTimeFormat('ar-SA', {
+    timeZone: 'Asia/Riyadh', day: 'numeric', month: 'short',
+    hour: 'numeric', minute: '2-digit'
+  }).format(date);
+}
+
+// تحديث جدول الدوري الإنجليزي
 async function loadLiveTable() {
   try {
     const response = await fetch('live-data.json?v=' + Date.now());
-
-    if (!response.ok) {
-      throw new Error('تعذر تحميل البيانات');
-    }
-
+    if (!response.ok) throw new Error('تعذر تحميل بيانات الدوري الإنجليزي');
     const liveData = await response.json();
-
     if (!Array.isArray(liveData.table) || !liveData.table.length) {
-      throw new Error('جدول الترتيب فارغ');
+      throw new Error('جدول الدوري الإنجليزي فارغ');
     }
-
     renderTable(liveData.table);
-
-    const tableSection = document.getElementById('standings');
-
-    if (tableSection) {
-      const tag = tableSection.querySelector('.small-tag');
-
-      if (tag) {
-        tag.textContent = 'ترتيب محدث تلقائيًا';
-      }
-
-      const note = tableSection.querySelector('.match-note');
-
-      if (note && liveData.updatedAt) {
-        note.textContent = 'آخر تحديث: ' +
-          new Date(liveData.updatedAt).toLocaleString('ar-SA');
-      }
-    }
-
+    const updated = document.getElementById('premierUpdated');
+    if (updated) updated.textContent = formatStandingsUpdate(liveData.updatedAt);
   } catch (error) {
-    console.error('Live standings:', error);
+    console.error('Premier League standings:', error);
   }
 }
+
+// تحديث جدول الدوري الأوروبي من بيانات UEFA
+async function loadEuropaTable() {
+  const body = document.getElementById('europaTableBody');
+  const updated = document.getElementById('europaUpdated');
+  try {
+    const response = await fetch('europa-data.json?v=' + Date.now());
+    if (!response.ok) throw new Error('تعذر تحميل بيانات الدوري الأوروبي');
+    const europaData = await response.json();
+    if (!Array.isArray(europaData.table) || !europaData.table.length) {
+      throw new Error('جدول الدوري الأوروبي فارغ');
+    }
+    renderStandingsTable(europaData.table, 'europaTableBody');
+    if (updated) updated.textContent = formatStandingsUpdate(europaData.updatedAt);
+  } catch (error) {
+    console.error('Europa League standings:', error);
+    if (body) body.innerHTML = '<tr><td colspan="10">تعذر تحميل الترتيب حاليًا، حاول لاحقًا.</td></tr>';
+    if (updated) updated.textContent = 'مصدر البيانات: UEFA';
+  }
+}
+
+// التبديل بين جدولي البطولتين
+document.querySelectorAll('[data-standings-tab]').forEach(button => {
+  button.addEventListener('click', () => {
+    const selected = button.dataset.standingsTab;
+    document.querySelectorAll('[data-standings-tab]').forEach(tab => {
+      const active = tab === button;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    document.getElementById('premierPanel').hidden = selected !== 'premier';
+    document.getElementById('europaPanel').hidden = selected !== 'europa';
+  });
+});
 
 // قائمة الجوال
 const menuToggle = document.getElementById('menuToggle');
@@ -802,4 +816,5 @@ loadNews();
 loadAvailability();
 loadSquad();
 loadLiveTable();
+loadEuropaTable();
 loadFixtures();
