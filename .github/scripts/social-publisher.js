@@ -13,7 +13,7 @@ function truncateForX(text, limit) { let out = "", n = 0; for (const c of text) 
 function makePostText(item, link, platform) {
   const prefix = "📰 ";
   const title = cleanText(item.titleAr);
-  const summary = cleanText(item.summaryAr);
+  const summary = cleanText(item.summaryAr) || "للاطلاع على تفاصيل الخبر، اقرأ التقرير كاملًا عبر الرابط.";
   if (platform !== "x") {
     return prefix + title + "\n\n" + summary + "\n\nاقرأ التفاصيل:\n" + link;
   }
@@ -51,7 +51,7 @@ async function main() {
   if (!Array.isArray(news)) throw new Error("news.json ليس مصفوفة أخبار");
   if (!state.articles || typeof state.articles !== "object") state.articles = {};
   let changed = false, failures = 0, tgCount = 0, xCount = 0;
-  const candidates = news.filter(i => i && isArabic(i.titleAr) && isArabic(i.summaryAr) && validHttpUrl(i.url) && (!i.shareUrl || validHttpUrl(i.shareUrl)));
+  const candidates = news.filter(i => i && isArabic(i.titleAr) && validHttpUrl(i.url) && (!i.shareUrl || validHttpUrl(i.shareUrl)));
   console.log("الأخبار المؤهلة للنشر: " + candidates.length);
   if (firstRun) {
     for (const item of candidates) {
