@@ -202,7 +202,10 @@ function isValidArabicTitle(title) {
 function cleanNewsText(text) {
   return String(text || '')
     .replace(/<[^>]*>/g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/\\s*\\[\\s*(?:\\.{2,}|… )\\s*\\]\\s*/g, ' ')
+    .replace(/\\s*\\[\\s*…\\s*\\]\\s*/g, ' ')
+    .replace(/\\s*(?:…|\\.{3,})\\s*$/g, '')
+    .replace(/\\s+/g, ' ')
     .trim();
 }
 
