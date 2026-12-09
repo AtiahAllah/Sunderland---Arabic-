@@ -4,7 +4,7 @@ name: تحديث أخبار سندرلاند
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     paths:
