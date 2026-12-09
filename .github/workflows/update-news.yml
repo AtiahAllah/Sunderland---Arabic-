@@ -1219,16 +1219,26 @@ jobs:
                 const slug = attributes.postSlug || "";
                 if (!slug) continue;
                 const articlePath = new URL(slug, "https://www.safc.com").pathname.replace(/\/+$/, "/").toLowerCase();
-                const image = attributes.imageData?.location ||
+                const rawImage = attributes.imageData?.location ||
                   attributes.imageData?.url ||
                   attributes.heroSmallImage?.location ||
                   attributes.listingImage?.location ||
                   "";
+                let image = "";
+                if (validUrl(rawImage)) {
+                  try {
+                    const imagePath = new URL(rawImage).pathname;
+                    const fileName = imagePath.split("/").filter(Boolean).pop();
+                    if (fileName && /\\.(?:jpe?g|png|webp)$/i.test(fileName)) {
+                      image = "https://images.gc.safcservices.com/fit-in/1200x675/" + fileName;
+                    }
+                  } catch {}
+                }
                 officialApiByPath.set(articlePath, {
                   title: attributes.postTitle || "",
                   summary: attributes.description || "",
                   publishedAt: attributes.publishedDateTime || "",
-                  image: validUrl(image) ? image : ""
+                  image
                 });
               }
               console.log("أخبار Gamechanger المستخرجة:", apiArticles.length,
