@@ -43,7 +43,7 @@ jobs:
           const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
           const MAX_REPORTS_PER_RUN = 3;
-          const MAX_NEWS = 40;
+          // الاحتفاظ بأرشيف الأخبار كاملًا دون حد أقصى لعدد الأخبار.
 
           const feeds = [
             {
@@ -1702,7 +1702,8 @@ jobs:
               return bDate - aDate;
             });
 
-            const selected = unique.slice(0, MAX_NEWS);
+            // جميع الأخبار تدخل المعالجة والحفظ؛ ترتيب الأحدث إلى الأقدم تم أعلاه.
+            const selected = unique;
 
             // طلب ترجمة واحد مجمّع بدل طلب منفصل لكل خبر
             const translationCandidates = selected.filter(item => {
