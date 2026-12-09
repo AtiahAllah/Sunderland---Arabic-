@@ -60,6 +60,10 @@ jobs:
             {
               source: "SAFC Official Home",
               url: "https://www.safc.com/?lang=en"
+            },
+            {
+              source: "SAFC Official Sitemap",
+              url: "https://www.safc.com/sitemap.xml"
             }
           ];
 
@@ -1007,6 +1011,65 @@ jobs:
                 console.log("جلب أخبار:", feed.source);
 
                 const xml = await fetchText(feed.url, 25000);
+
+                if (feed.source === "SAFC Official Sitemap") {
+                  const sitemapDocs = [xml];
+                  const childSitemaps = [...xml.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)]
+                    .map(match => clean(match[1]))
+                    .filter(url => /\\.xml(?:$|\\?)/i.test(url))
+                    .slice(0, 10);
+
+                  for (const childUrl of childSitemaps) {
+                    try {
+                      sitemapDocs.push(await fetchText(childUrl, 20000));
+                    } catch (error) {
+                      console.log("تعذر جلب خريطة فرعية للنادي:", error.message);
+                    }
+                  }
+
+                  let officialCount = 0;
+                  const seenOfficial = new Set();
+
+                  for (const document of sitemapDocs) {
+                    const blocks = document.match(/<(?:url|sitemap)\\b[\\s\\S]*?<\\/(?:url|sitemap)>/gi) || [];
+                    const locations = blocks.length
+                      ? blocks.map(block => ({
+                          url: clean(getTag(block, "loc")),
+                          date: clean(getTag(block, "lastmod"))
+                        }))
+                      : [...document.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)]
+                          .map(match => ({ url: clean(match[1]), date: "" }));
+
+                    for (const location of locations) {
+                      if (!/safc\\.com\\/news\\/20\\d{2}\\//i.test(location.url)) continue;
+                      const url = new URL(location.url, feed.url).href;
+                      if (seenOfficial.has(url)) continue;
+                      seenOfficial.add(url);
+
+                      const slug = new URL(url).pathname.split("/").filter(Boolean).pop() || "";
+                      const title = decodeURIComponent(slug)
+                        .replace(/[-_]/g, " ")
+                        .replace(/\\b\\w/g, letter => letter.toUpperCase());
+
+                      if (title.length < 12) continue;
+
+                      allNews.push({
+                        source: feed.source,
+                        category: "أخبار سندرلاند",
+                        title,
+                        summary: "",
+                        url,
+                        publishedAt: location.date,
+                        image: ""
+                      });
+
+                      officialCount++;
+                    }
+                  }
+
+                  console.log("عدد أخبار النادي المستخرجة من Sitemap:", officialCount);
+                  continue;
+                }
 
                 if (feed.source.startsWith("SAFC Official")) {
                   console.log("فحص صفحة النادي:", feed.url, "| حجم الصفحة:", xml.length);
