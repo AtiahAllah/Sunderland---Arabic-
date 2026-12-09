@@ -32,11 +32,10 @@ async function postX(token, message) {
 }
 async function main() {
   const tg = process.env.TELEGRAM_BOT_TOKEN, channel = process.env.TELEGRAM_CHANNEL_ID, xt = process.env.X_ACCESS_TOKEN;
-  const missing = [];
-  if (!tg) missing.push("TELEGRAM_BOT_TOKEN");
-  if (!channel) missing.push("TELEGRAM_CHANNEL_ID");
-  if (!xt) missing.push("X_ACCESS_TOKEN");
-  if (missing.length) { console.log("النشر متوقف بأمان. الأسرار الناقصة: " + missing.join(", ")); return; }
+  if (!tg && !xt) { console.log("النشر متوقف بأمان. أضف TELEGRAM_BOT_TOKEN أو X_ACCESS_TOKEN."); return; }
+  if (tg && !channel) console.log("تم تخطي تيليجرام: معرّف القناة غير مضبوط.");
+  if (!tg) console.log("تم تخطي تيليجرام: TELEGRAM_BOT_TOKEN غير مضبوط.");
+  if (!xt) console.log("تم تخطي X: X_ACCESS_TOKEN غير مضبوط.");
   const news = readJson(NEWS_FILE, []);
   const firstRun = !fs.existsSync(STATE_FILE);
   const state = readJson(STATE_FILE, {version:1,articles:{}});
@@ -59,11 +58,11 @@ async function main() {
     const id = articleId(item), title = cleanText(item.titleAr), link = validHttpUrl(item.shareUrl) ? item.shareUrl : SITE_URL;
     const rec = state.articles[id] || {url:item.url,telegram:false,x:false};
     const tgText = "📰 " + title + "\n\n" + cleanText(item.summaryAr) + "\n\nاقرأ التفاصيل:\n" + link + "\n\n#سندرلاند";
-    if (!rec.telegram) {
+    if (tg && channel && !rec.telegram) {
       try { rec.telegramMessageId = await postTelegram(tg,channel,tgText); rec.telegram = true; tgCount++; changed = true; console.log("نُشر في تيليجرام: " + title); }
       catch(e) { failures++; console.error("فشل تيليجرام: " + e.message); }
     }
-    if (!rec.x) {
+    if (xt && !rec.x) {
       try { rec.xPostId = await postX(xt,makeXText(item,link)); rec.x = true; xCount++; changed = true; console.log("نُشر في X: " + title); }
       catch(e) { failures++; console.error("فشل X: " + e.message); }
     }
