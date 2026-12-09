@@ -2212,8 +2212,16 @@ jobs:
                       : (translated?.summaryAr || ""))
               ) || "";
 
+              const existingCompleteArticle = Boolean(
+                old?.reportReady &&
+                Array.isArray(old.paragraphs) &&
+                old.paragraphs.length >= 2 &&
+                old.paragraphs.join(" ").length >= 700
+              );
               const oldIsIncomplete =
-                !old || !contentTitleMatches || isIncompleteReport(old);
+                !old ||
+                (!contentTitleMatches && !existingCompleteArticle) ||
+                (!existingCompleteArticle && isIncompleteReport(old));
 
               const result = {
                 source: item.source,
@@ -2250,12 +2258,6 @@ jobs:
               // إعادة فحص الخبر بعد توفر العنوان والملخص العربيين
               result.breaking = isBreakingNews(result);
 
-              const existingCompleteArticle = Boolean(
-                old?.reportReady &&
-                Array.isArray(old.paragraphs) &&
-                old.paragraphs.length >= 2 &&
-                old.paragraphs.join(" ").length >= 700
-              );
               const needsReport =
                 !forceDeepLBackfill &&
                 !existingCompleteArticle &&
@@ -2358,7 +2360,9 @@ jobs:
                 if (metadata.title && metadata.title.length > 8) {
                   item.title = metadata.title;
                   try {
-                    const translatedTitle = await translateWithGoogle(metadata.title);
+                    let translatedTitle = "";
+                    try { translatedTitle = await translateWithDeepL(metadata.title); }
+                    catch { translatedTitle = await translateWithGoogle(metadata.title); }
                     if (validArabic(translatedTitle)) item.titleAr = translatedTitle;
                   } catch (error) {
                     console.log("تعذرت ترجمة عنوان الخبر الرسمي من بيانات الصفحة:", error.message);
@@ -2368,7 +2372,9 @@ jobs:
                 if (metadata.summary && metadata.summary.length > 20) {
                   item.summary = metadata.summary;
                   try {
-                    const translatedSummary = await translateWithGoogle(metadata.summary);
+                    let translatedSummary = "";
+                    try { translatedSummary = await translateWithDeepL(metadata.summary); }
+                    catch { translatedSummary = await translateWithGoogle(metadata.summary); }
                     if (validArabic(translatedSummary)) item.summaryAr = translatedSummary;
                   } catch (error) {
                     console.log("تعذرت ترجمة ملخص الخبر الرسمي من بيانات الصفحة:", error.message);
