@@ -1,5 +1,34 @@
+
 {
-  "updatedAt": null,
-  "source": null,
-  "players": {}
+  "updatedAt": "2026-12-09",
+  "source": "Footbase / FBref",
+  "players": {
+    "Granit Xhaka": {
+      "clubs": [
+        "FC Basel",
+        "Borussia Mönchengladbach",
+        "Arsenal",
+        "Bayer Leverkusen",
+        "Sunderland"
+      ],
+      "career": [
+        {"season":"2010/2011","club":"FC Basel","league":"الدوري السويسري","leagueAppearances":20,"leagueGoals":1,"allAppearances":29,"allGoals":2},
+        {"season":"2011/2012","club":"FC Basel","league":"الدوري السويسري","leagueAppearances":24,"leagueGoals":1,"allAppearances":38,"allGoals":1},
+        {"season":"2012/2013","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":22,"leagueGoals":1,"allAppearances":33,"allGoals":1},
+        {"season":"2013/2014","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":28,"leagueGoals":0,"allAppearances":29,"allGoals":0},
+        {"season":"2014/2015","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":30,"leagueGoals":2,"allAppearances":42,"allGoals":5},
+        {"season":"2015/2016","club":"Borussia Mönchengladbach","league":"البوندسليغا","leagueAppearances":28,"leagueGoals":3,"allAppearances":36,"allGoals":3},
+        {"season":"2016/2017","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":32,"leagueGoals":2,"allAppearances":46,"allGoals":4},
+        {"season":"2017/2018","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":38,"leagueGoals":1,"allAppearances":48,"allGoals":3},
+        {"season":"2018/2019","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":29,"leagueGoals":4,"allAppearances":40,"allGoals":4},
+        {"season":"2019/2020","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":31,"leagueGoals":1,"allAppearances":41,"allGoals":1},
+        {"season":"2020/2021","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":31,"leagueGoals":1,"allAppearances":45,"allGoals":1},
+        {"season":"2021/2022","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":27,"leagueGoals":1,"allAppearances":30,"allGoals":1},
+        {"season":"2022/2023","club":"Arsenal","league":"الدوري الإنجليزي","leagueAppearances":37,"leagueGoals":7,"allAppearances":47,"allGoals":9},
+        {"season":"2023/2024","club":"Bayer Leverkusen","league":"البوندسليغا","leagueAppearances":33,"leagueGoals":3,"allAppearances":50,"allGoals":4},
+        {"season":"2024/2025","club":"Bayer Leverkusen","league":"البوندسليغا","leagueAppearances":33,"leagueGoals":2,"allAppearances":49,"allGoals":2},
+        {"season":"2025/2026","club":"Sunderland","league":"الدوري الإنجليزي","leagueAppearances":34,"leagueGoals":1,"allAppearances":36,"allGoals":1}
+      ]
+    }
+  }
 }
