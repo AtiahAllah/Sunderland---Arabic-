@@ -1,0 +1,48 @@
+name: استخراج معرّف قناة تيليجرام
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  get-channel-id:
+    runs-on: ubuntu-latest
+    steps:
+      - name: استخراج معرّف القناة دون كشف الرمز
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          node <<'NODE'
+          const token = process.env.TELEGRAM_BOT_TOKEN;
+          if (!token) {
+            console.error("TELEGRAM_BOT_TOKEN غير مضاف إلى GitHub Secrets.");
+            process.exit(1);
+          }
+          (async () => {
+            const response = await fetch(`https://api.telegram.org/bot${token}/getUpdates`);
+            const data = await response.json();
+            if (!data.ok) {
+              console.error("تعذر قراءة تحديثات تيليجرام. تحقق من إعدادات البوت أو Webhook.");
+              process.exit(1);
+            }
+            const chats = new Map();
+            for (const update of data.result || []) {
+              const post = update.channel_post || update.edited_channel_post;
+              if (post?.chat?.type === "channel") {
+                chats.set(String(post.chat.id), post.chat.title || "قناة بدون اسم");
+              }
+            }
+            if (!chats.size) {
+              console.log("لم يصل تحديث منشور قناة إلى البوت بعد. انشر رسالة جديدة في القناة ثم أعد تشغيل الفحص.");
+            } else {
+              for (const [id, title] of chats) {
+                console.log(`CHANNEL_ID=${id} | CHANNEL_TITLE=${title}`);
+              }
+            }
+          })().catch(() => {
+            console.error("حدث خطأ أثناء الاتصال بواجهة تيليجرام.");
+            process.exit(1);
+          });
+          NODE
