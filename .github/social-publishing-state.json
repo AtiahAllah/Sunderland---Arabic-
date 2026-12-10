@@ -4119,7 +4119,7 @@
       "telegramMessageId": 436,
       "titleAr": "روبن روفس يترنّم بفوز الديربي الحالم ويُبدي رأيه الصريح بمستوى الفريق",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T09:40:31.559Z"
+      "updatedAt": "2026-12-10T14:53:38.074Z"
     },
     "90fc9d6c7a3309da1ad3": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/joe-willock-newcastle-united-sunderland-9496733",
@@ -4128,7 +4128,16 @@
       "telegramMessageId": 437,
       "titleAr": "جو ويلوك يتقدم باعتذار للجماهير بعد خسارة الديربي ويؤكد: لسنا مصابين بعقدة نفسية",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T09:40:31.209Z"
+      "updatedAt": "2026-12-10T14:53:37.723Z"
+    },
+    "970a83b7975d4ebeabe1": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/europa-league-sunderland-target-last-16-spot-9490061",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 438,
+      "titleAr": "الدوري الأوروبي: الخطوة القادمة لسندرلاند وعينه على بلوغ دور الـ16",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T14:53:37.373Z"
     }
   },
   "telegramBackfillAll": false,
