@@ -64,7 +64,7 @@ function teamLogo(url, name) {
   `;
 }
 
-// المباراة القادمة
+// المباراة القادمة والنتيجة المباشرة
 function renderNextMatch(match) {
   const matchCard = document.getElementById('matchCard');
   if (!matchCard) return;
@@ -75,43 +75,46 @@ function renderNextMatch(match) {
   }
 
   const date = formatMatchDate(match.date);
-  const status = matchStatus(match.status);
-
+  const isLive = ['IN_PLAY', 'LIVE', 'PAUSED'].includes(match.status);
   const hasScore =
-    match.homeScore !== null &&
-    match.homeScore !== undefined &&
-    match.awayScore !== null &&
-    match.awayScore !== undefined;
+    Number.isFinite(match.homeScore) &&
+    Number.isFinite(match.awayScore);
+
+  const score = hasScore
+    ? `${match.homeScore} - ${match.awayScore}`
+    : (isLive ? 'مباشرة' : 'VS');
+
+  const status = isLive
+    ? (match.status === 'PAUSED' ? 'استراحة' : 'مباشرة الآن')
+    : matchStatus(match.status);
+
+  const liveDetails = [
+    match.clock && /^\\d/.test(String(match.clock)) ? match.clock : '',
+    match.statusDetail === 'halftime' ? 'بين الشوطين' : ''
+  ].filter(Boolean).join(' • ');
 
   matchCard.innerHTML = `
     <div class="match-info">
       <p>${escapeHTML(match.competition)}</p>
-
+      ${isLive ? '<p class="live-match-status">● مباشرة الآن</p>' : ''}
       <div class="match-teams">
         <div class="match-team">
           ${teamLogo(match.homeCrest, match.home)}
           <strong>${escapeHTML(match.home)}</strong>
         </div>
-
-        <h3>
-          ${hasScore
-            ? `${escapeHTML(match.homeScore)} - ${escapeHTML(match.awayScore)}`
-            : 'VS'}
-        </h3>
-
+        <h3>${escapeHTML(score)}</h3>
         <div class="match-team">
           ${teamLogo(match.awayCrest, match.away)}
           <strong>${escapeHTML(match.away)}</strong>
         </div>
       </div>
-
-      <p>${escapeHTML(status)}</p>
+      <p>${escapeHTML(status)}${liveDetails ? ' • ' + escapeHTML(liveDetails) : ''}</p>
       <p>${escapeHTML(date)}</p>
     </div>
   `;
 }
 
-// قوائم المباريات والنتائج
+// قوائم المباريات والنتائج، مع إبراز أي مباراة جارية
 function renderFixtureList(elementId, matches, isResult = false) {
   const container = document.getElementById(elementId);
   if (!container) return;
@@ -123,40 +126,32 @@ function renderFixtureList(elementId, matches, isResult = false) {
 
   container.innerHTML = matches.map(match => {
     const date = formatMatchDate(match.date);
-
+    const isLive = ['IN_PLAY', 'LIVE', 'PAUSED'].includes(match.status);
     const hasScore =
-      match.homeScore !== null &&
-      match.homeScore !== undefined &&
-      match.awayScore !== null &&
-      match.awayScore !== undefined;
-
+      Number.isFinite(match.homeScore) &&
+      Number.isFinite(match.awayScore);
     const score = hasScore
       ? `${match.homeScore} - ${match.awayScore}`
-      : 'VS';
+      : (isLive ? 'مباشرة' : 'VS');
 
     return `
-      <div class="fixture-item">
+      <div class="fixture-item ${isLive ? 'fixture-live' : ''}">
         <div class="fixture-teams-row">
-
           <div class="fixture-team">
             ${teamLogo(match.homeCrest, match.home)}
             <strong>${escapeHTML(match.home)}</strong>
           </div>
-
-          <b class="fixture-score">
-            ${isResult ? escapeHTML(score) : 'VS'}
-          </b>
-
+          <b class="fixture-score">${escapeHTML((isResult || isLive) ? score : 'VS')}</b>
           <div class="fixture-team">
             ${teamLogo(match.awayCrest, match.away)}
             <strong>${escapeHTML(match.away)}</strong>
           </div>
-
         </div>
-
         <span class="fixture-meta">
+          ${isLive ? '● مباشرة الآن • ' : ''}
           ${escapeHTML(match.competition)}
           ${date ? ' • ' + escapeHTML(date) : ''}
+          ${isLive && match.clock && /^\\d/.test(String(match.clock)) ? ' • ' + escapeHTML(match.clock) : ''}
         </span>
       </div>
     `;
@@ -184,6 +179,12 @@ async function loadFixtures() {
   } catch (error) {
     console.error('Fixtures:', error);
   }
+}
+
+// تحديث بيانات المباراة دوريًا أثناء بقاء الصفحة مفتوحة
+if (typeof window !== 'undefined' && !window.__fixturesRefreshStarted) {
+  window.__fixturesRefreshStarted = true;
+  window.setInterval(loadFixtures, 2 * 60 * 1000);
 }
 
 // التحقق من صلاحية العنوان العربي
