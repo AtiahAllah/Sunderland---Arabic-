@@ -11,16 +11,14 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: news-engine-v2-shadow
+  group: sunderland-news-engine-v2
   cancel-in-progress: false
 jobs:
-  shadow-test:
+  update-news:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: news-engine-v2
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -28,7 +26,7 @@ jobs:
         run: |
           node --check scripts/news-engine-v2.js
           node scripts/news-engine-v2.js --self-test
-      - name: Discover, extract and translate (shadow only)
+      - name: Process new articles and save archive
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
