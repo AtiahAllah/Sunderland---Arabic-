@@ -2229,7 +2229,10 @@ jobs:
                     url,
                     publishedAt,
                     image: getImage(entry),
-                    officialNewsSearch: feed.source === "SAFC Official News Search"
+                    officialNewsSearch: feed.source === "SAFC Official News Search",
+                    googleNewsSearchResult:
+                      feed.source === "SAFC Official News Search" ||
+                      feed.source === "Sunderland Echo News Search"
                   };
 
                   if (!isRelevant(candidate)) {
@@ -2469,6 +2472,38 @@ jobs:
               const now = Date.now();
               const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
               return date > 0 && date >= sevenDaysAgo && date <= now + 24 * 60 * 60 * 1000;
+            }
+
+            // تاريخ Google News هو تاريخ ظهور/تحديث النتيجة أحيانًا، وليس تاريخ نشر المقال.
+            // لذلك لا نقبل أي نتيجة بحث جديدة قبل مطابقة تاريخ النشر من صفحة الناشر نفسها.
+            for (let index = unique.length - 1; index >= 0; index--) {
+              const item = unique[index];
+              if (oldByUrl.has(item.url) || !item.googleNewsSearchResult) continue;
+
+              const metadata = await getArticleMetadata(item.url);
+              const publisherDate = Date.parse(metadata.publishedAt || "");
+              const now = Date.now();
+              const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
+
+              if (!Number.isFinite(publisherDate) ||
+                  publisherDate < sevenDaysAgo ||
+                  publisherDate > now + 24 * 60 * 60 * 1000) {
+                console.log(
+                  "استبعاد نتيجة بحث لأن تاريخ النشر الأصلي غير حديث أو تعذر التحقق منه:",
+                  item.title,
+                  "| تاريخ Google News:",
+                  item.publishedAt || "غير متوفر",
+                  "| تاريخ صفحة الناشر:",
+                  metadata.publishedAt || "غير متوفر"
+                );
+                unique.splice(index, 1);
+                continue;
+              }
+
+              // نعتمد تاريخ الناشر لا تاريخ فهرسة Google News.
+              item.publishedAt = new Date(publisherDate).toISOString();
+              item.date = item.publishedAt;
+              console.log("تم التحقق من حداثة الخبر من صفحة الناشر:", item.title, item.publishedAt);
             }
 
             // كل خبر جديد يدخل قائمة الانتظار، لكنه لا يظهر بالموقع قبل اكتمال مقاله.
