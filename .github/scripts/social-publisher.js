@@ -46,6 +46,7 @@ async function main() {
   if (!tg) console.log("تم تخطي تيليجرام: TELEGRAM_BOT_TOKEN غير مضبوط.");
   if (!xt) console.log("تم تخطي X: X_ACCESS_TOKEN غير مضبوط.");
   const news = readJson(NEWS_FILE, []);
+  const publishAfter = Date.parse(state.publishAfter || "");
   const firstRun = !fs.existsSync(STATE_FILE);
   const state = readJson(STATE_FILE, {version:1,articles:{}});
   if (!Array.isArray(news)) throw new Error("news.json ليس مصفوفة أخبار");
@@ -61,9 +62,11 @@ async function main() {
     isArabic(i.titleAr) &&
     isArabic(i.summaryAr) &&
     validHttpUrl(i.url) &&
-    (!i.shareUrl || validHttpUrl(i.shareUrl))
+    (!i.shareUrl || validHttpUrl(i.shareUrl)) &&
+    (!Number.isFinite(publishAfter) || Date.parse(i.publishedAt || i.pubDate || i.date || i.published || "") > publishAfter)
   );
-  console.log("الأخبار المؤهلة للنشر: " + candidates.length);
+  if (Number.isFinite(publishAfter)) console.log("تم تصفير الأرشيف السابق؛ النشر يبدأ من: " + new Date(publishAfter).toISOString());
+  console.log("الأخبار الجديدة المؤهلة للنشر: " + candidates.length);
   if (state.telegramBackfillAll) {
     for (const item of candidates) {
       const id = articleId(item);
