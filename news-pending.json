@@ -91,5 +91,53 @@
     "firstSeenAt": "2026-12-10T09:39:36.983Z",
     "pendingAttempts": 0,
     "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "AC Milan v Sunderland: Form, key players & Italian giants’ head coach assessed ahead of historic Europa League tie",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/ac-milan-sunderland-form-key-players-head-coach-9489557",
+    "publishedAt": "2026-12-10T11:00:31.000Z",
+    "firstSeenAt": "2026-12-10T11:19:13.229Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T11:34:19.379Z",
+    "pendingAttemptedAt": "2026-12-10T11:19:19.379Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Where to go for live coverage and highlights of AC Milan vs Sunderland",
+    "url": "https://safc.com/news/2026/december/10/where-to-go-for-live-coverage-and-highlights-of-ac-milan-vs-sunderland",
+    "publishedAt": "2026-12-10T11:00:00.000Z",
+    "summary": "The standout fixture of Sunderland’s UEFA Europa League tie is upon us tonight (Thursday), kick-off 8pm GMT.- follow all the action, with full coverage across safc.com and the Club’s official channels.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/969ef2b0-f47b-11f1-92e9-15310bb8d2f4.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T11:19:13.229Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T11:34:46.240Z",
+    "pendingAttemptedAt": "2026-12-10T11:19:46.240Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "‘Never crossed my mind’ - Trai Hume reflects on remarkable Sunderland journey ahead of ‘surreal’ AC Milan trip",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-trai-hume-ac-milan-9378277",
+    "publishedAt": "2026-12-10T10:00:47.000Z",
+    "firstSeenAt": "2026-12-10T11:19:13.229Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T11:34:46.978Z",
+    "pendingAttemptedAt": "2026-12-10T11:19:46.978Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-trai-hume-ac-milan-9378277"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Preview: Sunderland at the San Siro",
+    "url": "https://safc.com/news/2026/december/10/preview--sunderland-at-the-san-siro",
+    "publishedAt": "2026-12-10T10:00:00.000Z",
+    "summary": "Sunderland make the trip to the San Siro for one of the most momentous nights in our history to take on AC Milan in the UEFA Europa League on Thursday night.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/9360ad10-f47a-11f1-886d-ff96149b4601.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T11:19:13.229Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
   }
 ]
