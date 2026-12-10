@@ -2373,8 +2373,15 @@ jobs:
             }
             function isRecentCandidate(item) {
               const date = articleDate(item);
-              const age = Date.now() - date;
-              return date > 0 && age >= -24 * 60 * 60 * 1000 && age <= 7 * 24 * 60 * 60 * 1000;
+              const now = new Date();
+              // بداية اليوم حسب توقيت السعودية (UTC+3)، حتى لا تزاحم مواد الأيام السابقة الأخبار الجديدة.
+              const saudiNow = new Date(now.getTime() + 3 * 60 * 60 * 1000);
+              const saudiMidnightUtc = Date.UTC(
+                saudiNow.getUTCFullYear(),
+                saudiNow.getUTCMonth(),
+                saudiNow.getUTCDate()
+              ) - 3 * 60 * 60 * 1000;
+              return date > 0 && date >= saudiMidnightUtc && date <= Date.now() + 24 * 60 * 60 * 1000;
             }
 
             // كل خبر جديد يدخل قائمة الانتظار، لكنه لا يظهر بالموقع قبل اكتمال مقاله.
