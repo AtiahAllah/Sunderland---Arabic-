@@ -2,7 +2,7 @@
 const fs=require("node:fs");
 const crypto=require("node:crypto");
 const SITE="https://sunderlandarabic.github.io/";
-const MODEL=process.env.GEMINI_MODEL||"gemini-3.8-flash";
+const MODEL=process.env.GEMINI_MODEL||"gemini-3.5-flash-lite";
 const MAX_AGE=7*86400000;
 const SOURCES=[
  {name:"Roker Report",url:"https://rokerreport.sbnation.com/rss/index.xml",host:"rokerreport.sbnation.com"},
