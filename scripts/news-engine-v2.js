@@ -25,5 +25,98 @@ function ratio(s){const l=(s.match(/\p{L}/gu)||[]).length;return l?((s.match(/[\
 function check(x,original){const p=Array.isArray(x.paragraphs)?x.paragraphs.map(s=>String(s||"").trim()).filter(Boolean):[];const all=p.join("\n\n");if(!x.titleAr||ratio(x.titleAr)<.35||!x.summaryAr||ratio(x.summaryAr)<.35||p.length<4||all.length<650||ratio(all)<.45||all.length<original.length*.35)throw Error("فشل فحص جودة الترجمة");return{...x,paragraphs:p}}
 async function translate(item){if(!process.env.GEMINI_API_KEY)throw Error("GEMINI_API_KEY غير موجود في GitHub Secrets");const schema={type:"OBJECT",properties:{titleAr:{type:"STRING"},summaryAr:{type:"STRING"},paragraphs:{type:"ARRAY",items:{type:"STRING"}},highlights:{type:"ARRAY",items:{type:"STRING"}}},required:["titleAr","summaryAr","paragraphs","highlights"]};const prompt="ترجم المقال الإنجليزي الكامل التالي إلى تقرير عربي صحفي مفصل. لا تحذف أي معلومة أو اقتباس أو رقم ولا تضف معلومات من خارج النص. حافظ على ترتيب الأفكار والأسماء. أعد JSON فقط وفق المخطط.\nالعنوان: "+item.title+"\nالمصدر: "+item.source+"\nالنص الكامل:\n"+item.originalText;const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent";let last;for(let n=1;n<=2;n++){const r=await fetch(endpoint+"?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json",responseSchema:schema,maxOutputTokens:8192}}),signal:AbortSignal.timeout(120000)});const raw=await r.text();let d={};try{d=JSON.parse(raw)}catch{}if(!r.ok){last=Error("Gemini "+r.status+": "+(d.error?.message||"API error"));if([400,401,403,429].includes(r.status))break;continue}const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");try{return check(JSON.parse(t),item.originalText)}catch(e){last=e}}throw last||Error("Gemini لم يرجع JSON صالح")}
 async function discover(){const all=[],status=[];for(const s of SOURCES){try{const r=await get(s.url);if(!s.sitemap){const a=rss(r.text,s);all.push(...a);status.push({source:s.name,ok:true,count:a.length})}else{const locs=[...r.text.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map(m=>url(m[1])).filter(u=>u&&/\/news\//i.test(new URL(u).pathname)).slice(0,30);let n=0;for(const u of locs){try{const pg=await get(u,15000);const title=meta(pg.text,"og:title")||(pg.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1];const dt=meta(pg.text,"article:published_time")||meta(pg.text,"datePublished")||(pg.text.match(/"datePublished"\s*:\s*"([^"]+)/i)||[])[1];const ts=Date.parse(dt);if(title&&Number.isFinite(ts)&&ts>Date.now()-MAX_AGE&&ts<Date.now()+86400000){all.push({source:s.name,title:clean(title),url:u,publishedAt:new Date(ts).toISOString()});n++}}catch{}}status.push({source:s.name,ok:true,count:n,checked:locs.length})}}catch(e){status.push({source:s.name,ok:false,error:e.message})}}const m=new Map();for(const x of all){const u=url(x.url);if(u&&!m.has(u))m.set(u,{...x,url:u})}return{items:[...m.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)),status}}
-async function main(){const report={engine:"news-engine-v2",mode:"shadow",startedAt:new Date().toISOString(),sources:[],discovered:0,processed:[],failures:[],archiveWrites:0,socialPosts:0};const f=await discover();report.sources=f.status;report.discovered=f.items.length;const seen=new Set();if(fs.existsSync("news.json")){try{for(const x of JSON.parse(fs.readFileSync("news.json","utf8")))if(x.url)seen.add(url(x.url))}catch{report.failures.push({stage:"archive-check",error:"تعذر قراءة الأرشيف"})}}const targets=f.items.filter(x=>!seen.has(x.url)).slice(0,Number(process.env.NEWS_ENGINE_MAX_ITEMS||3));console.log("V2 discovered="+f.items.length+" new="+targets.length+" sources="+f.status.filter(x=>x.ok).length+"/"+SOURCES.length);for(const x of targets){const r={source:x.source,title:x.title,url:x.url,publishedAt:x.publishedAt,status:"pending"};try{const a=await article(x);r.extractionMethod=a.method;r.originalCharacters=a.originalText.length;r.originalParagraphs=a.originalParagraphs;console.log("V2 extraction passed: "+x.title+" ("+r.originalCharacters+" chars)");const t=await translate(a);r.status="translated-and-validated";r.reportReady=true;r.id=crypto.createHash("sha256").update(a.url).digest("hex").slice(0,20);r.titleAr=t.titleAr;r.summaryAr=t.summaryAr;r.paragraphs=t.paragraphs;r.highlights=t.highlights;r.shareUrl=SITE+"news/"+r.id+".html";r.translationCharacters=t.paragraphs.join(" ").length;console.log("V2 translation passed: "+x.title)}catch(e){r.status="blocked";r.error=e.message;report.failures.push({url:x.url,stage:r.extractionMethod?"translation-or-quality":"extraction",error:e.message});console.error("V2 blocked safely: "+x.title+" | "+e.message)}report.processed.push(r)}report.finishedAt=new Date().toISOString();fs.writeFileSync("news-engine-v2-report.json",JSON.stringify(report,null,2)+"\n");console.log("V2 result "+JSON.stringify({discovered:report.discovered,processed:report.processed.length,validated:report.processed.filter(x=>x.reportReady).length,blocked:report.processed.filter(x=>x.status==="blocked").length,archiveWrites:0,socialPosts:0}))}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function articlePage(item){
+ const title=escapeHtml(item.titleAr),summary=escapeHtml(item.summaryAr),image=escapeHtml(item.image||""),source=escapeHtml(item.url);
+ const body=item.paragraphs.map(p=>"<p>"+escapeHtml(p)+"</p>").join("\n");
+ return [
+ "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+ "<meta name=\"theme-color\" content=\"#c8102e\"><title>"+title+" | سندرلاند بالعربي</title>",
+ "<meta name=\"description\" content=\""+summary+"\"><meta property=\"og:type\" content=\"article\"><meta property=\"og:site_name\" content=\"سندرلاند بالعربي\">",
+ "<meta property=\"og:title\" content=\""+title+"\"><meta property=\"og:description\" content=\""+summary+"\"><meta property=\"og:url\" content=\""+escapeHtml(item.shareUrl)+"\">",
+ (image?"<meta property=\"og:image\" content=\""+image+"\">":""),
+ "<link rel=\"canonical\" href=\""+escapeHtml(item.shareUrl)+"\"><style>",
+ "*{box-sizing:border-box}body{margin:0;background:#f7f7f7;color:#171717;font-family:Arial,sans-serif;line-height:2}",
+ ".wrap{max-width:850px;margin:32px auto;padding:24px;background:#fff;border-radius:14px}",
+ ".brand{color:#c8102e;font-weight:700;margin-bottom:22px}h1{font-size:28px;line-height:1.6;margin:0 0 18px}",
+ ".summary{font-weight:700;color:#444;border-right:4px solid #c8102e;padding-right:14px;margin:18px 0}",
+ ".article-image{width:100%;height:auto;border-radius:12px;margin:14px 0}.article-body p{font-size:18px;margin:0 0 18px}",
+ ".links{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.links a{color:#c8102e;font-weight:700;text-decoration:none}",
+ "@media(max-width:600px){.wrap{margin:0;padding:20px;border-radius:0}h1{font-size:23px}}</style></head><body><main class=\"wrap\">",
+ "<div class=\"brand\">سندرلاند بالعربي</div><h1>"+title+"</h1><div class=\"summary\">"+summary+"</div>",
+ (image?"<img class=\"article-image\" src=\""+image+"\" alt=\""+title+"\">":""),
+ "<article class=\"article-body\">"+body+"</article><div class=\"links\"><a href=\""+source+"\" target=\"_blank\" rel=\"noopener\">المصدر الأصلي</a><a href=\"/\">العودة للموقع</a></div>",
+ "</main></body></html>"
+ ].join("\n");
+}
+function makeArchiveItem(a,t){
+ const id=crypto.createHash("sha256").update(a.url).digest("hex").slice(0,12);
+ return {
+  source:a.source,category:"أخبار سندرلاند",title:a.title,titleAr:t.titleAr,
+  summary:a.summary||"",summaryAr:t.summaryAr,url:a.url,publishedAt:a.publishedAt,date:a.publishedAt,
+  image:a.image||"",paragraphs:t.paragraphs,keyPoints:Array.isArray(t.highlights)?t.highlights:[],
+  reportReady:true,reportQualityVersion:4,reportCreatedAt:new Date().toISOString(),
+  articlePath:"news/"+id+".html",shareUrl:SITE+"news/"+id+".html",id
+ };
+}
+async function main(){
+ const mode=process.env.NEWS_ENGINE_MODE||"shadow";
+ const report={engine:"news-engine-v2",mode,startedAt:new Date().toISOString(),sources:[],discovered:0,processed:[],failures:[],archiveWrites:0,socialPosts:0};
+ const archivePath="news.json",queuePath="news-pending.json";
+ let archive=[],queue=[];
+ try{archive=fs.existsSync(archivePath)?JSON.parse(fs.readFileSync(archivePath,"utf8")):[];if(!Array.isArray(archive))throw Error("news.json is not an array")}catch(e){throw Error("رفضنا المتابعة لحماية الأرشيف: "+e.message)}
+ try{queue=fs.existsSync(queuePath)?JSON.parse(fs.readFileSync(queuePath,"utf8")):[];if(!Array.isArray(queue))queue=[]}catch(e){report.failures.push({stage:"queue-read",error:e.message});queue=[]}
+ const archiveByUrl=new Map(archive.filter(x=>x&&x.url).map(x=>[url(x.url),x]));
+ const queueByUrl=new Map(queue.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>x[0]&&!archiveByUrl.has(x[0])));
+ const found=await discover();report.sources=found.status;report.discovered=found.items.length;
+ const now=Date.now(),cutoff=now-MAX_AGE;
+ for(const x of found.items){
+  const ts=Date.parse(x.publishedAt);
+  if(!Number.isFinite(ts)||ts<cutoff||ts>now+86400000||archiveByUrl.has(x.url))continue;
+  const previous=queueByUrl.get(x.url)||{};
+  queueByUrl.set(x.url,{...previous,...x,firstSeenAt:previous.firstSeenAt||new Date().toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
+ }
+ const eligible=[...queueByUrl.values()].filter(x=>{
+  const ts=Date.parse(x.publishedAt||"");
+  const next=Date.parse(x.nextAttemptAt||"");
+  return Number.isFinite(ts)&&ts>=Date.now()-MAX_AGE&&ts<=Date.now()+86400000&&(!Number.isFinite(next)||next<=Date.now());
+ }).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,Number(process.env.NEWS_ENGINE_MAX_ITEMS||3));
+ console.log("V2 discovered="+report.discovered+" queue="+queueByUrl.size+" eligible="+eligible.length+" sources="+found.status.filter(x=>x.ok).length+"/"+SOURCES.length);
+ const newItems=[];
+ for(const x of eligible){
+  const rec={source:x.source,title:x.title,url:x.url,publishedAt:x.publishedAt,status:"pending"};
+  try{
+   const a=await article(x);rec.extractionMethod=a.method;rec.originalCharacters=a.originalText.length;rec.originalParagraphs=a.originalParagraphs;
+   console.log("V2 extraction passed: "+x.title+" ("+rec.originalCharacters+" chars)");
+   const t=await translate(a);const item=makeArchiveItem(a,t);
+   rec.status="translated-and-validated";rec.reportReady=true;rec.id=item.id;rec.titleAr=item.titleAr;rec.summaryAr=item.summaryAr;
+   rec.paragraphs=item.paragraphs;rec.highlights=item.keyPoints;rec.shareUrl=item.shareUrl;rec.translationCharacters=item.paragraphs.join(" ").length;
+   newItems.push(item);queueByUrl.delete(x.url);console.log("V2 translation passed: "+x.title);
+  }catch(e){
+   rec.status="blocked";rec.error=e.message;
+   const attempts=Number(x.pendingAttempts||0)+1;
+   const delay=Math.min(6*60*60*1000,15*60*1000*Math.pow(2,Math.min(attempts-1,4)));
+   queueByUrl.set(x.url,{...x,pendingAttempts:attempts,pendingAttemptedAt:new Date().toISOString(),nextAttemptAt:new Date(Date.now()+delay).toISOString(),lastExtractionError:e.message});
+   report.failures.push({url:x.url,stage:rec.extractionMethod?"translation-or-quality":"extraction",error:e.message});
+   console.error("V2 blocked safely: "+x.title+" | "+e.message);
+  }
+  report.processed.push(rec);
+ }
+ if(mode==="live"&&newItems.length){
+  fs.mkdirSync("news",{recursive:true});
+  for(const item of newItems){fs.writeFileSync(item.articlePath,articlePage(item),"utf8");archiveByUrl.set(url(item.url),item);report.archiveWrites++}
+  archive=[...archiveByUrl.values()].sort((a,b)=>(Date.parse(b.publishedAt||b.date||"")||0)-(Date.parse(a.publishedAt||a.date||"")||0));
+  fs.writeFileSync(archivePath,JSON.stringify(archive,null,2)+"\n","utf8");
+  const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&ts>=Date.now()-MAX_AGE&&ts<=Date.now()+86400000});
+  fs.writeFileSync(queuePath,JSON.stringify(pending,null,2)+"\n","utf8");
+  console.log("V2 LIVE: archived "+newItems.length+" complete articles; pending="+pending.length);
+ }else{
+  report.archiveWrites=0;
+  report.pendingAfterRun=queueByUrl.size;
+  console.log("V2 SHADOW: no archive or social changes were made.");
+ }
+ report.finishedAt=new Date().toISOString();
+ fs.writeFileSync("news-engine-v2-report.json",JSON.stringify(report,null,2)+"\n");
+ console.log("V2 result "+JSON.stringify({discovered:report.discovered,processed:report.processed.length,validated:report.processed.filter(x=>x.reportReady).length,blocked:report.processed.filter(x=>x.status==="blocked").length,pending:queueByUrl.size,archiveWrites:report.archiveWrites,socialPosts:report.socialPosts}));
+}
 if(process.argv.includes("--self-test")){const good={titleAr:"سندرلاند يحقق الفوز",summaryAr:"حقق سندرلاند فوزا مهما في الدوري الإنجليزي الممتاز.",paragraphs:["هذه فقرة عربية طويلة بما يكفي لاختبار جودة الترجمة وسلامة النص الناتج من محرك الأخبار الجديد.","وهذه فقرة ثانية تتضمن معلومات إضافية وتفاصيل مهمة عن المباراة وأداء اللاعبين داخل أرض الملعب.","أما الفقرة الثالثة فتوضح سياق الخبر وتفاصيله وتساعد على التأكد من أن المقال ليس مجرد عنوان أو ملخص قصير.","وفي الفقرة الرابعة نختتم الاختبار بمعلومات مكتملة ومترابطة حتى ينجح فحص عدد الفقرات والطول."].map(s=>s.repeat(3)),highlights:["فوز مهم"]};check(good,"A".repeat(1000));let rejected=false;try{check({titleAr:"title",summaryAr:"summary",paragraphs:["short"]},"A".repeat(1000))}catch{rejected=true}if(!rejected)throw Error("quality gate test failed");console.log("V2 self-test passed")}else main().catch(e=>{console.error(e);process.exit(1)});
