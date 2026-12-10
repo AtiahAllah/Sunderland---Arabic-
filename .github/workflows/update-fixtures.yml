@@ -3,7 +3,7 @@ name: تحديث مباريات سندرلاند
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -124,6 +124,74 @@ jobs:
 
             const allMatches = await response.json();
 
+            // مصدر احتياطي للنتائج المباشرة: ESPN scoreboard
+            // لا يحتاج مفتاحًا، ونستخدمه فقط لتحديث حالة ونتيجة المباريات الموجودة.
+            const espnLeagues = {
+              epl: "eng.1",
+              uel: "uefa.europa",
+              eflcup: "eng.league_cup",
+              facup: "eng.fa"
+            };
+
+            const todayUTC = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+            const liveMap = new Map();
+
+            await Promise.all(Object.entries(espnLeagues).map(async ([competition, league]) => {
+              try {
+                const url = "https://site.api.espn.com/apis/site/v2/sports/soccer/" + league + "/scoreboard?dates=" + todayUTC + "&limit=500";
+                const espnResponse = await fetch(url, {
+                  headers: { "User-Agent": "SunderlandArabic/1.0" }
+                });
+
+                if (!espnResponse.ok) {
+                  console.log("ESPN " + league + ": HTTP " + espnResponse.status);
+                  return;
+                }
+
+                const data = await espnResponse.json();
+
+                for (const event of data.events || []) {
+                  const game = event.competitions?.[0];
+                  const teams = game?.competitors || [];
+                  const home = teams.find(team => team.homeAway === "home");
+                  const away = teams.find(team => team.homeAway === "away");
+                  if (!home?.team?.displayName || !away?.team?.displayName) continue;
+
+                  const statusType = game.status?.type || {};
+                  const state = statusType.state;
+                  const detail = String(statusType.shortDetail || statusType.detail || "");
+                  let status = null;
+
+                  if (state === "in") {
+                    status = /half|halftime|break/i.test(detail) ? "PAUSED" : "IN_PLAY";
+                  } else if (state === "post") {
+                    status = "FINISHED";
+                  } else if (state === "pre") {
+                    status = "SCHEDULED";
+                  }
+
+                  const record = {
+                    status,
+                    homeScore: home.score !== undefined && home.score !== null && home.score !== "" ? Number(home.score) : null,
+                    awayScore: away.score !== undefined && away.score !== null && away.score !== "" ? Number(away.score) : null,
+                    clock: game.status?.displayClock || null,
+                    statusDetail: detail || null,
+                    homeName: home.team.displayName,
+                    awayName: away.team.displayName,
+                    competition
+                  };
+
+                  const key = normalizeName(record.homeName) + "|" + normalizeName(record.awayName);
+                  liveMap.set(key, record);
+                }
+
+                console.log("ESPN " + league + ": " + (data.events?.length || 0) + " مباراة");
+              } catch (error) {
+                console.log("تعذر جلب ESPN " + league + ":", error.message);
+              }
+            }));
+
+            console.log("عدد مباريات ESPN المستلمة:", liveMap.size);
             console.log("إجمالي المباريات المستلمة:", allMatches.length);
 
             const statusMap = {
@@ -134,11 +202,13 @@ jobs:
             const formatted = allMatches.map(m => {
               const home = m.home_team?.name || "";
               const away = m.away_team?.name || "";
+              const espn = liveMap.get(normalizeName(home) + "|" + normalizeName(away));
+              const sourceStatus = espn?.status || statusMap[m.status] || m.status;
 
               return {
                 id: m.game_id,
                 date: m.start_time,
-                status: statusMap[m.status] || m.status,
+                status: sourceStatus,
                 matchday: m.round || null,
                 competition: competitions[m.league] || m.league || "",
                 home,
@@ -147,11 +217,11 @@ jobs:
                   logoMap.get(normalizeName(home)) || "",
                 awayCrest:
                   logoMap.get(normalizeName(away)) || "",
-                homeScore: Number.isFinite(m.home_score) ? m.home_score : null,
-                awayScore: Number.isFinite(m.away_score) ? m.away_score : null,
-                clock: typeof m.clock === "string" && /^\d/.test(m.clock) ? m.clock : null,
-                statusDetail: typeof m.status_detail === "string" && !m.status_detail.includes("premium") ? m.status_detail : null,
-                updatedAt: m.updated_at || null
+                homeScore: Number.isFinite(espn?.homeScore) ? espn.homeScore : (Number.isFinite(m.home_score) ? m.home_score : null),
+                awayScore: Number.isFinite(espn?.awayScore) ? espn.awayScore : (Number.isFinite(m.away_score) ? m.away_score : null),
+                clock: espn?.clock || (typeof m.clock === "string" && /^\d/.test(m.clock) ? m.clock : null),
+                statusDetail: espn?.statusDetail || (typeof m.status_detail === "string" && !m.status_detail.includes("premium") ? m.status_detail : null),
+                updatedAt: new Date().toISOString()
               };
             });
 
