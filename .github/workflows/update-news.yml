@@ -4,7 +4,7 @@ name: تحديث أخبار سندرلاند
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     paths:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   update-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: تحميل ملفات الموقع
@@ -100,7 +100,7 @@ jobs:
               url: "https://news.google.com/rss/search?q=" +
                 encodeURIComponent(
                   "site:sunderlandecho.com/sport/football/sunderland-afc after:" +
-                  new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+                  new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString().slice(0, 10)
                 ) +
                 "&hl=en-GB&gl=GB&ceid=GB:en"
             },            {
@@ -109,7 +109,7 @@ jobs:
               url: "https://news.google.com/rss/search?q=" +
                 encodeURIComponent(
                   "site:safc.com/news after:" +
-                  new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+                  new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString().slice(0, 10)
                 ) +
                 "&hl=en-GB&gl=GB&ceid=GB:en"
             },
