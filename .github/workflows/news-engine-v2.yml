@@ -71,6 +71,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: news-engine-v2-report
-          path: news-engine-v2-report.json
+          path: .github/news-engine-v2-report.json
           if-no-files-found: warn
           retention-days: 14
