@@ -295,5 +295,19 @@
     "nextAttemptAt": "2026-12-10T21:26:25.932Z",
     "pendingAttemptedAt": "2026-12-10T20:56:25.931Z",
     "lastExtractionError": "فشل فحص جودة الترجمة"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Lads defeated at AC Milan",
+    "url": "https://safc.com/news/2026/december/10/lads-defeated-at-ac-milan",
+    "publishedAt": "2026-12-10T22:07:14.000Z",
+    "summary": "Sunderland suffered a 3-0 defeat to AC Milan on a historic night of UEFA Europa League football at the San Siro.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/43874300-f4d7-11f1-93e4-5fe9d4c3d346.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T22:13:59.954Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T22:29:00.749Z",
+    "pendingAttemptedAt": "2026-12-10T22:14:00.749Z",
+    "lastExtractionError": "HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/10/lads-defeated-at-ac-milan"
   }
 ]
