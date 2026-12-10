@@ -2586,6 +2586,26 @@ jobs:
               return date > 0 && date >= sevenDaysAgo && date <= now + 24 * 60 * 60 * 1000;
             }
 
+            // استدراك المواد المنشورة خلال آخر 48 ساعة التي دخلت الأرشيف سابقًا
+            // بعنوان فقط أو بملخص، ولم يكتمل متنها العربي. لا نعيد فتح الأرشيف القديم.
+            const incompleteRecentCutoff = Date.now() - 48 * 60 * 60 * 1000;
+            let incompleteRecentRequeued = 0;
+            for (const item of oldNews) {
+              if (!item?.url || item.reportReady || /news\.google\.com/i.test(item.url)) continue;
+              const published = articleDate(item);
+              if (!published || published < incompleteRecentCutoff ||
+                  published > Date.now() + 24 * 60 * 60 * 1000) continue;
+              if (!pendingByUrl.has(item.url)) {
+                pendingByUrl.set(item.url, {
+                  ...item,
+                  firstSeenAt: item.firstSeenAt || new Date(published).toISOString(),
+                  pendingAttemptedAt: item.reportAttemptedAt || ""
+                });
+                incompleteRecentRequeued++;
+              }
+            }
+            console.log("إعادة إدخال الأخبار غير المكتملة من آخر 48 ساعة:", incompleteRecentRequeued);
+
             // تاريخ Google News هو تاريخ ظهور/تحديث النتيجة أحيانًا، وليس تاريخ نشر المقال.
             // لذلك لا نقبل أي نتيجة بحث جديدة قبل مطابقة تاريخ النشر من صفحة الناشر نفسها.
             for (let index = unique.length - 1; index >= 0; index--) {
@@ -2803,7 +2823,7 @@ jobs:
                 // احتساب المحاولة قبل جلب المقال حتى لا نعيد طلب عشرات الصفحات
                 // عندما يحجب المصدر النص الكامل أو لا يعرض فقرات قابلة للاستخراج.
                 reportsAttempted++;
-                if (!old) attemptedNewUrls.add(item.url);
+                attemptedNewUrls.add(item.url);
                 result.reportAttemptedAt = new Date().toISOString();
                 if (articleBackfillUrls.has(item.url)) {
                   result.articleBackfillAttemptedAt = result.reportAttemptedAt;
