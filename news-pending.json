@@ -302,12 +302,49 @@
     "url": "https://safc.com/news/2026/december/10/lads-defeated-at-ac-milan",
     "publishedAt": "2026-12-10T22:07:14.000Z",
     "summary": "Sunderland suffered a 3-0 defeat to AC Milan on a historic night of UEFA Europa League football at the San Siro.",
-    "image": "https://images.gc.safcservices.com/fit-in/1200x675/43874300-f4d7-11f1-93e4-5fe9d4c3d346.jpg",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/0710cbc0-f4e7-11f1-8408-a5533d774c3a.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-10T22:13:59.954Z",
     "pendingAttempts": 1,
     "nextAttemptAt": "2026-12-10T22:29:00.749Z",
     "pendingAttemptedAt": "2026-12-10T22:14:00.749Z",
     "lastExtractionError": "HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/10/lads-defeated-at-ac-milan"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Le Bris provides Sadiki and Reinildo injury update",
+    "url": "https://safc.com/news/2026/december/10/Le-Bris-provides-Sadiki-and-Reinildo-injury-update",
+    "publishedAt": "2026-12-10T22:28:12.000Z",
+    "summary": "Régis Le Bris has confirmed that Sunderland will assess Noah Sadiki’s injury on Friday morning after the midfielder was forced off during tonight’s UEFA Europa League fixture against AC Milan.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/e80be640-f4e8-11f1-be6c-8fd563ea27f7.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T23:38:12.556Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T23:53:31.824Z",
+    "pendingAttemptedAt": "2026-12-10T23:38:31.824Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Phil Smith’s Sunderland AFC player ratings v AC Milan with 4s and 5s in disappointing defeat",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-player-ratings-europa-league-9499295",
+    "publishedAt": "2026-12-10T22:20:35.000Z",
+    "firstSeenAt": "2026-12-10T23:38:12.556Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T23:53:32.645Z",
+    "pendingAttemptedAt": "2026-12-10T23:38:32.645Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-player-ratings-europa-league-9499295"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Le Bris: We are growing through difficult experiences",
+    "url": "https://safc.com/news/2026/december/10/Le-Bris--We-are-growing-through-difficult-experiences",
+    "publishedAt": "2026-12-10T22:19:37.000Z",
+    "summary": "Régis Le Bris believes Sunderland can take valuable lessons from their historic European experience after the Black Cats suffered a 3-0 defeat to AC Milan at the San Siro.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/071b04f0-f4e7-11f1-bd1f-d5165999cfd0.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T23:38:12.556Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
   }
 ]
