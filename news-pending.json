@@ -230,5 +230,56 @@
     "firstSeenAt": "2026-12-10T14:52:48.438Z",
     "pendingAttempts": 0,
     "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "‘Never doubted him’ - Kevin Phillips defends ‘magnificent’ Sunderland star after Tyne-Wear derby heroics",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272",
+    "publishedAt": "2026-12-10T16:00:07.000Z",
+    "firstSeenAt": "2026-12-10T16:35:13.622Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T16:50:14.061Z",
+    "pendingAttemptedAt": "2026-12-10T16:35:14.061Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Why Regis Le Bris’ Sunderland side should relish the opportunity of facing AC Milan in San Siro tonight",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/regis-le-bris-sunderland-ac-milan-9498725",
+    "publishedAt": "2026-12-10T15:50:16.000Z",
+    "firstSeenAt": "2026-12-10T16:35:13.622Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T16:50:14.155Z",
+    "pendingAttemptedAt": "2026-12-10T16:35:14.155Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/regis-le-bris-sunderland-ac-milan-9498725"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "31 brilliant photos of Sunderland fans soaking up atmosphere ahead of historic AC Milan Europa League tie",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-fan-photos-9498655",
+    "publishedAt": "2026-12-10T15:35:34.000Z",
+    "firstSeenAt": "2026-12-10T16:35:13.622Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T16:50:14.245Z",
+    "pendingAttemptedAt": "2026-12-10T16:35:14.245Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-fan-photos-9498655"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Kevin Phillips explains key boost AC Milan clash could offer Sunderland ahead of Nottingham Forest showdown",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-ac-milan-nottingham-forest-9496422",
+    "publishedAt": "2026-12-10T15:00:52.000Z",
+    "firstSeenAt": "2026-12-10T16:35:13.622Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Finance chief issues statement as Sunderland AFC release financial accounts ahead of AC Milan clash - including £231.6m record",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/finance-chiefs-sunderland-ac-milan-financial-accounts-9498442",
+    "publishedAt": "2026-12-10T14:55:15.000Z",
+    "firstSeenAt": "2026-12-10T16:35:13.622Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
   }
 ]
