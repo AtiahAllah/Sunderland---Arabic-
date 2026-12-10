@@ -1158,9 +1158,16 @@ jobs:
           }
 
           // DeepL API Free: ترجمة الفقرات على أجزاء مع التحقق من الاستجابة.
+          // قاطع حماية لحصة DeepL: عند HTTP 456 نتوقف عن استدعائه طوال التشغيل
+          // بدل إرسال طلب جديد لكل فقرة أو عنوان بعد نفاد الحصة.
+          let deepLQuotaExhausted = false;
+
           async function translateWithDeepL(text) {
             const source = String(text || "").trim();
             if (!source) return "";
+            if (deepLQuotaExhausted) {
+              throw new Error("تم إيقاف DeepL لهذا التشغيل بعد نفاد الحصة (HTTP 456)");
+            }
             const apiKey = process.env.DEEPL_API_KEY;
             if (!apiKey) throw new Error("DEEPL_API_KEY غير موجود في GitHub Secrets");
 
@@ -1197,6 +1204,10 @@ jobs:
               let data;
               try { data = JSON.parse(body); } catch { data = {}; }
               if (!response.ok) {
+                if (response.status === 456) {
+                  deepLQuotaExhausted = true;
+                  console.log("تم إيقاف DeepL لبقية التشغيل لأن الحصة انتهت (HTTP 456).");
+                }
                 throw new Error("DeepL HTTP " + response.status + ": " + String(data.message || body).slice(0, 180));
               }
               const translated = data?.translations?.[0]?.text || "";
@@ -1347,6 +1358,31 @@ jobs:
               if (validArabic(translated)) translatedParagraphs.push(translated);
             }
 
+            // Gemini موجود ومفتاحه مضبوط في Secrets، لكن النسخة السابقة كانت
+            // تبني prompt ولا تستدعي askGemini إطلاقًا. نستخدمه كخطة إنقاذ واحدة
+            // للمقال فقط إذا لم تكفِ ترجمات الخدمات الأخرى، لتقليل استهلاك الحصة.
+            let geminiReport = null;
+            const translatedLength = translatedParagraphs.join(" ").length;
+            if (translatedParagraphs.length < 4 || translatedLength < 1000) {
+              try {
+                console.log("الترجمة الجزئية غير كافية؛ تجربة Gemini مرة واحدة للمقال:", item.title);
+                geminiReport = await askGemini(prompt);
+                if (
+                  !validArabic(geminiReport?.titleAr) ||
+                  !Array.isArray(geminiReport?.paragraphs) ||
+                  geminiReport.paragraphs.filter(p => typeof p === "string" && p.trim().length > 45).length < 4 ||
+                  geminiReport.paragraphs.join(" ").length < 1000 ||
+                  !validArabic(geminiReport.paragraphs.join(" "))
+                ) {
+                  throw new Error("Gemini أعاد تقريرًا عربيًا غير مكتمل");
+                }
+                console.log("نجح Gemini في استكمال المقال بعد تعثر خدمات الترجمة.");
+              } catch (geminiError) {
+                console.log("تعذر إنقاذ المقال عبر Gemini:", geminiError.message);
+                geminiReport = null;
+              }
+            }
+
             let titleAr = "";
             try {
               titleAr = await translateWithDeepL(item.title);
@@ -1364,7 +1400,12 @@ jobs:
               ? translatedParagraphs[0].slice(0, 500)
               : "";
 
-            report = {
+            report = geminiReport ? {
+              titleAr: geminiReport.titleAr,
+              summaryAr: geminiReport.summaryAr || "",
+              paragraphs: geminiReport.paragraphs,
+              keyPoints: Array.isArray(geminiReport.keyPoints) ? geminiReport.keyPoints : []
+            } : {
               titleAr,
               summaryAr,
               paragraphs: translatedParagraphs,
