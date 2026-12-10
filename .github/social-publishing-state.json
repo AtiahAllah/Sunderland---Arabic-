@@ -4119,7 +4119,16 @@
       "telegramMessageId": 436,
       "titleAr": "روبن روفس يترنّم بفوز الديربي الحالم ويُبدي رأيه الصريح بمستوى الفريق",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T07:24:18.963Z"
+      "updatedAt": "2026-12-10T09:40:31.559Z"
+    },
+    "90fc9d6c7a3309da1ad3": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/joe-willock-newcastle-united-sunderland-9496733",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 437,
+      "titleAr": "جو ويلوك يتقدم باعتذار للجماهير بعد خسارة الديربي ويؤكد: لسنا مصابين بعقدة نفسية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T09:40:31.209Z"
     }
   },
   "telegramBackfillAll": false,
