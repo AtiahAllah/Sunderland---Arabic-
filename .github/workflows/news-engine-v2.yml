@@ -1,7 +1,7 @@
 name: News Engine V2
 on:
   push:
-    branches: [main, news-engine-v2]
+    branches: [news-engine-v2]
     paths:
       - "scripts/news-engine-v2.js"
       - ".github/workflows/news-engine-v2.yml"
@@ -11,14 +11,16 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sunderland-news-engine-v2
+  group: news-engine-v2-shadow
   cancel-in-progress: false
 jobs:
-  update-news:
+  shadow-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: news-engine-v2
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -26,21 +28,21 @@ jobs:
         run: |
           node --check scripts/news-engine-v2.js
           node scripts/news-engine-v2.js --self-test
-      - name: Process new articles and save archive
+      - name: Discover, extract and translate (isolated V2 branch)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
           NEWS_ENGINE_MODE: live
           NEWS_ENGINE_MAX_ITEMS: "3"
         run: node scripts/news-engine-v2.js
-      - name: Save archive, article pages and retry queue
+      - name: Save archive, article pages and retry queue to V2 branch only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
           git add news.json news-pending.json news/
           if ! git diff --cached --quiet; then
             git commit -m "تحديث أرشيف أخبار سندرلاند عبر المحرك الجديد"
-            git push
+            git push origin HEAD:news-engine-v2
           else
             echo "لا توجد تغييرات في الأرشيف أو قائمة الانتظار."
           fi
