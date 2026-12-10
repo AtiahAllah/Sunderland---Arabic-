@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:34:39.656Z",
+  "updatedAt": "2026-12-10T21:46:22.772Z",
   "team": "Sunderland",
   "nextMatch": {
     "id": "espn-401915493",
@@ -13,9 +13,9 @@
     "awayCrest": "https://crests.football-data.org/71.png",
     "homeScore": 3,
     "awayScore": 0,
-    "clock": "72'",
-    "statusDetail": "72'",
-    "updatedAt": "2026-12-10T21:34:39.655Z"
+    "clock": "83'",
+    "statusDetail": "83'",
+    "updatedAt": "2026-12-10T21:46:22.772Z"
   },
   "recentResults": [
     {
@@ -32,7 +32,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261202-sun-liv",
@@ -48,7 +48,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261129-tot-sun",
@@ -64,7 +64,7 @@
       "awayScore": 2,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261121-sun-avl",
@@ -80,7 +80,7 @@
       "awayScore": 0,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261108-che-sun",
@@ -96,7 +96,7 @@
       "awayScore": 0,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     }
   ],
   "upcomingFixtures": [
@@ -112,9 +112,9 @@
       "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 3,
       "awayScore": 0,
-      "clock": "72'",
-      "statusDetail": "72'",
-      "updatedAt": "2026-12-10T21:34:39.655Z"
+      "clock": "83'",
+      "statusDetail": "83'",
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261213-nfo-sun",
@@ -130,7 +130,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261220-cry-sun",
@@ -146,7 +146,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261226-sun-eve",
@@ -162,7 +162,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     },
     {
       "id": "epl-20261230-sun-man",
@@ -178,7 +178,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:39.654Z"
+      "updatedAt": "2026-12-10T21:46:22.772Z"
     }
   ]
 }
