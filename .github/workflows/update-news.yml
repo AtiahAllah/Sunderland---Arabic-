@@ -2453,8 +2453,15 @@ jobs:
                   return Date.UTC(Number(match[1]), monthNumbers[match[2].toLowerCase()], Number(match[3]));
                 }
               } catch {}
-              const published = Date.parse(item.publishedAt || item.date || item.firstSeenAt || "");
-              return Number.isFinite(published) ? published : 0;
+
+              // لا تجعل قيمة publishedAt غير الصالحة تمنع الرجوع إلى تاريخ الرصد.
+              // بعض موجزات RSS/Google News ترسل تاريخًا فارغًا أو بصيغة غير قابلة للتحليل.
+              for (const value of [item.publishedAt, item.date, item.firstSeenAt]) {
+                if (!value) continue;
+                const parsed = Date.parse(value);
+                if (Number.isFinite(parsed) && parsed > 0) return parsed;
+              }
+              return 0;
             }
             function isRecentCandidate(item) {
               const date = articleDate(item);
