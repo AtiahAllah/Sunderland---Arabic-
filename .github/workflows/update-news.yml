@@ -20,7 +20,7 @@ concurrency:
 jobs:
   update-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: تحميل ملفات الموقع
@@ -2237,14 +2237,6 @@ jobs:
             // جميع الأخبار تدخل المعالجة والحفظ؛ ترتيب الأحدث إلى الأقدم تم أعلاه.
             const selected = unique;
 
-            // معالجة الأخبار من الأحدث إلى الأقدم دون تقديم تاريخ آخر محاولة على تاريخ النشر.
-            // هذا يضمن أن الأخبار الجديدة لا تنتظر خلف أرشيف قديم لمجرد أنه أُعيدت محاولته سابقًا.
-            const processingOrder = [...selected].sort((a, b) => {
-              const aDate = Date.parse(a.publishedAt) || 0;
-              const bDate = Date.parse(b.publishedAt) || 0;
-              return bDate - aDate;
-            });
-
             // إعادة معالجة الأخبار الناقصة ضمن أحدث 40 خبرًا (وليس 40 خبرًا ناقصًا من كامل الأرشيف).
             // تُعالج خمسة أخبار في كل تشغيل، مع مهلة 6 ساعات قبل إعادة محاولة الخبر الذي تعذر استخراجه.
             const latest40News = [...oldNews]
@@ -2262,13 +2254,27 @@ jobs:
                   const lastAttempt = Date.parse(item.articleBackfillAttemptedAt || "");
                   return !lastAttempt || Date.now() - lastAttempt >= backfillCooldownMs;
                 })
+                .slice(0, MAX_REPORTS_PER_RUN)
                 .map(item => item.url)
             );
+            // لا نعيد ترجمة عشرات الأخبار القديمة في كل تشغيل؛ نقتصر على نفس الدفعة الصغيرة.
             const forceDeepLBackfillUrls = new Set(
               latest40WithoutArticle
-                .filter(item => !item.deeplShortTextBackfilledAt)
+                .filter(item => articleBackfillUrls.has(item.url) && !item.deeplShortTextBackfilledAt)
                 .map(item => item.url)
             );
+            // الأخبار الجديدة فقط + دفعة أرشيف صغيرة. بقية الأرشيف يُحتفظ به كما هو دون إعادة جلب أو ترجمة.
+            const processingTargets = selected.filter(item =>
+              !oldByUrl.has(item.url) ||
+              articleBackfillUrls.has(item.url) ||
+              forceDeepLBackfillUrls.has(item.url)
+            );
+            const processingOrder = [...processingTargets].sort((a, b) => {
+              const aDate = Date.parse(a.publishedAt) || 0;
+              const bDate = Date.parse(b.publishedAt) || 0;
+              return bDate - aDate;
+            });
+            const processingUrls = new Set(processingOrder.map(item => item.url));
             // الأولوية دائمًا للأخبار الأحدث حسب تاريخ النشر؛ لا تجعل إعادة معالجة الأرشيف
             // الأخبار الجديدة تنتظر. تبقى معالجة الأرشيف ضمن حد التقارير لكل تشغيل.
             console.log("الأخبار الناقصة ضمن أحدث 40 خبرًا:", latest40WithoutArticle.length);
@@ -2276,7 +2282,7 @@ jobs:
             console.log("أخبار الأرشيف التي ستعاد ترجمة عناوينها وملخصاتها عبر DeepL:", forceDeepLBackfillUrls.size);
 
             // طلب ترجمة واحد مجمّع؛ يشمل أحدث 40 خبرًا بلا متن مقال.
-            const translationCandidates = selected.filter(item => {
+            const translationCandidates = processingOrder.filter(item => {
               const old = oldByUrl.get(item.url);
               const oldSummaryIsUsable =
                 validArabic(old?.summaryAr) &&
@@ -2300,7 +2306,7 @@ jobs:
                 console.log("تعذرت الترجمة المجمّعة، سيتم الاحتفاظ بالترجمات السابقة:", error.message);
               }
             }
-            const finalNews = [];
+            const finalNews = oldNews.filter(item => !processingUrls.has(item.url));
             let reportsCreated = 0;
             let reportsAttempted = 0;
 
@@ -2485,6 +2491,7 @@ jobs:
 
             // استكمال عنوان وملخص وصورة أخبار النادي الرسمية من صفحات المقالات نفسها.
             const officialItems = finalNews.filter(item =>
+              processingUrls.has(item.url) &&
               String(item.source || "").startsWith("SAFC Official")
             );
 
@@ -2533,16 +2540,16 @@ jobs:
             }
 
             for (const item of finalNews) {
-              if (!item.image) {
-                const image = await getArticleImage(item.url);
-                if (image) item.image = image;
-              }
+              if (!processingUrls.has(item.url) || item.image) continue;
+              const image = await getArticleImage(item.url);
+              if (image) item.image = image;
             }
 
             // تنزيل صور أخبار النادي محليًا داخل الموقع لتفادي حجب الصور الخارجية في Safari.
             fs.mkdirSync("images/news", { recursive: true });
             for (const item of finalNews) {
-              if (!String(item.source || "").startsWith("SAFC Official") || !item.image) continue;
+              if (!processingUrls.has(item.url) ||
+                  !String(item.source || "").startsWith("SAFC Official") || !item.image) continue;
               try {
                 const imageUrl = new URL(item.image);
                 const fileName = imageUrl.pathname.split("/").filter(Boolean).pop();
