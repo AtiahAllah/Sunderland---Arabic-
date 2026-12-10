@@ -51,7 +51,18 @@ async function main() {
   if (!Array.isArray(news)) throw new Error("news.json ليس مصفوفة أخبار");
   if (!state.articles || typeof state.articles !== "object") state.articles = {};
   let changed = false, failures = 0, tgCount = 0, xCount = 0;
-  const candidates = news.filter(i => i && isArabic(i.titleAr) && validHttpUrl(i.url) && (!i.shareUrl || validHttpUrl(i.shareUrl)));
+  // لا تنشر على المنصات إلا المقالات العربية المكتملة فعلًا، وليس العناوين أو المسودات.
+  const candidates = news.filter(i =>
+    i &&
+    i.reportReady === true &&
+    Array.isArray(i.paragraphs) &&
+    i.paragraphs.length >= 2 &&
+    i.paragraphs.join(" ").trim().length >= 700 &&
+    isArabic(i.titleAr) &&
+    isArabic(i.summaryAr) &&
+    validHttpUrl(i.url) &&
+    (!i.shareUrl || validHttpUrl(i.shareUrl))
+  );
   console.log("الأخبار المؤهلة للنشر: " + candidates.length);
   if (state.telegramBackfillAll) {
     for (const item of candidates) {
