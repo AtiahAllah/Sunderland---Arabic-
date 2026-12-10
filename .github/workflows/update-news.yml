@@ -391,8 +391,9 @@ jobs:
           async function fetchPage(url, timeout = 20000) {
             const response = await fetch(url, {
               headers: {
-                "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0",
-                "Accept": "text/html,application/rss+xml,application/xml,*/*"
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "text/html,application/rss+xml,application/xml,*/*",
+                "Accept-Language": "en-GB,en;q=0.9"
               },
               redirect: "follow",
               signal: AbortSignal.timeout(timeout)
@@ -413,22 +414,20 @@ jobs:
             return page.html;
           }
 
-          // Resolve current Google News RSS article IDs through Google's signed RPC.
-          // Base64 decoding and ordinary HTTP redirects no longer resolve modern IDs.
-          const googleNewsResolveCache = new Map();
+          // Google News cache survives workflow runs so old stories do not consume resolver calls repeatedly.
+          const GOOGLE_NEWS_CACHE_FILE = "google-news-resolved.json";
+          const googleNewsCacheData = fs.existsSync(GOOGLE_NEWS_CACHE_FILE)
+            ? JSON.parse(fs.readFileSync(GOOGLE_NEWS_CACHE_FILE, "utf8"))
+            : {};
+          const googleNewsResolveCache = new Map(Object.entries(googleNewsCacheData.resolved || {}));
+          const googleNewsFailureCache = new Map(Object.entries(googleNewsCacheData.failures || {}));
           let lastGoogleNewsResolveAt = 0;
           let googleNewsResolveCount = 0;
-          const MAX_GOOGLE_NEWS_RESOLVES_PER_RUN = 3;
+          const MAX_GOOGLE_NEWS_RESOLVES_PER_RUN = 8;
+          const GOOGLE_NEWS_FAILURE_RETRY_MS = 6 * 60 * 60 * 1000;
 
           async function resolveGoogleNewsUrl(url, expectedHost, expectedPath = "") {
             if (!/news\.google\.com\/(?:rss\/)?articles\//i.test(url)) return url;
-            if (googleNewsResolveCache.has(url)) return googleNewsResolveCache.get(url);
-            if (googleNewsResolveCount >= MAX_GOOGLE_NEWS_RESOLVES_PER_RUN) {
-              console.log("تجاوزنا حد تحويل روابط Google News لهذا التشغيل؛ تأجيل الرابط للدورة القادمة.");
-              googleNewsResolveCache.set(url, url);
-              return url;
-            }
-            googleNewsResolveCount++;
 
             const allowed = value => {
               try {
@@ -439,13 +438,29 @@ jobs:
               } catch { return false; }
             };
 
+            const cachedUrl = googleNewsResolveCache.get(url);
+            if (cachedUrl && allowed(cachedUrl)) return cachedUrl;
+            if (cachedUrl) googleNewsResolveCache.delete(url);
+
+            const previousFailure = googleNewsFailureCache.get(url);
+            if (previousFailure?.attemptedAt &&
+                Date.now() - Date.parse(previousFailure.attemptedAt) < GOOGLE_NEWS_FAILURE_RETRY_MS) {
+              console.log("تأجيل إعادة حل رابط Google News الفاشل حتى انتهاء مهلة إعادة المحاولة:", url);
+              return url;
+            }
+
+            if (googleNewsResolveCount >= MAX_GOOGLE_NEWS_RESOLVES_PER_RUN) {
+              console.log("وصلنا إلى حد تحويل روابط Google News لهذا التشغيل؛ سيعاد فحص الرابط في التشغيل القادم.");
+              return url;
+            }
+            googleNewsResolveCount++;
+
             try {
-              // Keep requests serial and paced to reduce Google rate limiting.
               const waitMs = Math.max(0, 350 - (Date.now() - lastGoogleNewsResolveAt));
               if (waitMs) await new Promise(resolve => setTimeout(resolve, waitMs));
 
               const token = url.match(/\/(?:rss\/)?articles\/([^/?]+)/i)?.[1] || "";
-              if (!token) return url;
+              if (!token) throw new Error("Google News article token missing");
 
               const pageUrl = new URL("https://news.google.com/rss/articles/" + token);
               pageUrl.search = new URLSearchParams({
@@ -455,8 +470,9 @@ jobs:
               }).toString();
 
               const headers = {
-                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-                "Accept": "text/html,application/xhtml+xml",
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-GB,en;q=0.9",
                 "Cookie": "CONSENT=YES+cb; SOCS=CAI"
               };
 
@@ -467,8 +483,16 @@ jobs:
                 signal: AbortSignal.timeout(20000)
               });
               if (!pageResponse.ok) throw new Error("Google News page HTTP " + pageResponse.status);
-              const pageHtml = await pageResponse.text();
 
+              const redirectedUrl = pageResponse.url || "";
+              if (allowed(redirectedUrl)) {
+                googleNewsResolveCache.set(url, redirectedUrl);
+                googleNewsFailureCache.delete(url);
+                console.log("تم تحويل رابط Google News عبر إعادة التوجيه المباشر:", redirectedUrl);
+                return redirectedUrl;
+              }
+
+              const pageHtml = await pageResponse.text();
               const signatureTags = pageHtml.match(/<[^>]*\bdata-n-a-id=["'][^"']+["'][^>]*>/g) || [];
               const signatureTag = signatureTags.find(tag =>
                 tag.match(/\bdata-n-a-id=["']([^"']+)["']/i)?.[1] === token
@@ -532,20 +556,41 @@ jobs:
                 if (resolvedUrl) break;
               }
 
-              if (allowed(resolvedUrl)) {
-                googleNewsResolveCache.set(url, resolvedUrl);
-                console.log("تم تحويل رابط Google News إلى رابط الناشر:", resolvedUrl);
-                return resolvedUrl;
+              if (!allowed(resolvedUrl)) {
+                throw new Error(resolvedUrl
+                  ? "Resolved URL is outside the expected publisher path"
+                  : "Google News RPC returned no publisher URL");
               }
 
-              throw new Error(resolvedUrl
-                ? "Resolved URL is outside the expected publisher path"
-                : "Google News RPC returned no publisher URL");
+              googleNewsResolveCache.set(url, resolvedUrl);
+              googleNewsFailureCache.delete(url);
+              console.log("تم تحويل رابط Google News إلى رابط الناشر:", resolvedUrl);
+              return resolvedUrl;
             } catch (error) {
-              console.log("تعذر تحويل رابط Google News إلى رابط المصدر:", error.message);
-              googleNewsResolveCache.set(url, url);
+              googleNewsFailureCache.set(url, {
+                attemptedAt: new Date().toISOString(),
+                error: String(error.message || error).slice(0, 240)
+              });
+              console.log("تعذر تحويل رابط Google News إلى رابط المصدر؛ ستعاد المحاولة بعد المهلة:", error.message);
               return url;
             }
+          }
+
+          function saveGoogleNewsCache() {
+            const resolvedEntries = [...googleNewsResolveCache.entries()].slice(-1500);
+            const failureEntries = [...googleNewsFailureCache.entries()]
+              .filter(([, value]) => value?.attemptedAt &&
+                Date.now() - Date.parse(value.attemptedAt) < 24 * 60 * 60 * 1000)
+              .slice(-500);
+            fs.writeFileSync(
+              GOOGLE_NEWS_CACHE_FILE,
+              JSON.stringify({
+                updatedAt: new Date().toISOString(),
+                resolved: Object.fromEntries(resolvedEntries),
+                failures: Object.fromEntries(failureEntries)
+              }, null, 2),
+              "utf8"
+            );
           }
 
           // رفض صفحات الموافقة على ملفات الارتباط وأي نصوص تتبع/خصوصية بدل متن الخبر.
@@ -839,6 +884,7 @@ jobs:
 
             const proxyUrl = getGoogleTranslateProxyUrl(url);
             const readerTargets = new Set([url]);
+            if (proxyUrl) readerTargets.add(proxyUrl);
             let directError = "";
 
             // المحاولة الأولى: الصفحة الأصلية.
@@ -2050,8 +2096,16 @@ jobs:
                   continue;
                 }
 
-                const entries =
-                  xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
+                const entries = (xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [])
+                  .sort((left, right) => {
+                    const leftDate = Date.parse(
+                      getTag(left, "pubDate") || getTag(left, "published") || getTag(left, "updated")
+                    ) || 0;
+                    const rightDate = Date.parse(
+                      getTag(right, "pubDate") || getTag(right, "published") || getTag(right, "updated")
+                    ) || 0;
+                    return rightDate - leftDate;
+                  });
 
                 for (const entry of entries) {
                   let title = clean(getTag(entry, "title"));
@@ -2121,6 +2175,10 @@ jobs:
                       console.log("استبعاد نتيجة Google News لعدم الوصول إلى رابط رسمي للنادي:", title);
                       continue;
                     }
+                    if (oldByUrl.has(url)) {
+                      console.log("تجاوز رابط SAFC الأصلي الموجود في الأرشيف بعد التحويل:", title);
+                      continue;
+                    }
                   }
 
                   if (feed.source === "Sunderland Echo News Search") {
@@ -2135,6 +2193,10 @@ jobs:
                         "| رابط الناشر:", publisherUrl
                       );
                       console.log("استبعاد نتيجة البحث لعدم الوصول إلى مقال Sunderland Echo الخاص بسندرلاند:", title);
+                      continue;
+                    }
+                    if (oldByUrl.has(url)) {
+                      console.log("تجاوز رابط Sunderland Echo الأصلي الموجود في الأرشيف بعد التحويل:", title);
                       continue;
                     }
                   }
@@ -2391,20 +2453,15 @@ jobs:
                   return Date.UTC(Number(match[1]), monthNumbers[match[2].toLowerCase()], Number(match[3]));
                 }
               } catch {}
-              const published = Date.parse(item.publishedAt || "");
+              const published = Date.parse(item.publishedAt || item.date || item.firstSeenAt || "");
               return Number.isFinite(published) ? published : 0;
             }
             function isRecentCandidate(item) {
               const date = articleDate(item);
-              const now = new Date();
-              // بداية اليوم حسب توقيت السعودية (UTC+3)، حتى لا تزاحم مواد الأيام السابقة الأخبار الجديدة.
-              const saudiNow = new Date(now.getTime() + 3 * 60 * 60 * 1000);
-              const saudiMidnightUtc = Date.UTC(
-                saudiNow.getUTCFullYear(),
-                saudiNow.getUTCMonth(),
-                saudiNow.getUTCDate()
-              ) - 3 * 60 * 60 * 1000;
-              return date > 0 && date >= saudiMidnightUtc && date <= Date.now() + 24 * 60 * 60 * 1000;
+              // احتفظ بالأخبار الجديدة أو المتعثرة طوال 7 أيام، لا لليوم الحالي فقط.
+              const now = Date.now();
+              const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
+              return date > 0 && date >= sevenDaysAgo && date <= now + 24 * 60 * 60 * 1000;
             }
 
             // كل خبر جديد يدخل قائمة الانتظار، لكنه لا يظهر بالموقع قبل اكتمال مقاله.
@@ -2683,6 +2740,9 @@ jobs:
               "utf8"
             );
             console.log("الأخبار الجديدة المعلقة بانتظار المقال الكامل:", pendingOutput.length);
+            saveGoogleNewsCache();
+            console.log("روابط Google News المحفوظة:", googleNewsResolveCache.size,
+              "| إخفاقات التحويل المؤجلة:", googleNewsFailureCache.size);
 
             if (!finalNews.length) {
               throw new Error(
@@ -2810,7 +2870,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add news.json news-pending.json news/ images/news/
+          git add news.json news-pending.json google-news-resolved.json news/ images/news/
           git diff --cached --quiet || git commit -m "تحديث تقارير سندرلاند الكاملة"
           git pull --no-rebase -X ours origin main
           git push
