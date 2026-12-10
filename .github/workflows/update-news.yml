@@ -14,7 +14,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: sunderland-news-updater
+  # Keep scheduled scans independent from code-push/manual runs so they cannot
+  # replace or cancel each other's pending execution.
+  group: sunderland-news-updater-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -2538,11 +2540,17 @@ jobs:
             const newProcessingUrls = new Set(
               eligiblePending.slice(0, MAX_REPORTS_PER_RUN).map(item => item.url)
             );
-            const processingTargets = selected.filter(item =>
-              newProcessingUrls.has(item.url) ||
-              articleBackfillUrls.has(item.url) ||
-              forceDeepLBackfillUrls.has(item.url)
-            );
+            // Retry the actual queued records, even when the source feed no longer
+            // repeats them. Merge fresh metadata when the same URL is rediscovered.
+            const selectedByUrl = new Map(selected.map(item => [item.url, item]));
+            const processingTargets = eligiblePending
+              .slice(0, MAX_REPORTS_PER_RUN)
+              .map(item => ({ ...item, ...(selectedByUrl.get(item.url) || {}) }))
+              .filter(item =>
+                newProcessingUrls.has(item.url) ||
+                articleBackfillUrls.has(item.url) ||
+                forceDeepLBackfillUrls.has(item.url)
+              );
             const processingOrder = [...processingTargets].sort((a, b) => {
               const aDate = Date.parse(a.publishedAt) || 0;
               const bDate = Date.parse(b.publishedAt) || 0;
