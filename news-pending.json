@@ -139,5 +139,53 @@
     "firstSeenAt": "2026-12-10T11:19:13.229Z",
     "pendingAttempts": 0,
     "nextAttemptAt": ""
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Preview | Lasses head to Forest in Adobe FA Cup third round",
+    "url": "https://safc.com/news/2026/december/10/preview---lasses-head-to-forest-in-adobe-fa-cup-third-round",
+    "publishedAt": "2026-12-10T12:30:39.000Z",
+    "summary": "",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/efa7e250-f489-11f1-861d-0fe3e04da061.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T12:54:50.005Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T13:10:14.564Z",
+    "pendingAttemptedAt": "2026-12-10T12:55:14.564Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "‘Pay no respect’ - Fabio Borini offers Sunderland key AC Milan advice amid score prediction",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-fabio-borini-ac-milan-9497704",
+    "publishedAt": "2026-12-10T12:30:27.000Z",
+    "firstSeenAt": "2026-12-10T12:54:50.005Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T13:10:15.265Z",
+    "pendingAttemptedAt": "2026-12-10T12:55:15.265Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-fabio-borini-ac-milan-9497704"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "SAFC Women to hold foodbank collection at Everton clash",
+    "url": "https://safc.com/news/2026/december/10/safc-women-to-hold-foodbank-collection-at-everton-clash",
+    "publishedAt": "2026-12-10T12:19:50.000Z",
+    "summary": "",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/20081fa0-f48f-11f1-9ea7-29dd2773e691.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T12:54:50.005Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T13:10:25.724Z",
+    "pendingAttemptedAt": "2026-12-10T12:55:25.724Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Sunderland injury latest: Dan Ballard, Granit Xhaka, Enzo Le Fée, Brian Brobbey and Habib Diarra expected return dates ahead of AC Milan clash",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-injury-latest-brian-brobbey-granit-xhaka-enzo-le-fee-9496707",
+    "publishedAt": "2026-12-10T12:00:45.000Z",
+    "firstSeenAt": "2026-12-10T12:54:50.005Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
   }
 ]
