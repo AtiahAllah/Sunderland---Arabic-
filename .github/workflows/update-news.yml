@@ -233,11 +233,11 @@ jobs:
           // الروابط القديمة حصّة التحويل المحدودة قبل الوصول إلى الأخبار الجديدة.
           function normalizeNewsTitle(value) {
             return String(value || "")
-              .replace(/\\s*[-–|]\\s*(?:Sunderland Echo|Sunderland AFC)\\s*$/i, "")
+              .replace(/\s*[-–|]\s*(?:Sunderland Echo|Sunderland AFC)\s*$/i, "")
               .normalize("NFKD")
-              .replace(/\\p{Diacritic}/gu, "")
+              .replace(/\p{Diacritic}/gu, "")
               .toLowerCase()
-              .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+              .replace(/[^\p{L}\p{N}]+/gu, " ")
               .trim();
           }
 
