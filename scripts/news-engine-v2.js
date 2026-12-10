@@ -102,11 +102,10 @@ async function main(){
   }
   report.processed.push(rec);
  }
- if(mode==="live"&&newItems.length){
+ if(mode==="live"){
   fs.mkdirSync("news",{recursive:true});
   for(const item of newItems){fs.writeFileSync(item.articlePath,articlePage(item),"utf8");archiveByUrl.set(url(item.url),item);report.archiveWrites++}
-  archive=[...archiveByUrl.values()].sort((a,b)=>(Date.parse(b.publishedAt||b.date||"")||0)-(Date.parse(a.publishedAt||a.date||"")||0));
-  fs.writeFileSync(archivePath,JSON.stringify(archive,null,2)+"\n","utf8");
+  if(newItems.length){archive=[...archiveByUrl.values()].sort((a,b)=>(Date.parse(b.publishedAt||b.date||"")||0)-(Date.parse(a.publishedAt||a.date||"")||0));fs.writeFileSync(archivePath,JSON.stringify(archive,null,2)+"\n","utf8")}
   const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&ts>=Date.now()-MAX_AGE&&ts<=Date.now()+86400000});
   fs.writeFileSync(queuePath,JSON.stringify(pending,null,2)+"\n","utf8");
   console.log("V2 LIVE: archived "+newItems.length+" complete articles; pending="+pending.length);
