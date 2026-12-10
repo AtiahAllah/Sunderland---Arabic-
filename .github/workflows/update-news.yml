@@ -89,6 +89,11 @@ jobs:
               listingUrl: "https://www.sunderlandecho.com/sport/football/sunderland-afc"
             },
             {
+              source: "SAFC Official Sitemap",
+              // خريطة الموقع هي مسار الالتقاط المباشر عندما لا تعرض صفحة الأخبار روابطها في HTML.
+              url: "https://www.safc.com/sitemap.xml"
+            },
+            {
               source: "SAFC Official",
               url: "https://www.safc.com/news/2026"
             },
@@ -2053,12 +2058,32 @@ jobs:
                       if (seenOfficial.has(url)) continue;
                       seenOfficial.add(url);
 
-                      const slug = new URL(url).pathname.split("/").filter(Boolean).pop() || "";
+                      const parsedUrl = new URL(url);
+                      const slug = parsedUrl.pathname.split("/").filter(Boolean).pop() || "";
                       const title = decodeURIComponent(slug)
                         .replace(/[-_]/g, " ")
                         .replace(/\b\w/g, letter => letter.toUpperCase());
 
                       if (title.length < 12) continue;
+
+                      // lastmod في Sitemap هو تاريخ تعديل الصفحة، وليس تاريخ نشر الخبر.
+                      // اعتمد تاريخ النشر الموجود في مسار SAFC نفسه حتى لا تصعد مادة 2024
+                      // إلى أحدث الأخبار لمجرد أن الصفحة عُدّلت لاحقًا.
+                      const dateMatch = parsedUrl.pathname.match(
+                        /\/news\/(20\d{2})\/(january|february|march|april|may|june|july|august|september|october|november|december)\/(\d{1,2})\//i
+                      );
+                      const officialMonths = {
+                        january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
+                        july: 6, august: 7, september: 8, october: 9, november: 10, december: 11
+                      };
+                      const publishedAt = dateMatch
+                        ? new Date(Date.UTC(
+                            Number(dateMatch[1]),
+                            officialMonths[dateMatch[2].toLowerCase()],
+                            Number(dateMatch[3]),
+                            12
+                          )).toISOString()
+                        : "";
 
                       allNews.push({
                         source: "SAFC Official",
@@ -2066,7 +2091,7 @@ jobs:
                         title,
                         summary: "",
                         url,
-                        publishedAt: location.date,
+                        publishedAt,
                         image: validUrl(location.image) ? location.image : ""
                       });
 
@@ -2377,8 +2402,13 @@ jobs:
             // إلى الأرشيف مطلقًا؛ لا يدخل الخبر إلا بعد الوصول إلى صفحة الناشر الصحيحة.
             let retriedGoogleNews = 0;
             for (const item of [...googleNewsPendingByUrl.values()]
-              .sort((a, b) => Date.parse(b.publishedAt || b.firstSeenAt || "") -
-                Date.parse(a.publishedAt || a.firstSeenAt || ""))) {
+              .sort((a, b) => {
+                const aAttempt = Date.parse(googleNewsFailureCache.get(a.url)?.attemptedAt || "") || 0;
+                const bAttempt = Date.parse(googleNewsFailureCache.get(b.url)?.attemptedAt || "") || 0;
+                return aAttempt - bAttempt ||
+                  (Date.parse(b.publishedAt || b.firstSeenAt || "") -
+                    Date.parse(a.publishedAt || a.firstSeenAt || ""));
+              })) {
               if (retriedGoogleNews >= MAX_GOOGLE_NEWS_RESOLVES_PER_RUN) break;
               retriedGoogleNews++;
               const resolvedUrl = await resolveGoogleNewsUrl(
