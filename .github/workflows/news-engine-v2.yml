@@ -57,10 +57,18 @@ jobs:
         if: steps.report.outputs.archive_writes != '0' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
       - name: Upload website artifact
-        if: steps.report.outputs.archive_writes != '0'
+        if: steps.report.outputs.archive_writes != '0' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-engine-v2-report
+          path: .github/news-engine-v2-report.json
+          if-no-files-found: warn
+          retention-days: 14
   deploy:
     needs: update-news
     if: needs.update-news.outputs.archive_writes != '0' && github.ref == 'refs/heads/main'
@@ -75,11 +83,3 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Upload diagnostic report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: news-engine-v2-report
-          path: .github/news-engine-v2-report.json
-          if-no-files-found: warn
-          retention-days: 14
