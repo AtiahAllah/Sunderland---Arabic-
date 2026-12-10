@@ -229,6 +229,18 @@ jobs:
             }
           }
 
+          // توحيد العناوين لمقارنة نتائج Google News بالأرشيف حتى لا تستهلك
+          // الروابط القديمة حصّة التحويل المحدودة قبل الوصول إلى الأخبار الجديدة.
+          function normalizeNewsTitle(value) {
+            return String(value || "")
+              .replace(/\\s*[-–|]\\s*(?:Sunderland Echo|Sunderland AFC)\\s*$/i, "")
+              .normalize("NFKD")
+              .replace(/\\p{Diacritic}/gu, "")
+              .toLowerCase()
+              .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+              .trim();
+          }
+
           function validArabic(text) {
             return typeof text === "string" &&
               text.trim().length >= 5 &&
@@ -2062,6 +2074,18 @@ jobs:
                   const cleanSummary = cleanExcerpt(summary).slice(0, 2500);
                   const publisherUrl =
                     entry.match(/<source\b[^>]*url=["']([^"']+)["']/i)?.[1] || "";
+
+                  if (feed.source === "Sunderland Echo News Search") {
+                    const titleKey = normalizeNewsTitle(title);
+                    const alreadyArchived = oldNews.some(existing =>
+                      String(existing.source || "").includes("Sunderland Echo") &&
+                      normalizeNewsTitle(existing.title) === titleKey
+                    );
+                    if (alreadyArchived) {
+                      console.log("تجاوز نتيجة Sunderland Echo الموجودة مسبقًا دون استهلاك محاولة تحويل:", title);
+                      continue;
+                    }
+                  }
 
                   if (
                     feed.source === "SAFC Official News Search" &&
