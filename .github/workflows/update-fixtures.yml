@@ -42,6 +42,17 @@ jobs:
               .replace(/[^a-z0-9]/g, "");
           }
 
+          function normalizeTeamName(name) {
+            const value = normalizeName(name);
+            const aliases = {
+              acmilan: "milan",
+              milan: "milan",
+              sunderlandafc: "sunderland",
+              sunderland: "sunderland"
+            };
+            return aliases[value] || value;
+          }
+
           async function main() {
             const key = process.env.API_NINJAS_KEY;
 
@@ -138,6 +149,7 @@ jobs:
 
             const todayUTC = new Date().toISOString().slice(0, 10).replace(/-/g, "");
             const liveMap = new Map();
+            const espnMatches = [];
 
             await Promise.all(Object.entries(espnLeagues).map(async ([competition, league]) => {
               try {
@@ -174,6 +186,8 @@ jobs:
                   }
 
                   const record = {
+                    id: event.id || null,
+                    date: event.date || game.date || null,
                     status,
                     homeScore: home.score !== undefined && home.score !== null && home.score !== "" ? Number(home.score) : null,
                     awayScore: away.score !== undefined && away.score !== null && away.score !== "" ? Number(away.score) : null,
@@ -184,8 +198,15 @@ jobs:
                     competition
                   };
 
-                  const key = normalizeName(record.homeName) + "|" + normalizeName(record.awayName);
+                  const key = normalizeTeamName(record.homeName) + "|" + normalizeTeamName(record.awayName);
                   liveMap.set(key, record);
+
+                  if (
+                    normalizeTeamName(record.homeName) === "sunderland" ||
+                    normalizeTeamName(record.awayName) === "sunderland"
+                  ) {
+                    espnMatches.push(record);
+                  }
                 }
 
                 console.log("ESPN " + league + ": " + (data.events?.length || 0) + " مباراة");
@@ -205,7 +226,7 @@ jobs:
             const formatted = allMatches.map(m => {
               const home = m.home_team?.name || "";
               const away = m.away_team?.name || "";
-              const espn = liveMap.get(normalizeName(home) + "|" + normalizeName(away));
+              const espn = liveMap.get(normalizeTeamName(home) + "|" + normalizeTeamName(away));
               const sourceStatus = espn?.status || statusMap[m.status] || m.status;
 
               return {
@@ -228,8 +249,58 @@ jobs:
               };
             });
 
+            // أضف مباريات سندرلاند التي وجدها ESPN حتى لو اختلفت تسميتها أو لم يرجعها API Ninjas.
+            for (const e of espnMatches) {
+              const existing = formatted.find(m =>
+                normalizeTeamName(m.home) === normalizeTeamName(e.homeName) &&
+                normalizeTeamName(m.away) === normalizeTeamName(e.awayName)
+              );
+
+              if (existing) {
+                if (e.status) existing.status = e.status;
+                if (Number.isFinite(e.homeScore)) existing.homeScore = e.homeScore;
+                if (Number.isFinite(e.awayScore)) existing.awayScore = e.awayScore;
+                existing.clock = e.clock || existing.clock;
+                existing.statusDetail = e.statusDetail || existing.statusDetail;
+              } else {
+                const dateKey = String(e.date || new Date().toISOString()).slice(0, 10).replace(/-/g, "");
+                formatted.push({
+                  id: "espn-" + (e.id || dateKey + "-" + normalizeName(e.homeName) + "-" + normalizeName(e.awayName)),
+                  date: e.date || new Date().toISOString(),
+                  status: e.status || "SCHEDULED",
+                  matchday: null,
+                  competition: competitions[e.competition] || (e.competition === "uel" ? "الدوري الأوروبي" : "مباريات سندرلاند"),
+                  home: e.homeName,
+                  away: e.awayName,
+                  homeCrest: logoMap.get(normalizeName(e.homeName)) || "",
+                  awayCrest: logoMap.get(normalizeName(e.awayName)) || "",
+                  homeScore: Number.isFinite(e.homeScore) ? e.homeScore : null,
+                  awayScore: Number.isFinite(e.awayScore) ? e.awayScore : null,
+                  clock: e.clock,
+                  statusDetail: e.statusDetail,
+                  updatedAt: new Date().toISOString()
+                });
+              }
+            }
+
+            // احتفظ بالنتائج السابقة حتى لا تختفي المباريات المنتهية من الأرشيف عند تغير مصدر الجدول.
+            let previous = {};
+            try {
+              previous = JSON.parse(fs.readFileSync("fixtures.json", "utf8"));
+            } catch {}
+
+            const previousFinished = [
+              ...(previous.recentResults || []),
+              ...(previous.upcomingFixtures || []),
+              ...(previous.nextMatch ? [previous.nextMatch] : [])
+            ].filter(m => m && m.status === "FINISHED");
+
+            const merged = new Map();
+            for (const m of previousFinished) merged.set(m.id, m);
+            for (const m of formatted) merged.set(m.id, m);
+
             const unique = [
-              ...new Map(formatted.map(m => [m.id, m])).values()
+              ...merged.values()
             ].sort((a, b) =>
               new Date(a.date) - new Date(b.date)
             );
