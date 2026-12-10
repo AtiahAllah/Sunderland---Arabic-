@@ -408,9 +408,15 @@ jobs:
             return page.html;
           }
 
-          // Resolve Google News RSS redirects only to the expected publisher domain.
+          // Resolve current Google News RSS article IDs through Google's signed RPC.
+          // Base64 decoding and ordinary HTTP redirects no longer resolve modern IDs.
+          const googleNewsResolveCache = new Map();
+          let lastGoogleNewsResolveAt = 0;
+
           async function resolveGoogleNewsUrl(url, expectedHost, expectedPath = "") {
-            if (!/news\.google\.com\/rss\/articles\//i.test(url)) return url;
+            if (!/news\.google\.com\/(?:rss\/)?articles\//i.test(url)) return url;
+            if (googleNewsResolveCache.has(url)) return googleNewsResolveCache.get(url);
+
             const allowed = value => {
               try {
                 const parsed = new URL(value);
@@ -419,26 +425,112 @@ jobs:
                   (!expectedPath || parsed.pathname.startsWith(expectedPath));
               } catch { return false; }
             };
+
             try {
-              const token = url.match(/\/articles\/([^?]+)/i)?.[1] || "";
-              if (token) {
-                const decoded = Buffer.from(token, "base64url").toString("utf8");
-                const embedded = decoded.match(/https?:\/\/[^\s"'<>]+/i)?.[0]?.replace(/[),.]+$/, "");
-                if (allowed(embedded)) return embedded;
-              }
-              const response = await fetch(url, {
-                headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
+              // Keep requests serial and paced to reduce Google rate limiting.
+              const waitMs = Math.max(0, 350 - (Date.now() - lastGoogleNewsResolveAt));
+              if (waitMs) await new Promise(resolve => setTimeout(resolve, waitMs));
+
+              const token = url.match(/\/(?:rss\/)?articles\/([^/?]+)/i)?.[1] || "";
+              if (!token) return url;
+
+              const pageUrl = new URL("https://news.google.com/rss/articles/" + token);
+              pageUrl.search = new URLSearchParams({
+                hl: "en-GB",
+                gl: "GB",
+                ceid: "GB:en"
+              }).toString();
+
+              const headers = {
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "text/html,application/xhtml+xml",
+                "Cookie": "CONSENT=YES+cb; SOCS=CAI"
+              };
+
+              lastGoogleNewsResolveAt = Date.now();
+              const pageResponse = await fetch(pageUrl, {
+                headers,
                 redirect: "follow",
-                signal: AbortSignal.timeout(15000)
+                signal: AbortSignal.timeout(20000)
               });
-              const finalUrl = response.url || url;
-              if (allowed(finalUrl)) return finalUrl;
-              const html = await response.text();
-              const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
-              if (allowed(canonical)) return canonical;
-              return url;
+              if (!pageResponse.ok) throw new Error("Google News page HTTP " + pageResponse.status);
+              const pageHtml = await pageResponse.text();
+
+              const signatureTags = pageHtml.match(/<[^>]*\bdata-n-a-id=["'][^"']+["'][^>]*>/g) || [];
+              const signatureTag = signatureTags.find(tag =>
+                tag.match(/\bdata-n-a-id=["']([^"']+)["']/i)?.[1] === token
+              ) || "";
+              const attrs = Object.fromEntries(
+                [...signatureTag.matchAll(/\bdata-n-a-(id|ts|sg)=["']([^"']*)["']/g)]
+                  .map(match => [match[1], match[2]])
+              );
+              if (!attrs.sg || !/^\d+$/.test(attrs.ts || "")) {
+                throw new Error("Google News signature/timestamp not found");
+              }
+
+              const context = [
+                ["en-GB", "GB", ["FINANCE_TOP_INDICES", "WEB_TEST_1_0_0"], null, null,
+                  1, 1, "GB:en", null, 180, null, null, null, null, null, 0, null, null,
+                  [1608992183, 723341000]],
+                "en-GB", "GB", 1, [2, 3, 4, 8], 1, 0, "655000234", 0, 0, null, 0
+              ];
+              const rpcArgs = ["garturlreq", context, token, Number(attrs.ts), attrs.sg];
+              const body = new URLSearchParams({
+                "f.req": JSON.stringify([[[
+                  "Fbv4je",
+                  JSON.stringify(rpcArgs),
+                  null,
+                  "generic"
+                ]]])
+              });
+
+              await new Promise(resolve => setTimeout(resolve, 350));
+              lastGoogleNewsResolveAt = Date.now();
+              const rpcResponse = await fetch(
+                "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
+                {
+                  method: "POST",
+                  headers: {
+                    ...headers,
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                    "Referer": pageUrl.href
+                  },
+                  body,
+                  signal: AbortSignal.timeout(20000)
+                }
+              );
+              if (!rpcResponse.ok) throw new Error("Google News resolver HTTP " + rpcResponse.status);
+              const rpcText = await rpcResponse.text();
+
+              let resolvedUrl = "";
+              for (const line of rpcText.split(/\r?\n/)) {
+                if (!line.startsWith("[[")) continue;
+                try {
+                  const rows = JSON.parse(line);
+                  for (const row of rows) {
+                    if (row?.[0] !== "wrb.fr" || row?.[1] !== "Fbv4je" || typeof row?.[2] !== "string") continue;
+                    const result = JSON.parse(row[2]);
+                    if (result?.[0] === "garturlres" && typeof result?.[1] === "string") {
+                      resolvedUrl = result[1];
+                      break;
+                    }
+                  }
+                } catch {}
+                if (resolvedUrl) break;
+              }
+
+              if (allowed(resolvedUrl)) {
+                googleNewsResolveCache.set(url, resolvedUrl);
+                console.log("تم تحويل رابط Google News إلى رابط الناشر:", resolvedUrl);
+                return resolvedUrl;
+              }
+
+              throw new Error(resolvedUrl
+                ? "Resolved URL is outside the expected publisher path"
+                : "Google News RPC returned no publisher URL");
             } catch (error) {
               console.log("تعذر تحويل رابط Google News إلى رابط المصدر:", error.message);
+              googleNewsResolveCache.set(url, url);
               return url;
             }
           }
