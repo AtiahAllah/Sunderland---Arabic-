@@ -27,7 +27,80 @@ async function article(item){const page=await get(item.url);let p=paras(page.tex
 function ratio(s){const l=(s.match(/\p{L}/gu)||[]).length;return l?((s.match(/[\u0600-\u06FF]/g)||[]).length/l):0}
 function check(x,original){const p=Array.isArray(x.paragraphs)?x.paragraphs.map(s=>String(s||"").trim()).filter(Boolean):[];const all=p.join("\n\n");if(!x.titleAr||ratio(x.titleAr)<.35||!x.summaryAr||ratio(x.summaryAr)<.35||p.length<4||all.length<650||ratio(all)<.45||all.length<original.length*.35)throw Error("فشل فحص جودة الترجمة");return{...x,paragraphs:p}}
 async function translate(item){if(!process.env.GEMINI_API_KEY)throw Error("GEMINI_API_KEY غير موجود في GitHub Secrets");const schema={type:"OBJECT",properties:{titleAr:{type:"STRING"},summaryAr:{type:"STRING"},paragraphs:{type:"ARRAY",items:{type:"STRING"}},highlights:{type:"ARRAY",items:{type:"STRING"}}},required:["titleAr","summaryAr","paragraphs","highlights"]};const prompt="ترجم المقال الإنجليزي الكامل التالي إلى تقرير عربي صحفي مفصل. لا تحذف أي معلومة أو اقتباس أو رقم ولا تضف معلومات من خارج النص. حافظ على ترتيب الأفكار والأسماء. أعد JSON فقط وفق المخطط.\nالعنوان: "+item.title+"\nالمصدر: "+item.source+"\nالنص الكامل:\n"+item.originalText;const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent";let last;for(let n=1;n<=2;n++){const r=await fetch(endpoint+"?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json",responseSchema:schema,maxOutputTokens:8192}}),signal:AbortSignal.timeout(45000)});const raw=await r.text();let d={};try{d=JSON.parse(raw)}catch{}if(!r.ok){last=Error("Gemini "+r.status+": "+(d.error?.message||"API error"));if([400,401,403,429].includes(r.status))break;continue}const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");try{return check(JSON.parse(t),item.originalText)}catch(e){last=e}}throw last||Error("Gemini لم يرجع JSON صالح")}
-async function discover(){const all=[],status=[];for(const s of SOURCES){try{const r=await get(s.url);if(!s.sitemap){const a=rss(r.text,s);all.push(...a);status.push({source:s.name,ok:true,count:a.length})}else{const locs=[...r.text.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map(m=>url(m[1])).filter(u=>u&&/\/news\//i.test(new URL(u).pathname)).slice(0,30);let n=0;for(const u of locs){try{const pg=await get(u,15000);const title=meta(pg.text,"og:title")||(pg.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1];const dt=meta(pg.text,"article:published_time")||meta(pg.text,"datePublished")||(pg.text.match(/"datePublished"\s*:\s*"([^"]+)/i)||[])[1];const ts=Date.parse(dt);if(title&&Number.isFinite(ts)&&ts>Date.now()-MAX_AGE&&ts<Date.now()+86400000){all.push({source:s.name,title:clean(title),url:u,publishedAt:new Date(ts).toISOString()});n++}}catch{}}status.push({source:s.name,ok:true,count:n,checked:locs.length})}}catch(e){status.push({source:s.name,ok:false,error:e.message})}}const m=new Map();for(const x of all){const u=url(x.url);if(u&&!m.has(u))m.set(u,{...x,url:u})}return{items:[...m.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)),status}}
+function dateFromOfficialUrl(value){
+ try{
+  const p=new URL(value).pathname;
+  const m=p.match(/\/news\/(20\d{2})\/(january|february|march|april|may|june|july|august|september|october|november|december)\/(\d{1,2})\//i);
+  if(!m)return "";
+  const months={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+  return new Date(Date.UTC(Number(m[1]),months[m[2].toLowerCase()],Number(m[3]),12)).toISOString();
+ }catch{return ""}
+}
+async function discover(){
+ const all=[],status=[];
+ for(const src of SOURCES){
+  try{
+   const root=await get(src.url);
+   if(!src.sitemap){
+    const a=rss(root.text,src);all.push(...a);
+    status.push({source:src.name,ok:true,count:a.length});
+    continue;
+   }
+   const rootLocs=[...root.text.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map(m=>url(m[1])).filter(Boolean);
+   const childSitemaps=rootLocs.filter(u=>/sitemap|\.xml(?:$|\?)/i.test(new URL(u).pathname+new URL(u).search));
+   const pageUrls=[];
+   if(childSitemaps.length){
+    for(const child of childSitemaps.slice(0,8)){
+     try{
+      const xml=await get(child,20000);
+      for(const match of xml.text.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)){
+       const u=url(match[1]);
+       if(u&&/\/news\//i.test(new URL(u).pathname))pageUrls.push(u);
+      }
+     }catch(e){console.log("SAFC child sitemap failed: "+e.message)}
+    }
+   }else{
+    for(const u of rootLocs)if(/\/news\//i.test(new URL(u).pathname))pageUrls.push(u);
+   }
+   // القائمة الرسمية تلتقط المقالات حتى لو لم تظهر في ملف sitemap الرئيسي.
+   let listingChecked=0;
+   try{
+    const listing=await get("https://www.safc.com/news/2026",20000);
+    for(const m of listing.text.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
+     try{
+      const u=url(new URL(decode(m[1]),"https://www.safc.com/news/2026").href);
+      if(!u)continue;
+      const parsed=new URL(u);
+      if(parsed.hostname!=="safc.com"||!/^\/news\/2026\//i.test(parsed.pathname))continue;
+      pageUrls.push(u);listingChecked++;
+     }catch{}
+    }
+   }catch(e){console.log("SAFC news listing failed: "+e.message)}
+   const unique=[...new Set(pageUrls)].slice(0,50);
+   let added=0;
+   for(const u of unique){
+    try{
+     const pg=await get(u,15000);
+     const title=meta(pg.text,"og:title")||(pg.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1];
+     const dt=meta(pg.text,"article:published_time")||meta(pg.text,"datePublished")||(pg.text.match(/"datePublished"\s*:\s*"([^"]+)/i)||[])[1]||dateFromOfficialUrl(u);
+     const ts=Date.parse(dt);
+     if(title&&Number.isFinite(ts)&&ts>=BOOTSTRAP_CUTOFF&&ts<Date.now()+86400000){
+      all.push({source:src.name,title:clean(title),url:u,publishedAt:new Date(ts).toISOString(),image:meta(pg.text,"og:image")||""});
+      added++;
+     }
+    }catch(e){console.log("SAFC article metadata failed: "+u+" | "+e.message)}
+   }
+   status.push({source:src.name,ok:true,count:added,sitemapFiles:childSitemaps.length,sitemapUrls:pageUrls.length,listingLinks:listingChecked,checked:unique.length});
+  }catch(e){status.push({source:src.name,ok:false,error:e.message})}
+ }
+ const map=new Map();
+ for(const item of all){
+  const u=url(item.url);if(!u)continue;
+  const prior=map.get(u);
+  if(!prior||Date.parse(item.publishedAt)>Date.parse(prior.publishedAt))map.set(u,{...item,url:u});
+ }
+ return{items:[...map.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)),status};
+}
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function articlePage(item){
  const title=escapeHtml(item.titleAr),summary=escapeHtml(item.summaryAr),image=escapeHtml(item.image||""),source=escapeHtml(item.url);
