@@ -3,7 +3,6 @@ const fs=require("node:fs");
 const crypto=require("node:crypto");
 const SITE="https://sunderlandarabic.github.io/";
 const MODEL=process.env.GEMINI_MODEL||"gemini-3.5-flash-lite";
-const MAX_AGE=7*86400000;
 // نقطة انطلاق الإطلاق: منتصف الليل بتوقيت مكة يوم 10 ديسمبر 2026؛ لا نسحب تراكم الأخبار الأقدم.
 const BOOTSTRAP_CUTOFF=Date.parse("2026-12-09T21:00:00Z");
 const officialBodyByUrl=new Map();
@@ -78,7 +77,7 @@ async function article(item){
  }
  if(!usable(body,p))throw Error("النص المستخرج غير كامل");
  const ts=Date.parse(date);
- if(!Number.isFinite(ts)||ts>Date.now()+86400000||ts<Math.max(Date.now()-MAX_AGE,BOOTSTRAP_CUTOFF))throw Error("تاريخ النشر غير صالح أو أقدم من نافذة الإطلاق");
+ if(!Number.isFinite(ts)||ts>Date.now()+86400000||ts<BOOTSTRAP_CUTOFF)throw Error("تاريخ النشر غير صالح أو أقدم من تاريخ إطلاق الأرشيف");
  return {...item,url:canon,publishedAt:new Date(ts).toISOString(),originalText:body.slice(0,26000),originalParagraphs:p.length,method,image:meta(page.text,"og:image")||item.image||""};
 }
 function ratio(s){const l=(s.match(/\p{L}/gu)||[]).length;return l?((s.match(/[\u0600-\u06FF]/g)||[]).length/l):0}
@@ -92,6 +91,11 @@ function dateFromOfficialUrl(value){
   const months={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
   return new Date(Date.UTC(Number(m[1]),months[m[2].toLowerCase()],Number(m[3]),12)).toISOString();
  }catch{return ""}
+}
+async function mapLimit(items,limit,fn){
+ const results=new Array(items.length);let cursor=0;
+ const workers=Array.from({length:Math.min(limit,items.length)},async()=>{while(true){const i=cursor++;if(i>=items.length)return;try{results[i]=await fn(items[i],i)}catch(e){results[i]={error:e.message}}}});
+ await Promise.all(workers);return results;
 }
 async function discover(){
  const all=[],status=[];
@@ -144,20 +148,22 @@ async function discover(){
    const childSitemaps=rootLocs.filter(u=>/sitemap|\.xml(?:$|\?)/i.test(new URL(u).pathname+new URL(u).search));
    const pageUrls=[];
    if(childSitemaps.length){
-    for(const child of childSitemaps.slice(0,8)){
+    for(const child of childSitemaps.slice(0,20)){
      try{const xml=await get(child,20000);for(const m of xml.text.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)){const u=url(m[1]);if(u&&/\/news\//i.test(new URL(u).pathname))pageUrls.push(u)}}catch(e){console.log("SAFC child sitemap failed: "+e.message)}
     }
    }else for(const u of rootLocs)if(/\/news\//i.test(new URL(u).pathname))pageUrls.push(u);
-   const unique=[...new Set(pageUrls)].slice(0,50);let added=0;
-   for(const u of unique){
+   const unique=[...new Set(pageUrls)];
+   const selected=unique.map(u=>({u,ts:Date.parse(dateFromOfficialUrl(u))})).filter(x=>!Number.isFinite(x.ts)||x.ts>=BOOTSTRAP_CUTOFF).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,120);
+   const results=await mapLimit(selected,8,async ({u})=>{
     try{
-     const pg=await get(u,15000),title=meta(pg.text,"og:title")||(pg.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1];
-     const dt=meta(pg.text,"article:published_time")||meta(pg.text,"datePublished")||(pg.text.match(/"datePublished"\s*:\s*"([^"]+)/i)||[])[1]||dateFromOfficialUrl(u);
+     const pg=await get(u,15000),title=meta(pg.text,"og:title")||(pg.text.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)||[])[1];
+     const dt=meta(pg.text,"article:published_time")||meta(pg.text,"datePublished")||(pg.text.match(/"datePublished"\\s*:\\s*"([^"]+)"/i)||[])[1]||dateFromOfficialUrl(u);
      const ts=Date.parse(dt);
-     if(title&&Number.isFinite(ts)&&ts>=BOOTSTRAP_CUTOFF&&ts<Date.now()+86400000){all.push({source:src.name,title:clean(title),url:u,publishedAt:new Date(ts).toISOString(),image:meta(pg.text,"og:image")||""});added++}
-    }catch(e){console.log("SAFC article metadata failed: "+u+" | "+e.message)}
-   }
-   status.push({source:src.name,ok:true,count:added,sitemapFiles:childSitemaps.length,sitemapUrls:pageUrls.length,checked:unique.length});
+     return title&&Number.isFinite(ts)&&ts>=BOOTSTRAP_CUTOFF&&ts<Date.now()+86400000?{source:src.name,title:clean(title),url:u,publishedAt:new Date(ts).toISOString(),image:meta(pg.text,"og:image")||""}:null;
+    }catch(e){console.log("SAFC article metadata failed: "+u+" | "+e.message);return null}
+   });
+   const valid=results.filter(x=>x&&!x.error);all.push(...valid);
+   status.push({source:src.name,ok:true,count:valid.length,sitemapFiles:childSitemaps.length,sitemapUrls:pageUrls.length,checked:selected.length,selectionLimit:120,workers:8});
   }catch(e){status.push({source:src.name,ok:false,error:e.message})}
  }
  const map=new Map();
@@ -206,7 +212,7 @@ async function main(){
  try{archive=fs.existsSync(archivePath)?JSON.parse(fs.readFileSync(archivePath,"utf8")):[];if(!Array.isArray(archive))throw Error("news.json is not an array")}catch(e){throw Error("رفضنا المتابعة لحماية الأرشيف: "+e.message)}
  try{queue=fs.existsSync(queuePath)?JSON.parse(fs.readFileSync(queuePath,"utf8")):[];if(!Array.isArray(queue))queue=[]}catch(e){report.failures.push({stage:"queue-read",error:e.message});queue=[]}
  const archiveByUrl=new Map(archive.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>x[0]));
- const now=Date.now(),cutoff=Math.max(now-MAX_AGE,BOOTSTRAP_CUTOFF);
+ const now=Date.now(),cutoff=BOOTSTRAP_CUTOFF;
  const queueByUrl=new Map(queue.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>{const ts=Date.parse(x[1]?.publishedAt||x[1]?.date||"");return x[0]&&Number.isFinite(ts)&&ts>=cutoff&&ts<=now+86400000&&(!archiveByUrl.has(x[0])||archiveByUrl.get(x[0])?.reportReady!==true)}));
  // أعد إدراج المقالات غير المكتملة الموجودة أصلًا في الأرشيف إذا كانت حديثة؛ لا نتركها عالقة خارجه.
  for(const item of archive){
@@ -216,6 +222,7 @@ async function main(){
   queueByUrl.set(key,{...item,...previous,url:key,firstSeenAt:previous.firstSeenAt||item.firstSeenAt||new Date(ts).toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
  }
  const found=await discover();report.sources=found.status;report.discovered=found.items.length;
+  if(!found.status.some(x=>x.ok))throw Error("تعذر الوصول إلى جميع مصادر الأخبار؛ أوقفنا التشغيل بدل إظهار نجاح وهمي. "+JSON.stringify(found.status));
  for(const x of found.items){
   const ts=Date.parse(x.publishedAt),existing=archiveByUrl.get(x.url);
   if(!Number.isFinite(ts)||ts<cutoff||ts>now+86400000||existing?.reportReady===true)continue;
@@ -256,7 +263,7 @@ async function main(){
   fs.mkdirSync("news",{recursive:true});
   for(const item of newItems){fs.writeFileSync(item.articlePath,articlePage(item),"utf8");archiveByUrl.set(url(item.url),item);report.archiveWrites++}
   if(newItems.length){archive=[...archiveByUrl.values()].sort((a,b)=>(Date.parse(b.publishedAt||b.date||"")||0)-(Date.parse(a.publishedAt||a.date||"")||0));fs.writeFileSync(archivePath,JSON.stringify(archive,null,2)+"\n","utf8")}
-  const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&ts>=Date.now()-MAX_AGE&&ts<=Date.now()+86400000});
+  const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&ts>=BOOTSTRAP_CUTOFF&&ts<=Date.now()+86400000});
   fs.writeFileSync(queuePath,JSON.stringify(pending,null,2)+"\n","utf8");
   console.log("V2 LIVE: archived "+newItems.length+" complete articles; pending="+pending.length);
  }else{
