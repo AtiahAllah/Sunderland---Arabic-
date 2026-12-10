@@ -156,8 +156,8 @@ async function discover(){
    const selected=unique.map(u=>({u,ts:Date.parse(dateFromOfficialUrl(u))})).filter(x=>!Number.isFinite(x.ts)||x.ts>=BOOTSTRAP_CUTOFF).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,120);
    const results=await mapLimit(selected,8,async ({u})=>{
     try{
-     const pg=await get(u,15000),title=meta(pg.text,"og:title")||(pg.text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1];
-     const dt=meta(pg.text,"article:published_time")||meta(pg.text,"datePublished")||(pg.text.match(/"datePublished"\s*:\s*"([^"]+)"/i)||[])[1]||dateFromOfficialUrl(u);
+     const pg=await get(u,15000),title=meta(pg.text,"og:title")||tag(pg.text,"title");
+     const dt=meta(pg.text,"article:published_time")||meta(pg.text,"datePublished")||dateFromOfficialUrl(u);
      const ts=Date.parse(dt);
      return title&&Number.isFinite(ts)&&ts>=BOOTSTRAP_CUTOFF&&ts<Date.now()+86400000?{source:src.name,title:clean(title),url:u,publishedAt:new Date(ts).toISOString(),image:meta(pg.text,"og:image")||""}:null;
     }catch(e){console.log("SAFC article metadata failed: "+u+" | "+e.message);return null}
