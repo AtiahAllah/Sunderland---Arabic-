@@ -6,7 +6,7 @@ on:
       - "scripts/news-engine-v2.js"
       - ".github/workflows/news-engine-v2.yml"
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
