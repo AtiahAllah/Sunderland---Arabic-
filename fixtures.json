@@ -1,18 +1,21 @@
 {
-  "updatedAt": "2026-12-10T20:00:07.252Z",
+  "updatedAt": "2026-12-10T21:33:28.082Z",
   "team": "Sunderland",
   "nextMatch": {
-    "id": "uel-20261210-sun-mil",
-    "date": "2026-12-10T20:00:00Z",
+    "id": "epl-20261213-nfo-sun",
+    "date": "2026-12-13T14:00:00Z",
     "status": "SCHEDULED",
     "matchday": null,
-    "competition": "الدوري الأوروبي",
-    "home": "AC Milan",
-    "away": "Sunderland",
-    "homeCrest": "https://crests.football-data.org/98.png",
-    "awayCrest": "https://crests.football-data.org/71.png",
+    "competition": "الدوري الإنجليزي الممتاز",
+    "home": "Sunderland",
+    "away": "Nottingham Forest",
+    "homeCrest": "https://crests.football-data.org/71.png",
+    "awayCrest": "https://crests.football-data.org/351.png",
     "homeScore": null,
-    "awayScore": null
+    "awayScore": null,
+    "clock": null,
+    "statusDetail": null,
+    "updatedAt": "2026-12-10T21:33:28.081Z"
   },
   "recentResults": [
     {
@@ -26,7 +29,10 @@
       "homeCrest": "https://crests.football-data.org/67.png",
       "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 0,
-      "awayScore": 1
+      "awayScore": 1,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
     },
     {
       "id": "epl-20261202-sun-liv",
@@ -39,7 +45,10 @@
       "homeCrest": "https://crests.football-data.org/64.png",
       "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 2,
-      "awayScore": 1
+      "awayScore": 1,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
     },
     {
       "id": "epl-20261129-tot-sun",
@@ -52,20 +61,10 @@
       "homeCrest": "https://crests.football-data.org/71.png",
       "awayCrest": "https://crests.football-data.org/73.png",
       "homeScore": 0,
-      "awayScore": 2
-    },
-    {
-      "id": "uel-20261126-jag-sun",
-      "date": "2026-11-26T20:00:00Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "competition": "الدوري الأوروبي",
-      "home": "Sunderland",
-      "away": "Jagiellonia Bialystok",
-      "homeCrest": "https://crests.football-data.org/71.png",
-      "awayCrest": "",
-      "homeScore": 1,
-      "awayScore": 1
+      "awayScore": 2,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
     },
     {
       "id": "epl-20261121-sun-avl",
@@ -78,23 +77,29 @@
       "homeCrest": "https://crests.football-data.org/58.png",
       "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 0,
-      "awayScore": 0
+      "awayScore": 0,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
+    },
+    {
+      "id": "epl-20261108-che-sun",
+      "date": "2026-11-08T14:00:00Z",
+      "status": "FINISHED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Chelsea",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/61.png",
+      "homeScore": 1,
+      "awayScore": 0,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
     }
   ],
   "upcomingFixtures": [
-    {
-      "id": "uel-20261210-sun-mil",
-      "date": "2026-12-10T20:00:00Z",
-      "status": "SCHEDULED",
-      "matchday": null,
-      "competition": "الدوري الأوروبي",
-      "home": "AC Milan",
-      "away": "Sunderland",
-      "homeCrest": "https://crests.football-data.org/98.png",
-      "awayCrest": "https://crests.football-data.org/71.png",
-      "homeScore": null,
-      "awayScore": null
-    },
     {
       "id": "epl-20261213-nfo-sun",
       "date": "2026-12-13T14:00:00Z",
@@ -106,20 +111,10 @@
       "homeCrest": "https://crests.football-data.org/71.png",
       "awayCrest": "https://crests.football-data.org/351.png",
       "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "eflcup-20261215-sun-cry",
-      "date": "2026-12-16T19:30:00Z",
-      "status": "SCHEDULED",
-      "matchday": "Quarterfinals",
-      "competition": "كأس الرابطة الإنجليزية",
-      "home": "Crystal Palace",
-      "away": "Sunderland",
-      "homeCrest": "https://crests.football-data.org/354.png",
-      "awayCrest": "https://crests.football-data.org/71.png",
-      "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
     },
     {
       "id": "epl-20261220-cry-sun",
@@ -132,7 +127,10 @@
       "homeCrest": "https://crests.football-data.org/71.png",
       "awayCrest": "https://crests.football-data.org/354.png",
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
     },
     {
       "id": "epl-20261226-sun-eve",
@@ -145,7 +143,42 @@
       "homeCrest": "https://crests.football-data.org/62.png",
       "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
+    },
+    {
+      "id": "epl-20261230-sun-man",
+      "date": "2026-12-30T19:30:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/66.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
+    },
+    {
+      "id": "epl-20270102-hul-sun",
+      "date": "2027-01-02T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Hull City",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/322.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:33:28.081Z"
     }
   ]
 }
