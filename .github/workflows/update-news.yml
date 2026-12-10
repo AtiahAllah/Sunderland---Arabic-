@@ -1993,7 +1993,7 @@ jobs:
                   if (feed.source === "Sunderland Echo News Search") {
                     url = await resolveGoogleNewsUrl(url, "sunderlandecho.com", "/sport/football/sunderland-afc/");
                     let resolvedHost = "";
-                    try { resolvedHost = new URL(url).hostname.toLowerCase().replace(/^www\\./, ""); } catch {}
+                    try { resolvedHost = new URL(url).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
                     if (resolvedHost !== "sunderlandecho.com" ||
                         !new URL(url).pathname.startsWith("/sport/football/sunderland-afc/")) {
                       console.log("استبعاد نتيجة البحث لعدم الوصول إلى مقال Sunderland Echo الخاص بسندرلاند:", title);
