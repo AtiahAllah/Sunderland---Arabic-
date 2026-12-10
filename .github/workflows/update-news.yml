@@ -664,7 +664,7 @@ jobs:
                 if (!raw || !(insideBody || bodyKey.test(key))) return;
 
                 // إذا كان الحقل HTML، استخدم مستخرج الفقرات نفسه مع فلاتر الضوضاء.
-                if (/<(?:p|article|div|section)\\b/i.test(raw)) {
+                if (/<(?:p|article|div|section)\b/i.test(raw)) {
                   const htmlText = extractArticleText(raw);
                   if (htmlText && isUsableArticleText(htmlText)) candidates.push(htmlText);
                 }
@@ -2495,7 +2495,10 @@ jobs:
                   continue;
                 }
                 console.log("تعذر استكمال مقال قديم؛ الاحتفاظ بنسخة الأرشيف كما هي:", item.title);
-                finalNews.push(old);
+                finalNews.push({
+                  ...old,
+                  articleBackfillAttemptedAt: result.articleBackfillAttemptedAt || old.articleBackfillAttemptedAt || ""
+                });
                 continue;
               }
 
