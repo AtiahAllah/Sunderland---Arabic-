@@ -4119,7 +4119,7 @@
       "telegramMessageId": 436,
       "titleAr": "روبن روفس يترنّم بفوز الديربي الحالم ويُبدي رأيه الصريح بمستوى الفريق",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T14:53:38.074Z"
+      "updatedAt": "2026-12-10T20:57:08.064Z"
     },
     "90fc9d6c7a3309da1ad3": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/joe-willock-newcastle-united-sunderland-9496733",
@@ -4128,7 +4128,7 @@
       "telegramMessageId": 437,
       "titleAr": "جو ويلوك يتقدم باعتذار للجماهير بعد خسارة الديربي ويؤكد: لسنا مصابين بعقدة نفسية",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T14:53:37.723Z"
+      "updatedAt": "2026-12-10T20:57:07.713Z"
     },
     "970a83b7975d4ebeabe1": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/europa-league-sunderland-target-last-16-spot-9490061",
@@ -4137,7 +4137,16 @@
       "telegramMessageId": 438,
       "titleAr": "الدوري الأوروبي: الخطوة القادمة لسندرلاند وعينه على بلوغ دور الـ16",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T14:53:37.373Z"
+      "updatedAt": "2026-12-10T20:57:07.362Z"
+    },
+    "9d1cfaf69215d2d1112a": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/team-news-and-live-score-updates-as-sunderland-face-ac-milan-in-europa-league-clash-9497724",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 439,
+      "titleAr": "تغطية حية ومستجدات تشكيلة سندرلاند في مواجهة ميلان بالدوري الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T20:57:07.011Z"
     }
   },
   "telegramBackfillAll": false,
