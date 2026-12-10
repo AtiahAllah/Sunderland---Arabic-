@@ -293,7 +293,17 @@ jobs:
               ...(previous.recentResults || []),
               ...(previous.upcomingFixtures || []),
               ...(previous.nextMatch ? [previous.nextMatch] : [])
-            ].filter(m => m && m.status === "FINISHED");
+            ].filter(m => {
+              if (!m || m.status !== "FINISHED") return false;
+
+              // لا تحتفظ بنسخة قديمة من المباراة إذا وجدنا لها تحديثًا أحدث من ESPN/API Ninjas.
+              const replaced = formatted.some(n =>
+                normalizeTeamName(n.home) === normalizeTeamName(m.home) &&
+                normalizeTeamName(n.away) === normalizeTeamName(m.away) &&
+                Math.abs(new Date(n.date) - new Date(m.date)) < 6 * 60 * 60 * 1000
+              );
+              return !replaced;
+            });
 
             const merged = new Map();
             for (const m of previousFinished) merged.set(m.id, m);
