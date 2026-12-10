@@ -237,9 +237,9 @@
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272",
     "publishedAt": "2026-12-10T16:00:07.000Z",
     "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-10T18:43:00.746Z",
-    "pendingAttemptedAt": "2026-12-10T18:13:00.745Z",
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-10T20:44:49.025Z",
+    "pendingAttemptedAt": "2026-12-10T19:44:49.025Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272"
   },
   {
@@ -284,13 +284,27 @@
   },
   {
     "source": "Sunderland Echo",
-    "title": "Team news and live score updates as Sunderland face Ac Milan in Europa League clash",
+    "title": "Team news and live score updates as Sunderland face AC Milan in Europa League clash",
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/team-news-and-live-score-updates-as-sunderland-face-ac-milan-in-europa-league-clash-9497724",
-    "publishedAt": "2026-12-10T17:00:30.000Z",
+    "publishedAt": "2026-12-10T19:06:18.000Z",
     "firstSeenAt": "2026-12-10T18:13:00.153Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-10T18:28:00.659Z",
-    "pendingAttemptedAt": "2026-12-10T18:13:00.659Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-10T20:14:32.330Z",
+    "pendingAttemptedAt": "2026-12-10T19:44:32.330Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/team-news-and-live-score-updates-as-sunderland-face-ac-milan-in-europa-league-clash-9497724"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Sunderland line-up confirmed for AC Milan contest",
+    "url": "https://safc.com/news/2026/december/10/sunderland-line-up-confirmed-for-ac-milan-contest",
+    "publishedAt": "2026-12-10T17:33:03.000Z",
+    "summary": "Régis Le Bris has named his Sunderland starting XI for tonight’s UEFA Europa League clash against AC Milan at the San Siro, kick-off 8pm GMT.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/d8a562f0-f4c8-11f1-be61-21887f05edf1.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T19:44:31.773Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T19:59:48.455Z",
+    "pendingAttemptedAt": "2026-12-10T19:44:48.455Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة"
   }
 ]
