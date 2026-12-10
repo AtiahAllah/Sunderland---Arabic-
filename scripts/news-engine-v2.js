@@ -94,7 +94,7 @@ async function discover(){
  for(const src of SOURCES){
   try{
    if(src.sitemap){
-    const apiItems=[];let recordCount=0,withBody=0;
+    const apiItems=[];let recordCount=0,withBody=0,bodyRecords=0;const latestRecords=[];
     try{
      for(let pageNumber=1;pageNumber<=3;pageNumber++){
       const apiUrl="https://news.cms.web.gc.safcservices.com/v2/search?page.size=100&page.number="+pageNumber+"&sort=publishedDateTime%3Adesc";
@@ -104,24 +104,27 @@ async function discover(){
       recordCount+=records.length;
       for(const record of records){
        const attrs=record?.attributes||{},slug=attrs.postSlug||"";
+       if(pageNumber===1&&latestRecords.length<10)latestRecords.push({date:attrs.publishedDateTime||"",title:attrs.postTitle||"",slug,fields:Object.keys(attrs).slice(0,35)});
        if(!slug)continue;
        const articleUrl=url(new URL(slug,"https://www.safc.com").href);
        const title=clean(attrs.postTitle||"");
        const ts=Date.parse(attrs.publishedDateTime||"");
-       if(!articleUrl||!title||!Number.isFinite(ts)||ts<BOOTSTRAP_CUTOFF||ts>Date.now()+86400000)continue;
+       if(!articleUrl||!title||!Number.isFinite(ts)||ts>Date.now()+86400000)continue;
        const rawImage=attrs.imageData?.location||attrs.imageData?.url||attrs.heroSmallImage?.location||attrs.listingImage?.location||"";
        let image=url(rawImage);
        const imagePath=image?new URL(image).pathname:"";
        const fileName=imagePath.split("/").filter(Boolean).pop()||"";
        if(fileName&&/\.(?:jpe?g|png|webp)$/i.test(fileName))image="https://images.gc.safcservices.com/fit-in/1200x675/"+fileName;
        const articleText=extractGamechangerText(attrs);
+       if(articleText)bodyRecords++;
+       if(ts<BOOTSTRAP_CUTOFF)continue;
        if(articleText){officialBodyByUrl.set(articleUrl,{articleText,publishedAt:new Date(ts).toISOString(),image});withBody++;}
        apiItems.push({source:src.name,title,url:articleUrl,publishedAt:new Date(ts).toISOString(),summary:clean(attrs.description||"").slice(0,1800),image,officialGamechanger:true});
       }
       if(records.length<100)break;
      }
      all.push(...apiItems);
-     status.push({source:src.name,ok:true,count:apiItems.length,apiRecords:recordCount,withFullBody:withBody});
+     status.push({source:src.name,ok:true,count:apiItems.length,apiRecords:recordCount,withFullBody:withBody,bodyRecords,latestRecords});
      continue;
     }catch(apiError){
      console.log("SAFC Gamechanger API unavailable; fallback to sitemap: "+apiError.message);
