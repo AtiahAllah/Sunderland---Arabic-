@@ -130,6 +130,16 @@ jobs:
             oldNews.map(item => [item.url, item])
           );
 
+          // قائمة انتظار مستقلة للأخبار الجديدة التي لم نتمكن بعد من استخراج متنها الكامل.
+          const pendingNews = fs.existsSync("news-pending.json")
+            ? JSON.parse(fs.readFileSync("news-pending.json", "utf8"))
+            : [];
+          const pendingByUrl = new Map(
+            pendingNews
+              .filter(item => item?.url && !oldByUrl.has(item.url))
+              .map(item => [item.url, item])
+          );
+
           function decode(text) {
             const entities = {
               amp: "&",
@@ -2183,6 +2193,11 @@ jobs:
               ).map(item => [item.url, item])
             );
 
+            // أعد إدخال عناصر قائمة الانتظار كي لا تضيع الأخبار التي فشل استخراجها في تشغيل سابق.
+            for (const item of pendingByUrl.values()) {
+              if (item?.url && !oldByUrl.has(item.url)) combinedByUrl.set(item.url, item);
+            }
+
             for (const item of allNews) {
               const old = combinedByUrl.get(item.url);
               const merged = { ...(old || {}), ...item };
@@ -2234,8 +2249,16 @@ jobs:
               return bDate - aDate;
             });
 
-            // جميع الأخبار تدخل المعالجة والحفظ؛ ترتيب الأحدث إلى الأقدم تم أعلاه.
+            // كل خبر جديد يدخل قائمة الانتظار، لكنه لا يظهر بالموقع قبل اكتمال مقاله.
             const selected = unique;
+            for (const item of selected) {
+              if (!oldByUrl.has(item.url)) {
+                pendingByUrl.set(item.url, {
+                  ...(pendingByUrl.get(item.url) || {}),
+                  ...item
+                });
+              }
+            }
 
             // إعادة معالجة الأخبار الناقصة ضمن أحدث 40 خبرًا (وليس 40 خبرًا ناقصًا من كامل الأرشيف).
             // تُعالج خمسة أخبار في كل تشغيل، مع مهلة 6 ساعات قبل إعادة محاولة الخبر الذي تعذر استخراجه.
@@ -2263,9 +2286,22 @@ jobs:
                 .filter(item => articleBackfillUrls.has(item.url) && !item.deeplShortTextBackfilledAt)
                 .map(item => item.url)
             );
-            // الأخبار الجديدة فقط + دفعة أرشيف صغيرة. بقية الأرشيف يُحتفظ به كما هو دون إعادة جلب أو ترجمة.
+            // جرّب حتى خمسة أخبار جديدة في التشغيل الواحد، مع مهلة 30 دقيقة بين المحاولات.
+            // بقية الأخبار تبقى في قائمة الانتظار ولا تُنشر كموجز ناقص.
+            const pendingRetryMs = 30 * 60 * 1000;
+            const eligiblePending = [...pendingByUrl.values()]
+              .filter(item => {
+                const lastAttempt = Date.parse(item.pendingAttemptedAt || "");
+                return !lastAttempt || Date.now() - lastAttempt >= pendingRetryMs;
+              })
+              .sort((a, b) =>
+                (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)
+              );
+            const newProcessingUrls = new Set(
+              eligiblePending.slice(0, MAX_REPORTS_PER_RUN).map(item => item.url)
+            );
             const processingTargets = selected.filter(item =>
-              !oldByUrl.has(item.url) ||
+              newProcessingUrls.has(item.url) ||
               articleBackfillUrls.has(item.url) ||
               forceDeepLBackfillUrls.has(item.url)
             );
@@ -2309,6 +2345,7 @@ jobs:
             const finalNews = oldNews.filter(item => !processingUrls.has(item.url));
             let reportsCreated = 0;
             let reportsAttempted = 0;
+            const attemptedNewUrls = new Set();
 
             console.log("عدد الأخبار المقبولة بعد الفلترة:", selected.length);
 
@@ -2411,6 +2448,7 @@ jobs:
                 // احتساب المحاولة قبل جلب المقال حتى لا نعيد طلب عشرات الصفحات
                 // عندما يحجب المصدر النص الكامل أو لا يعرض فقرات قابلة للاستخراج.
                 reportsAttempted++;
+                if (!old) attemptedNewUrls.add(item.url);
                 result.reportAttemptedAt = new Date().toISOString();
                 if (articleBackfillUrls.has(item.url)) {
                   result.articleBackfillAttemptedAt = result.reportAttemptedAt;
@@ -2449,25 +2487,16 @@ jobs:
                 }
               }
 
-              // إذا تعذر التقرير الكامل، ننشر موجزًا عربيًا بدل إسقاط الخبر.
-              // تبقى صفحة الخبر صالحة ويظهر رابط المصدر الأصلي للقارئ.
+              // لا ننشر أي خبر جديد قبل استخراج متن المقال وترجمته بالكامل.
+              // إذا كان عنصرًا قديمًا من الأرشيف، نحتفظ بنسخته السابقة دون إفسادها.
               if (!result.reportReady || isIncompleteReport(result)) {
-                const canPublishOfficialTitleOnly =
-                  String(result.source || "").startsWith("SAFC Official") &&
-                  validArabic(result.titleAr);
-
-                if (
-                  validArabic(result.titleAr) &&
-                  (validArabic(result.summaryAr) || canPublishOfficialTitleOnly)
-                ) {
-                  result.paragraphs = [];
-                  result.keyPoints = [];
-                  result.reportReady = false;
-                  console.log("نشر الخبر كموجز عربي لعدم توفر التقرير الكامل:", item.title);
-                } else {
-                  console.log("تأجيل الخبر لعدم اكتمال الترجمة العربية:", item.title);
+                if (!old) {
+                  console.log("إبقاء الخبر في قائمة الانتظار حتى يتوفر المقال الكامل:", item.title);
                   continue;
                 }
+                console.log("تعذر استكمال مقال قديم؛ الاحتفاظ بنسخة الأرشيف كما هي:", item.title);
+                finalNews.push(old);
+                continue;
               }
 
               if (
@@ -2483,9 +2512,40 @@ jobs:
               finalNews.push(result);
             }
 
+            // إزالة الأخبار الجديدة من قائمة الانتظار بعد نشر مقال عربي مكتمل فقط.
+            const completeUrls = new Set(
+              finalNews.filter(item => item.reportReady).map(item => item.url)
+            );
+            const attemptedAt = new Date().toISOString();
+            for (const url of attemptedNewUrls) {
+              if (completeUrls.has(url)) {
+                pendingByUrl.delete(url);
+              } else {
+                const pending = pendingByUrl.get(url);
+                if (pending) {
+                  pending.pendingAttemptedAt = attemptedAt;
+                  pending.pendingAttempts = Number(pending.pendingAttempts || 0) + 1;
+                  pending.lastExtractionError = "لم يكتمل استخراج/ترجمة متن المقال";
+                }
+              }
+            }
+
+            // احتفظ بقائمة انتظار محدودة ومن دون تكرار.
+            const pendingOutput = [...pendingByUrl.values()]
+              .sort((a, b) =>
+                (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)
+              )
+              .slice(0, 500);
+            fs.writeFileSync(
+              "news-pending.json",
+              JSON.stringify(pendingOutput, null, 2),
+              "utf8"
+            );
+            console.log("الأخبار الجديدة المعلقة بانتظار المقال الكامل:", pendingOutput.length);
+
             if (!finalNews.length) {
               throw new Error(
-                "لم يتم العثور على تقارير مكتملة. لم يتم تغيير news.json"
+                "لم يتم العثور على أخبار محفوظة. لم يتم تغيير news.json"
               );
             }
 
@@ -2609,7 +2669,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add news.json news/ images/news/
+          git add news.json news-pending.json news/ images/news/
           git diff --cached --quiet || git commit -m "تحديث تقارير سندرلاند الكاملة"
           git pull --no-rebase -X ours origin main
           git push
