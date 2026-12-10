@@ -339,11 +339,9 @@ jobs:
               return false;
             }
 
-            if (
-              host === "news.google.com" &&
-              item.source === "SAFC Official"
-            ) {
-              return true;
+            // Google News وسيط تجميعي وليس مصدرًا رسميًا؛ لا يُقبل إلا بعد تحويل الرابط إلى safc.com.
+            if (host === "news.google.com") {
+              return false;
             }
 
             if (host === "rokerreport.sbnation.com") {
@@ -1963,6 +1961,12 @@ jobs:
 
                   if (feed.source === "SAFC Official News Search") {
                     url = await resolveOfficialNewsUrl(url);
+                    let resolvedHost = "";
+                    try { resolvedHost = new URL(url).hostname.toLowerCase(); } catch {}
+                    if (resolvedHost !== "safc.com" && resolvedHost !== "www.safc.com") {
+                      console.log("استبعاد نتيجة Google News لعدم الوصول إلى رابط رسمي للنادي:", title);
+                      continue;
+                    }
                   }
 
                   const publishedAt = clean(
@@ -2140,13 +2144,9 @@ jobs:
             const combinedByUrl = new Map(
               oldNews.filter(item =>
                 item?.url &&
-                !(
-                  /news\.google\.com/i.test(item.url) &&
-                  (
-                    String(item.title || "").trim().toLowerCase() === "google news" ||
-                    /comprehensive up-to-date news coverage/i.test(item.summary || "")
-                  )
-                )
+                !/news\.google\.com/i.test(item.url) &&
+                String(item.title || "").trim().toLowerCase() !== "google news" &&
+                !/comprehensive up-to-date news coverage/i.test(item.summary || "")
               ).map(item => [item.url, item])
             );
 
