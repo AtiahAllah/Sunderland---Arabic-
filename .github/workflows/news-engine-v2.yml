@@ -1,0 +1,42 @@
+name: News Engine V2 (Shadow Test)
+on:
+  push:
+    branches: [news-engine-v2]
+    paths:
+      - "scripts/news-engine-v2.js"
+      - ".github/workflows/news-engine-v2.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: news-engine-v2-shadow
+  cancel-in-progress: false
+jobs:
+  shadow-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: news-engine-v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Syntax and quality tests
+        run: |
+          node --check scripts/news-engine-v2.js
+          node scripts/news-engine-v2.js --self-test
+      - name: Discover, extract and translate (shadow only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
+          NEWS_ENGINE_MAX_ITEMS: "3"
+        run: node scripts/news-engine-v2.js
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-engine-v2-report
+          path: news-engine-v2-report.json
+          if-no-files-found: warn
+          retention-days: 14
