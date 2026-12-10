@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "source": "Sunderland Echo",
+    "title": "‘Huge’: Régis Le Bris reflects on remarkable Sunderland journey and issues San Siro message",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-europa-league-regis-le-bris-9496872",
+    "publishedAt": "2026-12-10T06:00:06.000Z",
+    "firstSeenAt": "2026-12-10T07:23:11.881Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T07:38:42.555Z",
+    "pendingAttemptedAt": "2026-12-10T07:23:42.555Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-europa-league-regis-le-bris-9496872"
+  }
+]
