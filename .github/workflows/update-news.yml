@@ -43,7 +43,7 @@ jobs:
           const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
           const REPORT_QUALITY_VERSION = 3; // إعادة فحص التقارير وتنظيف النصوص التي تسربت إليها نوافذ الموافقة والكوكيز
-          const MAX_REPORTS_PER_RUN = 5; // إعادة معالجة خمسة تقارير قديمة كحد أقصى في كل تشغيل
+          const MAX_REPORTS_PER_RUN = 3; // ثلاث مقالات جديدة فقط لكل تشغيل؛ لا نستهلك الوقت في الأرشيف
           // الاحتفاظ بأرشيف الأخبار كاملًا دون حد أقصى لعدد الأخبار.
 
           // يحتفظ بالنص الكامل الوارد في RSS لاستخدامه إذا حجب الموقع صفحة المقال.
@@ -100,8 +100,7 @@ jobs:
               url: "https://news.google.com/rss/search?q=" +
                 encodeURIComponent(
                   "site:safc.com/news after:" +
-                  new Date().toISOString().slice(0, 7) +
-                  "-01"
+                  new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
                 ) +
                 "&hl=en-GB&gl=GB&ceid=GB:en"
             },
@@ -111,15 +110,10 @@ jobs:
               url: "https://news.google.com/rss/search?q=" +
                 encodeURIComponent(
                   "site:sunderlandecho.com/sport/football/sunderland-afc after:" +
-                  new Date().toISOString().slice(0, 7) +
-                  "-01"
+                  new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
                 ) +
                 "&hl=en-GB&gl=GB&ceid=GB:en"
             },
-            {
-              source: "SAFC Official Sitemap",
-              url: "https://www.safc.com/sitemap.xml"
-            }
           ];
 
           const oldNews = fs.existsSync("news.json")
@@ -412,10 +406,18 @@ jobs:
           // Base64 decoding and ordinary HTTP redirects no longer resolve modern IDs.
           const googleNewsResolveCache = new Map();
           let lastGoogleNewsResolveAt = 0;
+          let googleNewsResolveCount = 0;
+          const MAX_GOOGLE_NEWS_RESOLVES_PER_RUN = 3;
 
           async function resolveGoogleNewsUrl(url, expectedHost, expectedPath = "") {
             if (!/news\.google\.com\/(?:rss\/)?articles\//i.test(url)) return url;
             if (googleNewsResolveCache.has(url)) return googleNewsResolveCache.get(url);
+            if (googleNewsResolveCount >= MAX_GOOGLE_NEWS_RESOLVES_PER_RUN) {
+              console.log("تجاوزنا حد تحويل روابط Google News لهذا التشغيل؛ تأجيل الرابط للدورة القادمة.");
+              googleNewsResolveCache.set(url, url);
+              return url;
+            }
+            googleNewsResolveCount++;
 
             const allowed = value => {
               try {
@@ -2352,54 +2354,58 @@ jobs:
               return bDate - aDate;
             });
 
+            // لا نعيد معالجة الأرشيف القديم. تاريخ الرابط الرسمي يتقدم على publishedAt
+            // لأن بعض نتائج خريطة النادي أعادت تاريخ جمعها بدل تاريخ نشر المقال.
+            const monthNumbers = {
+              january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
+              july: 6, august: 7, september: 8, october: 9, november: 10, december: 11
+            };
+            function articleDate(item) {
+              try {
+                const parsed = new URL(item.url);
+                const match = parsed.pathname.match(/\/(20\d{2})\/([a-z]+)\/(\d{1,2})\//i);
+                if (match && monthNumbers[match[2].toLowerCase()] !== undefined) {
+                  return Date.UTC(Number(match[1]), monthNumbers[match[2].toLowerCase()], Number(match[3]));
+                }
+              } catch {}
+              const published = Date.parse(item.publishedAt || "");
+              return Number.isFinite(published) ? published : 0;
+            }
+            function isRecentCandidate(item) {
+              const date = articleDate(item);
+              const age = Date.now() - date;
+              return date > 0 && age >= -24 * 60 * 60 * 1000 && age <= 7 * 24 * 60 * 60 * 1000;
+            }
+
             // كل خبر جديد يدخل قائمة الانتظار، لكنه لا يظهر بالموقع قبل اكتمال مقاله.
             const selected = unique;
             for (const item of selected) {
               if (!oldByUrl.has(item.url)) {
+                const previous = pendingByUrl.get(item.url) || {};
                 pendingByUrl.set(item.url, {
-                  ...(pendingByUrl.get(item.url) || {}),
-                  ...item
+                  ...previous,
+                  ...item,
+                  firstSeenAt: previous.firstSeenAt || new Date().toISOString()
                 });
               }
             }
 
-            // إعادة معالجة الأخبار الناقصة ضمن أحدث 40 خبرًا (وليس 40 خبرًا ناقصًا من كامل الأرشيف).
-            // تُعالج خمسة أخبار في كل تشغيل، مع مهلة 6 ساعات قبل إعادة محاولة الخبر الذي تعذر استخراجه.
-            const latest40News = [...oldNews]
-              .sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
-              .slice(0, 40);
-            const latest40WithoutArticle = latest40News.filter(item => {
-              const paragraphs = Array.isArray(item.paragraphs) ? item.paragraphs : [];
-              return !item.reportReady || paragraphs.length < 2 || paragraphs.join(" ").length < 700;
-            });
-            const backfillCooldownMs = 6 * 60 * 60 * 1000;
-            const latest40IncompleteUrls = new Set(latest40WithoutArticle.map(item => item.url));
-            const articleBackfillUrls = new Set(
-              latest40WithoutArticle
-                .filter(item => {
-                  const lastAttempt = Date.parse(item.articleBackfillAttemptedAt || "");
-                  return !lastAttempt || Date.now() - lastAttempt >= backfillCooldownMs;
-                })
-                .slice(0, MAX_REPORTS_PER_RUN)
-                .map(item => item.url)
-            );
-            // لا نعيد ترجمة عشرات الأخبار القديمة في كل تشغيل؛ نقتصر على نفس الدفعة الصغيرة.
-            const forceDeepLBackfillUrls = new Set(
-              latest40WithoutArticle
-                .filter(item => articleBackfillUrls.has(item.url) && !item.deeplShortTextBackfilledAt)
-                .map(item => item.url)
-            );
-            // جرّب حتى خمسة أخبار جديدة في التشغيل الواحد، مع مهلة 30 دقيقة بين المحاولات.
-            // بقية الأخبار تبقى في قائمة الانتظار ولا تُنشر كموجز ناقص.
-            const pendingRetryMs = 30 * 60 * 1000;
+            // تعطيل إعادة معالجة الأرشيف في مسار الأخبار الدوري؛ تبقى المقالات القديمة محفوظة كما هي.
+            const latest40WithoutArticle = [];
+            const latest40IncompleteUrls = new Set();
+            const articleBackfillUrls = new Set();
+            const forceDeepLBackfillUrls = new Set();
+
+            // لا نعالج إلا مواد حديثة خلال 7 أيام، وبحد أقصى 3 في التشغيل.
+            // إعادة المحاولة بعد 6 ساعات فقط، مع ترتيب حسب تاريخ المقال الحقيقي.
+            const pendingRetryMs = 6 * 60 * 60 * 1000;
             const eligiblePending = [...pendingByUrl.values()]
+              .filter(item => isRecentCandidate(item))
               .filter(item => {
                 const lastAttempt = Date.parse(item.pendingAttemptedAt || "");
                 return !lastAttempt || Date.now() - lastAttempt >= pendingRetryMs;
               })
-              .sort((a, b) =>
-                (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)
-              );
+              .sort((a, b) => articleDate(b) - articleDate(a));
             const newProcessingUrls = new Set(
               eligiblePending.slice(0, MAX_REPORTS_PER_RUN).map(item => item.url)
             );
@@ -2638,10 +2644,9 @@ jobs:
 
             // احتفظ بقائمة انتظار محدودة ومن دون تكرار.
             const pendingOutput = [...pendingByUrl.values()]
-              .sort((a, b) =>
-                (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)
-              )
-              .slice(0, 500);
+              .filter(item => isRecentCandidate(item))
+              .sort((a, b) => articleDate(b) - articleDate(a))
+              .slice(0, 150);
             fs.writeFileSync(
               "news-pending.json",
               JSON.stringify(pendingOutput, null, 2),
