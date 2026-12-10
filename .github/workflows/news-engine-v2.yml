@@ -10,6 +10,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: sunderland-news-engine-v2
   cancel-in-progress: false
@@ -44,6 +46,23 @@ jobs:
           else
             echo "لا توجد تغييرات في الأرشيف أو قائمة الانتظار."
           fi
+      - name: Check whether the website needs deployment
+        id: report
+        run: |
+          value=$(node -e "const r=require('./news-engine-v2-report.json');process.stdout.write(String(r.archiveWrites||0))")
+          echo "archive_writes=$value" >> "$GITHUB_OUTPUT"
+      - name: Configure GitHub Pages
+        if: steps.report.outputs.archive_writes != '0'
+        uses: actions/configure-pages@v5
+      - name: Upload website artifact
+        if: steps.report.outputs.archive_writes != '0'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy website
+        if: steps.report.outputs.archive_writes != '0'
+        id: deployment
+        uses: actions/deploy-pages@v4
       - name: Upload diagnostic report
         if: always()
         uses: actions/upload-artifact@v4
