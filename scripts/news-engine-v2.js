@@ -261,7 +261,7 @@ async function main(){
   console.log("V2 SHADOW: no archive or social changes were made.");
  }
  report.finishedAt=new Date().toISOString();
- fs.writeFileSync("news-engine-v2-report.json",JSON.stringify(report,null,2)+"\n");
+ fs.writeFileSync(".github/news-engine-v2-report.json",JSON.stringify(report,null,2)+"\n");
  console.log("V2 result "+JSON.stringify({discovered:report.discovered,processed:report.processed.length,validated:report.processed.filter(x=>x.reportReady).length,blocked:report.processed.filter(x=>x.status==="blocked").length,pending:queueByUrl.size,archiveWrites:report.archiveWrites,socialPosts:report.socialPosts}));
 }
 if(process.argv.includes("--self-test")){const good={titleAr:"سندرلاند يحقق الفوز",summaryAr:"حقق سندرلاند فوزا مهما في الدوري الإنجليزي الممتاز.",paragraphs:["هذه فقرة عربية طويلة بما يكفي لاختبار جودة الترجمة وسلامة النص الناتج من محرك الأخبار الجديد.","وهذه فقرة ثانية تتضمن معلومات إضافية وتفاصيل مهمة عن المباراة وأداء اللاعبين داخل أرض الملعب.","أما الفقرة الثالثة فتوضح سياق الخبر وتفاصيله وتساعد على التأكد من أن المقال ليس مجرد عنوان أو ملخص قصير.","وفي الفقرة الرابعة نختتم الاختبار بمعلومات مكتملة ومترابطة حتى ينجح فحص عدد الفقرات والطول."].map(s=>s.repeat(3)),highlights:["فوز مهم"]};check(good,"A".repeat(1000));let rejected=false;try{check({titleAr:"title",summaryAr:"summary",paragraphs:["short"]},"A".repeat(1000))}catch{rejected=true}if(!rejected)throw Error("quality gate test failed");console.log("V2 self-test passed")}else main().catch(e=>{console.error(e);process.exit(1)});
