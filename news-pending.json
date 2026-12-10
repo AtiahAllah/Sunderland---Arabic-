@@ -9,5 +9,87 @@
     "nextAttemptAt": "2026-12-10T07:38:42.555Z",
     "pendingAttemptedAt": "2026-12-10T07:23:42.555Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-europa-league-regis-le-bris-9496872"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "James Copley: The delicious irony of the Newcastle chant Sunderland fans have made their own ahead of Milan",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/james-copley-ac-milan-newcastle-united-sunderlanc-chant-9489627",
+    "publishedAt": "2026-12-10T09:00:35.000Z",
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T09:54:40.931Z",
+    "pendingAttemptedAt": "2026-12-10T09:39:40.931Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Four changes: Régis Le Bris’s Sunderland XI and bench to face AC Milan predicted",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-predicted-xi-europa-league-9496940",
+    "publishedAt": "2026-12-10T09:00:19.000Z",
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T09:54:47.986Z",
+    "pendingAttemptedAt": "2026-12-10T09:39:47.986Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Gallery: Sunderland land in Milan",
+    "url": "https://safc.com/news/2026/december/10/gallery--sunderland-land-in-milan",
+    "publishedAt": "2026-12-10T09:00:00.000Z",
+    "summary": "Go behind the scenes as Sunderland AFC arrive in Milan ahead of Thursday’s highly anticipated UEFA Europa League clash against AC Milan (KO 9pm local time).",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/b2cd4420-f46f-11f1-a4e4-431807c8672c.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Supporter information: Post-match travel in Milan",
+    "url": "https://safc.com/news/2026/december/10/supporter-information--post-match-travel-in-milan",
+    "publishedAt": "2026-12-10T08:30:00.000Z",
+    "summary": "Sunderland AFC would like to provide supporters with an update on post-match travel arrangements following tonight’s UEFA Europa League fixture against AC Milan at the San Siro (KO 9pm local time).",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/522d5ac0-f46e-11f1-8d5e-7dfd397cc5d5.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "The AC Milan and Sunderland team and injury news with sixteen ruled out of Europa League clash",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-team-news-ac-milan-team-news-9496896",
+    "publishedAt": "2026-12-10T08:00:42.000Z",
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "‘Going to take over’ - Kevin Phillips looks ahead to Sunderland’s ‘monumental’ AC Milan clash",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-ac-milan-9388639",
+    "publishedAt": "2026-12-10T08:00:14.000Z",
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Phil Smith: Sunderland fans prepare for generational moment after timely derby win",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-europa-league-san-siro-9493741",
+    "publishedAt": "2026-12-10T07:30:58.000Z",
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
+  },
+  {
+    "source": "Roker Report",
+    "title": "Haway The Podcast | AC Milan v Sunderland Preview",
+    "url": "https://rokerreport.sbnation.com/haway-the-podcast/161928/haway-the-podcast-ac-milan-v-sunderland-preview",
+    "publishedAt": "2026-12-10T06:56:39.000Z",
+    "firstSeenAt": "2026-12-10T09:39:36.983Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
   }
 ]
