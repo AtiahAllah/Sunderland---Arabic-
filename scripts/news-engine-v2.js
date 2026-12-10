@@ -66,13 +66,20 @@ async function main(){
  let archive=[],queue=[];
  try{archive=fs.existsSync(archivePath)?JSON.parse(fs.readFileSync(archivePath,"utf8")):[];if(!Array.isArray(archive))throw Error("news.json is not an array")}catch(e){throw Error("رفضنا المتابعة لحماية الأرشيف: "+e.message)}
  try{queue=fs.existsSync(queuePath)?JSON.parse(fs.readFileSync(queuePath,"utf8")):[];if(!Array.isArray(queue))queue=[]}catch(e){report.failures.push({stage:"queue-read",error:e.message});queue=[]}
- const archiveByUrl=new Map(archive.filter(x=>x&&x.url).map(x=>[url(x.url),x]));
- const queueByUrl=new Map(queue.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>x[0]&&!archiveByUrl.has(x[0])));
- const found=await discover();report.sources=found.status;report.discovered=found.items.length;
+ const archiveByUrl=new Map(archive.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>x[0]));
  const now=Date.now(),cutoff=now-MAX_AGE;
+ const queueByUrl=new Map(queue.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>x[0]&&(!archiveByUrl.has(x[0])||archiveByUrl.get(x[0])?.reportReady!==true)));
+ // أعد إدراج المقالات غير المكتملة الموجودة أصلًا في الأرشيف إذا كانت حديثة؛ لا نتركها عالقة خارجه.
+ for(const item of archive){
+  const key=url(item?.url),ts=Date.parse(item?.publishedAt||item?.date||"");
+  if(!key||item.reportReady===true||!Number.isFinite(ts)||ts<cutoff||ts>now+86400000)continue;
+  const previous=queueByUrl.get(key)||{};
+  queueByUrl.set(key,{...item,...previous,url:key,firstSeenAt:previous.firstSeenAt||item.firstSeenAt||new Date(ts).toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
+ }
+ const found=await discover();report.sources=found.status;report.discovered=found.items.length;
  for(const x of found.items){
-  const ts=Date.parse(x.publishedAt);
-  if(!Number.isFinite(ts)||ts<cutoff||ts>now+86400000||archiveByUrl.has(x.url))continue;
+  const ts=Date.parse(x.publishedAt),existing=archiveByUrl.get(x.url);
+  if(!Number.isFinite(ts)||ts<cutoff||ts>now+86400000||existing?.reportReady===true)continue;
   const previous=queueByUrl.get(x.url)||{};
   queueByUrl.set(x.url,{...previous,...x,firstSeenAt:previous.firstSeenAt||new Date().toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
  }
@@ -88,10 +95,12 @@ async function main(){
   try{
    const a=await article(x);rec.extractionMethod=a.method;rec.originalCharacters=a.originalText.length;rec.originalParagraphs=a.originalParagraphs;
    console.log("V2 extraction passed: "+x.title+" ("+rec.originalCharacters+" chars)");
-   const t=await translate(a);const item=makeArchiveItem(a,t);
+   const existing=archiveByUrl.get(url(a.url));
+   if(existing?.reportReady===true){queueByUrl.delete(x.url);queueByUrl.delete(url(a.url));rec.status="already-archived";report.processed.push(rec);continue;}
+   const t=await translate(a);const item={...(existing||{}),...makeArchiveItem(a,t)};
    rec.status="translated-and-validated";rec.reportReady=true;rec.id=item.id;rec.titleAr=item.titleAr;rec.summaryAr=item.summaryAr;
    rec.paragraphs=item.paragraphs;rec.highlights=item.keyPoints;rec.shareUrl=item.shareUrl;rec.translationCharacters=item.paragraphs.join(" ").length;
-   newItems.push(item);queueByUrl.delete(x.url);console.log("V2 translation passed: "+x.title);
+   newItems.push(item);queueByUrl.delete(x.url);queueByUrl.delete(url(a.url));console.log("V2 translation passed: "+x.title);
   }catch(e){
    rec.status="blocked";rec.error=e.message;
    const attempts=Number(x.pendingAttempts||0)+1;
