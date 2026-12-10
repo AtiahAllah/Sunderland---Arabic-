@@ -46,9 +46,9 @@ async function main() {
   if (!tg) console.log("تم تخطي تيليجرام: TELEGRAM_BOT_TOKEN غير مضبوط.");
   if (!xt) console.log("تم تخطي X: X_ACCESS_TOKEN غير مضبوط.");
   const news = readJson(NEWS_FILE, []);
-  const publishAfter = Date.parse(state.publishAfter || "");
   const firstRun = !fs.existsSync(STATE_FILE);
   const state = readJson(STATE_FILE, {version:1,articles:{}});
+  const publishAfter = Date.parse(state.publishAfter || "");
   if (!Array.isArray(news)) throw new Error("news.json ليس مصفوفة أخبار");
   if (!state.articles || typeof state.articles !== "object") state.articles = {};
   let changed = false, failures = 0, tgCount = 0, xCount = 0;
