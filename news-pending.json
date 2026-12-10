@@ -237,9 +237,9 @@
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272",
     "publishedAt": "2026-12-10T16:00:07.000Z",
     "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-10T16:50:14.061Z",
-    "pendingAttemptedAt": "2026-12-10T16:35:14.061Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-10T18:43:00.746Z",
+    "pendingAttemptedAt": "2026-12-10T18:13:00.745Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272"
   },
   {
@@ -248,9 +248,9 @@
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/regis-le-bris-sunderland-ac-milan-9498725",
     "publishedAt": "2026-12-10T15:50:16.000Z",
     "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-10T16:50:14.155Z",
-    "pendingAttemptedAt": "2026-12-10T16:35:14.155Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-10T18:43:00.832Z",
+    "pendingAttemptedAt": "2026-12-10T18:13:00.832Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/regis-le-bris-sunderland-ac-milan-9498725"
   },
   {
@@ -281,5 +281,16 @@
     "firstSeenAt": "2026-12-10T16:35:13.622Z",
     "pendingAttempts": 0,
     "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Team news and live score updates as Sunderland face Ac Milan in Europa League clash",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/team-news-and-live-score-updates-as-sunderland-face-ac-milan-in-europa-league-clash-9497724",
+    "publishedAt": "2026-12-10T17:00:30.000Z",
+    "firstSeenAt": "2026-12-10T18:13:00.153Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T18:28:00.659Z",
+    "pendingAttemptedAt": "2026-12-10T18:13:00.659Z",
+    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/team-news-and-live-score-updates-as-sunderland-face-ac-milan-in-europa-league-clash-9497724"
   }
 ]
