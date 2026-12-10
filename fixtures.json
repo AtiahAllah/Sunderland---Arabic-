@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:34:12.647Z",
+  "updatedAt": "2026-12-10T21:34:39.656Z",
   "team": "Sunderland",
   "nextMatch": {
     "id": "espn-401915493",
@@ -13,27 +13,11 @@
     "awayCrest": "https://crests.football-data.org/71.png",
     "homeScore": 3,
     "awayScore": 0,
-    "clock": "71'",
-    "statusDetail": "71'",
-    "updatedAt": "2026-12-10T21:34:12.646Z"
+    "clock": "72'",
+    "statusDetail": "72'",
+    "updatedAt": "2026-12-10T21:34:39.655Z"
   },
   "recentResults": [
-    {
-      "id": "uel-20261210-sun-mil",
-      "date": "2026-12-10T20:00:00Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "competition": "الدوري الأوروبي",
-      "home": "AC Milan",
-      "away": "Sunderland",
-      "homeCrest": "https://crests.football-data.org/98.png",
-      "awayCrest": "https://crests.football-data.org/71.png",
-      "homeScore": 3,
-      "awayScore": 0,
-      "clock": null,
-      "statusDetail": "انتهت المباراة",
-      "updatedAt": "2026-12-10T21:35:00.000Z"
-    },
     {
       "id": "epl-20261206-sun-new",
       "date": "2026-12-06T14:00:00Z",
@@ -48,7 +32,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     },
     {
       "id": "epl-20261202-sun-liv",
@@ -64,7 +48,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     },
     {
       "id": "epl-20261129-tot-sun",
@@ -80,7 +64,7 @@
       "awayScore": 2,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     },
     {
       "id": "epl-20261121-sun-avl",
@@ -96,7 +80,23 @@
       "awayScore": 0,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
+    },
+    {
+      "id": "epl-20261108-che-sun",
+      "date": "2026-11-08T14:00:00Z",
+      "status": "FINISHED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Chelsea",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/61.png",
+      "homeScore": 1,
+      "awayScore": 0,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     }
   ],
   "upcomingFixtures": [
@@ -112,9 +112,9 @@
       "awayCrest": "https://crests.football-data.org/71.png",
       "homeScore": 3,
       "awayScore": 0,
-      "clock": "71'",
-      "statusDetail": "71'",
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "clock": "72'",
+      "statusDetail": "72'",
+      "updatedAt": "2026-12-10T21:34:39.655Z"
     },
     {
       "id": "epl-20261213-nfo-sun",
@@ -130,7 +130,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     },
     {
       "id": "epl-20261220-cry-sun",
@@ -146,7 +146,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     },
     {
       "id": "epl-20261226-sun-eve",
@@ -162,7 +162,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     },
     {
       "id": "epl-20261230-sun-man",
@@ -178,7 +178,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:34:12.646Z"
+      "updatedAt": "2026-12-10T21:34:39.654Z"
     }
   ]
 }
