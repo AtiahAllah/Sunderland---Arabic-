@@ -6,7 +6,7 @@ on:
       - "scripts/news-engine-v2.js"
       - ".github/workflows/news-engine-v2.yml"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,6 +26,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Identify trigger and execution time
+        run: |
+          echo "News engine trigger: ${{ github.event_name }}"
+          echo "Execution time (UTC): $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
       - name: Syntax and quality tests
         run: |
           node --check scripts/news-engine-v2.js
