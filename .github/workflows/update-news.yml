@@ -425,8 +425,40 @@ jobs:
           const googleNewsFailureCache = new Map(Object.entries(googleNewsCacheData.failures || {}));
           let lastGoogleNewsResolveAt = 0;
           let googleNewsResolveCount = 0;
-          const MAX_GOOGLE_NEWS_RESOLVES_PER_RUN = 8;
-          const GOOGLE_NEWS_FAILURE_RETRY_MS = 6 * 60 * 60 * 1000;
+          const MAX_GOOGLE_NEWS_RESOLVES_PER_RUN = 16;
+          // إعادة المحاولة خلال نصف ساعة بدل إبقاء خبر جديد عالقًا ست ساعات.
+          const GOOGLE_NEWS_FAILURE_RETRY_MS = 30 * 60 * 1000;
+          const GOOGLE_NEWS_PENDING_FILE = "google-news-pending.json";
+          const googleNewsPendingItems = fs.existsSync(GOOGLE_NEWS_PENDING_FILE)
+            ? JSON.parse(fs.readFileSync(GOOGLE_NEWS_PENDING_FILE, "utf8"))
+            : [];
+          const googleNewsPendingByUrl = new Map(
+            (Array.isArray(googleNewsPendingItems) ? googleNewsPendingItems : [])
+              .filter(item => item?.url && /news\.google\.com\/(?:rss\/)?articles\//i.test(item.url))
+              .map(item => [item.url, item])
+          );
+
+          function queueGoogleNewsDiscovery(item) {
+            if (!item?.url || !/news\.google\.com\/(?:rss\/)?articles\//i.test(item.url)) return;
+            const previous = googleNewsPendingByUrl.get(item.url) || {};
+            googleNewsPendingByUrl.set(item.url, {
+              ...previous,
+              ...item,
+              firstSeenAt: previous.firstSeenAt || new Date().toISOString()
+            });
+          }
+
+          function saveGoogleNewsPending() {
+            const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+            const retained = [...googleNewsPendingByUrl.values()]
+              .filter(item => {
+                const firstSeen = Date.parse(item.firstSeenAt || "");
+                return !firstSeen || firstSeen >= cutoff;
+              })
+              .slice(-120);
+            fs.writeFileSync(GOOGLE_NEWS_PENDING_FILE, JSON.stringify(retained, null, 2), "utf8");
+            console.log("روابط Google News المحفوظة لإعادة الحل:", retained.length);
+          }
 
           async function resolveGoogleNewsUrl(url, expectedHost, expectedPath = "") {
             if (!/news\.google\.com\/(?:rss\/)?articles\//i.test(url)) return url;
@@ -2174,7 +2206,13 @@ jobs:
                     try { resolvedHost = new URL(url).hostname.toLowerCase(); } catch {}
                     if ((resolvedHost !== "safc.com" && resolvedHost !== "www.safc.com") ||
                         !new URL(url).pathname.startsWith("/news/")) {
-                      console.log("استبعاد نتيجة Google News لعدم الوصول إلى رابط رسمي للنادي:", title);
+                      queueGoogleNewsDiscovery({
+                        url, source: "SAFC Official", expectedHost: "safc.com",
+                        expectedPath: "/news/", title, summary: cleanSummary,
+                        publishedAt: getTag(entry, "pubDate") || getTag(entry, "published") || getTag(entry, "updated"),
+                        image: getImage(entry)
+                      });
+                      console.log("حُفظ خبر النادي لإعادة محاولة حل رابط الناشر:", title);
                       continue;
                     }
                     if (oldByUrl.has(url)) {
@@ -2194,7 +2232,13 @@ jobs:
                         "| الرابط بعد الحل:", url,
                         "| رابط الناشر:", publisherUrl
                       );
-                      console.log("استبعاد نتيجة البحث لعدم الوصول إلى مقال Sunderland Echo الخاص بسندرلاند:", title);
+                      queueGoogleNewsDiscovery({
+                        url, source: "Sunderland Echo", expectedHost: "sunderlandecho.com",
+                        expectedPath: "/sport/football/sunderland-afc/", title, summary: cleanSummary,
+                        publishedAt: getTag(entry, "pubDate") || getTag(entry, "published") || getTag(entry, "updated"),
+                        image: getImage(entry)
+                      });
+                      console.log("حُفظ خبر Sunderland Echo لإعادة محاولة حل رابط الناشر:", title);
                       continue;
                     }
                     if (oldByUrl.has(url)) {
@@ -2329,6 +2373,40 @@ jobs:
               }
             }
 
+            // أعد محاولة الروابط التي تعذر حلها في تشغيل سابق. لا نضيف رابط Google
+            // إلى الأرشيف مطلقًا؛ لا يدخل الخبر إلا بعد الوصول إلى صفحة الناشر الصحيحة.
+            let retriedGoogleNews = 0;
+            for (const item of [...googleNewsPendingByUrl.values()]
+              .sort((a, b) => Date.parse(b.publishedAt || b.firstSeenAt || "") -
+                Date.parse(a.publishedAt || a.firstSeenAt || ""))) {
+              if (retriedGoogleNews >= MAX_GOOGLE_NEWS_RESOLVES_PER_RUN) break;
+              retriedGoogleNews++;
+              const resolvedUrl = await resolveGoogleNewsUrl(
+                item.url, item.expectedHost, item.expectedPath || ""
+              );
+              if (!resolvedUrl || resolvedUrl === item.url ||
+                  /news\.google\.com\/(?:rss\/)?articles\//i.test(resolvedUrl)) continue;
+              try {
+                const resolved = new URL(resolvedUrl);
+                const host = resolved.hostname.toLowerCase().replace(/^www\./, "");
+                if (host !== item.expectedHost ||
+                    (item.expectedPath && !resolved.pathname.startsWith(item.expectedPath))) continue;
+              } catch { continue; }
+              googleNewsPendingByUrl.delete(item.url);
+              allNews.push({
+                source: item.source,
+                category: "أخبار سندرلاند",
+                title: item.title,
+                summary: item.summary || "",
+                url: resolvedUrl,
+                publishedAt: item.publishedAt || "",
+                image: item.image || "",
+                googleNewsSearchResult: true
+              });
+              console.log("نجحت إعادة محاولة خبر محفوظ من Google News:", item.title, resolvedUrl);
+            }
+            saveGoogleNewsPending();
+
             // ربط نتائج Google News بمقالات خريطة النادي حتى يبقى رابط SAFC الأصلي.
             const officialSitemapItems = allNews.filter(item => item.officialSitemap);
             const officialSearchItems = allNews.filter(item => item.officialNewsSearch);
@@ -2461,7 +2539,9 @@ jobs:
 
               // لا تجعل قيمة publishedAt غير الصالحة تمنع الرجوع إلى تاريخ الرصد.
               // بعض موجزات RSS/Google News ترسل تاريخًا فارغًا أو بصيغة غير قابلة للتحليل.
-              for (const value of [item.publishedAt, item.date, item.firstSeenAt]) {
+              // firstSeenAt وقت اكتشاف الخبر وليس تاريخ نشره؛ لا تستخدمه لتصنيف
+              // مادة مجهولة التاريخ كأنها حديثة، منعًا لعودة أخبار قديمة إلى أعلى الأرشيف.
+              for (const value of [item.publishedAt, item.date]) {
                 if (!value) continue;
                 const parsed = Date.parse(value);
                 if (Number.isFinite(parsed) && parsed > 0) return parsed;
@@ -2527,9 +2607,8 @@ jobs:
             const articleBackfillUrls = new Set();
             const forceDeepLBackfillUrls = new Set();
 
-            // لا نعالج إلا مواد حديثة خلال 7 أيام، وبحد أقصى 3 في التشغيل.
-            // إعادة المحاولة بعد 6 ساعات فقط، مع ترتيب حسب تاريخ المقال الحقيقي.
-            const pendingRetryMs = 6 * 60 * 60 * 1000;
+            // نعالج حتى خمس مواد حديثة في التشغيل، ونعيد المحاولة بعد 45 دقيقة.
+            const pendingRetryMs = 45 * 60 * 1000;
             const eligiblePending = [...pendingByUrl.values()]
               .filter(item => isRecentCandidate(item))
               .filter(item => {
@@ -2920,7 +2999,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add news.json news-pending.json google-news-resolved.json news/ images/news/
+          git add news.json news-pending.json google-news-resolved.json google-news-pending.json news/ images/news/
           git diff --cached --quiet || git commit -m "تحديث تقارير سندرلاند الكاملة"
           git pull --no-rebase -X ours origin main
           git push
