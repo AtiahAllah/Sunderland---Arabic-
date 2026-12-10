@@ -18,10 +18,9 @@ concurrency:
 jobs:
   update-news:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     timeout-minutes: 20
+    outputs:
+      archive_writes: ${{ steps.report.outputs.archive_writes }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -55,15 +54,25 @@ jobs:
           value=$(node -e "const r=require('./.github/news-engine-v2-report.json');process.stdout.write(String(r.archiveWrites||0))")
           echo "archive_writes=$value" >> "$GITHUB_OUTPUT"
       - name: Configure GitHub Pages
-        if: steps.report.outputs.archive_writes != '0'
+        if: steps.report.outputs.archive_writes != '0' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
       - name: Upload website artifact
         if: steps.report.outputs.archive_writes != '0'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  deploy:
+    needs: update-news
+    if: needs.update-news.outputs.archive_writes != '0' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
       - name: Deploy website
-        if: steps.report.outputs.archive_writes != '0'
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Upload diagnostic report
