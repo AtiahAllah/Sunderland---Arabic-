@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-10T21:35:00.000Z",
+  "updatedAt": "2026-12-10T21:34:12.647Z",
   "team": "Sunderland",
   "nextMatch": {
-    "id": "epl-20261213-nfo-sun",
-    "date": "2026-12-13T14:00:00Z",
-    "status": "SCHEDULED",
+    "id": "espn-401915493",
+    "date": "2026-12-10T20:00Z",
+    "status": "IN_PLAY",
     "matchday": null,
-    "competition": "الدوري الإنجليزي الممتاز",
-    "home": "Sunderland",
-    "away": "Nottingham Forest",
-    "homeCrest": "https://crests.football-data.org/71.png",
-    "awayCrest": "https://crests.football-data.org/351.png",
-    "homeScore": null,
-    "awayScore": null,
-    "clock": null,
-    "statusDetail": null,
-    "updatedAt": "2026-12-10T21:33:28.081Z"
+    "competition": "الدوري الأوروبي",
+    "home": "AC Milan",
+    "away": "Sunderland",
+    "homeCrest": "https://crests.football-data.org/98.png",
+    "awayCrest": "https://crests.football-data.org/71.png",
+    "homeScore": 3,
+    "awayScore": 0,
+    "clock": "71'",
+    "statusDetail": "71'",
+    "updatedAt": "2026-12-10T21:34:12.646Z"
   },
   "recentResults": [
     {
@@ -48,7 +48,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     },
     {
       "id": "epl-20261202-sun-liv",
@@ -64,7 +64,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     },
     {
       "id": "epl-20261129-tot-sun",
@@ -80,7 +80,7 @@
       "awayScore": 2,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     },
     {
       "id": "epl-20261121-sun-avl",
@@ -96,10 +96,26 @@
       "awayScore": 0,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     }
   ],
   "upcomingFixtures": [
+    {
+      "id": "espn-401915493",
+      "date": "2026-12-10T20:00Z",
+      "status": "IN_PLAY",
+      "matchday": null,
+      "competition": "الدوري الأوروبي",
+      "home": "AC Milan",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/98.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": 3,
+      "awayScore": 0,
+      "clock": "71'",
+      "statusDetail": "71'",
+      "updatedAt": "2026-12-10T21:34:12.646Z"
+    },
     {
       "id": "epl-20261213-nfo-sun",
       "date": "2026-12-13T14:00:00Z",
@@ -114,7 +130,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     },
     {
       "id": "epl-20261220-cry-sun",
@@ -130,7 +146,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     },
     {
       "id": "epl-20261226-sun-eve",
@@ -146,7 +162,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     },
     {
       "id": "epl-20261230-sun-man",
@@ -162,23 +178,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
-    },
-    {
-      "id": "epl-20270102-hul-sun",
-      "date": "2027-01-02T15:00:00Z",
-      "status": "SCHEDULED",
-      "matchday": null,
-      "competition": "الدوري الإنجليزي الممتاز",
-      "home": "Sunderland",
-      "away": "Hull City",
-      "homeCrest": "https://crests.football-data.org/71.png",
-      "awayCrest": "https://crests.football-data.org/322.png",
-      "homeScore": null,
-      "awayScore": null,
-      "clock": null,
-      "statusDetail": null,
-      "updatedAt": "2026-12-10T21:33:28.081Z"
+      "updatedAt": "2026-12-10T21:34:12.646Z"
     }
   ]
 }
