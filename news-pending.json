@@ -187,5 +187,48 @@
     "firstSeenAt": "2026-12-10T12:54:50.005Z",
     "pendingAttempts": 0,
     "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Sunderland starlet ‘going to do the most’ to secure Black Cats first team role amid ongoing EFL loan stint",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-matty-young-9498216",
+    "publishedAt": "2026-12-10T14:40:24.000Z",
+    "firstSeenAt": "2026-12-10T14:52:48.438Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T15:07:50.707Z",
+    "pendingAttemptedAt": "2026-12-10T14:52:50.707Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Sunderland Limited: Financial Results for 2025-26",
+    "url": "https://safc.com/news/2026/december/10/sunderland-limited--financial-results-for-2025-26",
+    "publishedAt": "2026-12-10T13:30:40.000Z",
+    "summary": "Sunderland Limited has filed its consulted accounts for the year ended 31 July 2026.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/2a0588b0-f49b-11f1-96ad-15d5433c70d7.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-10T14:52:48.438Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-10T15:07:55.637Z",
+    "pendingAttemptedAt": "2026-12-10T14:52:55.637Z",
+    "lastExtractionError": "HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/10/sunderland-limited--financial-results-for-2025-26"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Transfer news: Sunderland linked with January swoop for 97-cap Premier League striker",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-transfer-news-chris-wood-9497935",
+    "publishedAt": "2026-12-10T13:30:20.000Z",
+    "firstSeenAt": "2026-12-10T14:52:48.438Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "The Europa League financial boost Sunderland have received ahead of AC Milan visit",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/europa-league-financial-boost-sunderland-ac-milan-visit-9489927",
+    "publishedAt": "2026-12-10T13:00:40.000Z",
+    "firstSeenAt": "2026-12-10T14:52:48.438Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
   }
 ]
