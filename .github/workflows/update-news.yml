@@ -1959,8 +1959,8 @@ jobs:
                     (
                       title.toLowerCase() === "google news" ||
                       /comprehensive up-to-date news coverage/i.test(cleanSummary) ||
-                      /^(?:from safc\\.com| -\\s*sunderland afc|sunderland afc|1 york \\(york\\)|-)$/.test(title.toLowerCase()) ||
-                      (publisherUrl && !/safc\\.com/i.test(publisherUrl))
+                      /^(?:from safc\.com| -\s*sunderland afc|sunderland afc|1 york \(york\)|-)$/.test(title.toLowerCase()) ||
+                      (publisherUrl && !/safc\.com/i.test(publisherUrl))
                     )
                   ) continue;
 
@@ -1969,7 +1969,7 @@ jobs:
                     (
                       title.toLowerCase() === "google news" ||
                       /comprehensive up-to-date news coverage/i.test(cleanSummary) ||
-                      (publisherUrl && !/sunderlandecho\\.com/i.test(publisherUrl))
+                      (publisherUrl && !/sunderlandecho\.com/i.test(publisherUrl))
                     )
                   ) continue;
 
