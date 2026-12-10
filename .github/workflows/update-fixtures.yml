@@ -2,6 +2,9 @@
 name: تحديث مباريات سندرلاند
 
 on:
+  push:
+    paths:
+      - .github/workflows/update-fixtures.yml
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
