@@ -89,7 +89,7 @@ function renderNextMatch(match) {
     : matchStatus(match.status);
 
   const liveDetails = [
-    match.clock && /^\\d/.test(String(match.clock)) ? match.clock : '',
+    match.clock && /^\d/.test(String(match.clock)) ? match.clock : '',
     match.statusDetail === 'halftime' ? 'بين الشوطين' : ''
   ].filter(Boolean).join(' • ');
 
@@ -151,7 +151,7 @@ function renderFixtureList(elementId, matches, isResult = false) {
           ${isLive ? '● مباشرة الآن • ' : ''}
           ${escapeHTML(match.competition)}
           ${date ? ' • ' + escapeHTML(date) : ''}
-          ${isLive && match.clock && /^\\d/.test(String(match.clock)) ? ' • ' + escapeHTML(match.clock) : ''}
+          ${isLive && match.clock && /^\d/.test(String(match.clock)) ? ' • ' + escapeHTML(match.clock) : ''}
         </span>
       </div>
     `;
