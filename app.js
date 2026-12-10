@@ -158,6 +158,88 @@ function renderFixtureList(elementId, matches, isResult = false) {
   }).join('');
 }
 
+// تحديث نتيجة المباراة مباشرة من لوحة ESPN عند اقتراب موعدها أو أثناء لعبها
+function normalizeLiveTeam(name) {
+  const value = String(name || '')
+    .normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\\b(fc|afc|cf|sc)\\b/g, '')
+    .replace(/[^a-z0-9]/g, '');
+
+  if (value === 'acmilan' || value === 'milan') return 'milan';
+  if (value === 'sunderlandafc' || value === 'sunderland') return 'sunderland';
+  return value;
+}
+
+async function refreshLiveFixtureFromESPN(fixtures) {
+  const match = fixtures && fixtures.nextMatch;
+  if (!match || !match.date) return;
+
+  const kickoff = new Date(match.date).getTime();
+  const hoursFromKickoff = (kickoff - Date.now()) / 3600000;
+  const isLive = ['IN_PLAY', 'LIVE', 'PAUSED'].includes(match.status);
+  if (!isLive && (hoursFromKickoff > 6 || hoursFromKickoff < -4)) return;
+
+  const leagues = {
+    'الدوري الإنجليزي الممتاز': 'eng.1',
+    'الدوري الأوروبي': 'uefa.europa',
+    'كأس الرابطة الإنجليزية': 'eng.league_cup',
+    'كأس الاتحاد الإنجليزي': 'eng.fa'
+  };
+  const league = leagues[match.competition];
+  if (!league) return;
+
+  try {
+    const date = new Date(match.date).toISOString().slice(0, 10).replace(/-/g, '');
+    const response = await fetch(
+      'https://site.api.espn.com/apis/site/v2/sports/soccer/' + league +
+      '/scoreboard?dates=' + date + '&limit=500',
+      { cache: 'no-store' }
+    );
+    if (!response.ok) return;
+
+    const data = await response.json();
+    const event = (data.events || []).find(item => {
+      const teams = item.competitions?.[0]?.competitors || [];
+      const home = teams.find(team => team.homeAway === 'home');
+      const away = teams.find(team => team.homeAway === 'away');
+      return home && away &&
+        normalizeLiveTeam(home.team?.displayName) === normalizeLiveTeam(match.home) &&
+        normalizeLiveTeam(away.team?.displayName) === normalizeLiveTeam(match.away);
+    });
+    if (!event) return;
+
+    const game = event.competitions?.[0];
+    const teams = game?.competitors || [];
+    const home = teams.find(team => team.homeAway === 'home');
+    const away = teams.find(team => team.homeAway === 'away');
+    if (!home || !away) return;
+
+    const state = game.status?.type?.state;
+    const detail = String(game.status?.type?.shortDetail || game.status?.type?.detail || '');
+    match.status = state === 'in'
+      ? (/half|break/i.test(detail) ? 'PAUSED' : 'IN_PLAY')
+      : state === 'post' ? 'FINISHED'
+      : state === 'pre' ? 'SCHEDULED'
+      : match.status;
+    match.homeScore = home.score !== undefined && home.score !== '' ? Number(home.score) : null;
+    match.awayScore = away.score !== undefined && away.score !== '' ? Number(away.score) : null;
+    match.clock = game.status?.displayClock || null;
+    match.statusDetail = detail || null;
+
+    for (const list of [fixtures.upcomingFixtures, fixtures.recentResults]) {
+      const same = (list || []).find(item =>
+        normalizeLiveTeam(item.home) === normalizeLiveTeam(match.home) &&
+        normalizeLiveTeam(item.away) === normalizeLiveTeam(match.away)
+      );
+      if (same) Object.assign(same, match);
+    }
+  } catch (error) {
+    console.warn('تعذر تحديث النتيجة المباشرة من ESPN:', error);
+  }
+}
+
 // تحميل المباريات
 async function loadFixtures() {
   try {
@@ -168,6 +250,7 @@ async function loadFixtures() {
     }
 
     const fixtures = await response.json();
+    await refreshLiveFixtureFromESPN(fixtures);
 
     renderNextMatch(fixtures.nextMatch);
 
@@ -184,7 +267,7 @@ async function loadFixtures() {
 // تحديث بيانات المباراة دوريًا أثناء بقاء الصفحة مفتوحة
 if (typeof window !== 'undefined' && !window.__fixturesRefreshStarted) {
   window.__fixturesRefreshStarted = true;
-  window.setInterval(loadFixtures, 2 * 60 * 1000);
+  window.setInterval(loadFixtures, 60 * 1000);
 }
 
 // التحقق من صلاحية العنوان العربي
