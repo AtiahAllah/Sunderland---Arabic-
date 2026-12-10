@@ -3,7 +3,7 @@ name: تحديث مباريات سندرلاند
 
 on:
   schedule:
-    - cron: "31 */6 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -107,50 +107,28 @@ jobs:
               "https://crests.football-data.org/71.png"
             );
 
-            let allMatches = [];
+            // طلب واحد يعيد جميع مباريات سندرلاند في الموسم عبر البطولات
+            const params = new URLSearchParams({
+              team: "soccer-sunderland",
+              season: "2026"
+            });
 
-            for (const [league, name] of Object.entries(competitions)) {
-              const params = new URLSearchParams({
-                league,
-                team: "soccer-sunderland",
-                season: "2026"
-              });
+            const response = await fetch(
+              "https://api.api-ninjas.com/v1/soccermatches?" + params,
+              { headers: { "X-Api-Key": key } }
+            );
 
-              const response = await fetch(
-                "https://api.api-ninjas.com/v1/soccermatches?" + params,
-                {
-                  headers: {
-                    "X-Api-Key": key
-                  }
-                }
-              );
-
-              if (!response.ok) {
-                throw new Error(
-                  league + ": " + await response.text()
-                );
-              }
-
-              const matches = await response.json();
-
-              const teamMatches = matches.filter(m =>
-                m.home_team?.team_id === "soccer-sunderland" ||
-                m.away_team?.team_id === "soccer-sunderland"
-              );
-
-              console.log(name + ": " + teamMatches.length + " مباراة");
-
-              allMatches.push(...teamMatches);
+            if (!response.ok) {
+              throw new Error("تعذر جلب مباريات سندرلاند: " + await response.text());
             }
 
+            const allMatches = await response.json();
+
+            console.log("إجمالي المباريات المستلمة:", allMatches.length);
+
             const statusMap = {
-              final: "FINISHED",
-              scheduled: "SCHEDULED",
-              in_progress: "IN_PLAY",
-              postponed: "POSTPONED",
-              canceled: "CANCELED",
-              suspended: "SUSPENDED",
-              delayed: "SCHEDULED"
+              final: "FINISHED", scheduled: "SCHEDULED", in_progress: "IN_PLAY",
+              postponed: "POSTPONED", canceled: "CANCELED", suspended: "SUSPENDED", delayed: "SCHEDULED"
             };
 
             const formatted = allMatches.map(m => {
@@ -169,8 +147,11 @@ jobs:
                   logoMap.get(normalizeName(home)) || "",
                 awayCrest:
                   logoMap.get(normalizeName(away)) || "",
-                homeScore: m.home_score ?? null,
-                awayScore: m.away_score ?? null
+                homeScore: Number.isFinite(m.home_score) ? m.home_score : null,
+                awayScore: Number.isFinite(m.away_score) ? m.away_score : null,
+                clock: typeof m.clock === "string" && /^\\d/.test(m.clock) ? m.clock : null,
+                statusDetail: typeof m.status_detail === "string" && !m.status_detail.includes("premium") ? m.status_detail : null,
+                updatedAt: m.updated_at || null
               };
             });
 
