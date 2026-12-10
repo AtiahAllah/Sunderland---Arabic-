@@ -162,9 +162,9 @@ function renderFixtureList(elementId, matches, isResult = false) {
 function normalizeLiveTeam(name) {
   const value = String(name || '')
     .normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/\\b(fc|afc|cf|sc)\\b/g, '')
+    .replace(/\b(fc|afc|cf|sc)\b/g, '')
     .replace(/[^a-z0-9]/g, '');
 
   if (value === 'acmilan' || value === 'milan') return 'milan';
