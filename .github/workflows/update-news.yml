@@ -106,6 +106,17 @@ jobs:
                 "&hl=en-GB&gl=GB&ceid=GB:en"
             },
             {
+              source: "Sunderland Echo News Search",
+              // مسار بديل عند حجب صفحة Sunderland Echo أو تأخر موجز RSS.
+              url: "https://news.google.com/rss/search?q=" +
+                encodeURIComponent(
+                  "site:sunderlandecho.com/sport/football/sunderland-afc after:" +
+                  new Date().toISOString().slice(0, 7) +
+                  "-01"
+                ) +
+                "&hl=en-GB&gl=GB&ceid=GB:en"
+            },
+            {
               source: "SAFC Official Sitemap",
               url: "https://www.safc.com/sitemap.xml"
             }
@@ -387,43 +398,40 @@ jobs:
             return page.html;
           }
 
-          // Google News RSS indexes the official SAFC articles; resolve its redirect
-          // so the published source link points directly to safc.com.
-          async function resolveOfficialNewsUrl(url) {
-            if (!/news\.google\.com\/rss\/articles\//i.test(url)) return url;
-
-            const isOfficial = value =>
-              /^https?:\/\/(?:www\.)?safc\.com\/news\//i.test(value || "");
-
+          // Resolve Google News RSS redirects only to the expected publisher domain.
+          async function resolveGoogleNewsUrl(url, expectedHost, expectedPath = "") {
+            if (!/news\\.google\\.com\\/rss\\/articles\\//i.test(url)) return url;
+            const allowed = value => {
+              try {
+                const parsed = new URL(value);
+                const host = parsed.hostname.toLowerCase().replace(/^www\\./, "");
+                return (host === expectedHost || host.endsWith("." + expectedHost)) &&
+                  (!expectedPath || parsed.pathname.startsWith(expectedPath));
+              } catch { return false; }
+            };
             try {
-              const token = url.match(/\/articles\/([^?]+)/i)?.[1] || "";
+              const token = url.match(/\\/articles\\/([^?]+)/i)?.[1] || "";
               if (token) {
                 const decoded = Buffer.from(token, "base64url").toString("utf8");
-                const embedded = decoded.match(/https?:\/\/(?:www\.)?safc\.com\/news\/[A-Za-z0-9/_-]+/i)?.[0];
-                if (isOfficial(embedded)) return embedded;
+                const embedded = decoded.match(/https?:\\/\\/[^\\s"'<>]+/i)?.[0]?.replace(/[),.]+$/, "");
+                if (allowed(embedded)) return embedded;
               }
-
               const response = await fetch(url, {
                 headers: { "User-Agent": "Mozilla/5.0 SunderlandArabicNewsBot/3.0" },
                 redirect: "follow",
                 signal: AbortSignal.timeout(15000)
               });
-
               const finalUrl = response.url || url;
               const html = await response.text();
-
-              if (isOfficial(finalUrl)) return finalUrl;
-
-              const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
-              if (isOfficial(canonical)) return canonical;
-
-              const embedded = html.match(/https?:\/\/(?:www\.)?safc\.com\/news\/[A-Za-z0-9/_-]+/i)?.[0]
-                ?.replace(/\\\//g, "/");
-              if (isOfficial(embedded)) return embedded;
-
+              if (allowed(finalUrl)) return finalUrl;
+              const canonical = html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
+              if (allowed(canonical)) return canonical;
+              const escapedHost = expectedHost.replace(/\\./g, "\\\\.");
+              const embedded = html.match(new RegExp("https?:\\\\/\\\\/(?:www\\\\.)?" + escapedHost + (expectedPath ? expectedPath.replace(/\\//g, "\\\\/") : "") + "[^\\\\s\\\\x22'<>]*", "i"))?.[0]?.replace(/\\\\\\//g, "/");
+              if (allowed(embedded)) return embedded;
               return url;
             } catch (error) {
-              console.log("تعذر تحويل رابط Google News إلى رابط النادي:", error.message);
+              console.log("تعذر تحويل رابط Google News إلى رابط المصدر:", error.message);
               return url;
             }
           }
@@ -1946,12 +1954,19 @@ jobs:
                     (
                       title.toLowerCase() === "google news" ||
                       /comprehensive up-to-date news coverage/i.test(cleanSummary) ||
-                      /^(?:from safc\.com|-\s*sunderland afc|sunderland afc|1 york \(york\)|-)$/.test(title.toLowerCase()) ||
-                      (publisherUrl && !/safc\.com/i.test(publisherUrl))
+                      /^(?:from safc\\.com| -\\s*sunderland afc|sunderland afc|1 york \\(york\\)|-)$/.test(title.toLowerCase()) ||
+                      (publisherUrl && !/safc\\.com/i.test(publisherUrl))
                     )
-                  ) {
-                    continue;
-                  }
+                  ) continue;
+
+                  if (
+                    feed.source === "Sunderland Echo News Search" &&
+                    (
+                      title.toLowerCase() === "google news" ||
+                      /comprehensive up-to-date news coverage/i.test(cleanSummary) ||
+                      (publisherUrl && !/sunderlandecho\\.com/i.test(publisherUrl))
+                    )
+                  ) continue;
 
                   let url = clean(
                     getTag(entry, "link") ||
@@ -1960,11 +1975,23 @@ jobs:
                   );
 
                   if (feed.source === "SAFC Official News Search") {
-                    url = await resolveOfficialNewsUrl(url);
+                    url = await resolveGoogleNewsUrl(url, "safc.com", "/news/");
                     let resolvedHost = "";
                     try { resolvedHost = new URL(url).hostname.toLowerCase(); } catch {}
-                    if (resolvedHost !== "safc.com" && resolvedHost !== "www.safc.com") {
+                    if ((resolvedHost !== "safc.com" && resolvedHost !== "www.safc.com") ||
+                        !new URL(url).pathname.startsWith("/news/")) {
                       console.log("استبعاد نتيجة Google News لعدم الوصول إلى رابط رسمي للنادي:", title);
+                      continue;
+                    }
+                  }
+
+                  if (feed.source === "Sunderland Echo News Search") {
+                    url = await resolveGoogleNewsUrl(url, "sunderlandecho.com", "/sport/football/sunderland-afc/");
+                    let resolvedHost = "";
+                    try { resolvedHost = new URL(url).hostname.toLowerCase().replace(/^www\\./, ""); } catch {}
+                    if (resolvedHost !== "sunderlandecho.com" ||
+                        !new URL(url).pathname.startsWith("/sport/football/sunderland-afc/")) {
+                      console.log("استبعاد نتيجة البحث لعدم الوصول إلى مقال Sunderland Echo الخاص بسندرلاند:", title);
                       continue;
                     }
                   }
@@ -1989,7 +2016,8 @@ jobs:
                   }
 
                   const candidate = {
-                    source: feed.source === "SAFC Official News Search" ? "SAFC Official" : feed.source,
+                    source: feed.source === "SAFC Official News Search" ? "SAFC Official" :
+                      feed.source === "Sunderland Echo News Search" ? "Sunderland Echo" : feed.source,
                     category: "أخبار سندرلاند",
                     title,
                     summary: cleanSummary,
