@@ -400,20 +400,20 @@ jobs:
 
           // Resolve Google News RSS redirects only to the expected publisher domain.
           async function resolveGoogleNewsUrl(url, expectedHost, expectedPath = "") {
-            if (!/news\\.google\\.com\\/rss\\/articles\\//i.test(url)) return url;
+            if (!/news\.google\.com\/rss\/articles\//i.test(url)) return url;
             const allowed = value => {
               try {
                 const parsed = new URL(value);
-                const host = parsed.hostname.toLowerCase().replace(/^www\\./, "");
-                return (host === expectedHost || host.endsWith("." + expectedHost)) &&
+                const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+                return host === expectedHost &&
                   (!expectedPath || parsed.pathname.startsWith(expectedPath));
               } catch { return false; }
             };
             try {
-              const token = url.match(/\\/articles\\/([^?]+)/i)?.[1] || "";
+              const token = url.match(/\/articles\/([^?]+)/i)?.[1] || "";
               if (token) {
                 const decoded = Buffer.from(token, "base64url").toString("utf8");
-                const embedded = decoded.match(/https?:\\/\\/[^\\s"'<>]+/i)?.[0]?.replace(/[),.]+$/, "");
+                const embedded = decoded.match(/https?:\/\/[^\s"'<>]+/i)?.[0]?.replace(/[),.]+$/, "");
                 if (allowed(embedded)) return embedded;
               }
               const response = await fetch(url, {
@@ -422,13 +422,10 @@ jobs:
                 signal: AbortSignal.timeout(15000)
               });
               const finalUrl = response.url || url;
-              const html = await response.text();
               if (allowed(finalUrl)) return finalUrl;
-              const canonical = html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
+              const html = await response.text();
+              const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] || "";
               if (allowed(canonical)) return canonical;
-              const escapedHost = expectedHost.replace(/\\./g, "\\\\.");
-              const embedded = html.match(new RegExp("https?:\\\\/\\\\/(?:www\\\\.)?" + escapedHost + (expectedPath ? expectedPath.replace(/\\//g, "\\\\/") : "") + "[^\\\\s\\\\x22'<>]*", "i"))?.[0]?.replace(/\\\\\\//g, "/");
-              if (allowed(embedded)) return embedded;
               return url;
             } catch (error) {
               console.log("تعذر تحويل رابط Google News إلى رابط المصدر:", error.message);
@@ -1744,9 +1741,17 @@ jobs:
             // مصدر الصور الرسمي: واجهة Gamechanger التي تستخدمها صفحة safc.com.
             const officialApiByPath = new Map();
             try {
-              const apiUrl = "https://news.cms.web.gc.safcservices.com/v2/search?page.size=100&page.number=1&sort=publishedDateTime%3Adesc";
-              const apiPayload = JSON.parse(await fetchText(apiUrl, 25000));
-              const apiArticles = Array.isArray(apiPayload.data) ? apiPayload.data : [];
+              const apiArticles = [];
+              // اسحب عدة صفحات مرتبة بالأحدث حتى لا يتوقف الاكتشاف عند أول 100 سجل.
+              for (let pageNumber = 1; pageNumber <= 3; pageNumber++) {
+                const apiUrl = "https://news.cms.web.gc.safcservices.com/v2/search?page.size=100&page.number=" +
+                  pageNumber + "&sort=publishedDateTime%3Adesc";
+                const apiPayload = JSON.parse(await fetchText(apiUrl, 25000));
+                const pageArticles = Array.isArray(apiPayload.data) ? apiPayload.data : [];
+                apiArticles.push(...pageArticles);
+                console.log("صفحة Gamechanger:", pageNumber, "| السجلات:", pageArticles.length);
+                if (pageArticles.length < 100) break;
+              }
               for (const record of apiArticles) {
                 const attributes = record?.attributes || {};
                 const slug = attributes.postSlug || "";
