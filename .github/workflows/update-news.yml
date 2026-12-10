@@ -43,7 +43,7 @@ jobs:
           const SITE_URL = "https://sunderlandarabic.github.io/";
           const MODEL = "gemini-3.8-flash";
           const REPORT_QUALITY_VERSION = 3; // إعادة فحص التقارير وتنظيف النصوص التي تسربت إليها نوافذ الموافقة والكوكيز
-          const MAX_REPORTS_PER_RUN = 3; // ثلاث مقالات جديدة فقط لكل تشغيل؛ لا نستهلك الوقت في الأرشيف
+          const MAX_REPORTS_PER_RUN = 5; // حتى خمس مقالات حديثة لكل تشغيل مع بقاء التحديث الدوري كل 15 دقيقة
           // الاحتفاظ بأرشيف الأخبار كاملًا دون حد أقصى لعدد الأخبار.
 
           // يحتفظ بالنص الكامل الوارد في RSS لاستخدامه إذا حجب الموقع صفحة المقال.
@@ -100,7 +100,7 @@ jobs:
               url: "https://news.google.com/rss/search?q=" +
                 encodeURIComponent(
                   "site:sunderlandecho.com/sport/football/sunderland-afc after:" +
-                  new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+                  new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
                 ) +
                 "&hl=en-GB&gl=GB&ceid=GB:en"
             },            {
@@ -109,7 +109,7 @@ jobs:
               url: "https://news.google.com/rss/search?q=" +
                 encodeURIComponent(
                   "site:safc.com/news after:" +
-                  new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+                  new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
                 ) +
                 "&hl=en-GB&gl=GB&ceid=GB:en"
             },
