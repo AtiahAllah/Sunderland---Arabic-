@@ -127,7 +127,7 @@ jobs:
             console.log("إجمالي المباريات المستلمة:", allMatches.length);
 
             const statusMap = {
-              final: "FINISHED", scheduled: "SCHEDULED", in_progress: "IN_PLAY",
+              final: "FINISHED", scheduled: "SCHEDULED", in_progress: "IN_PLAY", paused: "PAUSED",
               postponed: "POSTPONED", canceled: "CANCELED", suspended: "SUSPENDED", delayed: "SCHEDULED"
             };
 
@@ -149,7 +149,7 @@ jobs:
                   logoMap.get(normalizeName(away)) || "",
                 homeScore: Number.isFinite(m.home_score) ? m.home_score : null,
                 awayScore: Number.isFinite(m.away_score) ? m.away_score : null,
-                clock: typeof m.clock === "string" && /^\\d/.test(m.clock) ? m.clock : null,
+                clock: typeof m.clock === "string" && /^\d/.test(m.clock) ? m.clock : null,
                 statusDetail: typeof m.status_detail === "string" && !m.status_detail.includes("premium") ? m.status_detail : null,
                 updatedAt: m.updated_at || null
               };
@@ -168,14 +168,14 @@ jobs:
               );
 
             const upcoming = unique.filter(m =>
-              ["SCHEDULED", "IN_PLAY"].includes(m.status)
+              ["SCHEDULED", "IN_PLAY", "LIVE", "PAUSED"].includes(m.status)
             );
 
             const output = {
               updatedAt: new Date().toISOString(),
               team: "Sunderland",
               nextMatch:
-                upcoming.find(m => m.status === "IN_PLAY") ||
+                upcoming.find(m => ["IN_PLAY", "LIVE", "PAUSED"].includes(m.status)) ||
                 upcoming[0] ||
                 null,
               recentResults: finished.slice(0, 5),
