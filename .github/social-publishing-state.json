@@ -7,7 +7,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:34.255Z",
+      "updatedAt": "2026-12-10T02:34:20.379Z",
       "backfillPending": false,
       "telegramMessageId": 9
     },
@@ -17,7 +17,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:34.606Z",
+      "updatedAt": "2026-12-10T02:34:20.729Z",
       "backfillPending": false,
       "telegramMessageId": 10
     },
@@ -27,7 +27,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:34.957Z",
+      "updatedAt": "2026-12-10T02:34:21.081Z",
       "backfillPending": false,
       "telegramMessageId": 11
     },
@@ -37,7 +37,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:35.307Z",
+      "updatedAt": "2026-12-10T02:34:21.431Z",
       "backfillPending": false,
       "telegramMessageId": 12
     },
@@ -47,7 +47,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:35.658Z",
+      "updatedAt": "2026-12-10T02:34:21.782Z",
       "backfillPending": false,
       "telegramMessageId": 13
     },
@@ -57,7 +57,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:36.009Z",
+      "updatedAt": "2026-12-10T02:34:22.133Z",
       "backfillPending": false,
       "telegramMessageId": 14
     },
@@ -67,7 +67,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:36.359Z",
+      "updatedAt": "2026-12-10T02:34:22.483Z",
       "backfillPending": false,
       "telegramMessageId": 15
     },
@@ -77,7 +77,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:36.710Z",
+      "updatedAt": "2026-12-10T02:34:22.834Z",
       "backfillPending": false,
       "telegramMessageId": 16
     },
@@ -87,7 +87,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:37.060Z",
+      "updatedAt": "2026-12-10T02:34:23.184Z",
       "backfillPending": false,
       "telegramMessageId": 17
     },
@@ -97,7 +97,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:37.411Z",
+      "updatedAt": "2026-12-10T02:34:23.535Z",
       "backfillPending": false,
       "telegramMessageId": 18
     },
@@ -107,7 +107,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:37.762Z",
+      "updatedAt": "2026-12-10T02:34:23.886Z",
       "backfillPending": false,
       "telegramMessageId": 19
     },
@@ -117,7 +117,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:38.112Z",
+      "updatedAt": "2026-12-10T02:34:24.236Z",
       "backfillPending": false,
       "telegramMessageId": 20
     },
@@ -127,7 +127,7 @@
       "telegram": true,
       "x": true,
       "baseline": true,
-      "updatedAt": "2026-12-10T02:27:38.814Z",
+      "updatedAt": "2026-12-10T02:34:24.938Z",
       "backfillPending": false,
       "telegramMessageId": 21
     },
@@ -378,7 +378,7 @@
       "telegram": true,
       "backfillPending": false,
       "telegramMessageId": 24,
-      "updatedAt": "2026-12-10T02:27:38.463Z"
+      "updatedAt": "2026-12-10T02:34:24.587Z"
     },
     "25cbebb5b88bebbea4e4": {
       "url": "https://www.safc.com/news/2026/december/07/what-s-in-this-week-s-membership-monday-/",
@@ -405,7 +405,7 @@
       "telegramMessageId": 29,
       "titleAr": "ريجيس لو بريس يوجه رسالة حماسية إلى جول أهوكا ويشرح سر نجاحه مع سندرلاند حتى الآن",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:31.801Z"
+      "updatedAt": "2026-12-10T02:34:17.924Z"
     },
     "a5e2fccd31084465e5d6": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/noah-sadiki-sunderland-dressing-room-stanxe-9489822",
@@ -414,7 +414,7 @@
       "telegramMessageId": 30,
       "titleAr": "نوح ساديكي يوضح الموقف الواضح لغرفة ملابس فريق سندرلاند تجاه ريجيس لو بريس في أعقاب الانتقادات السابقة",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:32.152Z"
+      "updatedAt": "2026-12-10T02:34:18.274Z"
     },
     "a4dccaa0b482c5b3675a": {
       "url": "https://rokerreport.sbnation.com/?p=161786",
@@ -423,7 +423,7 @@
       "telegramMessageId": 31,
       "titleAr": "في مثل هذا اليوم (12/9/1961): سحر هاري هوبر يقود ساندرلاند إلى فوز ساحق بسبعة أهداف",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:32.502Z"
+      "updatedAt": "2026-12-10T02:34:18.625Z"
     },
     "c7498df44fb3d2774d8c": {
       "url": "https://rokerreport.sbnation.com/?p=161799",
@@ -432,7 +432,7 @@
       "telegramMessageId": 32,
       "titleAr": "هل يمكن أن يكون الفوز في مباراة الديربي نقطة انطلاق لساندرلاند؟",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:32.853Z"
+      "updatedAt": "2026-12-10T02:34:18.976Z"
     },
     "2d70ca0254c791783be1": {
       "url": "https://rokerreport.sbnation.com/?p=161827",
@@ -441,7 +441,7 @@
       "telegramMessageId": 33,
       "titleAr": "من دوري الدرجة الأولى إلى ملعب سان سيرو – لقاء لم يتوقعه أي منهما",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:33.203Z"
+      "updatedAt": "2026-12-10T02:34:19.327Z"
     },
     "ef542970eceab368e86f": {
       "url": "https://rokerreport.sbnation.com/?p=161826",
@@ -450,7 +450,7 @@
       "telegramMessageId": 34,
       "titleAr": "ضبابية سندرلاند بعد الديربي تذوب في حلم ميلانو",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:33.905Z"
+      "updatedAt": "2026-12-10T02:34:20.028Z"
     },
     "d89b5ae86378c13b7a0f": {
       "url": "https://rokerreport.sbnation.com/?p=161825",
@@ -459,7 +459,7 @@
       "telegramMessageId": 35,
       "titleAr": "يجب أن تكون مهمة سندرلاند في ميلان أكثر من مجرد ضربة مجانية",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:33.554Z"
+      "updatedAt": "2026-12-10T02:34:19.678Z"
     },
     "e301c1af2f305b059dd7": {
       "url": "https://rokerreport.sbnation.com/?p=161793",
@@ -468,7 +468,7 @@
       "telegramMessageId": 49,
       "titleAr": "بودكاست «Haway» | من «المجسات» إلى ميلانو! | جيسون جونز يتحدث عن الأسبوع الحافل لفريق سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:31.450Z"
+      "updatedAt": "2026-12-10T02:34:17.573Z"
     },
     "7a9e22f4ee6d92686cda": {
       "url": "https://www.safc.com/news/2026/december/04/sunderland-and-newcastle-set-for-historic-250th-derby-meeting/",
@@ -1692,7 +1692,7 @@
       "telegramMessageId": 129,
       "titleAr": "مدافع «ساندرلاند» و«ليفربول» السابق يعلن قرار اعتزاله عن عمر يناهز 36 عامًا",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:30.749Z"
+      "updatedAt": "2026-12-10T02:34:16.871Z"
     },
     "b16a9d64f103fc6f39ad": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/florent-ghisolfi-sunderland-transfer-9494502",
@@ -1701,7 +1701,7 @@
       "telegramMessageId": 189,
       "titleAr": "ارتبط فلوران غيسولفي بصفقة انتقال ثلاثية بقيمة 68 مليون جنيه إسترليني مع تبلور خطط سندرلاند لشهر يناير",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:31.100Z"
+      "updatedAt": "2026-12-10T02:34:17.222Z"
     },
     "c74d5c9910b02ebe6195": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/luke-modric-sunderland-ac-milan-team-news-9494217",
@@ -1710,7 +1710,7 @@
       "telegramMessageId": 194,
       "titleAr": "تشير التقارير إلى أن لوكا مودريتش سيغيب عن مباراة ساندرلاند، في الوقت الذي تظهر فيه أخبار تشكيلة فريق ميلان وقرارات اختيار اللاعبين الرئيسية",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:30.398Z"
+      "updatedAt": "2026-12-10T02:34:16.521Z"
     },
     "c154b7144d05d3dac1f3": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/kuke-onien-sunderland-liverpool-dan-burn-newcastle-united-9495113",
@@ -1719,7 +1719,7 @@
       "telegramMessageId": 195,
       "titleAr": "\"أدرك تمامًا مدى المفارقة\" – لوك أونين يتطرق إلى الجدل الدائر حول نيوكاسل يونايتد والحادث المثير للجدل مع دان بيرن عقب الفوز على سندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:30.048Z"
+      "updatedAt": "2026-12-10T02:34:16.170Z"
     },
     "43523aa07f35fca7cb14": {
       "url": "https://www.safc.com/news/2026/december/09/the-roker-hero-who-almost-stunned-milan/",
@@ -1746,7 +1746,7 @@
       "telegramMessageId": 198,
       "titleAr": "تقييم فرص تأهل سندرلاند إلى دوري أوروبا قبل استقبال فريق ميلان الشهير",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:29.346Z"
+      "updatedAt": "2026-12-10T02:34:15.468Z"
     },
     "bf8543af8116e1341668": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/champions-league-final-referee-ac-milan-sunderland-9495304",
@@ -1755,7 +1755,7 @@
       "telegramMessageId": 199,
       "titleAr": "الحكم الذي أدار نهائي دوري أبطال أوروبا سيتولى إدارة مباراة سندرلاند في الدوري الأوروبي أمام ميلان",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:29.697Z"
+      "updatedAt": "2026-12-10T02:34:15.819Z"
     },
     "d07e1029eefd3bb157d9": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/italian-media-sunderland-milan-invasion-newcastle-united-taunt-9495384",
@@ -1764,7 +1764,7 @@
       "telegramMessageId": 200,
       "titleAr": "وسائل الإعلام الإيطالية تستعد لـ«غزو» ميلانو من قبل فريق سندرلاند، مع شرح رائع لسخرية نادي نيوكاسل يونايتد",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:28.995Z"
+      "updatedAt": "2026-12-10T02:34:15.118Z"
     },
     "0743859851eae67e5ed2": {
       "url": "https://www.safc.com/news/2026/december/09/watch--sunderland-christmas-snack-wars/",
@@ -1782,7 +1782,7 @@
       "telegramMessageId": 202,
       "titleAr": "لوك أونين يكشف عما قاله له مشجعو سندرلاند قبل الفوز على نيوكاسل يونايتد، ويشيد بتراي هيوم",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:28.645Z"
+      "updatedAt": "2026-12-10T02:34:14.767Z"
     },
     "39d8fefb697946de4bac": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-afc-news-regis-le-bris-ac-milan-9496713",
@@ -1790,7 +1790,7 @@
       "x": false,
       "titleAr": "ريجيس لو بريس يؤكد تشكيلة فريق سندرلاند لمباراة ميلان ويلمح إلى مباراة نوتنغهام فورست",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:27.944Z",
+      "updatedAt": "2026-12-10T02:34:14.065Z",
       "telegramMessageId": 205
     },
     "018d5e1911ffc92ac63b": {
@@ -1800,7 +1800,7 @@
       "telegramMessageId": 203,
       "titleAr": "روبن أموريم يلمح إلى تشكيلة ميلان ويشرح الرسالة التي وجهها إلى لاعبيه بشأن ساندرلاند",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:28.294Z"
+      "updatedAt": "2026-12-10T02:34:14.416Z"
     },
     "5d3979ea3944792d2e75": {
       "url": "https://www.safc.com/news/2026/december/09/le-bris--san-siro-occasion-an-important-step-in-our-journey/",
@@ -1818,7 +1818,7 @@
       "telegramMessageId": 207,
       "titleAr": "\"كان لا بد من ذلك\": وجهة نظر لاعبي سندرلاند ورسالتهم الواضحة بشأن مباراة سان سيرو",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:27.593Z"
+      "updatedAt": "2026-12-10T02:34:13.714Z"
     },
     "867658ae1002d0444cd7": {
       "url": "https://www.safc.com/news/2026/december/09/roefs---it-doesn-t-get-much-better-/",
@@ -3984,7 +3984,7 @@
       "telegramMessageId": 413,
       "titleAr": "«دفاع سيئ» - أبرز القضايا المثيرة للجدل في فوز SAFC على NUFC تحت أضواء «Ref Watch» - «ساندرلاند إيكو»",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:39.164Z"
+      "updatedAt": "2026-12-10T02:34:25.288Z"
     },
     "3469311e1c4ab28bfb81": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-legend-defender-newcastle-united-9490973",
@@ -3993,7 +3993,7 @@
       "telegramMessageId": 414,
       "titleAr": "أسطورة سندرلاند يشيد بالمدافع «الممتاز» بعد دوره الحاسم في الفوز على نيوكاسل - سندرلاند إيكو",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:39.514Z"
+      "updatedAt": "2026-12-10T02:34:25.639Z"
     },
     "797fc09b45d2557d1429": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/terrible-alan-shearer-var-rant-sunderland-fans-love-derby-9489851",
@@ -4002,7 +4002,7 @@
       "telegramMessageId": 415,
       "titleAr": "\"في وضع مأساوي\" - انتقاد آلان شيرر لنظام VAR الذي سيحبه مشجعو سندرلاند بعد الفوز الأخير في الديربي - سندرلاند إيكو",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:39.864Z"
+      "updatedAt": "2026-12-10T02:34:25.989Z"
     },
     "26a2c392c9918dda2b1e": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/james-copley-sunderland-newcastle-united-derby-day-9489121",
@@ -4011,7 +4011,7 @@
       "telegramMessageId": 424,
       "titleAr": "جيمس كوبلي: ساندرلاند قلب سيناريو ديربي نيوكاسل يونايتد رأساً على عقب – والأرقام أصبحت الآن، بصراحة، لا تصدق - ساندرلاند إيكو",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:40.615Z"
+      "updatedAt": "2026-12-10T02:34:26.340Z"
     },
     "bd43256585e83936f414": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/moments-missed-sunderland-newcastle-fabian-schar-9488223",
@@ -4020,7 +4020,7 @@
       "telegramMessageId": 425,
       "titleAr": "رد ساندرلاند المكون من أربع كلمات على أحد مشجعي نيوكاسل، في الوقت الذي يغضب فيه شار من احتفالات الديربي - ساندرلاند إيكو",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:41.132Z"
+      "updatedAt": "2026-12-10T02:34:26.691Z"
     },
     "5452afbe34fbd59bc8cf": {
       "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/noah-sadiki-sunderland-newcastle-united-9489366",
@@ -4029,7 +4029,16 @@
       "telegramMessageId": 426,
       "titleAr": "\"لن أتحدث عنهم\" – نوح ساديكي يرد على سؤال بشأن نيوكاسل يونايتد بعد الفوز في ديربي ساندرلاند - ساندرلاند إيكو",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T02:27:41.647Z"
+      "updatedAt": "2026-12-10T02:34:27.041Z"
+    },
+    "d7107181efe470244893": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/why-new-tv-deal-is-going-to-change-watching-and-following-sunderland-next-season-4678909?itm_source=parsely-api",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 427,
+      "titleAr": "- صحيفة «ساندرلاند إيكو»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T02:34:13.363Z"
     }
   },
   "telegramBackfillAll": false
