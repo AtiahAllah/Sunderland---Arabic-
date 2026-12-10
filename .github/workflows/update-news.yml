@@ -95,21 +95,20 @@ jobs:
               url: "https://www.safc.com/?lang=en"
             },
             {
-              source: "SAFC Official News Search",
-              // نقيّد البحث بأخبار الشهر الحالي حتى لا تطغى نتائج النادي القديمة.
-              url: "https://news.google.com/rss/search?q=" +
-                encodeURIComponent(
-                  "site:safc.com/news after:" +
-                  new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
-                ) +
-                "&hl=en-GB&gl=GB&ceid=GB:en"
-            },
-            {
               source: "Sunderland Echo News Search",
               // مسار بديل عند حجب صفحة Sunderland Echo أو تأخر موجز RSS.
               url: "https://news.google.com/rss/search?q=" +
                 encodeURIComponent(
                   "site:sunderlandecho.com/sport/football/sunderland-afc after:" +
+                  new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+                ) +
+                "&hl=en-GB&gl=GB&ceid=GB:en"
+            },            {
+              source: "SAFC Official News Search",
+              // نقيّد البحث بأخبار الشهر الحالي حتى لا تطغى نتائج النادي القديمة.
+              url: "https://news.google.com/rss/search?q=" +
+                encodeURIComponent(
+                  "site:safc.com/news after:" +
                   new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
                 ) +
                 "&hl=en-GB&gl=GB&ceid=GB:en"
