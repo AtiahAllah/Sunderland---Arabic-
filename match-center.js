@@ -37,7 +37,8 @@
       const score=Number.isFinite(m.homeScore)&&Number.isFinite(m.awayScore) ? " — "+m.homeScore+":"+m.awayScore : "";
       return '<option value="'+esc(m.id)+'">'+esc(m.home+" × "+m.away+score+" · "+fmtDate(m.date))+'</option>';
     }).join("");
-    const params=new URLSearchParams(location.search);\n    const requested=params.get("match") || (params.get("event") ? "espn-"+params.get("event") : null);
+    const params=new URLSearchParams(location.search);
+    const requested=params.get("match") || (params.get("event") ? "espn-"+params.get("event") : null);
     const chosen=matches.find(m=>String(m.id)===requested) || matches.find(m=>isLive(m.status)) || matches.find(m=>m.status!=="FINISHED") || matches[0];
     if(chosen){select.value=String(chosen.id);selectMatch(chosen.id);}
   }
