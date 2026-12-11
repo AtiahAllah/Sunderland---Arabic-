@@ -37,7 +37,7 @@
       const score=Number.isFinite(m.homeScore)&&Number.isFinite(m.awayScore) ? " — "+m.homeScore+":"+m.awayScore : "";
       return '<option value="'+esc(m.id)+'">'+esc(m.home+" × "+m.away+score+" · "+fmtDate(m.date))+'</option>';
     }).join("");
-    const requested=new URLSearchParams(location.search).get("match");
+    const params=new URLSearchParams(location.search);\n    const requested=params.get("match") || (params.get("event") ? "espn-"+params.get("event") : null);
     const chosen=matches.find(m=>String(m.id)===requested) || matches.find(m=>isLive(m.status)) || matches.find(m=>m.status!=="FINISHED") || matches[0];
     if(chosen){select.value=String(chosen.id);selectMatch(chosen.id);}
   }
@@ -203,6 +203,39 @@
       if(!response.ok)throw new Error("fixtures.json HTTP "+response.status);
       const data=await response.json();
       state.fixtures=allMatches(data);
+      const params=new URLSearchParams(location.search);
+      const directEvent=params.get("event");
+      const directLeague=params.get("league");
+      if(directEvent && directLeague && Object.values(LEAGUES).includes(directLeague)) {
+        try {
+          const summaryResponse=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(directLeague)+"/summary?event="+encodeURIComponent(directEvent),{cache:"no-store"});
+          if(summaryResponse.ok) {
+            const payload=await summaryResponse.json();
+            const game=payload.header?.competitions?.[0];
+            const teams=game?.competitors||[];
+            const home=teams.find(t=>t.homeAway==="home"), away=teams.find(t=>t.homeAway==="away");
+            if(home && away) {
+              const stateValue=game.status?.type?.state;
+              const competition=Object.entries(LEAGUES).find(([,id])=>id===directLeague)?.[0]||"مباراة سندرلاند";
+              state.fixtures.unshift({
+                id:"espn-"+directEvent,
+                date:game.date||payload.header?.date||new Date().toISOString(),
+                status:stateValue==="in"?"IN_PLAY":stateValue==="post"?"FINISHED":"SCHEDULED",
+                competition,
+                home:home.team?.displayName||home.team?.name||"الفريق المضيف",
+                away:away.team?.displayName||away.team?.name||"الفريق الضيف",
+                homeCrest:home.team?.logo||"",
+                awayCrest:away.team?.logo||"",
+                homeScore:home.score==null?null:Number(home.score),
+                awayScore:away.score==null?null:Number(away.score),
+                clock:game.status?.displayClock||null
+              });
+            }
+          }
+        } catch(directError) {
+          console.warn("تعذر تحميل المباراة المحددة من رابط التغطية:",directError);
+        }
+      }
       if(!state.fixtures.length)throw new Error("لا توجد مباريات");
       fillPicker(state.fixtures);
     }catch(error){
