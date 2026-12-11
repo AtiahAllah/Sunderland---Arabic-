@@ -22,10 +22,10 @@ async function findCommonsPhoto(name) {
   });
   if (!searchResponse.ok) return "";
   const searchData = await searchResponse.json();
-  const wanted = normalize(name).split(" ").filter(Boolean);
+  const wanted = normalize(name);
   const candidates = (searchData.query?.search || []).filter(item => {
     const title = normalize(item.title || "");
-    return wanted.length >= 2 && wanted.every(token => title.includes(token)) &&
+    return wanted.length >= 2 && title.includes(wanted) &&
       /\.(jpe?g|png|webp)$/i.test(item.title || "");
   });
   if (!candidates.length) return "";
