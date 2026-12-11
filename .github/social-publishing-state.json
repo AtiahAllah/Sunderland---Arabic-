@@ -1,7 +1,4227 @@
 {
   "version": 1,
-  "articles": {},
+  "articles": {
+    "265471a738a8ba2046a1": {
+      "url": "https://rokerreport.sbnation.com/?p=161775",
+      "titleAr": "بودكاست هاواي | \"مكتوب في النجوم!\" | نيوكاسل 0-1 سندرلاند أسئلة وأجوبة!",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:00.604Z",
+      "backfillPending": false,
+      "telegramMessageId": 9
+    },
+    "c816716a089cb930abcb": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-newcastle-united-analysis-kevin-danso-9493190",
+      "titleAr": "رهان جريء من ريجيس لو بريس يؤتي ثماره ويقود سندرلاند لحسم ديربي التاين-وير",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:00.955Z",
+      "backfillPending": false,
+      "telegramMessageId": 10
+    },
+    "9f94a9b46f809a6f2c2f": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-newcastle-united-derby-sam-allardyce-9493950",
+      "titleAr": "مدرب سندرلاند ونيوكاسل يونايتد السابق يتحدث عن فوز \"ضخم\" في الديربي لتأثير القطط السوداء والدوري الأوروبي",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:01.305Z",
+      "backfillPending": false,
+      "telegramMessageId": 11
+    },
+    "214df438569700ec0a49": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/chris-rigg-sunderland-newcastle-united-ac-milan-9491647",
+      "titleAr": "كريس ريج يرفض فكرة التضحية بالدوري الأوروبي ويصف المشككين بـ\"المتوهمين\" قبل مواجهة ميلان",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:01.656Z",
+      "backfillPending": false,
+      "telegramMessageId": 12
+    },
+    "5d8d54ff0c2cfbe39579": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/ac-milan-sunderland-tv-explainer-everything-9491914",
+      "titleAr": "ميلان vs سندرلاند: قناة تلفزيونية، وقت انطلاق المباراة، التذاكر، قيود الكحول ونصائح السفر الأساسية",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:02.007Z",
+      "backfillPending": false,
+      "telegramMessageId": 13
+    },
+    "235b82b35c11f32917fd": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-analysis-phil-smith-regis-le-bris-9493595",
+      "titleAr": "كيف أعاد ريجيس لو بري التوازن إلى سندرلاند وما التحديات الكبرى التي تنتظره؟",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:02.357Z",
+      "backfillPending": false,
+      "telegramMessageId": 14
+    },
+    "14a125446191bd75692c": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/kyril-louis-dreyfus-sunderland-newcastle-united-9492920",
+      "titleAr": "حقيقة بيع سندرلاند: بين النفي القاطع ومساعي جذب الاستثمار تحت قيادة لويس دريفوس",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:02.708Z",
+      "backfillPending": false,
+      "telegramMessageId": 15
+    },
+    "2af6b71e5c5b631f3b12": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/ac-milan-sunderland-alcohol-9491903",
+      "titleAr": "سندرلاند يصدر تحذيرات وإرشادات مهمة لجماهيره قبل مواجهة ميلان في الدوري الأوروبي",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:03.059Z",
+      "backfillPending": false,
+      "telegramMessageId": 16
+    },
+    "5bd78fedb3e1feb1a131": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-linked-with-ps48m-double-transfer-swoop-as-january-twist-emerges-amid-arsenal-and-celtic-interest-9491870",
+      "titleAr": "سندرلاند يرتبط بصفقة مزدوجة بقيمة 48 مليون إسترليني وسط صراع مع كبار إنجلترا وسيلتيك",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:03.409Z",
+      "backfillPending": false,
+      "telegramMessageId": 17
+    },
+    "4b7d78c34aca160caab3": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/noah-sadiki-jukes-ahoka-sunderland-derby-day-9489844",
+      "titleAr": "صادقي يكشف كواليس تألق جولز أهوكا في سندرلاند بعد ملحمة الديربي أمام نيوكاسل",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:03.760Z",
+      "backfillPending": false,
+      "telegramMessageId": 18
+    },
+    "a873f2c8a98ebd329f14": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/ac-milan-suffer-major-injury-blow-ahead-of-sunderland-europa-league-clash-as-update-issued-9491919",
+      "titleAr": "تعرض نادي ميلان الإيطالي لضربة قوية قبل مواجهة سندرلاند في الدوري الأوروبي مع صدور التحديث",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:04.110Z",
+      "backfillPending": false,
+      "telegramMessageId": 19
+    },
+    "a6f6897d0a1a47f397b4": {
+      "url": "https://rokerreport.sbnation.com/?p=161760",
+      "titleAr": "الافتتاحية: قصة سندرلاند لم تنته بعد - لقد بدأنا للتو",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:04.461Z",
+      "backfillPending": false,
+      "telegramMessageId": 20
+    },
+    "b8a14dd3fea40d1c0b5c": {
+      "url": "https://rokerreport.sbnation.com/?p=161730",
+      "titleAr": "بهجة ديربي تاين-وير تتجدد: سندرلاند يكرس تفوقه التاريخي ويسقط نيوكاسل في عقر داره",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T04:06:05.162Z",
+      "backfillPending": false,
+      "telegramMessageId": 21
+    },
+    "618c7def0d33d7691233": {
+      "url": "https://rokerreport.sbnation.com/?p=161703",
+      "titleAr": "اليوم (12/8/2020): بدأ مسار سندرلاند في كأس EFL بفوز على أولدهام",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:08.931Z",
+      "backfillPending": false,
+      "telegramMessageId": 22
+    },
+    "30eef8db80fd1ec7c45b": {
+      "url": "https://rokerreport.sbnation.com/?p=161764",
+      "titleAr": "خمسة عشر عامًا من الهيمنة على ديربي – وما زالت مستمرة!",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:09.281Z",
+      "backfillPending": false,
+      "telegramMessageId": 23
+    },
+    "5c908dc255a4664cd81f": {
+      "url": "https://www.safc.com/news/2026/december/08/when-are-le-bris-and-roefs-speaking-ahead-of-ac-milan-/",
+      "titleAr": "متى سيتحدث لي بريس وروفس قبل مباراة ميلان؟",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:09.632Z",
+      "backfillPending": false,
+      "telegramMessageId": 25
+    },
+    "8f1b2aab17c19c63a88a": {
+      "url": "https://www.safc.com/news/2026/december/08/sunderland-trio-celebrate-landmarks-in-derby-win/",
+      "titleAr": "ثلاثي سندرلاند يحتفلون بإنجازات بارزة في الفوز على ديربي",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:09.983Z",
+      "backfillPending": false,
+      "telegramMessageId": 26
+    },
+    "afde044d67b52a582579": {
+      "url": "https://rokerreport.sbnation.com/?p=161747",
+      "titleAr": "Haway The Podcast | ملحق يوم الاثنين | كيرون برادي يستعرض مباراة نيوكاسل 0-1 سندرلاند!",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:12.352Z",
+      "backfillPending": false,
+      "telegramMessageId": 27
+    },
+    "90b5f9ac2720bb4da6fa": {
+      "url": "https://rokerreport.sbnation.com/?p=161351",
+      "titleAr": "تاريخ النشر (07/12/1983): ديربان يتوجه شمالًا لإعادة ماكويست إلى روكر",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:12.703Z",
+      "backfillPending": false,
+      "telegramMessageId": 28
+    },
+    "cfb88845dc19aa81bf61": {
+      "url": "https://rokerreport.sbnation.com/?p=161577",
+      "titleAr": "أبرز النقاط: سندرلاند يُجبر جماهير «الجورديز» على العودة إلى ديارهم باكين مرة أخرى",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:13.054Z",
+      "backfillPending": false,
+      "telegramMessageId": 36
+    },
+    "799af2b0f53481e4567d": {
+      "url": "https://rokerreport.sbnation.com/?p=161611",
+      "titleAr": "فوزان وهزيمتان: هيوم البطل في فوز سندرلاند على أرض تاينسايد",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:13.404Z",
+      "backfillPending": false,
+      "telegramMessageId": 37
+    },
+    "ab386ca8ca18816927c2": {
+      "url": "https://rokerreport.sbnation.com/?p=161678",
+      "titleAr": "تأملات يوم المباراة: «مرة أخرى بكل شغف»... ساندرلاند يكرر الإنجاز",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:13.755Z",
+      "backfillPending": false,
+      "telegramMessageId": 38
+    },
+    "c7adeb69715badbf370f": {
+      "url": "https://www.safc.com/news/2026/december/07/sunderland-to-host-middlesbrough-in-emirates-fa-cup-third-round/",
+      "titleAr": "سندرلاند يستضيف ميدلزبره في الجولة الثالثة من كأس الاتحاد الإنجليزي",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:14.105Z",
+      "backfillPending": false,
+      "telegramMessageId": 39
+    },
+    "66777fb7febc0afa5145": {
+      "url": "https://www.safc.com/news/2026/december/07/le-bris-calls-for-more-after-newcastle-win/",
+      "titleAr": "لي بريس يطالب بالمزيد بعد الفوز على نيوكاسل",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:14.807Z",
+      "backfillPending": false,
+      "telegramMessageId": 41
+    },
+    "264f474245a1aee616f3": {
+      "url": "https://www.safc.com/news/2026/december/07/fa-cup-third-round-draw-details/",
+      "titleAr": "تفاصيل قرعة الدور الثالث من كأس الاتحاد الإنجليزي",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:15.156Z",
+      "backfillPending": false,
+      "telegramMessageId": 42
+    },
+    "0d875b39e4ff1de0b840": {
+      "url": "https://www.safc.com/news/2026/december/07/important-information-for-supporters-travelling-to-milan/",
+      "titleAr": "معلومات مهمة للمؤيدين المسافرين إلى ميلانو",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:15.507Z",
+      "backfillPending": false,
+      "telegramMessageId": 43
+    },
+    "78650bc33f2e6ded5f90": {
+      "url": "https://www.safc.com/news/2026/december/07/what-s-on-at-sunderland-this-week-/",
+      "titleAr": "ماذا يحدث في سندرلاند هذا الأسبوع؟",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:15.858Z",
+      "backfillPending": false,
+      "telegramMessageId": 44
+    },
+    "f2bab2f7b48946045e90": {
+      "url": "https://www.safc.com/news/2026/december/07/o-nien-hails-match-winner-trai-hume/",
+      "titleAr": "أونين يشيد بالفائز بالمباراة تراي هيوم",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:16.209Z",
+      "backfillPending": false,
+      "telegramMessageId": 45
+    },
+    "16a8ba79001ea46cd776": {
+      "url": "https://www.safc.com/news/2026/december/06/what-le-bris-said-about-ahoka--roefs--danso-and-more/",
+      "titleAr": "ما قاله لو بريس عن روفز وأهوكا وغيرهما",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:16.909Z",
+      "backfillPending": false,
+      "telegramMessageId": 46
+    },
+    "929d8d0f45e5cdb49004": {
+      "url": "https://www.safc.com/news/2026/december/06/hume--hopefully-this-can-be-the-turning-point/",
+      "titleAr": "هيوم: آمل أن يكون هذا نقطة التحول",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:17.260Z",
+      "backfillPending": false,
+      "telegramMessageId": 47
+    },
+    "98544c02585c8e3b8a7d": {
+      "url": "https://www.safc.com/news/2026/december/06/sunderland-win-tyne-wear-derby-again/",
+      "titleAr": "سندرلاند يفوز مجدداً بديربي تاين-وير",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:17.610Z",
+      "backfillPending": false,
+      "telegramMessageId": 48
+    },
+    "856ca8a12e6299610127": {
+      "url": "https://www.safc.com/news/2026/december/06/sunderland-s-tyne-wear-derby-team-confirmed-/",
+      "titleAr": "تم الإعلان عن تشكيلة فريق سندرلاند لخوض ديربي تاين-وير!",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:17.961Z",
+      "backfillPending": false,
+      "telegramMessageId": 50
+    },
+    "ecbc738d90c696fbb8b9": {
+      "url": "https://www.safc.com/news/2026/december/05/safc-u18-lose-out-in-fa-youth-cup-tie/",
+      "titleAr": "خسارة فريق ساوثهامبتون تحت 18 عامًا في مباراة كأس الاتحاد الإنجليزي للشباب",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:18.313Z",
+      "backfillPending": false,
+      "telegramMessageId": 51
+    },
+    "ff87af20e71b1162bb77": {
+      "url": "https://www.safc.com/news/2026/december/05/vote-for-your-favourite-safc-christmas-card-/",
+      "titleAr": "صوّت لبطاقة عيد الميلاد المفضلة لديك من نادي ساوثهامبتون لكرة القدم!",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:19.014Z",
+      "backfillPending": false,
+      "telegramMessageId": 53
+    },
+    "586422c47733114fee80": {
+      "url": "https://www.safc.com/news/2026/december/05/foundation-of-light-take-walking-football-derby-honours/",
+      "titleAr": "نادي «فاونديشن أوف لايت» يتوج بلقب ديربي كرة القدم للمشي",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:19.365Z",
+      "backfillPending": false,
+      "telegramMessageId": 54
+    },
+    "4280c89ed810e4732909": {
+      "url": "https://www.safc.com/news/2026/december/04/o-nien-one-to-watch-in-fpl/",
+      "titleAr": "أونين لاعب يستحق المتابعة في دوري الفانتازي الإنجليزي",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:19.715Z",
+      "backfillPending": false,
+      "telegramMessageId": 55
+    },
+    "db49f0302e71019986a5": {
+      "url": "https://www.safc.com/news/2026/december/04/under-18s-ready-for-stellar-fa-youth-cup-tie/",
+      "titleAr": "فريق تحت 18 عامًا جاهز لمباراة «كأس الشباب» التابعة لاتحاد كرة القدم البريطاني",
+      "telegram": true,
+      "x": true,
+      "baseline": true,
+      "updatedAt": "2026-12-10T01:43:20.066Z",
+      "backfillPending": false,
+      "telegramMessageId": 56
+    },
+    "99d3b462afb414f32a2b": {
+      "url": "https://rokerreport.sbnation.com/?p=161627",
+      "titleAr": "نوردي موكيلي: أعظم مدافع في تاريخ ساندرلاند في عصر الدوري الإنجليزي الممتاز",
+      "x": true,
+      "telegram": true,
+      "backfillPending": false,
+      "telegramMessageId": 24,
+      "updatedAt": "2026-12-10T04:06:04.811Z"
+    },
+    "25cbebb5b88bebbea4e4": {
+      "url": "https://www.safc.com/news/2026/december/07/what-s-in-this-week-s-membership-monday-/",
+      "titleAr": "ماذا يوجد في «يوم الاثنين الخاص بالعضوية» لهذا الأسبوع؟",
+      "x": true,
+      "telegram": true,
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:14.456Z",
+      "telegramMessageId": 40
+    },
+    "a42ac24ad00d50bdeea1": {
+      "url": "https://www.safc.com/news/2026/december/05/where-to-go-for-live-coverage-and-highlights-of-newcastle-united-vs-sunderland/",
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة نيوكاسل يونايتد ضد سندرلاند؟",
+      "x": true,
+      "telegram": true,
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:18.663Z",
+      "telegramMessageId": 52
+    },
+    "cc53e1b14edec93aee9f": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-jules-ahoka-9492725",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 29,
+      "titleAr": "ريجيس لو بريس يوجه رسالة حماسية إلى جول أهوكا ويشرح سر نجاحه مع سندرلاند حتى الآن",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:56.550Z"
+    },
+    "a5e2fccd31084465e5d6": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/noah-sadiki-sunderland-dressing-room-stanxe-9489822",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 30,
+      "titleAr": "نوح ساديكي يوضح الموقف الواضح لغرفة ملابس فريق سندرلاند تجاه ريجيس لو بريس في أعقاب الانتقادات السابقة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:56.900Z"
+    },
+    "a4dccaa0b482c5b3675a": {
+      "url": "https://rokerreport.sbnation.com/?p=161786",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 31,
+      "titleAr": "في مثل هذا اليوم (12/9/1961): سحر هاري هوبر يقود ساندرلاند إلى فوز ساحق بسبعة أهداف",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:57.252Z"
+    },
+    "c7498df44fb3d2774d8c": {
+      "url": "https://rokerreport.sbnation.com/?p=161799",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 32,
+      "titleAr": "هل يمكن أن يكون الفوز في مباراة الديربي نقطة انطلاق لساندرلاند؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:57.602Z"
+    },
+    "2d70ca0254c791783be1": {
+      "url": "https://rokerreport.sbnation.com/?p=161827",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 33,
+      "titleAr": "من دوري الدرجة الأولى إلى ملعب سان سيرو – لقاء لم يتوقعه أي منهما",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:57.954Z"
+    },
+    "ef542970eceab368e86f": {
+      "url": "https://rokerreport.sbnation.com/?p=161826",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 34,
+      "titleAr": "ضبابية سندرلاند بعد الديربي تذوب في حلم ميلانو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:58.655Z"
+    },
+    "d89b5ae86378c13b7a0f": {
+      "url": "https://rokerreport.sbnation.com/?p=161825",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 35,
+      "titleAr": "يجب أن تكون مهمة سندرلاند في ميلان أكثر من مجرد ضربة مجانية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:58.304Z"
+    },
+    "e301c1af2f305b059dd7": {
+      "url": "https://rokerreport.sbnation.com/?p=161793",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 49,
+      "titleAr": "بودكاست «Haway» | من «المجسات» إلى ميلانو! | جيسون جونز يتحدث عن الأسبوع الحافل لفريق سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:55.371Z"
+    },
+    "7a9e22f4ee6d92686cda": {
+      "url": "https://www.safc.com/news/2026/december/04/sunderland-and-newcastle-set-for-historic-250th-derby-meeting/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 57,
+      "titleAr": "سندرلاند ونيوكاسل يستعدان لخوض المباراة التاريخية رقم 250 في الديربي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:20.416Z"
+    },
+    "489f3fc801233cc519de": {
+      "url": "https://www.safc.com/news/2026/december/04/76-yards-christmas-hull-city/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 58,
+      "titleAr": "لا يزال هناك متسع من الوقت لتقديم «76 Yards» كهدية في عيد الميلاد هذا العام!",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:20.767Z"
+    },
+    "b2a74179fb71585928f6": {
+      "url": "https://www.safc.com/news/2026/december/04/legacy-a-tribute-to-where-it-all-began/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 59,
+      "titleAr": "نقدم لكم مجموعة «ليجاسي»: ساندرلاند. منذ عام 1879.",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:21.118Z"
+    },
+    "5b8b5e504ba5f919419a": {
+      "url": "https://www.safc.com/news/2026/december/04/team-news--newcastle-vs-sunderland/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 60,
+      "titleAr": "أخبار الفريق: نيوكاسل ضد سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:21.468Z"
+    },
+    "10351a97eaa7a11e76bb": {
+      "url": "https://www.safc.com/news/2026/december/04/preview--the-derby-at-st--james--park/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 61,
+      "titleAr": "نظرة مسبقة: مباراة الديربي في سانت جيمس بارك",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:21.819Z"
+    },
+    "179b83128bccfaec5184": {
+      "url": "https://www.safc.com/news/2026/december/04/foundation-of-light-s-12-shirts-of-christmas/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 62,
+      "titleAr": "12 قميصًا لعيد الميلاد من مؤسسة «فاونديشن أوف لايت»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:22.169Z"
+    },
+    "63ab308a1f275c486868": {
+      "url": "https://www.safc.com/news/2026/december/03/watch--the-history-of-the-tyne-wear-derby/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 63,
+      "titleAr": "شاهد: تاريخ ديربي تاين-وير",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:22.520Z"
+    },
+    "2126824f294129a707ac": {
+      "url": "https://www.safc.com/news/2026/december/03/le-bris-on-the-sunderland-spirit/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 64,
+      "titleAr": "لو بريس عن روح سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:22.871Z"
+    },
+    "e447b4c311749d62af0e": {
+      "url": "https://www.safc.com/news/2026/december/03/full-sunderland-injury-update-ahead-of-derby-day/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 65,
+      "titleAr": "آخر المستجدات بشأن موكيلي وبروبي قبل يوم الديربي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:23.221Z"
+    },
+    "063960b2367f28c4af1a": {
+      "url": "https://www.safc.com/news/2026/december/03/hume--we-ll-be-ready-for-newcastle/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 66,
+      "titleAr": "هيوم: سنكون جاهزين لمواجهة نيوكاسل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:23.571Z"
+    },
+    "f9914fa28053e6df2e1b": {
+      "url": "https://www.safc.com/news/2026/december/02/isidor--we-can-build-on-our-anfield-display/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 67,
+      "titleAr": "إيزيدور: يمكننا الاستفادة من أدائنا في أنفيلد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:24.623Z"
+    },
+    "2f41a0cb2da4c5908938": {
+      "url": "https://www.safc.com/news/2026/december/02/nordi-mukiele-injury-update-after-liverpool-clash/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 68,
+      "titleAr": "آخر المستجدات حول إصابة نوردي موكيلي بعد مباراة ليفربول",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:24.974Z"
+    },
+    "98899c248bf61a721efe": {
+      "url": "https://www.safc.com/news/2026/december/02/under-21s-defeated-by-anderlecht/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "خسارة منتخب تحت 21 عامًا أمام أندرلخت",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:25.324Z",
+      "telegramMessageId": 130
+    },
+    "09b2a24dfdd871fe7b53": {
+      "url": "https://www.safc.com/news/2026/december/02/heartbreak-for-sunderland-at-anfield/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "خيبة أمل كبيرة لـ«سندرلاند» في «أنفيلد»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:25.675Z",
+      "telegramMessageId": 89
+    },
+    "458f610a1b0bdcd5c3fe": {
+      "url": "https://www.safc.com/news/2026/december/02/le-bris-names-sunderland-xi-to-face-liverpool/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يختار تشكيلة سندرلاند لمواجهة ليفربول",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:26.026Z",
+      "telegramMessageId": 90
+    },
+    "928dcdee729f034af6fc": {
+      "url": "https://www.safc.com/news/2026/december/02/craddock-praises-under-21s-ahead-of-anderlecht-test/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "كرادوك يشيد بفريق تحت 21 عامًا قبل مواجهة أندرلخت",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:26.376Z",
+      "telegramMessageId": 91
+    },
+    "45fd142cf5e4c2cc3df8": {
+      "url": "https://www.safc.com/news/2026/december/01/sunderland-women-international-round-up--tuesday/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "جولة سندرلاند الدولية للسيدات يوم الثلاثاء",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:26.727Z",
+      "telegramMessageId": 92
+    },
+    "e2344b1ac7c74ca69503": {
+      "url": "https://www.safc.com/news/2026/december/01/supporters--guide--ac-milan/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "دليل أنصار ميلان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:27.078Z",
+      "telegramMessageId": 93
+    },
+    "8f83aaa6412449c5f326": {
+      "url": "https://www.safc.com/news/2026/december/01/safc-women-s-wsl2-meeting-with-forest-rescheduled/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تمت إعادة جدولة اجتماع Safc Women S Wsl2 مع الغابة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:27.428Z",
+      "telegramMessageId": 94
+    },
+    "1ad9e1d079515ada9163": {
+      "url": "https://www.safc.com/news/2026/december/01/team-news--liverpool-vs-sunderland/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار الفريق: ليفربول ضد سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:27.779Z",
+      "telegramMessageId": 95
+    },
+    "6d1d1ceb85dee13e7940": {
+      "url": "https://www.safc.com/news/2026/december/01/preview--sunderland-travel-to-anfield/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "نظرة مسبقة: ساندرلاند يتوجه إلى أنفيلد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:28.129Z",
+      "telegramMessageId": 96
+    },
+    "5480dfeba92fcae8acf3": {
+      "url": "https://www.safc.com/news/2026/december/01/watch-party-details-confirmed-for-derby/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تأكيد تفاصيل حفل مشاهدة مباراة الديربي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:28.480Z",
+      "telegramMessageId": 97
+    },
+    "496757d5b30154793e39": {
+      "url": "https://www.safc.com/news/2026/december/01/save-25--on-foundation-of-light-christmas-football-courses/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "احصل على خصم 25% على دورات كرة القدم الخاصة بعيد الميلاد التي تنظمها مؤسسة «فاونديشن أوف لايت»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:28.831Z",
+      "telegramMessageId": 98
+    },
+    "a10dab67153612873d04": {
+      "url": "https://www.safc.com/news/2026/november/30/ahoka-an--interesting-differential--in-fpl/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أهوكا «عامل تمييز مثير للاهتمام» في FPL",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:29.532Z",
+      "telegramMessageId": 99
+    },
+    "0bd4d59c4e279178f157": {
+      "url": "https://www.safc.com/news/2026/november/30/what-s-in-this-week-s-membership-monday/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:29.882Z",
+      "telegramMessageId": 100
+    },
+    "c510c88560da76955c6a": {
+      "url": "https://www.safc.com/news/2026/november/30/jocelin-named-carabao-cup-player-of-the-round/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "توجت جوسلين بلقب «أفضل لاعبة في الجولة» في كأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:30.233Z",
+      "telegramMessageId": 101
+    },
+    "3e10e9609147cd98f5a0": {
+      "url": "https://www.safc.com/news/2026/november/30/le-bris-on-sunderland--embracing-the-challenge-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يتحدث عن «تقبل ساندرلاند للتحدي»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:30.584Z",
+      "telegramMessageId": 102
+    },
+    "1ff47fa29272bf63d1a0": {
+      "url": "https://www.safc.com/news/2026/november/30/manchester-united-away-tickets-on-sale-tuesday-1-december/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تذاكر مانشستر يونايتد الخارجية معروضة للبيع يوم الثلاثاء 1 ديسمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:30.934Z",
+      "telegramMessageId": 103
+    },
+    "1736b84d3a4f24bcdaef": {
+      "url": "https://www.safc.com/news/2026/november/30/rlb-gives-le-fee-injury-update/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "نادي RLB يعلن عن آخر المستجدات بشأن إصابة «لو في»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:31.285Z",
+      "telegramMessageId": 104
+    },
+    "1da6b726a7aee71098bc": {
+      "url": "https://www.safc.com/news/2026/november/30/ticketing-in-december-the-key-dates/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "التذاكر في ديسمبر التواريخ الرئيسية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:31.635Z",
+      "telegramMessageId": 105
+    },
+    "ebd6c66dd614936f559a": {
+      "url": "https://www.safc.com/news/2026/november/30/what-kit-are-sunderland-wearing-against-liverpool-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ما هو الزي الذي سيرتديه فريق سندرلاند في المباراة ضد ليفربول؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:31.986Z",
+      "telegramMessageId": 106
+    },
+    "71aef80225ba13ef6ff3": {
+      "url": "https://www.safc.com/news/2026/november/30/when-is-regis-le-bris--liverpool-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "متى ستُعقد مؤتمر «ليفربول» الصحفي لريجيس لو بريس؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:32.337Z",
+      "telegramMessageId": 107
+    },
+    "b2bd73b64e9a8fe09e7f": {
+      "url": "https://www.safc.com/news/2026/november/29/mukiele--we-have-to-keep-our-heads-up/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "موكيل: علينا أن نبقى متفائلين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:33.038Z",
+      "telegramMessageId": 108
+    },
+    "8b5763d49429367d1485": {
+      "url": "https://www.safc.com/news/2026/november/29/enzo-le-f-e-ink/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "آخر المستجدات بشأن إصابة إنزو لو في",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:33.388Z",
+      "telegramMessageId": 131
+    },
+    "37a9f303fa654e3ed02c": {
+      "url": "https://www.safc.com/news/2026/november/29/sunderland-suffer-home-defeat-against-spurs/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سوندرلاند يتكبد هزيمة على أرضه أمام توتنهام",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:33.739Z",
+      "telegramMessageId": 132
+    },
+    "be570d8a51356d1acca3": {
+      "url": "https://www.safc.com/news/2026/november/29/le-bris-names-sunderland-team-to-face-tottenham-hotspur/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لي بريس يعلن تشكيلة سندرلاند لمواجهة توتنهام هوتسبير",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:34.090Z",
+      "telegramMessageId": 133
+    },
+    "662d7b0b17c4dfeb8c82": {
+      "url": "https://www.safc.com/news/2026/november/29/under-18s-stage-stunning-comeback-to-beat-leicester/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "فريق تحت 18 عامًا يحقق عودة مذهلة ويفوز على ليستر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:34.440Z",
+      "telegramMessageId": 134
+    },
+    "cb42e784a5228caeb8ec": {
+      "url": "https://www.safc.com/news/2026/november/29/what-s-in-this-week-s-matchday-programme-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ماذا يتضمن برنامج المباراة لهذا الأسبوع؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:34.791Z",
+      "telegramMessageId": 135
+    },
+    "953faac3c66a76005515": {
+      "url": "https://www.safc.com/news/2026/november/28/preview--sunderland-vs-spurs-at-the-stadium-of-light/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة: ساندرلاند ضد توتنهام في ملعب «ستاديوم أوف لايت»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:35.141Z",
+      "telegramMessageId": 136
+    },
+    "6dc41a8c54db84f6742d": {
+      "url": "https://www.safc.com/news/2026/november/28/le-bris-explains-the-importance-of-rotation/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "يشرح لو بريس أهمية التناوب",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:35.492Z",
+      "telegramMessageId": 137
+    },
+    "9f035eb681397c603d48": {
+      "url": "https://www.safc.com/news/2026/november/28/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-spurs/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة سندرلاند ضد توتنهام",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:35.843Z",
+      "telegramMessageId": 138
+    },
+    "a590299d5497422d9e0f": {
+      "url": "https://www.safc.com/news/2026/november/27/why-are-sunderland-kicking-off-at-14-05pm-gmt-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لماذا تُقام مباراة سندرلاند ضد توتنهام في الساعة 2:05 مساءً بتوقيت غرينتش؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:36.193Z",
+      "telegramMessageId": 139
+    },
+    "34875c97e019775301d9": {
+      "url": "https://www.safc.com/news/2026/november/27/le-bris-gives-full-injury-update-ahead-of-spurs/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لي بريس يقدم تحديثاً كاملاً عن الإصابات قبل مباراة توتنهام",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:36.544Z",
+      "telegramMessageId": 140
+    },
+    "ead7f2bfca5c447a7cdd": {
+      "url": "https://www.safc.com/news/2026/november/27/two-november-wsl2-award-nominations-for-safc-women/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ترشيحان لجائزة Wsl2 لشهر نوفمبر لنساء Safc",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:36.894Z",
+      "telegramMessageId": 141
+    },
+    "dc024e66311fb0abc64f": {
+      "url": "https://www.safc.com/news/2026/november/27/why-fpl-managers-should-be-looking-at-mukiele/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لماذا ينبغي على مديري فرق FPL أن يضعوا مكيل في اعتبارهم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:37.245Z",
+      "telegramMessageId": 142
+    },
+    "cac5cf200d9e16f4733a": {
+      "url": "https://www.safc.com/news/2026/november/27/quiz--black-cats-who-have-played-for-spurs/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "اختبار: لاعبو «القطط السوداء» الذين لعبوا صفوف توتنهام",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:37.596Z",
+      "telegramMessageId": 143
+    },
+    "a935d9005cbf9b58066a": {
+      "url": "https://www.safc.com/news/2026/november/27/o-nien-on-what-went-wrong-vs-jagiellonia/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أونين يتحدث عن أسباب الخسارة أمام جاجيلونيا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:37.946Z",
+      "telegramMessageId": 144
+    },
+    "4cd853e57241980a906c": {
+      "url": "https://www.safc.com/news/2026/november/27/pick-up-your-replica-kit-in-the-black-friday-sale/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "احصل على طقم الملابس المقلد الخاص بك خلال تخفيضات «الجمعة السوداء»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:38.297Z",
+      "telegramMessageId": 145
+    },
+    "d9357ddb6f6fff57629d": {
+      "url": "https://www.safc.com/news/2026/november/27/when-is-r-gis-le-bris--spurs-press-conference-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "متى سيعقد المؤتمر الصحفي لـ ريجيس لو بريس مع توتنهام؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:38.647Z",
+      "telegramMessageId": 146
+    },
+    "50a19fcf178e0c421204": {
+      "url": "https://www.safc.com/news/2026/november/26/le-bris--unforced-errors-are-hurting-us/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 69,
+      "titleAr": "لو بريس: الأخطاء غير المبررة تضر بنا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:38.998Z"
+    },
+    "cc05453366650575abf8": {
+      "url": "https://www.safc.com/news/2026/november/26/le-bris-provides-alderete-update/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 70,
+      "titleAr": "لو بريس يقدم آخر المستجدات بشأن ألديريت",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:39.349Z"
+    },
+    "cf58f9f7e6d5cc104ca8": {
+      "url": "https://www.safc.com/news/2026/november/26/sunderland-held-in-the-europa-league/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 71,
+      "titleAr": "سوندرلاند يتعادل في الدوري الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:39.699Z"
+    },
+    "81f4481abae7c29a4571": {
+      "url": "https://www.safc.com/news/2026/november/26/sunderland-s-team-to-face-jagiellonia-bia-ystok-confirmed/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 72,
+      "titleAr": "تم الإعلان عن تشكيلة فريق سندرلاند لمواجهة جاجيلونيا بياليستوك",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:40.050Z"
+    },
+    "b965063d9bb953df7fde": {
+      "url": "https://www.safc.com/news/2026/november/26/get-your-limited-edition-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 73,
+      "titleAr": "احصل على نسخة من برنامج مباراة «ياغييلونيا» ذات الإصدار المحدود",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:40.400Z"
+    },
+    "2ea076ab7422ea611d8b": {
+      "url": "https://www.safc.com/news/2026/november/26/rlb-s-message-to-fofana/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 74,
+      "titleAr": "رسالة RLB إلى مالك فوفانا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:40.751Z"
+    },
+    "4a6e612c317e53db7f46": {
+      "url": "https://www.safc.com/news/2026/november/26/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-jagiellonia/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 75,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة سندرلاند ضد جاجيلونيا؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:41.102Z"
+    },
+    "5b4542130928ec56310c": {
+      "url": "https://www.safc.com/news/2026/november/26/black-friday-deals-at-sunderland-afc/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 76,
+      "titleAr": "عروض «الجمعة السوداء» في نادي سندرلاند لكرة القدم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:41.452Z"
+    },
+    "93d1849a858ae7c56a24": {
+      "url": "https://www.safc.com/news/2026/november/25/reinildo-s-message-to-sunderland-s-young-players/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 77,
+      "titleAr": "رسالة رينيلدو إلى لاعبي ساندرلاند الشباب",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:41.803Z"
+    },
+    "c3a297f69c0b3b160a47": {
+      "url": "https://www.safc.com/news/2026/november/25/all-you-need-to-know-about-jagiellonia-bia-ystok/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 78,
+      "titleAr": "كل ما تحتاج إلى معرفته عن نادي جاجيلونيا بياليستوك",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:42.154Z"
+    },
+    "a69ca63b748267efa978": {
+      "url": "https://www.safc.com/news/2026/november/25/preview--sunderland-vs-jagiellonia/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 79,
+      "titleAr": "نظرة مسبقة: سندرلاند ضد جاجيلونيا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:42.505Z"
+    },
+    "0b1fce5e81e9cec58de3": {
+      "url": "https://www.safc.com/news/2026/november/25/newcastle-and-milan-away-watch-parties/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 80,
+      "titleAr": "نيوكاسل وميلانو يشاهدان الحفلات خارج أرضهما",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:42.856Z"
+    },
+    "17814a21a0fbd61f8b23": {
+      "url": "https://www.safc.com/news/2026/november/25/le-bris-provides-team-news-ahead-of-jagiellonia/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 81,
+      "titleAr": "يقدم «لو بريس» آخر أخبار الفريق قبل مباراة جاجيلونيا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:43.206Z"
+    },
+    "cd830896aae54c771a37": {
+      "url": "https://www.safc.com/news/2026/november/25/sunderland-s-fa-youth-cup-fixture-date-confirmed/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 82,
+      "titleAr": "تأكيد موعد مباراة سندرلاند في كأس الاتحاد الإنجليزي للشباب",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:43.557Z"
+    },
+    "d5a34c2ce9f0cbbe645c": {
+      "url": "https://www.safc.com/news/2026/november/25/safc-women-s-fa-cup-tie-scheduled-for-tv-broadcast/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 83,
+      "titleAr": "مباراة كأس الاتحاد الإنجليزي للسيدات Safc مقررة للبث التلفزيوني",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:43.907Z"
+    },
+    "7f6d8c1c694ee27eb6bf": {
+      "url": "https://www.safc.com/news/2026/november/24/under-21s-on-wrong-end-of-thriller/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 84,
+      "titleAr": "فريق تحت 21 عامًا يخسر مباراة مثيرة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:44.258Z"
+    },
+    "4a454d08ece9bdc29dfb": {
+      "url": "https://www.safc.com/news/2026/november/24/o-nien--really-proud--of-sunderland-teammate/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 85,
+      "titleAr": "أونين «فخور جدًّا» بزميله في فريق سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:44.609Z"
+    },
+    "129f0d4fb4306c8625c7": {
+      "url": "https://www.safc.com/news/2026/november/24/when-are-le-bris-and-reinildo-speaking-ahead-of-jagiellonia-bia-ystok-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 86,
+      "titleAr": "متى سيتحدث لي بريس ورينيلدو قبل مباراة جاجيلونيا بياليستوك؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:44.959Z"
+    },
+    "f9e6a24d3686658c316b": {
+      "url": "https://www.safc.com/news/2026/november/23/crystal-palace-away-tickets-on-sale-tuesday-24-november-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 87,
+      "titleAr": "تذاكر كريستال بالاس الخارجية معروضة للبيع الثلاثاء 24 نوفمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:45.310Z"
+    },
+    "db42c65b303de7e8bd07": {
+      "url": "https://www.safc.com/news/2026/november/23/everton-away-tickets-on-sale-tuesday-24-november/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 88,
+      "titleAr": "تذاكر إيفرتون الخارجية معروضة للبيع الثلاثاء 24 نوفمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:45.660Z"
+    },
+    "39f6ec866d143d79957a": {
+      "url": "https://www.safc.com/news/2026/november/23/ticket-information-all-in-one-place/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معلومات التذاكر كلها في مكان واحد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:46.011Z",
+      "telegramMessageId": 147
+    },
+    "2b58578582372e85165e": {
+      "url": "https://www.safc.com/news/2026/november/23/on-the-road-is-live-now/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مباراة «أون ذا رود» ضد «فيلا» تُبث الآن على الهواء مباشرة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:46.362Z",
+      "telegramMessageId": 148
+    },
+    "61bd1c24b44dac9828ff": {
+      "url": "https://www.safc.com/news/2026/november/23/what-s-in-this-week-s-membership-monday/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:46.712Z",
+      "telegramMessageId": 149
+    },
+    "1e4b786d235d72ab31ff": {
+      "url": "https://www.safc.com/news/2026/november/23/stadium-of-light-shortlisted-for-women-s-world-cup-2035-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ملعب النور ضمن القائمة المختصرة لكأس العالم للسيدات 2035",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:47.063Z",
+      "telegramMessageId": 150
+    },
+    "61deec6caa36c7bf9405": {
+      "url": "https://www.safc.com/news/2026/november/23/preview--under-21s-travel-to-salford/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة السفر تحت 21 عامًا إلى سالفورد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:47.413Z",
+      "telegramMessageId": 151
+    },
+    "b365cf0290b70843757e": {
+      "url": "https://www.safc.com/news/2026/november/23/don-t-miss-thursday-night-s-european-action/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لا تفوت ليلة الخميس في العمل الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:47.764Z",
+      "telegramMessageId": 152
+    },
+    "ddf727d9206ac465df46": {
+      "url": "https://www.safc.com/news/2026/november/23/le-bris-on-why-ahoka-can-reach-the--high-level-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يتحدث عن سبب قدرة أهوكا على الوصول إلى المستوى العالي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:48.115Z",
+      "telegramMessageId": 153
+    },
+    "37f1c4cdaafd748b7677": {
+      "url": "https://www.safc.com/news/2026/november/22/report---kitching-fires-safc-women-to-players-cup-win-over-burnley/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تقرير Kitching Fires SAFC Women للفوز بكأس اللاعبين على بيرنلي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:48.465Z",
+      "telegramMessageId": 154
+    },
+    "c1eda315b22394cf9cc6": {
+      "url": "https://www.safc.com/news/2026/november/21/le-bris--we-are-hard-to-beat/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس نحن من الصعب التغلب عليه",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:48.816Z",
+      "telegramMessageId": 155
+    },
+    "1abf02a48ad711fe61e9": {
+      "url": "https://www.safc.com/news/2026/november/21/meunier--ahoka-is-unbelievable/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "منير أهوكا لا يصدق",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:49.166Z",
+      "telegramMessageId": 156
+    },
+    "1d783d00a1ac8bae2dc2": {
+      "url": "https://www.safc.com/news/2026/november/21/sunderland-secure-hard-earned-point-at-aston-villa/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند يضمن النقطة التي حصل عليها بشق الأنفس في أستون فيلا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:49.517Z",
+      "telegramMessageId": 157
+    },
+    "1e6efaf6644b0a2a8fcd": {
+      "url": "https://www.safc.com/news/2026/november/21/sunderland-team-to-face-aston-villa-unveiled/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "الكشف عن تشكيلة سندرلاند لمواجهة أستون فيلا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:49.868Z",
+      "telegramMessageId": 158
+    },
+    "a76ca2808d050d12ef1d": {
+      "url": "https://www.safc.com/news/2026/november/20/why-luke-o-nien-is-one-to-watch-in-fpl/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لماذا يعتبر Luke O Nien أحد الأشخاص الذين يجب مشاهدتهم في Fpl",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:50.218Z",
+      "telegramMessageId": 159
+    },
+    "2b6bc378cde78812e4fa": {
+      "url": "https://www.safc.com/news/2026/november/20/sunderland-afc-v-jagiellonia-bia-ystok---supporter-attendance-notice/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند AFC V Jagiellonia Bia Ystok إشعار حضور مؤيد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:50.569Z",
+      "telegramMessageId": 160
+    },
+    "7366a954d7c61af82076": {
+      "url": "https://www.safc.com/news/2026/november/20/academy-loan-roundup---/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تقرير قروض الأكاديمية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:50.919Z",
+      "telegramMessageId": 161
+    },
+    "0ffdd033748fadaff622": {
+      "url": "https://www.safc.com/news/2026/november/20/where-to-go-for-live-coverage-and-highlights-of-aston-villa-vs-sunderland/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "إلى أين تذهب للحصول على تغطية حية وأبرز أحداث مباراة أستون فيلا وسندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:51.270Z",
+      "telegramMessageId": 162
+    },
+    "cccdfa95d17fe6601956": {
+      "url": "https://www.safc.com/news/2026/november/19/gift-a-76-yards-premium-experience-this-christmas-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "هدية لتجربة مميزة تبلغ 76 ياردة في عيد الميلاد هذا العام",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:51.621Z",
+      "telegramMessageId": 163
+    },
+    "caf9bafd466aeefdbef6": {
+      "url": "https://www.safc.com/news/2026/november/19/preview--sunderland-back-at-it-against-villa/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة سندرلاند يعود في ذلك ضد فيلا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:51.971Z",
+      "telegramMessageId": 164
+    },
+    "81bcde3405413d8e89ff": {
+      "url": "https://www.safc.com/news/2026/november/19/preview---safc-women-host-burnley-in-subway-players-cup/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة SAFC للسيدات تستضيف بيرنلي في كأس لاعبي مترو الأنفاق",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:52.322Z",
+      "telegramMessageId": 165
+    },
+    "779ba33c930b643d064f": {
+      "url": "https://www.safc.com/news/2026/november/19/every-word-le-bris-said-on-brobbey--ahoka-and-villa/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "كل كلمة قالها Le Bris في Brobbey Ahoka وVilla",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:52.672Z",
+      "telegramMessageId": 166
+    },
+    "749b5646d49f9f1d5689": {
+      "url": "https://www.safc.com/news/2026/november/19/two-sunderland-fixtures-moved-for-tv-coverage/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تم نقل مباراتين من مباريات سندرلاند لتغطية تلفزيونية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:53.023Z",
+      "telegramMessageId": 167
+    },
+    "79d993060efba94b02be": {
+      "url": "https://www.safc.com/news/2026/november/19/brobbey-and-xhaka-update-from-le-bris/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تحديث بروبي وشاكا من لو بريس",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:53.374Z",
+      "telegramMessageId": 168
+    },
+    "a1a5fd9f3a5e8ea721d6": {
+      "url": "https://www.safc.com/news/2026/november/18/day-in-the-life---thomas-meunier/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "يوم في حياة توماس مونييه",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:53.724Z",
+      "telegramMessageId": 169
+    },
+    "2a61808db3dad663edf0": {
+      "url": "https://www.safc.com/news/2026/november/18/when-is-r-gis-le-bris--aston-villa-press-conference-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "عندما يكون المؤتمر الصحفي لـ R Gis Le Bris أستون فيلا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:54.075Z",
+      "telegramMessageId": 170
+    },
+    "101eabaa0cdcdf161c79": {
+      "url": "https://www.safc.com/news/2026/november/18/obituary---ralph-brand/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "نعي رالف براند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:54.425Z",
+      "telegramMessageId": 171
+    },
+    "0d03cb619546bd0eb84e": {
+      "url": "https://www.safc.com/news/2026/november/18/hume-leads-nation-to-historic-win---sunderland-international-round/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "هيوم يقود الأمة للفوز التاريخي بجولة سندرلاند الدولية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:54.776Z",
+      "telegramMessageId": 172
+    },
+    "250cd964d6deaccce824": {
+      "url": "https://www.safc.com/news/2026/november/17/sadiki-stands-out-for-dr-congo/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "صديقي يبرز للدكتور الكونغو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:55.127Z",
+      "telegramMessageId": 173
+    },
+    "13198fdcec1b78908959": {
+      "url": "https://www.safc.com/news/2026/november/16/safc-women-s-fa-cup-third-round-opponents-revealed/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تم الكشف عن المنافسين في الدور الثالث لكأس الاتحاد الإنجليزي لكرة القدم للسيدات",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:55.828Z",
+      "telegramMessageId": 174
+    },
+    "c4f9fece25e300d97e98": {
+      "url": "https://www.safc.com/news/2026/november/16/what-s-in-this-week-s-membership-monday-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:56.178Z",
+      "telegramMessageId": 175
+    },
+    "83d9dbb27462c69dbbb8": {
+      "url": "https://www.safc.com/news/2026/november/16/member-exclusive--pre-black-friday-in-store-event/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "حدث حصري للأعضاء قبل الجمعة السوداء في المتجر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:56.529Z",
+      "telegramMessageId": 176
+    },
+    "b02718a592f03849d772": {
+      "url": "https://www.safc.com/news/2026/november/16/sunderland-s-underlying-fpl-numbers/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند S أرقام Fpl الأساسية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:56.880Z",
+      "telegramMessageId": 177
+    },
+    "2d8c739fb728b18407c2": {
+      "url": "https://www.safc.com/news/2026/november/16/quiz---name-every-sunderland-manager-since-2000/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مسابقة اسم كل مدرب سندرلاند منذ عام 2000",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:57.230Z",
+      "telegramMessageId": 178
+    },
+    "2483e2e10b3cb4c7723e": {
+      "url": "https://www.safc.com/news/2026/november/16/tickets-this-week/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "التذاكر هذا الأسبوع",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:57.581Z",
+      "telegramMessageId": 109
+    },
+    "8388dcef8348ba7998cd": {
+      "url": "https://www.safc.com/news/2026/november/16/sunderland-learn-fa-youth-cup-opponents/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند يتعلم منافسي كأس الاتحاد الانجليزي للشباب",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:57.931Z",
+      "telegramMessageId": 110
+    },
+    "385d4a327beaf7095d7b": {
+      "url": "https://www.safc.com/news/2026/november/15/report---safc-women-held-to-goalless-draw-in-el-lassico/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تقرير سيدات SAFC يتعادلن سلبيًا في اللاسيكو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:58.282Z",
+      "telegramMessageId": 111
+    },
+    "79376ed5f3cbe9daee6d": {
+      "url": "https://www.safc.com/news/2026/november/15/safc-women-name-starting-11-for-wsl2-el-lassico-clash/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "اسم Safc للسيدات يبدأ من 11 لـ Wsl2 El Lassico Clash",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:58.633Z",
+      "telegramMessageId": 112
+    },
+    "ec1de5f155c6e911bbaa": {
+      "url": "https://www.safc.com/news/2026/november/14/find-out-how-sunderland-s-players-have-fared-on-international-duty-so-far---/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "اكتشف كيف كان أداء لاعبي سندرلاند إس في الواجبات الدولية حتى الآن",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:58.983Z",
+      "telegramMessageId": 113
+    },
+    "85d4d3cd9cf9a81dfb58": {
+      "url": "https://www.safc.com/news/2026/november/13/sunderland-v-jagiellonia-bia-ystok--no-away-supporters/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند ضد جاجيلونيا بيا يستوك لا يوجد أنصار خارج أرضهم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:59.334Z",
+      "telegramMessageId": 114
+    },
+    "fa2e2c7caf067676ea19": {
+      "url": "https://www.safc.com/news/2026/november/13/preview---safc-women-set-for-wsl2-wear-tyne-derby-at-sol/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة مجموعة Safc للسيدات لـ Wsl2 Wear Tyne Derby في Sol",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:59.684Z",
+      "telegramMessageId": 115
+    },
+    "3b29152a7f57ec0b3fa3": {
+      "url": "https://www.safc.com/news/2026/november/13/mel-reay---we-want-to-close-the-gap-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ميل راي نريد سد الفجوة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:00.035Z",
+      "telegramMessageId": 116
+    },
+    "0755f5d6200a99e69fd1": {
+      "url": "https://www.safc.com/news/2026/november/13/le-bris-looks-ahead-to-next-sunderland-fixtures/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "يتطلع لو بريس إلى مباريات سندرلاند القادمة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:00.386Z",
+      "telegramMessageId": 117
+    },
+    "bc475e28438778138e44": {
+      "url": "https://www.safc.com/news/2026/november/13/Microsoft-confirmation-email-issues/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مشكلات البريد الإلكتروني لتأكيد Microsoft",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:00.736Z",
+      "telegramMessageId": 118
+    },
+    "2dbf69b724e170f7e480": {
+      "url": "https://www.safc.com/news/2026/november/12/international-round-up---thursday-12-november/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "الجولة الدولية الخميس 12 نوفمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:01.438Z",
+      "telegramMessageId": 119
+    },
+    "e5716b5115e4315bb083": {
+      "url": "https://www.safc.com/news/2026/november/12/sunderland-afc-launches-new-club-app/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند AFC يطلق تطبيق النادي الجديد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:01.788Z",
+      "telegramMessageId": 120
+    },
+    "947270112be4ae1967a8": {
+      "url": "https://www.safc.com/news/2026/november/12/quiz--name-every-sunderland-player-who-was-at-the-2026-world-cup/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مسابقة قم بتسمية كل لاعب من لاعبي سندرلاند الذين شاركوا في كأس العالم 2026",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:01.087Z",
+      "telegramMessageId": 121
+    },
+    "72c5fc99b110b9236322": {
+      "url": "https://www.safc.com/news/2026/november/11/report---safc-women-suffer-players-cup-defeat-to-birmingham/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أبلغ عن معاناة سيدات SAFC من هزيمة كأس اللاعبين أمام برمنغهام",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:02.139Z",
+      "telegramMessageId": 122
+    },
+    "ac32b9eb79db21da7b93": {
+      "url": "https://www.safc.com/news/2026/november/11/under-21s-put-four-past-psg/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أقل من 21 عامًا وضعوا أربعة أهداف في مرمى باريس سان جيرمان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:02.489Z",
+      "telegramMessageId": 123
+    },
+    "b8050ac3602971cbbf8e": {
+      "url": "https://www.safc.com/news/2026/november/11/le-bris-praises-ahoka/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يمتدح أهوكا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:02.840Z",
+      "telegramMessageId": 124
+    },
+    "cb24ada41712825997f9": {
+      "url": "https://www.safc.com/news/2026/november/11/tom-proctor--/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "توم بروكتور",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:03.191Z",
+      "telegramMessageId": 125
+    },
+    "50c800275db8232cb096": {
+      "url": "https://www.safc.com/news/2026/november/11/preview--under-21s-welcome-psg-to-wearside/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة أقل من 21 عامًا مرحبًا بـ Psg في Wearside",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:03.541Z",
+      "telegramMessageId": 126
+    },
+    "fb7c45ed3c53d4195c62": {
+      "url": "https://www.safc.com/news/2026/november/11/remembrance-day---tributes-paid-by-safc-academy/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تكريم يوم الذكرى الذي تدفعه أكاديمية Safc",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:03.892Z",
+      "telegramMessageId": 127
+    },
+    "4c35ad3c569bf2d1b3fd": {
+      "url": "https://www.safc.com/news/2026/november/10/access-all-areas-vs-chelsea-is-live/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "الوصول إلى جميع المناطق مقابل تشيلسي مباشر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:04.242Z",
+      "telegramMessageId": 128
+    },
+    "9bcc01cc84ad3310a33b": {
+      "url": "https://www.safc.com/news/2026/november/10/when-and-where-are-the-sunderland-players-in-action-during-the-international-break-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "متى وأين سيلعب لاعبو سندرلاند خلال فترة التوقف الدولي؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:04.593Z",
+      "telegramMessageId": 179
+    },
+    "6612d12d0ee6632c9703": {
+      "url": "https://www.safc.com/news/2026/november/10/50-up-for-granit-xhaka/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "50 لصالح جرانيت تشاكا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:04.944Z",
+      "telegramMessageId": 180
+    },
+    "995fdad4004b177962df": {
+      "url": "https://www.safc.com/news/2026/november/10/safc-women-v-nufc-women-fanzone-activations-confirmed/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تم تأكيد تنشيط Safc Women V Nufc Women Fanzone",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:05.294Z",
+      "telegramMessageId": 181
+    },
+    "973b3fb2a3085e3c5f78": {
+      "url": "https://www.safc.com/news/2026/november/10/sunderland-afc-confirms-derby-day-travel-arrangements/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند يؤكد ترتيبات السفر ليوم الديربي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:05.645Z",
+      "telegramMessageId": 182
+    },
+    "af4bb299d280fce28d11": {
+      "url": "https://www.safc.com/news/2026/november/10/newcastle-away--tickets-on-sale-tuesday-10-november/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تذاكر نيوكاسل خارج أرضه معروضة للبيع الثلاثاء 10 نوفمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:05.995Z",
+      "telegramMessageId": 183
+    },
+    "5d789ee3a5d37a8e67ac": {
+      "url": "https://www.safc.com/news/2026/november/10/o-nien-praises-two-sunderland-teammates-after-win-vs-chelsea/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أو نين يشيد باثنين من زملائه في فريق سندرلاند بعد الفوز على تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:06.346Z",
+      "telegramMessageId": 184
+    },
+    "d127ddcca8db8796f097": {
+      "url": "https://www.safc.com/news/2026/november/10/brobbey-and-xhaka-withdraw-from-international-duty/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "بروبي وشاكا ينسحبان من الواجب الدولي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:06.697Z",
+      "telegramMessageId": 185
+    },
+    "b7a0c4fa8a3674327fd0": {
+      "url": "https://www.safc.com/news/2026/november/10/preview---safc-women-visit-birmingham-in-subway-players-cup/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة نساء SAFC يزورن برمنغهام في كأس لاعبي مترو الأنفاق",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:07.047Z",
+      "telegramMessageId": 186
+    },
+    "2e84320c1aff66d2cd7e": {
+      "url": "https://www.safc.com/news/2026/november/09/vote-for-nordi-for-player-of-the-week/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "التصويت لنوردي كأفضل لاعب في الأسبوع",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:07.748Z",
+      "telegramMessageId": 187
+    },
+    "a3e5d4b98348f4092731": {
+      "url": "https://www.safc.com/news/2026/november/09/what-s-in-this-week-s-membership-monday-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ما هو في عضوية هذا الأسبوع يوم الاثنين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:08.099Z",
+      "telegramMessageId": 188
+    },
+    "831fa66ce71c76063b2c": {
+      "url": "https://www.safc.com/news/2026/november/09/the-numbers-behind-ahoka-s-potm-display-vs-chelsea/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "الأرقام وراء عرض أهوكا إس بوتم ضد تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:08.450Z",
+      "telegramMessageId": 190
+    },
+    "01bb0072bd7ffd6edcb9": {
+      "url": "https://www.safc.com/news/2026/november/09/together-for-children---foster-with-north-east-to-sponsor-el-lassico/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معًا من أجل الأطفال فوستر مع الشمال الشرقي لرعاية El Lassico",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:08.800Z",
+      "telegramMessageId": 191
+    },
+    "692c2a075fb34dee9455": {
+      "url": "https://www.safc.com/news/2026/november/09/wsl2-wear-tyne-derby-hospitality-packages-remain-available/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تظل باقات الضيافة Wsl2 Wear Tyne Derby متاحة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:09.151Z",
+      "telegramMessageId": 192
+    },
+    "0576c18d11caa13b0a2b": {
+      "url": "https://www.safc.com/news/2026/november/09/every-word-r-gis-le-bris-said-after-chelsea-win/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "كل كلمة قالها R Gis Le Bris بعد فوز تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:09.501Z",
+      "telegramMessageId": 193
+    },
+    "1596e5141258188ddde0": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/former-sunderland-and-liverpool-defender-announces-retirement-decision-at-the-age-of-36-9494213",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 129,
+      "titleAr": "مدافع «ساندرلاند» و«ليفربول» السابق يعلن قرار اعتزاله عن عمر يناهز 36 عامًا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:54.669Z"
+    },
+    "b16a9d64f103fc6f39ad": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/florent-ghisolfi-sunderland-transfer-9494502",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 189,
+      "titleAr": "ارتبط فلوران غيسولفي بصفقة انتقال ثلاثية بقيمة 68 مليون جنيه إسترليني مع تبلور خطط سندرلاند لشهر يناير",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:55.019Z"
+    },
+    "c74d5c9910b02ebe6195": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/luke-modric-sunderland-ac-milan-team-news-9494217",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 194,
+      "titleAr": "تشير التقارير إلى أن لوكا مودريتش سيغيب عن مباراة ساندرلاند، في الوقت الذي تظهر فيه أخبار تشكيلة فريق ميلان وقرارات اختيار اللاعبين الرئيسية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:54.318Z"
+    },
+    "c154b7144d05d3dac1f3": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/kuke-onien-sunderland-liverpool-dan-burn-newcastle-united-9495113",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 195,
+      "titleAr": "\"أدرك تمامًا مدى المفارقة\" – لوك أونين يتطرق إلى الجدل الدائر حول نيوكاسل يونايتد والحادث المثير للجدل مع دان بيرن عقب الفوز على سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:53.967Z"
+    },
+    "43523aa07f35fca7cb14": {
+      "url": "https://www.safc.com/news/2026/december/09/the-roker-hero-who-almost-stunned-milan/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 196,
+      "titleAr": "بطل روكر الذي كاد أن يفاجئ ميلان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:02.970Z"
+    },
+    "a147aaa344b838b00bb3": {
+      "url": "https://www.safc.com/news/2026/december/09/borini-backs-sunderland-to-shine-at-san-siro/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 197,
+      "titleAr": "بوريني يثق في قدرة سندرلاند على التألق في سان سيرو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:03.320Z"
+    },
+    "e0ee62552a1430df27f6": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-europa-league-progression-ac-milan-9495042",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 198,
+      "titleAr": "تقييم فرص تأهل سندرلاند إلى دوري أوروبا قبل استقبال فريق ميلان الشهير",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:53.267Z"
+    },
+    "bf8543af8116e1341668": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/champions-league-final-referee-ac-milan-sunderland-9495304",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 199,
+      "titleAr": "الحكم الذي أدار نهائي دوري أبطال أوروبا سيتولى إدارة مباراة سندرلاند في الدوري الأوروبي أمام ميلان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:53.617Z"
+    },
+    "d07e1029eefd3bb157d9": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/italian-media-sunderland-milan-invasion-newcastle-united-taunt-9495384",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 200,
+      "titleAr": "وسائل الإعلام الإيطالية تستعد لـ«غزو» ميلانو من قبل فريق سندرلاند، مع شرح رائع لسخرية نادي نيوكاسل يونايتد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:52.916Z"
+    },
+    "0743859851eae67e5ed2": {
+      "url": "https://www.safc.com/news/2026/december/09/watch--sunderland-christmas-snack-wars/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 201,
+      "titleAr": "شاهد: حرب الوجبات الخفيفة في عيد الميلاد في سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:02.268Z"
+    },
+    "bbff31f01e8fc9089f64": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/luke-onien-sunderland-newcastle-9495403",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 202,
+      "titleAr": "لوك أونين يكشف عما قاله له مشجعو سندرلاند قبل الفوز على نيوكاسل يونايتد، ويشيد بتراي هيوم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:52.566Z"
+    },
+    "39d8fefb697946de4bac": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-afc-news-regis-le-bris-ac-milan-9496713",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ريجيس لو بريس يؤكد تشكيلة فريق سندرلاند لمباراة ميلان ويلمح إلى مباراة نوتنغهام فورست",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:51.864Z",
+      "telegramMessageId": 205
+    },
+    "018d5e1911ffc92ac63b": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-ac-milan-news-europa-league-9496584",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 203,
+      "titleAr": "روبن أموريم يلمح إلى تشكيلة ميلان ويشرح الرسالة التي وجهها إلى لاعبيه بشأن ساندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:52.214Z"
+    },
+    "5d3979ea3944792d2e75": {
+      "url": "https://www.safc.com/news/2026/december/09/le-bris--san-siro-occasion-an-important-step-in-our-journey/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 204,
+      "titleAr": "لو بريس: مباراة سان سيرو تمثل خطوة مهمة في مسيرتنا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:02.619Z"
+    },
+    "a433feabc99175fe3a81": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-robin-roefs-europa-league-ac-milan-9496791",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 207,
+      "titleAr": "\"كان لا بد من ذلك\": وجهة نظر لاعبي سندرلاند ورسالتهم الواضحة بشأن مباراة سان سيرو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:51.513Z"
+    },
+    "867658ae1002d0444cd7": {
+      "url": "https://www.safc.com/news/2026/december/09/roefs---it-doesn-t-get-much-better-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 208,
+      "titleAr": "روفس: «لا يمكن أن يكون الأمر أفضل من ذلك»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:03.671Z"
+    },
+    "d74d88666e3050c2d896": {
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQeDcwcVFhbnFhSzcyQl9uN3p3M2hmNVR1aGYweTRWUDZ1MlVkRVhTSzE5Mko4aW1Lb1NKTUFSc1VrSVNmcnY4TGF6VF91ZmdyOUZxaXhxUVZkVkl6YXVMYVY4dHpIYW8tY25XdlBMdU9FbFZUcWZLaHUtRkswWUhRT0cxQkFSeDVyQXlpZlB1Vnp2UQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 209,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:07.120Z"
+    },
+    "24689d6a2c58e60d5b6c": {
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBBTzZzd2s3R1QtbmgwQU9kWXR3Q1BuS1h0czcxZnJpRFJBN1EwWnBVLWZ4MjZkNEdBV0FKRjZzUWtyYUxFRVhVbHg5am5hbmd2a1V6aG1WVlNnUV9qWXl2cEs5SHBFU1NySFpsa3dqREtsNFpO?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 210,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:07.471Z"
+    },
+    "34ef92ea57344483cd01": {
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQN0JLbG9GWmE2eWVLNWliR0Exdzh6Smk4eWtyT2xhcGJURWY4TEptN1otX0M4N3lfdk9HRGNkeGVlOTYzbWplck51VGI1MUVMeFBlelE0ZWI5TkF0alBHcVVyXzFzeFNLWTZCYXdCWXV4QVVhbWZjQkZleVh6TkVJWmtGb1NyZw?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 211,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:07.822Z"
+    },
+    "6747c8c4f2e4b50df40f": {
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNXzlqOTY4M3RMM1Z6elZ1anNsQUdjaWtpSXphRXdNTEpZRXpROUNoMHYwM1ZXTXRiRlNhdnRKa1JMcDR1bExia3V2bU5YR2JnT21ZOVVrLXpIT1BscFd1RXdwVFk3MzF6eWVLd0VxREJkc2ZVb2h0YUpzTVVnQktNdFBVay02MmpJMlloWThEdG1reW1WblpFUHJMS0RRSlNxWGlRNVhTejZjWllB?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 212,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:08.172Z"
+    },
+    "fda2339cd7f32e1a491b": {
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBfUWFCY2hJX25FNjZGWkd4LVh6UXFhNnBIZzl5ZDFmbGRjZTZhOTdRblloZzVFXzhzWTVrNEhIZlRZZldBbDZfdGJnUWl4WGxMS2VFeHhzWERTWE80aktrQlZ4MjJYMklkMzIwZEVzamJHVDFYSmVTLVl2Yzg?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 213,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:08.523Z"
+    },
+    "affd1a1e6d776e7e1ce6": {
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRnFBZWVxNTBSZUE4bDV6Mlp1RnVhblVmZkpEVHRROWhxYmdjc1l0Qk1mcHM1MjJKeE5oeTRtcW5BbzBkcXk1aF82ZlZqN2hnWktzZkVFcWFsWl9NeWg4Y2hfbmhIa2NHLUNrREEzdXFkdHBERVRqWXUwVXVDYkZ0ajY2NGdidXdX?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 214,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:08.874Z"
+    },
+    "1adc00a890c4bf383588": {
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdFp6cy1iM1pfLVpGR2ptNWJjUURVVllPTkZrOXdWTkJxeGFmd0RyUFpDMURfWkFFR1BuUk9fd3BZTzFBTS10NUVaLXE2cFdGcUVXeHllUHgwTXBJNWZER1AzUVZwNFlQY3dfaFRKVnpBX2NhT3oxZXk0V084Q1RRUG41REg5QWYySm1tWHRhT3kwUQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 215,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:09.224Z"
+    },
+    "c7772a2c9f5f57c66369": {
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQb21EZk9FNHRLbm94TzdNSXJXNF9wZDdZT2dzajROanJtZFdjc2loVXJDd043TDUzLWNhSDVLN1N1M0paTXR6WXF5MU03WU1qZFZ2cGxHcDQxNUJNeG5hVHRrLVRSR1o4X2ZuTG9oc2hoV3E2Z2R1SVV2NFF2NUQ5cndFci1SQURqajUtMVNRNTFlNzRPV284?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 216,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:09.575Z"
+    },
+    "286631e1f1106ad2c76f": {
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdm83SWNHQTlxTG1jNnNDcjNvMjNlY0VFUmNfRkN6eldBSDN3S1ZpNzJrNVAxa0huYkdlYmUwaEFQeTBTSzFmRURfTlE0ekd0VE1fWm0tNnVLRVowTzk5YXBIY3BPeWhDWmFFZDRLMmFpdG5JNl9BNEZqNDRFWngzcW0wN3ZCUDNZcFFVM01zZVFIN2FDUExqWGltM2tmcjBuUTVhNQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 217,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:09.926Z"
+    },
+    "11777fa697a8738b3c94": {
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTG05djNQN2Z1b3ZETzJNZ29QVmwtLTVyOUtFSTdvWVp1bG9hV0dOaFdzMHRER1ZreXI1ZjR1R1BCU0NDVFd5SEhRMFZ6bnlwWUMtNTFiT3RyeEg4WFhJTVpvQWlqdEhrMnBFbmJoWTZmMEluUFYwUDFiSUNOdmhtc2xPMFVUR3RHWGI4SVZWaFVhQTJ2M0wzb0R4cXBvYXpiYUhpdS1aTXo5aFpTRlVaNnRYMmxOaWtF?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 218,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:12.381Z"
+    },
+    "083100fedf766aae5120": {
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZmpMREpEdTM0ZVVNbnBBNkFrZloydWhtcS1EN3RzM1pSaUNXS2JOTkxyeUdabVNlTlVQZXJ4V08yVElySU1VZFVIV21IMGlna29CWmlQOEJlbjdsUS1vTndZWWphREVja2ZhNUQ3MFRTZGpJdFM5bkR3MmdwZnlJdFVTV3NPVnNLNzZBTlZBSDRETDByamZuQkZOLTVXWC1JMHRCV1l4ZlM?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 219,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:12.731Z"
+    },
+    "cf7cb05a75410ad219f2": {
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5SY0w3RXR4cmQtdWVKRUlkakFOUklwZi1EVi12cVUzcmwwOU12Zk9NSzM5UWllYmVtT0lRYi14dFNIdkZjTHhCNWNUU0Q3TkNoZ2pFeEhmWUJaMDJ3ajlsRkVvQldIU3BqSVhDeXlHdVhwSWFTbHRXMlNuOTdXUQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 220,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:13.082Z"
+    },
+    "8ebad5732ae935e62efd": {
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5FaXZ4WlpxTXJlRUVjcjBZaW4yUWNhVDdUdXpxcTlINFFXbGI1bnBqRFFfV2w1UDRZZGx4anhPU1ZtdkdTQ2ZZanE1bm1WRGpzbERlQl9RUC1Qa29hcklv?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 221,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:13.433Z"
+    },
+    "4e0bc21da97d9cf6e8bc": {
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBUYld4RWtYS0tEYUZVWXlnNXFyS2R3NjJFX2VDeFMzZmx4dWJoMVU0Y1R0bnVuX1dud2pTY3llS3l1ME94RGJic0M0QjQwV1Z6ZVQ2ekREaTVIWmNsM3pmS0tTSHhTOE9fN0RCbUVyT0hhN0RidWZ5c1JDdGM?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 222,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:13.783Z"
+    },
+    "a9518cd4919ed89fbcc5": {
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRzRBcmF0U2dOdldlc21HdjBNcjJJdWx3S1JTMzExU2tVU3otcWJTdFZZZTVFSjZXa0NiM3A4RUpjY2pqWTZNMXdpdkNmalUzbVZlbkRKOFd4Sjh4dWRxVDA1MVVPVjBadWllR3ZORlppMWVVSjZFeDd5Y05KeXJiVEM2c3pCRGZCNmhfc3RNQWRGZw?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 223,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:14.134Z"
+    },
+    "1dd952fb76b9f866620f": {
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdXd0dlEwbVg4dzc1S0NPY3k0cE5JaXNVZlh5ZGZBRGs3c0ZKcGl4ZEFGR3l0cEdTb2xVeGxfcVBvNVVJYU9veVNmOTEyUGhYQ2ZVYkEydVJPcEtKaVVhazFRMDdaUGVIX3NvcWFRZ2JXc2hyQXNrVlVqWTYtenRhcngxbnR0LWpHZ1FCX25pZXdadTBnY19BVQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 224,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:15.887Z"
+    },
+    "6f710034b8541f89e746": {
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPb3VFdkNhNlRBbTdrbWxIZkhkem5NQ0ZtOWw5a2Z2WmRHTm9FWXRfLV9sSEJzRTBka3hnYUU4bXdZelRnUG4tejJqMEtNSkZEUVNINVdiVTI4c0hLcFBXd2UyVld1QXFBWkFZWmRTS2d6dzNZM1ppR1JkOEpxOGQ4TjRnUmxUWFBudUN4QXJZMjlDdzY4UHdGNnBB?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 225,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:16.238Z"
+    },
+    "57ab5db677738ef23591": {
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNQk0xVWhTRTBzeTQwcGV3Zl96TDd4eUpSc0YyQ0lQN0hrUl90NlBKSzNVRFNnT21takZBREVWMXlpVE9tR1JNMHdlVnZzNUF6a1U1SG9YcG5yc0t5WHZuQkktNjVtbU9RYXltR1lYU2JrUXpzTnlyOVZKTE5BTDhpR1NZcm5ua1ZRazlEbVA2bW5fdE5COTM4VWhsd05JQQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 226,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:18.343Z"
+    },
+    "a917c1025cfe742e2dc9": {
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1KeUtGZ1lvWE9zTTg3UHRHbmdYSEU4TnlEb09LV1UtTnJWLWh0YkFkZDAyNWFMNHV2blhSV1Uzek5Gc0pkU3RSMkszNlVwbkFFYXZVV0VtTm93bkFEdDhOVmxsbGZaTVhQM2V3Q05nZHIzYV9mRGpqMDA1Vko2dw?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 227,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:18.693Z"
+    },
+    "9ffc8b90021446956c66": {
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5DQThSdU1ZNFJ6Q3dQQVBsNWh4MGpMbGYtQWZFbjBHOGdDV0RPbmdpZVRweDhlNTNnLTUtY1hNaXJ6VmRqaUx6MlJkeUMzcXk4eF9wX0hUNzE5R2c1bjZkdzVnaG9sdFc4Tm1ST2lreVVTSEVMWkhGTjJiaEk?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 228,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:19.044Z"
+    },
+    "5a46628b15a6aec5636d": {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPSHM3ZzhxVktYcW9iS19YVG9PX2xCYU5BTWJ1LTRhVElHVnJad3QzV09MZ09xOFdweEQxOWRfanB0d2xPRGtRWnFIMXVseElmeDM3Ykl2RG5zOUl0X3l4bTNTU2NBTDRqSWdHQmpqLVBzNG41aENWMEUxX0pVUjl5OGpvVHM2ZzVLNFFOSGZkRnB5Z1gyREI2RlNJSzdpVHBpVkE?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:20.068Z",
+      "telegramMessageId": 249
+    },
+    "06be08cfeb65b67862a1": {
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVUNNU2E3cWRoN1d0QTRDYUdFMURMZmJSWnVaVDg5bFVRTlZDREVlV3FPZFFnS0dHVGt1N29UbXBYNlo3VVZscWprajhyTE9VZmJaaE5VN3BKN0I1QTlCN2luamluRk44VVZ3X1NTVUYySms3UHB3MHRrajhGRnN0NXNwRmVXOVJUOUJ5R05ncUs5M3MwTS1lRERJUFlDWHBJVW9CSQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:21.420Z",
+      "telegramMessageId": 250
+    },
+    "12904072acbc11432931": {
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRHFvNVlfbzdGVTh2dlJ4OENoNDYyd3Ztb0pCZEYwbXNIbWtZYURBVnJjM2QzUnV0dlM0UDctb3NQMm5BS3BMcjhpVk1hM1hVWVVjaHZuV3RZenZJOWhock5WRTA0V3ZQVHU2ZmpnNXZLeHc2SVVTZ242Sm9WZTBaQ1dCMFZrSnN4VVdoU3h4Wlg?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:22.050Z",
+      "telegramMessageId": 251
+    },
+    "83f4c825b1ade19c675e": {
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4xOHZjVml6NHBpY1lZd0VmRU1FRGxDeWplZVV6aXc4MFJxUzA1N250Y1d3UmtYZDBqQjhmS05hWWNXWU52UElBTXpYTnFPWFY5dVc2Qy04Q1JBRXJObld6QXltWUFKUW15TGlHUTJIVkpVWVNuSi1KNw?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:22.729Z",
+      "telegramMessageId": 252
+    },
+    "5372832e671ac19dd6c9": {
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ0s5c3JERlp1NGZteW9TcVctN1FHLTNMQmRFeG8yTVJpUjRiSTk2ZHVVRUpfVVY3ZHA5d05qMTNZR0RZdVBPN0xHbl9ta1J4RjNGNTVmVWJYYks4d1FUTlFVbEZaVFczeS0zaVFHZ1YzcHdlZmpyYmluY1VJaVlTckl0R1pVNWh5LXd4OHRoZUtIVVk2N283SUliQQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:23.472Z",
+      "telegramMessageId": 253
+    },
+    "6fb2fb2c723a8c9de15d": {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTUJ2V3pZSXhhN3JQenU3ajFpMFY5YkNpeGUxQ2lmcEhzajFJQVRFUnI3d0lmRHhIZ3NFYnNxSHdjdkdNV2RlRWJRS2F1NkNCalFZU293MFJmTWR2YW9yZmdDeTF3M2EtTVlTel8tLWtJc2JiY0JFeXJsSWN1RVl4dXZ5YWp5WnB2UFFYVWg4U3dYN1BFWGJiemh0NkRsYmVTZmhxdGFPaWdyQQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:27.133Z",
+      "telegramMessageId": 254
+    },
+    "c60f5d89163495159d12": {
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYkp0akx1SWtiYXVBQV94c0o0SVJqQ3lobUE0dUJXUDdBMkYxTDZqd1ZpbUQxRnB1eHdhTHVyekNmalhsTDhta0d2MmNZYVluLWk0ZDdvbXlGS3VsWTJKUG1maW8tWkpwTTB3UGh3SkxaaGdVNm1ma1RlREc0NHlXUjJ3WmYyM3hBN1FxM0t1cGdMZ2h1ZjJJcmZubkdWakVaMmhySXlR?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:28.128Z",
+      "telegramMessageId": 255
+    },
+    "01d0007af041cf4288c9": {
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNaVBkdjNTNWpnUURLTklMcjFDcU1zeE1BSnRSUEdQTWhSak44SlJUaVdiQV94TURfLVROejF6V0FCUEVOZjhpczdKY1k5bEtJemlvcHFOY212ajV6WE9HQzJMdmF5UTdjS3M0MW85V21pVFZrdDZHWWIyZ01UN2dNMlhfTV9yOGc?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:30.131Z",
+      "telegramMessageId": 256
+    },
+    "676f6be58dbf73937135": {
+      "url": "https://www.safc.com/news/2026/december/06/le-bris/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يهدي فوز الديربي لمشجعي سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:16.560Z",
+      "telegramMessageId": 257
+    },
+    "332e68166ea69f977553": {
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9sZmVBRVExdXVlWEVDUDE0UzJaTU96N2taRjJDWDlFV2dkN3pTeUtjSDVpRzZ4cG5yVFZXellicWNLajlVV2FNdkZveXdsWHdXQlhxb29LZC1iT21GOERSQm5NVnVoRmV0YlBuQjRnZkpXYlBWZXNn?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:33.760Z",
+      "telegramMessageId": 258
+    },
+    "5acd9031cfb3b233ef4a": {
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxON05QZzVlOTJaYWM5TU9OSzJESm5feXpodTNSdW1tbEVMRzc1RGNSUF9mN0oxT3pkTFJMcGVtQmcxeWlYT0VlVFVXMFJoSi12ZkhjdzV2QkJJZW1fVzltdC1oWXlMQlVqbUN0TEdZTnFDSHlDX3gwTThfRjFYc3lXZTQxUlVfWDNQVTd5SFllOA?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:34.378Z",
+      "telegramMessageId": 259
+    },
+    "79a575290cfafcad8ff8": {
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ET1BwaUZuMkVLN2wzRjJSWUg3UTVHNjlmX0lEVUNrZDJYY1Q4WVVDaXcyRTNyOG5XaFFNY0syNHFDaENSS2t3SW1ndWZWeVNyUllzRU1LZUYtRDlhVmhrQzIwXzlwNHRfaURka0ZURE1kV0tIdVpHMlVlcFVTM2c?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:34.961Z",
+      "telegramMessageId": 260
+    },
+    "baacfa3867924ce0047a": {
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPY0RoaGc0WWJaWVAxbTJ5RTFaV3hnNmU5dU85TFYxbG9ROExQS1F6VENheHA5SHYtazZRWXVjTjg5U2NkWHBWVUpWT0tMVWN5bFdQUXhiSnF0ZTdNcDNtN1ZEdE5SNGMwU0tQMWd3aTh2SzZtcl9xZXlyMU1iY3NnQWFnWWplLUlCSEE?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:35.577Z",
+      "telegramMessageId": 261
+    },
+    "2e9a9a424466ec7aec8d": {
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOc0QwSlZYaXEzQWNuTzgxaDhkRmhEYVkwV0ZmRTZyaFE0ekxSR3RhLWY0TW9qZG5GNUFGdDFHYVR0RFlLcTZVYlBZZGVTcHljSm8tYXR3a2hsWEJWUi1zVEhYa1AxUXhXMmc0ZjJ1c2dmNGpueUVHWkowa2ZiX0M1X1hDS05CZw?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:39.252Z",
+      "telegramMessageId": 262
+    },
+    "853c86608cc5007ccafd": {
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQd1lFeHk5MEpoMTZ0MW1XTnU2a0plNWFhV2JfMHprYi0zWGFDQXdOXzI1cXpYOWJUMk9MMW1CVWV0dUtrZnJQQUpMQVlXZHZUU2hfZ0lMM1lUWXBSTF8zNmdLUG91bTdTdVktYWF4Ni1EN2YxbTdiaENXejB6aU45aURwZWtvN2tKX05meDFCdw?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:39.837Z",
+      "telegramMessageId": 263
+    },
+    "b28c675d542551694ca9": {
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOaUc4aDNvbEZzMDk4RkoxTG5JRTE5VVRHYlEzMDNWSnNVVDRLc1g1d0dMYWtQUGJVWDdGUUlJZlU2NUJHR05qeGRqWjZya2s3VVdQSVV0X1dzRXlaXy0xZ3ZCeHhTYlZlMGJUWTFHcmNxclpXWHFJd3lYR1docmhJVy1rZUVGR0hfLS1MZV9R?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:40.448Z",
+      "telegramMessageId": 264
+    },
+    "6bb5e6524a6f0f7c31d9": {
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5pSDRBQnNCbldFWDlBWk9pQ0t2NGhZRTg1M092amJLWG9GWGlhS200V29WdXFyc09meVVOUzZCYUNlS1NvamRCZDVzVHNVQnRMNDlZWmxzRDdMT09VdzFreUdRQWQ4ZTZoeEQwcjBkZGxkaUhpNGVuVXBSdS1iZw?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:41.037Z",
+      "telegramMessageId": 265
+    },
+    "9546d230c8020b7cf003": {
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWVpUWDBrT3c1MVdBdjl4YmJmd21zWUwtQkF6czUtTHpNRzdFNmgtdHNhWDhrZkNHcDlwMkt5NzlfbTkzTk50YWwyOFh4NEVJN2M2M3BfNXJ5MGFrZkNMRTFOSF9xaF91SFRhQkp6OGpkdmpHVnpEOGs0dlJMSWhCQ2VQZVBKX1VELWNYZnpScV9Tb3FBZ3RJRXJONzZ6U1FtLVZoUDcxTk9HemFhTDdPTHNZTWZjWU0?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:41.633Z",
+      "telegramMessageId": 266
+    },
+    "1e1033ae2a28992cbce6": {
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMXNzbk1xWE12OEJBLTZUaTQxY1dPVWRQZzh0NVBQUEJSVUJpaXlLNFRrWXgyQ2pxWjFmYmstdE1SeTN6WFVGekxBb2hJV0RGYVpHcWY0VEVvdVVBaGZRaUg5ejhxMjZIRi1ISENXVURTOE1FdXVBcXVWUm9BNElRZmdxMm95dzU4ZjZfT1VBNzhHSFZiUmRTd2NSRnlzd0FYcWFyejBkZXNERXdMVE45U0ROWEM?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:45.216Z",
+      "telegramMessageId": 267
+    },
+    "754c6e16459ae2b811b9": {
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPbWo3U2hhaE5na3FsLWZTSW9qQUZDeEc0eG1PTUdDMTRWc1B2M3Z5Q1JHT0xZbFlBWjVaRmxvU1M5YWdmMjJGdm5xZ1puaFVTM0o2UnVZZ1AwYzJSQTljX2FnRG80QWZSX3VkSzFSdjROMi0xYzYzbDJBdkxrTGw1cW5PbTg5aDJmYnRXT1FEVHdXN3JoRUJlNXowSGw0RHc?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:45.794Z",
+      "telegramMessageId": 268
+    },
+    "f4c7981800d446993d7e": {
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMmhNemFFYTBCcWhVYlB0T1JvZkpVOVJHeWVqT3ozakdfZ2tjWmxNcktHaU1kcVphdDRxekpMNTRnNWxqT0x3amNEU3o5S2ZaeFVKbUdwaEtINW5PWjcyMkxpM0FsUmdsSzhuaDV5MzMzTEk1VDZSYlU2Tk4xRDIzd2RneHRTWDQ?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:46.317Z"
+    },
+    "94d4114e03f53b997b48": {
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTVRCaVJZOXA2NXItSFpYNUdtRDBYcFhwcEVBZk1qc1ota2JRQWVmcDRkN0s5Q0Z2NzJkeG15Qm1RTDhlUWtjME96cDJhY1czcGNCSzdKbndHOHRCbWdVMFA3ZHl6OXpCcUdpNTA2c0wtbHdibnVNQVFLN0dnTHdzVmRXOU1vNFBKYnR6c1MxYnBEWVIyeFlMb09zVQ?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:46.838Z"
+    },
+    "e605b20bf40dff06e21e": {
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTjBzSnFjcUZSYXlxWFVNMXFidWpwRnNzeGlDREd0d19EN3RSWEhOZnRjam9BenNSMUhJdUFxNnNXR091M3lRVEsxUUlCNXZGSmhHOGd4YkpJcFlmYS1OZEtmcVlhRmZURHZlWEx3eGJHWnpyLVUtZ24welUyc1BTSWwxT29ONmU5aHdLbg?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:47.359Z"
+    },
+    "4bd039a7ef959494645e": {
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQa0paLXFkMVc0cDIwRnV2X1pwWFYtSzVrd2VCWTFPNi1GaURFd2h3cDczWm5uRFJJeXZnZ0pwV2ltTEZ0NklIbE9HekF4b1JqWEJ5cjZuNEc5bkxVLVJha2YzTm56elRlWmVtU3N1Y0dPdXNGUTllUDUtSFdvTkp2Zzd5QkFabjIyX054akcwLTkzMXlLdTlMS3FB?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:47.879Z"
+    },
+    "54f87d853af5225084b7": {
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPS2VjcFk5TmRNWmZOTHhZU2JxN04yUHN6QUJVdDRZTjRFMXBmV0t1MTVaRnJkbVJ2Ql81T3VKUDlmX1duemF2Sm8xd09KQ0VXSmpDZTZnY182WUtKWEtDVk5aNWIyTFdFVldKZG0zenRQaFZQQ2dJTXd4VS1Qd25CME5DTWhOdEV5RmkwZFpoTGw?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:48.402Z"
+    },
+    "47f56f2ca77745dcdef6": {
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcGpoRFR0ckhoMzVDQ1dhU2VwenQ0SjI4RGE2UVpzeWNTc3FzMFpvRll0NER1VEFPVXpYZUpNTzlrM3ZaTjhXTnQwVXdkTy1EWkZKQ012ZnFMaVBtek1QeHpEYzVWaHlUclBHaXlIQzRlT2xObmJpRnRLMnZWeEhtcGlZMVhsRTRIa21sdndScndMVUNiVlM4ck1WUndjOS1iRHg3aEdVbEk?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:48.924Z"
+    },
+    "d1d240bd9903b2238949": {
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9zSkNhUFZPQXFDODZQMDJpRjhsUE1BbDFwT09IT3FmNF8wYldpY1NJdzhISm42VzlISWhscHBlcnB2M0NPY0x3SG9jTFRDRnFKeWpBR3UzUDdPY3dpYks4Mkptdm5LbjhYMVpNbnBYcFp3SEVQa3dEV0NUa2c4Zw?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:49.451Z"
+    },
+    "386e28dac464673afc68": {
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOb19wOGtadi1qT0k2VG1Fc29QVHFKbFQ1NWMwOXUwQjhKZndKNllnWXpjM3VqMkpXSm83YmV5UnpfaVpxQjMtV3RyNFFlQ3JWRmljYnZqT0ZqYnJTT2o0VUJ5ZVUwdXpfUzNDVE43a2k1UTVNSWt0aFJ2ZDNkZnJTVTBOTUN5S250N3hCUw?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:49.973Z"
+    },
+    "6ffc9eb8780b4cc858ec": {
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdVpLMVlCNDhYeWtuNWdXejFwb0NzTWlpM0xaNFd1T1YxYU44VDdWc1Y1MWNEd1AtOWkzSWN2TVRuUW5VRDlWTlE0eWpOOGJkX0VLVzNMLWp6aWZHcjNFWG1sY2dWZVVfTEtOZG9Rem10aXc2UVM2NG16VE9ESDhETTFsaEZmc0ZXblE2YXd0NGY2TWpxSTU0RFBEckw?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-09T23:53:30.668Z"
+    },
+    "55d6e8928b67696aee59": {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQjBqZHdYdUt3em10NFlMeVhnWW1MRmNzWno0cVVyTExmZWo4dkloaXZOWFM5M2Q0cS1PV2VqOENUTnItT1Y5Y1psaTBaR2p1cVh3RnI3bnczRVI1LVp1LV9QQk83RkllZGtGV0theW1MZWZhd3Jpbkxpekh0SWo5TzRwaVRYMFJRdnRvNkhuRi1udklOblgzTVF2MW8tbGtFcEE?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:51.897Z"
+    },
+    "0858fdefd6dbde16f09c": {
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcW0yOUlfOUxKUnB4T01PZjZueTAzdGRtc09IckRWbXp3bDNZeXdMUWk3Nlp4aEwxTUpSZ1RIT1BneU56WWV2NVlsLUxrRVdKQ2NpRHR4T1hFY292NEY2NVE2cXBRLV9PV2h1YmNyVHFUbE9qMUt2Q3VTTEV2TmttR05Rc1J1SHIwY0E4QUVLVXlIQnM1YVdDd2s2ZFdhRm5EY096ckxR?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:52.416Z"
+    },
+    "d8c81fa9916ca8bd4c9b": {
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00bkk4T1RXNHN0Yk5VR3ZpZzFnSW5IamlpRXQ3SVJMYjl4ZjMwN09WeFd0T0x5SVhScVVmc1c5eXBNM18tdHlZdnprOG41cjg1ZnF6Mnk1V2R0cGgwRS1MMGpLdnZ4TW9wQW5mVU1DNA?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:52.938Z"
+    },
+    "613d356dad8fe979ece9": {
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVGt0cS1hOHhIazBfd1dvdTRkZjhZc1k3YVVLX3Nlbk9BMGk2dnhIdFVia0RlUHlMd3U4ejk4ZnRBTTI3TzlqbWUtc2lnWjlZSmRUZWI5blhCUUtSMUs2ZnRUUTllbVBicTV4Q0k2aHhNeEpvQ2ZnaXVtRXkwYUdwdFpZUDhDVWZXcFZj?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:53.459Z"
+    },
+    "df106d30ec6a2aa7afd9": {
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUklWR3ZMSW5XLU8zTkpiNExBbGVmcE1pZENtV08zdWZ3OE9Ld3NOMEtyZGJCTzlWdmtXUlhCdTFyUU9RSXBEVVROMjZLdU9Xa1pTU19ral9OSVZaeW9iSlJZQS1YcktMeUN6UGNaWHJRVmkxMVdseVlRMURPNzBrM3l0N09PNFhuRjdJUDVReEdROXoxVXhZQ3gyRGJ3UjFQSlNXb0tkdFJkVWQxNjhpdXhETURPTFVfTXc?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:53.984Z"
+    },
+    "9662975e3efde6ce2fdb": {
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWG5RNTVFZ1dsU2pwUl80OXIyT2JOdVJiQ1NNbU0tdVM4b2lxcEhWLXZZck83ZzU3cHBncjQ5ei14Ull5dXpaN3Iyc2NXYzhkdHl6Q2RCN2ZoYmhrblVTRHNHWTN5SC1JeHhCTzBQYXYwSlVSMnZ6MFFBZzZfUzdyYjlhaEt4RUxpTEh5d0RWMFA1OFJvcl9iOWo3WERrOUJsQ2x3LTFEYVA?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:54.511Z"
+    },
+    "58875f0fff251fa2c664": {
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE92cVp6dktFX284b0t3TldDVkY0SWdBZ1NGbm90MTRwOG9XUzE2Mjc2Qy05RmJkUDFSWHhhcVhtZTd2TlR5UFVXMlZHZUpOTXZOcXpla3NxcjM0eXQ2QzdTQ0tJZTNDNjlnYjF3NlNuTTNiVENGdW9FaXFLY2FBZw?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:55.030Z"
+    },
+    "04672c7fb7b114000c29": {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQkl0RXh1emFXS1BkY1ZUaTdTaGpRT1o0RkNMY0I4ekF1RDAwR3hQRGZ2Zjc0OGo2WHBJdFVZeGJ2OEVPbUZlMnRxWjctUjJQVU9lZ3FYdXlyUUdWNEFGVEQ2OXA0SUxnZUxEdDhKSjA3MjV6N2pZekc3ZFRYX0c3Szl3bTJkT3dOajVwcW5UMng2aXFwYThIcm9EWUs0dHpUNnc?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:55.606Z"
+    },
+    "0167acdb8eac713ae98d": {
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdVg0TFZLcUZMM0lpdjh4ZFRWRmV1OW9XTWkzSzF4ZWpQaWVFbVphamJyMW4zcWEzV05vbHBuaXFVRGJwT2VOdUxJX2tRLU0zclNIWHlveEd6WjZuT0N5SVhQRDdvRmFZaTh5VEpnVmd0dTg0R3Q5NnU5VEh3T2xWT2NTb2E0NEo2M0p2S3lRR1BPX1JpWUNJ?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:56.129Z"
+    },
+    "c3c1d81912e079538ca5": {
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQWm8zWi0yMEFHUGl4cEhyalJtQ244alVid0dFNE9lbHFoUW51SXBmV1BaX0NMZ2oxNllsWHJXTVQ4X19yampxQVVFclViQW1LSjJTNFlpd3ZJRDZPaHZzUU1GNzlBZi1hbUpvNWtUMDJxZHJPUXRlY2xOYlJQT2hjcmhB?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:56.668Z"
+    },
+    "a2bdd9acc762f67d33fc": {
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE52OVdSQVZNOHRFdE1tdXNpS0xRQUpiRG9PV3c5SU5qeHlfbUNOeGUwdTFYZWh4LWxVMGtvQU85YTM2N0NLNFphcVoxSnBVOG5nZkMwbXlFQ2o1QmIzd2dzcGFLNTlUN01fbmYweEs2OEpUUGJCb2JR?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:57.191Z"
+    },
+    "434498d36bc5e0abec76": {
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZnBGMWdIS3YtVGJrVzJNMlpiUDVnWmZXZEF5VGJBUERCZWdBcEg1bHowOVpVQ0M1MDZLTlN5eVhiYTF1RmtfakFIUDh6QVk1NGk5djNXc0hrTk5IaDFOdndtR1NkNExUYmhiRlo5SUpwbjlQcDVqVFotOFJRSGxDWm53?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:57.710Z"
+    },
+    "6110dd219dd0534d05f9": {
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9PVTVrTlRmVlJrUTNITGJZUjFEY2llZ2k2d0dwYmNtMUxIMlhUeHlXdmVhaE41clowS2NmYXo3RVlMNUt0REpvQ0w4dGhUd1phSHhFM2xB?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:58.795Z"
+    },
+    "c57897bdb8b62c7e8bd4": {
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Ycno2a3lfVnV1OG5ac2Vudk5HV2UySkJ3MUlJUXdaNjV5RWJBQkhhN214blVfbl92SzgweEdlUVhoN1BJb3V0Y0VlaVdqZEE4MGwzakZ1YzAxOWJzN3dJVVc1aGlNeHY4WHJOVkFNUmNtdFFa?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:59.319Z"
+    },
+    "fa334eea29c9d048505b": {
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcjNaWUhXb2w4MVE2aEFzNUhndFo4eWw5WW9BM1VtZVc2TVY2bEQtVHJZeXQ5c0psTFRZRWpkVE1waXdmWGlfX3dGUV82UjBfdDdOb2R3VWh3MkFncDNDTDcwNlQ1Ti1aVm1pVW9FTHlvN0JJeXdteTdhVzg2TEhVdUFZRUpLMTB1TGo3c05nM1ItRkotLTJYbmx3?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:59.842Z"
+    },
+    "aa8c6872bd337e5f0cde": {
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVkwwZG5UUjVCNlJCek10RDJLRk5IRWFRaGlFQjhkZVVWM0E0NEdNeVV5WlgzMVhrYk9Yc0sxa3dhX2dGRkIzNGxvTmc3Ul8xTmhLX0JPN3Yzcnh2SExta1ZScy0zLVFrYnhNSVdFOTF2WFh0N0JncmpURGpsVFM2VTZ6SzdDd3hqN09EU25hM0s4Ykd3S2lOX3FQa1FLY0c1dmZxUkdR?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:00.364Z"
+    },
+    "94639db55157aa217ad0": {
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWW5fZ2RHcWtkT2FOMGRjSUxhX3NGc01fR0dDakdsOTJ5a2czbXRfYWg4YVh3ejU2dkVHNm1zNXpndDNKdURvNEt1T0JaMDVISGtiaGwycXJxMUhKcFZ3QVRNMlBuRjBRUXA0Tk9JU2U2bEM2Snh3ME0tRERCenJ2WjFvQ2RhbWZrQzBhdTYyYkZDTTZ3cFd3YURMYW9aazYwOTZmZkVtVElXRUlObE9WQTAtSHpMRHRV?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:00.889Z"
+    },
+    "5cc97dfdbbb8e06ac840": {
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNWG1ncnA3RFRJOG1qbU50MG4wV3hobUtmdUQ5akVieUVBdTEyYUNPaGFpWlMtZ0F1b1BhQ3Y1ZHBhREprZTBJUmd0d0R3SFYxYzV6S0dzM2VaX1h3RUtrdV84UU9EMk5hQVpkOExMZFRxZlhxTF9ybmwxMm9ISEcwWncyY1BsWkhSM0E?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 229,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:01.240Z"
+    },
+    "7a55064fb84162bf3392": {
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYmZpV2VvNjA3R01OY0Y5RVVMenhsR3VCdE9nVFIwS1ZFV0NsdEFTS1VMQ3VodzFWdGNrNkxwYXZ3X2ZMdHdtSEhvaHVBb2M1WXBNNVBaM29sV3VCZDBjM1RfcnBUenVuZUs3TEg0aGNmaTN1UzlhWm1lc1hXaWhtZQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 230,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:01.591Z"
+    },
+    "e72a4fbe101559155bd6": {
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPX3R5LUl5cHh1VjJYbW5RTHpOMjk4VWlQUFYyQzVUVG5rN29jM21PZlJsS20xNENlMUtpUjFtM3ZKajFha1pDVk1JSWwyWU5HMGoxNU5CSF9WSDJMN3FOcVA0LTdkU1ZodmZvenBHT21Qek9Scy1LSmVLYkxXenVjTnVQdkJ2Zk0?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 231,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:01.942Z"
+    },
+    "52bb33ea0b89d1f7fcd1": {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaEJNQndHMkpiRThHWG5wQmROYzQ5S1BkNGN5N2JYcGg3SXlmNWJNUHBOOGhFalpYUldsdlBsVmh0RzdlcmVBdS1LUWdCTDducGx3LUJBSkJnaVFlNU1NT2ZIa0RZY2hrcjlPUTNVMFpQUzNoQjBsdzJUYUJ4X0lfVkhWLU9xajdtRnBjczJYb283NWUzLVJ6RU5MMVhEVnhaVmc?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 232,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:02.292Z"
+    },
+    "2e83cc76799e95086c50": {
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUWp2eld5VUJGSlhBaXUyNU4xRzJBRzJZRkNjcTI1RFRlZXRRa0hXZG9aYlZ0OFpHeEctaml6RGpYZTEyUHdtNlRuc3o1a3lrbFp0NF90c25ibFNCZHJSdW12c3hUNDRzYUhMbUY4VldVcTdNbkIzNGNtenpVdW8yT3FIVmlKQQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 233,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:02.643Z"
+    },
+    "4f7e5958a4950aa38c68": {
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPTG9ta0pYUXZmWUN0TmNpZzNhMl9Ya3VOdTljenU1bjdtbUs1Z0kyOUo4NWhiQ0V5VW1zeFE0Slh2d0ZRZTZDSVJOLWJsVFBLSFcwaFlMb0VBU2xyaXRVcDhqRXBtWm1ZTEdXUVBvZm1VckJNQW84am1ZZWFCU1RlNlVYZVZQeE9vNnc?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 234,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:02.993Z"
+    },
+    "435d93b78c353f6d8c3f": {
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxObjJoVThYeUo3Q2hqTVgyR2R1STBHaGdsbEdXNkFBYnFLcEhJODRvajRwX0otZlZMdjlnLU15N2xtWHUxc08zWGpBbkZla1BfUzVfYzhMM2tyc0lmTDduRTF6RnJpVzk5aldVZFZfbk1wSzl1Q0NwVHp0Vmk1WmdYdg?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 235,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:04.746Z"
+    },
+    "0ddf380c1c14f976fbda": {
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbmdXNVhNMk1LdjIybWlRam9Zc2tyWXFIZnJfbmNfVDcyNHE4d1NwSEx1WUZrbVZLbkxXeFZ0ZDV4TVd0cXJUMWhqN1ZQajYtc2d3VndMYk0xd3Ntc0NyWlRoeGZVYll6c1NsaXdqTUZMRkFXakxIM1ljanV1WXVkaDJ4NmVNSkRHcDJVaHVmTkh0Q2VCNFJlcTBR?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 236,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:05.097Z"
+    },
+    "787da4af16df27514f92": {
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBTTFZCNDlQTjZfLVpSMzk3UWJibzdNeUZnYV9TRzJSQ2Nsa2ZHbDQ1Ujk3YTV1MW9VdlhsV2NrTGxNNlBmRUt3ckNQXzRFcjFWTHRPNnpDZWpveXZCT3U2RDctY2FFUFVmY3dKNGI5UTdPZlI5V2w0aXRjSkZfcGM?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 237,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:05.448Z"
+    },
+    "042bf5ff4f42601f595f": {
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOak9TQkd3SzdCanlBZzlKb0gyRjRHUzBQeS1CR2swWEhfU3Z0UUNqSF9rejdINVZScjBKTTBEVWxEbjFQSFpyeG5sTEowNE9fMjR4QWdCcGh0Y29mNDhCN3lQYzNQbXBrbzBxd3lIUUxDOXhNS3c4UjJGbUcxTE1MNzlpamppbWM2ZzNCM0swWFlJUQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 238,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:05.799Z"
+    },
+    "97872d5309bb1bc94168": {
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTzZ4LXljRDlxSHBQVGE4elV2dDAwUzlqa1JMU0JZYk1XR0JYallvVjZtaG9HNC1iVVpfbXJLdzNHdjFHTUF2VzRhdHdaSjl6ckxWdXJGdlE1N1huRnpoakFodzdzUkR2SDhodi14SkNlOHdGRjZaaENBNllEdEwxQWtVS2dmZw?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 239,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:06.149Z"
+    },
+    "b259c5cca1fb1f02504d": {
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeEVWQ3RmN19SME1IRXJyZS04a0h3c3F1NC1nUEpUN3UtOWVqbHZPbVFfWUx1dzBtaDRGQ1lsVlY5R2RiNmRuYWk4dU9reFI4c3Q4YnBaOVZQUmRnQnFmZVRjNnpEQWRmVlBDX093VmYyaTRVUnIwTFM2aS1BSmkwZDU0ZjlGTmM?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 240,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:06.499Z"
+    },
+    "e43bed0afbb726b915de": {
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNamFvcHVZRGw2VFdTWDJDZzh6RGY0eU5QX0w0R3Q5Mko1WHV2NGZjVGRuZ0I5eWF0clA0ZndGX1NMQ3RfS1NxRFRyOFR4emRBaUVodnJUemstajJVa3FlbkFJRE5UVXBybzFKSnlVRDd3ZFFhazNwT01pbFdkTUhUekg0S3pEUm84Ym83dQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 241,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:06.850Z"
+    },
+    "f5d0e18209072edcc850": {
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91MkxySjJHY3VRbE5XZm41NERsV2FjMGxjQW83M204RmVON3JKTmNrdkJlRGE0VFl6ZkQxQUVlbUVOZ2tBQ0xSRmZIV3BNOFRjMDFGeWhqSkRqQ1dMSE9vUk5OTllldHN5Y0VvSndHOWNSc0Fhb1E?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 242,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:07.201Z"
+    },
+    "4c668da8ba784b4803b4": {
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOHJMYXZWRFdYb0JtblFKeldNUFVzcWRhXzRFNkNTVHdQNWZaLUdCYVVJS0JXNTNEdHpManZFWEtGU0hoY01oX1hUTmhZZUZHN2RCX19OX0thLWRkZW1TSEVpWVlqVDNPd3ctVnJjSklsNEhKNVhiRFBCTzZUV2hqUU45VlFzZnJvUzJiTzZqdUdqOFc2ZzIw?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 243,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:07.551Z"
+    },
+    "bc2b33722ab880767760": {
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZ3pFcmdsMFhaTl9pRHA4cmdBYW9famQteGpROEZNcUFCNUoxaEY0WjNyVXYwbUxVbVpGbzVzZDNEbmIwUklWRUZYTVdwUTRCOXlHeGVGN1lOa0VUQkhQTy1RRnh3aWVfU0R0cHVWXzVDSkg0SXRpTmpoNnB5Nl8wa3FPTW5zZzB2aG9VX0xITnZEcDA?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 244,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:07.902Z"
+    },
+    "d82d9a394277c69c37e1": {
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ0pCMnk1TXQ3YzBZR1h2ZVcwYUhxQV9BTXoydENKa1dJODdteUxKUFFlaVVJN3pqRS1MYmxPTzlqM0F1ZkRDdHI2TWJvRWxDal9SYzdSOVZxbW5NNFBEakhIMzBGWGFFcTQ1M1FKc2hDSVltT3JEeUFuUkh2a3lDMExtb09JX2xmSTVEOFpSRURzYnJpMFliTlBTaTBrSTAyYnZiRlJkVzAzVk1SWW9z?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 245,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:08.253Z"
+    },
+    "291883a8dbb3b5d25714": {
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBzeGVmMlJaMDI2TkZxYlZHa1g2NVkxUURfQUFrZGFKZWdMYVN6cjRTZTNBY3JzcHhpd0o2S2FyVmZyQUpoekdrYks3ZXI4b296VXlxWnYxV01FaENITkZNQUxqR0ROdXp3SXZBaFUzNl9LQXozMDhBQzVnTXhGdw?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 246,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:08.603Z"
+    },
+    "6ef8656961c78bc65b7c": {
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQ3gwLTNGMXVFVzBhalhndjA2WkNsM1ZSVGpHSF9RbGNCSTFOSTZXZDFwNDdZREJDb0Nxa0lWLW5DQWJMdzZVTmx0alRkREVvSVp3MmVCNWZnNGxYeVdsVjB0eVNCemJDQzRTS3prWWJHUE9ETFQyekQ4ZEZWUHFlNFM5QnY?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 247,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:08.954Z"
+    },
+    "fa58e64052f2a229f4e0": {
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObXNWWEtndlpYUE0zc0hOY2FJVmFnejNYYkpCSVM4WGlKMmg4cGJtS0xmY2V0OUVWMWVwQjk3LXhWTkxPUEc3eGUzTHM4TW45TGd0R09SLVRiTDZjbkpWRXpIUUtrUkxlSDJxZEc0V2NjOHRqMkpzXy1DdTFFdlNZS0xid0YwVTQ?oc=5",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 248,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:09.304Z"
+    },
+    "ee7258b07ab69665a223": {
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOV3hJUHNYQzF5M3hyb0Y0YjJoQUQxOXAtOHh5QmlpNDZuLXMyanB3ZEFaR0U2U1hJUGJYSk1MV2VBOVJESkRwZHZRRkxFUHR6bkM5TkR2Z01odEk4Uk1rdWJhbmZHRkVtaTBCOGkwNGZ5aGNBc3laZVdKYVp6bmI3RTZrY1FyYUxQdHRYQw?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:10.210Z"
+    },
+    "f3245860e461a9aeb358": {
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTldyTTRJME15OGVMOEMxd2FSZ1VZdE5WVU1LMktrOTFOWktGMmx4SHRYMVZCUGItS0EzbWV6VTllamhYUDFLWnd0enJwX09KMmoyNWJjTDNadWd3eE04U2pySjljVDVrckJRT1A3T1BlTmljSmZPZUtrRXBzTkYwU2NKMA?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:10.991Z"
+    },
+    "59e7297738d69dec8c6a": {
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNX3R2bDJaeFlab0FtWWl5VjhjNk9Xa1dXOUZ3bGhsUFVTT1RiQkptQ2wwTUVKZV9mMDBSTHV1SGU5bV9OcTZhSmVUYzd6MHl4MWd1NU91TlcxZkU4eGstdWc2RkV2SVZZcTJmR28zOS1WaG40M3ZiSk8xcjhJNWN0cGtiTnZHcUV0eUF0Zk44a05oV01VQnFUbElwRQ?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:19.620Z"
+    },
+    "9fc393ca614e69ae58a6": {
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNM3ZLQ00xdVNlYTNTY3NfOEVUbWtYZFdiSjRKdndBazhvcEQzYjA3LU1NWl9aaXZtVW5nVDNPX0hLSmd6cGpuSXdrUE9jOWROMTF6ODR5MFJJQUlaaXA1U3lPcmZ4WldPQUZiTlB1MUhMVXc5TTdyWFVjZmVEOWs0UXpn?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:20.243Z",
+      "telegramMessageId": 269
+    },
+    "1e6c6d1cf67803fbd320": {
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1hakxnZ25LS1ZLMkpmV0dpa3ZMOW40TUsweHVZTnFNWnRIUGxFYUQyT0JoaFNDLXVUUFF1UG1HOU1xam11WHRmUXUxU183QkNTdTVxaHIwOGY5R1B4VG5EMkJadzY0R3A5?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:20.871Z",
+      "telegramMessageId": 270
+    },
+    "3e7f6b652c5ac7eefce2": {
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRWE3UURXcFlxb2djOVF6WG55MV9jS1l6VXRaUk5JY0ZteXpUaFFQdXdWcWxCbmg1REdhTkZ4UUMwWXpPNkozWE5YLVZMT0dVV3lFWFgySTBwYmFwS2RiX3I2S2d5Wk90cFhET3ktSVo0QTE1R2hMb2dnZlVqLU4wU0Iwbw?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:21.526Z",
+      "telegramMessageId": 271
+    },
+    "b6cc38141f4fdcef6582": {
+      "url": "https://www.safc.com/news/2026/december/02/le-bris-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس: اللاعبون بذلوا قصارى جهدهم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:23.922Z",
+      "telegramMessageId": 272
+    },
+    "e017fec5c86d1698318f": {
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPYm9FWDhjMllpeU1NejliVjVEQ3J1SmJreXZ1ZFdLWV9CcTZkZk1BelJMbXhqNGh3Y0ZnRm9tbGZISFE0YnpwU2NWLVlEN251Y3F5OU5rbzFtbGtpR1VDWTFyWHp4bU5xTTY4Q3pPY1p6RUx1ZTUtTkh5YmlubTRsbm1wMXdUMl91TFBfQmhOekM?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:27.266Z",
+      "telegramMessageId": 273
+    },
+    "e8f3d65ed104fb2924ce": {
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB0c3BrbngyQi1LcXVUODR1VHpUY2VEVHRUTVV4cUpXTHJTR1kzWDlvNFdDQmNyMkE5dlVVeFRfLXhGd0hYanlKdlJMRGZ2NnFvMmhYbndRcmo?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:27.987Z",
+      "telegramMessageId": 274
+    },
+    "db533a57c5bd6c3427fc": {
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRXlqdi03ejJyNlZQY3ZfVFVqa3V0RVFGeFZFSlBIMGlHNHdjQzk5azZNWnhHWFJuXzVBdS1LWGc4TC1wMWVRQklMTnZuRS1zUmJ4ZWRyZElCNXFsdE1zWXZ2X0NjVTFoOGMtcUt6LXNIMlkwUXFKTUpIN2o5cDFZY3ZPRFVMUWRxQmRxUFRsWGFDYl9VSzFIc3Q2N2dRVURxUWpDZ3RyNUUtNUJNQUZ0akd6WU9WZU5hRnZQdFhaeTgybWM?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:28.580Z",
+      "telegramMessageId": 275
+    },
+    "e2333c437581d96f8bcb": {
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOE54VWJxdUxwZnZIUjJRWVRvcnBTUVdNUG9yemhxYTFScmwwZlpIeTZkNHowTTg1UnZ3bXhpM0xfOW5pOHN3XzBnVmFZMU9pV3doOHYybUdrSXVHWWI5Nk5HU1M0R3hhbjE2bmhEZGRNbk9BMnUxOUJremVJa0U1UzNOZXhuWWRsWm5yTGVEWDlIeFlmWjlKMTNmNHhpVldn?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:29.169Z",
+      "telegramMessageId": 276
+    },
+    "3c44be8ad1a49fcb8082": {
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1mSzJKR1NMY2RaTE8xMkpHYlFrQnpNOWJMNE5lbUtxcDhhdVJNUzhRcEhleFZ5OFRxai1ZMXZRY1FCOGxPZWE4U0tScWJadHJKYjVxbXJ5X09fZWJ4QkJ1RWUtUnlEOV8tMWhaMXlXY05GbHM4MDZSZTk0UXk?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:32.758Z",
+      "telegramMessageId": 277
+    },
+    "e3a0945f2e53d8fa999c": {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObHAxVXpuUmtwRFR5M2ZrQVdCVFVMdERqRXRiTkZma0RyWHNoQjRtRi11X0lrVF9tMlF2c05JajdpMzhIYUlPdDBJZDdIUlZYM2lhSjM3dS1yRUNaZGxCTnlzUlJzaTJoME1SbDRkRVRLSUtfMFcwcl9rV0hHZkpwZ2FjRGVfZ2NIczgwVmZmaXFwRnl1SmxBNS1yakZIdVZNdWc?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:33.352Z",
+      "telegramMessageId": 278
+    },
+    "6ba662282ced4fdf98a8": {
+      "url": "https://www.safc.com/news/2026/december/02/hume--we/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "هيوم: سنبقى متحدين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:24.273Z",
+      "telegramMessageId": 279
+    },
+    "709900ebe4448a723cb4": {
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOLXZsRHc0QlA3OHRMbWdJVUF2dG9hcTJwdDJUVWZzTTV4MV9wNWU0S3Ata3BuMkJqVzRiVlF2bTFMNlZPVElReExVR0pXMGVLZlNrV2hxN1B4ZlhiYmdjM2JRcFQxN2dkYmYtTU1GM19qLUU4Y1c1V2VZMi01c3JaQ3Vhb3lZWThicHYxaGdzbUY0UXZRQ1p6bGZma0MzSjRJeERB?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:34.535Z",
+      "telegramMessageId": 280
+    },
+    "e982cb1a7c16338372ee": {
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZk8zald1XzBveHBQOWtZQW4yMUwzalRvSTZpSWZJeXpBQlFJRFh6SndJSlBzZC1HVlhFbkxaQjlfbFdIODVXRlVGVWpHNWlqUHlPRlg4ZjdPelhsSnJRYXRkcHZmay05dHUxRmh5Nm5OVUtVZlVKRVNscDdDWkpXaWlzQ2ZZcGlVR1JpdHQ3MWVvYmMzRlpFYw?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:37.212Z",
+      "telegramMessageId": 281
+    },
+    "2d740169f380ce9fc5b1": {
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRERnNmlpdzBNbkE4X2tMekJiUkIzOWEyaXI3ejN3ODJhY0V4dmtCVlU2eGRweUVDVmN6RUJKNWtTZHlRQ0hvdFBqSDdNVC1TS3JSR1NIelY5QWNxT0NDZjl4TktnX0tjVmJBdkN1M2pCOWk1UVZyd2YwZERydXVmVDQ1NVJBUnhrRHhMV1RZRnFVZjVJc0hGajY1Q0gzVzhJN2FkU3ln?oc=5",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:03:37.803Z",
+      "telegramMessageId": 282
+    },
+    "902bbbd4aaa0eb5ce796": {
+      "url": "https://www.safc.com/news/2026/november/30/sunderland/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ساندرلاند تفوز بجائزة «سبورت بيزنس»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:29.181Z",
+      "telegramMessageId": 283
+    },
+    "022bfea6b8905172f371": {
+      "url": "https://www.safc.com/news/2026/november/29/le-bris--/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس: نحن مستعدون للقتال",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:32.687Z",
+      "telegramMessageId": 284
+    },
+    "912cf203d20eb6b6c424": {
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUmU4Y1IzdENmWGNndlBVUUprVm1rdEhrNnJUWTV0bDdyUjVIblJXZE9NY1pCcjZiM1BEeWJ2cHllTFNwSExkMzdpV2NKWHk2cWZ2d0JEZDZZcTh6TmFkVnh4bUF2eWhRTnFnbWNWcURGRW92RUVveGNVeENzejNLSFNvRjItQmFs?oc=5",
+      "telegram": false,
+      "x": false,
+      "titleAr": "أخبار جوجل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T00:02:58.241Z"
+    },
+    "023bcef2bf16ca3662b8": {
+      "url": "https://www.safc.com/news/2026/november/16/rsun/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 285,
+      "titleAr": "كيف كان أداء لاعبي ساندرلاند الدوليين يوم الاثنين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:43:55.477Z"
+    },
+    "6e5b53e2ae77bd2afa56": {
+      "url": "https://www.safc.com/news/2026/november/09/ac-milan--/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 286,
+      "titleAr": "نادي ميلان: تبدأ مبيعات التذاكر يوم الثلاثاء 10 نوفمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:07.398Z"
+    },
+    "87c06d8d3806260fa70e": {
+      "url": "https://www.safc.com/news/2026/november/08/le-fee--/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 287,
+      "titleAr": "لو في: كنا معًا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:09.852Z"
+    },
+    "6b88c7f306e6fedc7cfc": {
+      "url": "https://www.safc.com/news/2026/november/08/le-f-e--/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 288,
+      "titleAr": "صوّت لاختيار لاعب الشهر في مباراة فريقك ضد تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:10.202Z"
+    },
+    "d45f5b6ef3173643371d": {
+      "url": "https://www.safc.com/news/2026/november/08/le-bris---the-connection-was-perfect-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 289,
+      "titleAr": "لو بريس: «كانت التناغم مثاليًا»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:10.553Z"
+    },
+    "a69888b8535e53d7360c": {
+      "url": "https://www.safc.com/news/2026/november/08/le-bris-issues-xhaka-update/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 290,
+      "titleAr": "لي بريس يصدر تحديثًا بشأن شاكا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:10.904Z"
+    },
+    "271f29724fa1ee72b5c2": {
+      "url": "https://www.safc.com/news/2026/november/08/sunderland-defeat-chelsea-at-the-stadium-of-light/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 291,
+      "titleAr": "سندرلاند يهزم تشيلسي في «استاد أوف لايت»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:11.254Z"
+    },
+    "8607549dfb17796e69f8": {
+      "url": "https://www.safc.com/news/2026/november/08/report---safc-women-claim-river-wear-derby-victory/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 292,
+      "titleAr": "تقرير | فريق السيدات في نادي ساندرلاند يفوز في ديربي «ريفر وير»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:11.605Z"
+    },
+    "4cbabdbb17492415bd37": {
+      "url": "https://www.safc.com/news/2026/november/08/le-bris-names-sunderland-line-up-for-chelsea-test/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 293,
+      "titleAr": "لو بريس يعلن تشكيلة سندرلاند لمواجهة تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:11.955Z"
+    },
+    "3582c53eb570f23bda2a": {
+      "url": "https://www.safc.com/news/2026/november/08/sunderland-s-top-five-strikes-against-chelsea/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 294,
+      "titleAr": "أفضل أهداف سندرلاند في مرمى تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:12.306Z"
+    },
+    "08d4e19a2baf11736150": {
+      "url": "https://www.safc.com/news/2026/november/07/roefs-gives-full-backing-to-le-bris/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 295,
+      "titleAr": "وعد روفز لمشجعي سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:12.657Z"
+    },
+    "c9811d2b8c34baa8715c": {
+      "url": "https://www.safc.com/news/2026/november/07/match-officials-confirmed-for-sunderland-vs-chelsea/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 296,
+      "titleAr": "تأكيد أسماء طاقم التحكيم لمباراة سندرلاند ضد تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:13.007Z"
+    },
+    "13e20c9e26f2e1ac8ccf": {
+      "url": "https://www.safc.com/news/2026/november/07/preview--black-cats-host-the-blues/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 297,
+      "titleAr": "نظرة مسبقة: «القطط السوداء» تستضيف «البلوز»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:13.358Z"
+    },
+    "e3ceca52d9ac0279e16e": {
+      "url": "https://www.safc.com/news/2026/november/07/Sunderland-honours-lifelong-supporter-and-WWII-veteran-Tom/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 298,
+      "titleAr": "نادي سندرلاند يكرّم توم، المشجع المخلص والمحارب القديم في الحرب العالمية الثانية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:13.708Z"
+    },
+    "4f4f73435089b29e6de1": {
+      "url": "https://www.safc.com/news/2026/november/07/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-chelsea/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 299,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة سندرلاند ضد تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:14.059Z"
+    },
+    "79c19e70cdea42926c75": {
+      "url": "https://www.safc.com/news/2026/november/07/trai--/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 300,
+      "titleAr": "تراي: الأمر يقع على عاتقنا نحن اللاعبين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:14.410Z"
+    },
+    "6fcb175a28af73f292b2": {
+      "url": "https://www.safc.com/news/2026/november/06/under-21s-narrowly-lose-out/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 301,
+      "titleAr": "فريق تحت 21 عامًا يخسر بفارق ضئيل في دوري PL2",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:14.760Z"
+    },
+    "a3e67c5ccd4bf130a9c6": {
+      "url": "https://www.safc.com/news/2026/november/06/le-bris--rallying-cry-to-sunderland-supporters/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 302,
+      "titleAr": "نداء «لو بريس» لمشجعي سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:15.111Z"
+    },
+    "46b6e2f475ec27ce2d30": {
+      "url": "https://www.safc.com/news/2026/november/06/le-bris-gives-team-news-update-ahead-of-chelsea-clash/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 303,
+      "titleAr": "لي بريس يقدم آخر المستجدات بشأن موكيلي قبل مباراة تشيلسي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:15.461Z"
+    },
+    "b88e78b30e29e55938a5": {
+      "url": "https://www.safc.com/news/2026/november/06/why-fpl-managers-should-consider-granit-xhaka/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 304,
+      "titleAr": "نظرة مسبقة على الدوري الإنجليزي الممتاز | الجولة العاشرة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:15.812Z"
+    },
+    "97acdc4c2ead31e06b6c": {
+      "url": "https://www.safc.com/news/2026/november/06/sunderland-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "استدعاءات لاعبي سندرلاند للمنتخبات الوطنية: نوفمبر 2026 — تحديثات مباشرة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:16.163Z",
+      "telegramMessageId": 333
+    },
+    "cfab8f30ecfdab7925ef": {
+      "url": "https://www.safc.com/news/2026/november/06/jobe-receives-first-england-call-up/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "جوب يتلقى أول استدعاء للمنتخب الإنجليزي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:16.513Z",
+      "telegramMessageId": 334
+    },
+    "cdbf39b9e5ef7e49c760": {
+      "url": "https://www.safc.com/news/2026/november/06/where-can-you-watch-r-gis-le-bris--chelsea-press-conference-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أين يمكنك مشاهدة المؤتمر الصحفي الذي عقده ريجيس لو بريس مع نادي تشيلسي؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:16.864Z",
+      "telegramMessageId": 335
+    },
+    "c0e161f0d7067fd6f63a": {
+      "url": "https://www.safc.com/news/2026/november/06/preview---wsl2-river-wear-derby-action-for-safc-women/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة | مباراة ديربي «ريفر وير» ضمن دوري WSL2 لفريق سيدات نادي ساوثهامبتون",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:17.214Z",
+      "telegramMessageId": 336
+    },
+    "84ecdbea15c21d443e77": {
+      "url": "https://www.safc.com/news/2026/november/06/le-bris-calls-for-quality-from-sunderland-stars/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يطالب نجوم سندرلاند بتقديم أداء عالي الجودة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:17.565Z",
+      "telegramMessageId": 337
+    },
+    "5806d1077c0a449deb2c": {
+      "url": "https://www.safc.com/news/2026/november/05/sadiki--/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "صادقي: حان وقت الرد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:17.916Z",
+      "telegramMessageId": 338
+    },
+    "d1fa4bcb519d93fa7b16": {
+      "url": "https://www.safc.com/news/2026/november/05/Le-Bris--message-after-Dinamo-defeat/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "رسالة «لو بريس» عقب الهزيمة أمام دينامو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:18.266Z",
+      "telegramMessageId": 339
+    },
+    "3b195889ff07caf28c16": {
+      "url": "https://www.safc.com/news/2026/november/05/sunderland-defeated-in-europe-for-first-time/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند يتكبد أول هزيمة له في المسابقات الأوروبية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:18.617Z",
+      "telegramMessageId": 340
+    },
+    "d11289347faf3a82c58f": {
+      "url": "https://www.safc.com/news/2026/november/05/sunderland-line-up-revealed-for-gnk-dinamo-test/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "الكشف عن تشكيلة سندرلاند لمباراة ودية ضد دينامو GNK",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:18.967Z",
+      "telegramMessageId": 341
+    },
+    "3fd065a625a5c2afb6a2": {
+      "url": "https://www.safc.com/news/2026/november/05/get-your-limited-edition-dinamo-zagreb-programme/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "احصل على نسخة من برنامج مباراة دينامو زغرب ذات الإصدار المحدود",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:19.318Z",
+      "telegramMessageId": 342
+    },
+    "5b1523a146867e9d07f3": {
+      "url": "https://www.safc.com/news/2026/november/05/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-gnk-dinamo/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة سندرلاند ضد GNK دينامو؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:19.669Z",
+      "telegramMessageId": 343
+    },
+    "d252e3035b581dd5a782": {
+      "url": "https://www.safc.com/news/2026/november/05/foundation-of-light-to-feature-on-sunderland-shirts-for-european-night/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "شعار مؤسسة «فاونديشن أوف لايت» سيظهر على قمصان فريق سندرلاند في مباراة الليلة الأوروبية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:20.019Z",
+      "telegramMessageId": 344
+    },
+    "7389efd825c7e7529dce": {
+      "url": "https://www.safc.com/news/2026/november/04/preview--sunderland-back-in-europe-on-bonfire-night/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "نظرة مسبقة: عودة سندرلاند إلى المسرح الأوروبي في ليلة «بونفاير نايت»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:20.370Z",
+      "telegramMessageId": 345
+    },
+    "d8b3347bb436db55b262": {
+      "url": "https://www.safc.com/news/2026/november/04/st-james--park--san-siro--/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ست جيمس بارك. سان سيرو. هل تريد أن تكون في قسم المشجعين الزائرين؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:20.720Z",
+      "telegramMessageId": 346
+    },
+    "054537916465b9356ff7": {
+      "url": "https://www.safc.com/news/2026/november/04/timur--sunderland-is-my-home/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تيمور: سندرلاند هي موطني",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:21.071Z",
+      "telegramMessageId": 347
+    },
+    "3157ce51ce97a1b9e1f5": {
+      "url": "https://www.safc.com/news/2026/november/04/sunderland-s-carabao-cup-quarter-final-details-confirmed/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تأكيد تفاصيل مباراة ساندرلاند في ربع نهائي كأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:21.422Z",
+      "telegramMessageId": 348
+    },
+    "763c1848a4d0337ae109": {
+      "url": "https://www.safc.com/news/2026/november/04/le-bris-calls-for-sunderland-consistency/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يدعو فريق سندرلاند إلى الحفاظ على ثبات الأداء",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:21.772Z",
+      "telegramMessageId": 349
+    },
+    "9b87475aabd1054beac9": {
+      "url": "https://www.safc.com/news/2026/november/04/l--bris-provides-team-news-ahead-of-dinamo-zagreb/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "يقدم «لو بريس» آخر أخبار الفريق قبل مباراة دينامو زغرب",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:22.123Z",
+      "telegramMessageId": 350
+    },
+    "549bff3f7957e2ec28d3": {
+      "url": "https://www.safc.com/news/2026/november/04/talbi-added-to-europa-league-squad/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تمت إضافة تالبي إلى قائمة فريق الدوري الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:22.473Z",
+      "telegramMessageId": 351
+    },
+    "849ee80e314d3714f311": {
+      "url": "https://www.safc.com/news/2026/november/04/SAFC-U18-return-to-winning-ways/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "فريق ساوثهامبتون تحت 18 عامًا يعود إلى طريق الانتصارات",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:22.824Z",
+      "telegramMessageId": 352
+    },
+    "901e4518d9ba84cafa4e": {
+      "url": "https://www.safc.com/news/2026/november/04/key-milestones-and-recent-arrival-in-safc-women-coaching-department/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "المعالم الرئيسية والوصول مؤخرًا إلى قسم تدريب النساء بالاتحاد الآسيوي لكرة القدم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:23.175Z",
+      "telegramMessageId": 373
+    },
+    "59836410ae31c299029a": {
+      "url": "https://www.safc.com/news/2026/november/04/sunderland-afc-unveils-2026-heroes-remembrance-shirt-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند يكشف النقاب عن القميص التذكاري للأبطال لعام 2026",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:23.525Z",
+      "telegramMessageId": 374
+    },
+    "deef2fdb2a03760608d0": {
+      "url": "https://www.safc.com/news/2026/november/03/what-the-big-names-have-said-about-brobbey/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ماذا قالت الأسماء الكبيرة عن بروبي؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:23.876Z",
+      "telegramMessageId": 375
+    },
+    "bf8023daa91770f9f506": {
+      "url": "https://www.safc.com/news/2026/november/03/brobbey--it-means-a-lot/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "بروبي: هذا يعني لي الكثير",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:24.226Z",
+      "telegramMessageId": 376
+    },
+    "5c88d35348a92c70711a": {
+      "url": "https://www.safc.com/news/2026/november/03/every-angle-of-brobbey-s-winner-vs-newcastle/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "كل زاوية من فائز بروبي ضد نيوكاسل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:24.577Z",
+      "telegramMessageId": 377
+    },
+    "1f8f7b0dfb904253ad69": {
+      "url": "https://www.safc.com/news/2026/november/03/the-best-of-brobbey/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أفضل ما في بروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:24.927Z",
+      "telegramMessageId": 378
+    },
+    "f94006eb8e13e6d17de4": {
+      "url": "https://www.safc.com/news/2026/november/03/brobbey-s-story-so-far/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "قصة بروبي حتى الآن",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:25.278Z",
+      "telegramMessageId": 379
+    },
+    "8e0b38ad5873799a1d4b": {
+      "url": "https://www.safc.com/news/2026/november/03/brian-brobbey-signs-new-long-term-contract/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "براين بروبي يوقع عقدًا جديدًا طويل الأمد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:25.629Z",
+      "telegramMessageId": 380
+    },
+    "81af1d0066c02d31d831": {
+      "url": "https://www.safc.com/news/2026/november/03/chelsea-76-yards-festive-fixture-half-price/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "استمتع بزيارة تشيلسي بأناقة، ثم احصل على خصم 50% على إحدى مباريات الموسم الاحتفالي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:25.979Z",
+      "telegramMessageId": 381
+    },
+    "cbc57ce11c1979ba2c72": {
+      "url": "https://www.safc.com/news/2026/november/03/european-nights-premium-hospitality-zagreb/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "زغرب هذا الخميس: لا يزال هناك متسع من الوقت للاستمتاع بأمسية ممتعة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:26.330Z",
+      "telegramMessageId": 382
+    },
+    "cceeb8d30ae9b3ac070c": {
+      "url": "https://www.safc.com/news/2026/november/02/ticketing-in-november-key-dates/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "بيع التذاكر في نوفمبر: التواريخ المهمة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:26.680Z",
+      "telegramMessageId": 383
+    },
+    "68863e4f3a239e49f5e4": {
+      "url": "https://www.safc.com/news/2026/november/02/liverpool-away--tickets-on-sale-tuesday-3-november-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مباراة ليفربول خارج أرضه: تبدأ مبيعات التذاكر يوم الثلاثاء 3 نوفمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:27.031Z",
+      "telegramMessageId": 384
+    },
+    "e113e81e94ef72f9875d": {
+      "url": "https://www.safc.com/news/2026/november/02/loan-watch--matty-young-continues-to-star/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مشاهدة الإعارة: يستمر ماتي يونج في التألق",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:27.382Z",
+      "telegramMessageId": 385
+    },
+    "e3b78203fc1b0b65bc44": {
+      "url": "https://www.safc.com/news/2026/november/02/what-s-in-this-week-s-membership-monday-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ماذا يوجد في عضوية هذا الأسبوع يوم الاثنين؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:27.732Z",
+      "telegramMessageId": 386
+    },
+    "6d422301eedf4881c9a3": {
+      "url": "https://www.safc.com/news/2026/november/02/how-can-you-watch-le-bris--dinamo-zagreb-press-conference-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 305,
+      "titleAr": "كيف يمكنك مشاهدة المؤتمر الصحفي لفريق دينامو زغرب لو بريس؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:28.083Z"
+    },
+    "72c365b89f85783406a4": {
+      "url": "https://www.safc.com/news/2026/november/01/report---safc-women-beat-sheffield-united-in-players-cup/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 306,
+      "titleAr": "تقرير | فريق السيدات التابع لنادي ساندرلاند يفوز على شيفيلد يونايتد في كأس اللاعبين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:28.433Z"
+    },
+    "fa5683c2b29df43bdb56": {
+      "url": "https://www.safc.com/news/2026/october/31/xhaka---if-we-don-t-do-the-basics--forget-about-everything-else-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 307,
+      "titleAr": "شاكا: «إذا لم نلتزم بالأساسيات، فانسوا كل شيء آخر»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:28.784Z"
+    },
+    "bf7554776f30c7ec6d8f": {
+      "url": "https://www.safc.com/news/2026/october/31/le-bris-demands-greater-consistency-after-coventry-defeat/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 308,
+      "titleAr": "لي بريس يطالب بمزيد من الاتساق بعد الهزيمة أمام كوفنتري",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:29.135Z"
+    },
+    "b4433b51eae09ae4fe5b": {
+      "url": "https://www.safc.com/news/2026/october/31/Sunderland-lose-out-at-Coventry-City/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 309,
+      "titleAr": "سندرلاند يخسر أمام كوفنتري سيتي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:29.485Z"
+    },
+    "7ea8dc5756341361d807": {
+      "url": "https://www.safc.com/news/2026/october/31/sunderland-line-up-revealed-for-coventry-clash/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 310,
+      "titleAr": "الكشف عن تشكيلة سندرلاند لمباراة كوفنتري",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:29.836Z"
+    },
+    "c2d161d8b78adf615b31": {
+      "url": "https://www.safc.com/news/2026/october/30/le-bris-on-alderete--i-like-this-version/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 311,
+      "titleAr": "لو بريس عن ألديريتي: تعجبني هذه النسخة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:30.186Z"
+    },
+    "7ab507c5907e8911f470": {
+      "url": "https://www.safc.com/news/2026/october/30/when-did-a-sunderland-player-last-get-three-assists-in-a-game-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 312,
+      "titleAr": "متى كانت آخر مرة سجل فيها لاعب من فريق سندرلاند ثلاث تمريرات حاسمة في مباراة واحدة؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:30.537Z"
+    },
+    "e6f9a57d5335129ddf26": {
+      "url": "https://www.safc.com/news/2026/october/30/preview--safc-women-host-sheffield-united-in-players-cup/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 313,
+      "titleAr": "معاينة | فريق سيدات نادي ساندرلاند يستضيف شيفيلد يونايتد في كأس اللاعبين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:30.888Z"
+    },
+    "7b3c578acd8fcc829eee": {
+      "url": "https://www.safc.com/news/2026/october/30/match-officials-confirmed-for-sunderland-s-trip-to-coventry/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 314,
+      "titleAr": "تم تأكيد أسماء طاقم التحكيم لمباراة ساندرلاند خارج أرضه أمام كوفنتري",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:31.239Z"
+    },
+    "c8a734b4ded052ba3b99": {
+      "url": "https://www.safc.com/news/2026/october/29/preview--back-to-league-action-at-coventry/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 315,
+      "titleAr": "معاينة: العودة إلى منافسات الدوري الإنجليزي الممتاز في كوفنتري",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:31.589Z"
+    },
+    "4c9145e353c19a46c861": {
+      "url": "https://www.safc.com/news/2026/october/29/le-bris-on--exciting--coventry-clash/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 316,
+      "titleAr": "لو بريس يتحدث عن المواجهة «المثيرة» مع كوفنتري",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:31.940Z"
+    },
+    "0c30739d43fcdef4a4ac": {
+      "url": "https://www.safc.com/news/2026/october/29/where-to-go-for-coverage-and-highlights-of-coventry-vs-sunderland/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 317,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة كوفنتري ضد سندرلاند؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:32.290Z"
+    },
+    "29c5f14218cc3ada6dfb": {
+      "url": "https://www.safc.com/news/2026/october/29/le-bris-gives-fitness-update-ahead-of-coventry/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 318,
+      "titleAr": "لو بريس يقدم آخر المستجدات بشأن إيزيدور قبل مباراة كوفنتري",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:32.641Z"
+    },
+    "c788e1160f0ef210ed4c": {
+      "url": "https://www.safc.com/news/2026/october/29/brian-brobbey-one-to-watch-in-fpl/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 319,
+      "titleAr": "براين بروبي: لاعب يستحق المتابعة في FPL",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:32.991Z"
+    },
+    "64e40c7098670059172b": {
+      "url": "https://www.safc.com/news/2026/october/29/luke-o-nien---/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 320,
+      "titleAr": "لوك أونين | دخول سجلات الأرقام القياسية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:33.342Z"
+    },
+    "4744ac9d6ba4fa2d97b6": {
+      "url": "https://www.safc.com/news/2026/october/29/how-to-watch-le-bris--pre-coventry-press-conference/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 321,
+      "titleAr": "كيفية مشاهدة المؤتمر الصحفي الذي عقده «لو بري» قبل مباراة كوفنتري",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:33.693Z"
+    },
+    "0b44c8908febac48b15a": {
+      "url": "https://www.safc.com/news/2026/october/28/two-minute-highlights-available-as-sunderland-edge-five-goal-encounter/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 322,
+      "titleAr": "تتوفر أبرز لحظات المباراة في مقطع مدته دقيقتان، حيث فاز سندرلاند بصعوبة في مباراة شهدت تسجيل خمسة أهداف",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:34.043Z"
+    },
+    "baf03da40a6ff84cb598": {
+      "url": "https://www.safc.com/news/2026/october/28/every-word-r-gis-le-bris-said-after-carabao-cup-victory/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 323,
+      "titleAr": "كل كلمة قالها ريجيس لو بريس بعد الفوز بكأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:34.394Z"
+    },
+    "eeb5ad8351a87a88acd3": {
+      "url": "https://www.safc.com/news/2026/october/28/sunderland-to-face-crystal-palace-in-carabao-cup-quarter-final/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 324,
+      "titleAr": "سوندرلاند يواجه كريستال بالاس في ربع نهائي كأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:34.745Z"
+    },
+    "50094eb8eec63a9a25aa": {
+      "url": "https://www.safc.com/news/2026/october/28/le-bris-hails-jocelin-in-carabao-cup-victory/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يشيد بجوسلين بعد الفوز بكأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:35.095Z",
+      "telegramMessageId": 387
+    },
+    "f558aeeeba554c1c94ba": {
+      "url": "https://www.safc.com/news/2026/october/28/fofana-delighted-to-open-sunderland-account-in-brentford-victory/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "فوفانا سعيد بتسجيله أول أهدافه مع سندرلاند في الفوز على برينتفورد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:35.446Z",
+      "telegramMessageId": 388
+    },
+    "2d5806c969d499ce8363": {
+      "url": "https://www.safc.com/news/2026/october/28/Black-Cats-Book-Place-in-Carabao-Cup-Quarter-Final/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "«القطط السوداء» تتأهل إلى ربع نهائي كأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:35.796Z",
+      "telegramMessageId": 389
+    },
+    "ec1c89f7d3832128a19c": {
+      "url": "https://www.safc.com/news/2026/october/28/le-bris-names-sunderland-xi-to-face-brentford/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يعلن تشكيلة سندرلاند الأساسية لمواجهة برينتفورد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:36.147Z",
+      "telegramMessageId": 390
+    },
+    "921e3ab7d78421eee4dd": {
+      "url": "https://www.safc.com/news/2026/october/28/safc-anniversary-shirts-auctioned-to-support-foundation-of-light/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مزاد على قمصان الذكرى السنوية لنادي ساندرلاند لدعم مؤسسة «فاونديشن أوف لايت»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:36.498Z",
+      "telegramMessageId": 391
+    },
+    "44cf2c234f11d552a278": {
+      "url": "https://www.safc.com/news/2026/october/28/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-brentford/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة سندرلاند ضد برينتفورد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:36.848Z",
+      "telegramMessageId": 392
+    },
+    "6504fc1e9342657681ba": {
+      "url": "https://www.safc.com/news/2026/october/28/le-bris--it-won-t-be-a-friendly-game/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس: نريد أن نكون منافسين في هذه البطولة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:37.199Z",
+      "telegramMessageId": 393
+    },
+    "c375a2600197fc0aca63": {
+      "url": "https://www.safc.com/news/2026/october/27/supporter-travel-information-ahead-of-brentford-tie/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معلومات حول سفر المشجعين قبل مباراة برينتفورد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:37.549Z",
+      "telegramMessageId": 394
+    },
+    "95ba354d25d1ce82a3aa": {
+      "url": "https://www.safc.com/news/2026/october/27/carabao-cup-quarter-final-draw-details/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تفاصيل قرعة ربع نهائي كأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:37.900Z",
+      "telegramMessageId": 395
+    },
+    "65e20a526026d362f3d4": {
+      "url": "https://www.safc.com/news/2026/october/27/programme-available-for-brentford-clash/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "البرنامج متاح لمباراة برينتفورد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:38.251Z",
+      "telegramMessageId": 396
+    },
+    "1e87f48acdad12102c35": {
+      "url": "https://www.safc.com/news/2026/october/27/sir-bob-murray-s-autobiography-released-in-paperback-on-5-november/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "صدرت السيرة الذاتية للسير بوب موراي في طبعة ورقية يوم 5 نوفمبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:38.601Z",
+      "telegramMessageId": 397
+    },
+    "50fb60ec10b894b238c1": {
+      "url": "https://www.safc.com/news/2026/october/27/burbanks-mural-completes-sunderland-s-1937-fa-cup-tribute-trio/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "جدارية «بوربانكس» تكمل ثلاثية تكريم ساندرلاند لكأس الاتحاد الإنجليزي لعام 1937",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:38.952Z",
+      "telegramMessageId": 398
+    },
+    "2e1f2ea5ddb9daf352e5": {
+      "url": "https://www.safc.com/news/2026/october/27/kassandra-missipo-on-black-history-month-and-inspiring-next-generation-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "كاساندرا ميسيبو تتحدث عن «شهر تاريخ السود» وإلهام الجيل القادم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:39.303Z",
+      "telegramMessageId": 399
+    },
+    "346616f81fd5e866cdf0": {
+      "url": "https://www.safc.com/news/2026/october/27/Preview--Lads-look-to-book-Carabao-Cup-quarter-final-date/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "نظرة مسبقة: اللاعبون يتطلعون إلى حجز مكانهم في ربع نهائي كأس كاراباو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:39.653Z",
+      "telegramMessageId": 400
+    },
+    "f8dab2c44652afe7037b": {
+      "url": "https://www.safc.com/news/2026/october/27/le-bris-delivers-meunier-and-isidor-update/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يقدم آخر المستجدات بشأن مونييه وإيزيدور",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:40.004Z",
+      "telegramMessageId": 401
+    },
+    "fd6e40550afa5cd81635": {
+      "url": "https://www.safc.com/news/2026/october/26/Report--Narrow-defeat-for-SAFC-U21/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تقرير: هزيمة بفارق ضئيل لفريق تحت 21 سنة في نادي ساوثهامبتون",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:40.354Z",
+      "telegramMessageId": 402
+    },
+    "7d138d06b38c8e2b6886": {
+      "url": "https://www.safc.com/news/2026/october/26/team-news--u21s-set-to-take-on-newcastle/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أخبار الفريق: فريق تحت 21 عامًا يستعد لمواجهة نيوكاسل",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:40.705Z",
+      "telegramMessageId": 403
+    },
+    "90dc6f38dbd9f5ac9087": {
+      "url": "https://www.safc.com/news/2026/october/26/what-s-in-this-week-s-membership-monday-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ما الذي يتضمنه «يوم الاثنين الخاص بالأعضاء» لهذا الأسبوع؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:41.056Z",
+      "telegramMessageId": 404
+    },
+    "fc19c616584619b08103": {
+      "url": "https://www.safc.com/news/2026/october/26/aston-villa-away--tickets-on-sale-tuesday-6-october/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "مباراة أستون فيلا خارج أرضه: تبدأ مبيعات التذاكر يوم الثلاثاء 27 أكتوبر",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:41.406Z",
+      "telegramMessageId": 405
+    },
+    "f7718eb7598fd4532829": {
+      "url": "https://www.safc.com/news/2026/october/26/chris-rigg-s-record-breaking-sunderland-journey/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "رحلة كريس ريج القياسية إلى سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:41.757Z",
+      "telegramMessageId": 406
+    },
+    "48bf29c4d6cb35b57608": {
+      "url": "https://www.safc.com/news/2026/october/25/hume--we-were-back-together-today/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "هيوم: لقد التقينا مجددًا اليوم",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:42.107Z",
+      "telegramMessageId": 407
+    },
+    "28ca73afdc20c03caca2": {
+      "url": "https://www.safc.com/news/2026/october/25/le-bris--we-were-sunderland-today/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس: كنا اليوم مثل سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:42.458Z",
+      "telegramMessageId": 408
+    },
+    "b867df78dc6127dc5f6e": {
+      "url": "https://www.safc.com/news/2026/october/25/sunderland-earn-point-against-leeds/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سندرلاند يحصد نقطة في مواجهة ليدز",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:42.808Z",
+      "telegramMessageId": 409
+    },
+    "ed746e639249c3697b2b": {
+      "url": "https://www.safc.com/news/2026/october/25/report--safc-women-s-wsl2-unbeaten-run-ends-at-ipswich/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تقرير | سلسلة عدم الهزيمة لفريق سيدات نادي ساندرلاند في دوري WSL2 تنتهي في إيبسويتش",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:43.159Z",
+      "telegramMessageId": 410
+    },
+    "6070782f2c910d1995d0": {
+      "url": "https://www.safc.com/news/2026/october/25/brobbey-returns-as-rigg-and-o-nien-reach-milestone/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "عودة بروبي في الوقت الذي يحقق فيه ريغ وأونين إنجازًا بارزًا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:43.510Z",
+      "telegramMessageId": 411
+    },
+    "61e3762fca9796759665": {
+      "url": "https://www.safc.com/news/2026/october/25/Preview--SAFC-U21-travel-to-St-James--for-Tyne-Wear-derby/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "نظرة مسبقة: فريق تحت 21 سنة في نادي ساندرلاند يتوجه إلى ملعب سانت جيمس لخوض ديربي «تاين وير»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:43.860Z",
+      "telegramMessageId": 412
+    },
+    "855025e2da7e2e4f97b4": {
+      "url": "https://www.safc.com/news/2026/october/24/bring-a-pound-to-the-ground-for-foundation-matchday-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تعالوا بأقدامكم إلى الملعب في يوم المباراة الخيري للمؤسسة!",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:44.573Z",
+      "telegramMessageId": 416
+    },
+    "2869f61a91f9e5367bbf": {
+      "url": "https://www.safc.com/news/2026/october/24/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-leeds-united/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة سندرلاند ولييدز يونايتد؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:45.245Z",
+      "telegramMessageId": 417
+    },
+    "8c46aa68e534ade7f565": {
+      "url": "https://www.safc.com/news/2026/october/24/a-way-of-life--76--how-the-foundation-of-light-helped-me-thrive/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أسلوب حياة #76: كيف ساعدتني مؤسسة «الضوء» على الازدهار",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:45.788Z",
+      "telegramMessageId": 418
+    },
+    "0ae6163b73aacfe30453": {
+      "url": "https://www.safc.com/news/2026/october/23/marcus-neill-joins-morecambe-fc-on-loan/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ماركوس نيل ينضم إلى نادي موركامبي على سبيل الإعارة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:46.308Z",
+      "telegramMessageId": 419
+    },
+    "5309d841f5bbcded44c4": {
+      "url": "https://www.safc.com/news/2026/october/23/o-nien--we-need-to-take-the-positives-into-leeds-test/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أونين: علينا أن نستفيد من الجوانب الإيجابية في مواجهة ليدز",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:46.991Z",
+      "telegramMessageId": 420
+    },
+    "41511e04be7b32db8623": {
+      "url": "https://www.safc.com/news/2026/october/23/match-preview--attention-turns-to-leeds-clash/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "نظرة مسبقة على المباراة: الأنظار تتجه نحو مواجهة ليدز",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:47.340Z",
+      "telegramMessageId": 353
+    },
+    "143078e61b5e28ba1473": {
+      "url": "https://www.safc.com/news/2026/october/23/le-bris--the-challenge-will-raise-our-level/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس: «هذا التحدي سيرفع من مستوانا»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:47.690Z",
+      "telegramMessageId": 354
+    },
+    "0cc2027c8666347d1aba": {
+      "url": "https://www.safc.com/news/2026/october/23/preview---safc-women-travel-to-ipswich-in-wsl2-return-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة | فريق سيدات نادي ساندرلاند يتوجه إلى إيبسويتش في مباراة الإياب بدوري WSL2",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:48.040Z",
+      "telegramMessageId": 355
+    },
+    "e13a4d97348f968df39f": {
+      "url": "https://www.safc.com/news/2026/october/23/hume---we-have-to-get-back-to-our-level-on-sunday-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "هيوم: «علينا أن نستعيد مستوانا يوم الأحد»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:48.391Z",
+      "telegramMessageId": 356
+    },
+    "295d07cac2184d6d7bad": {
+      "url": "https://www.safc.com/news/2026/october/23/safc-players-to-wear-25th-anniversary-shirts-for-foundation-matchday/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "سيرتدي لاعبو نادي ساندرلاند (SAFC) قمصان الذكرى الخامسة والعشرين بمناسبة يوم المباراة الخيرية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:48.740Z",
+      "telegramMessageId": 357
+    },
+    "91d6a5e83dddcea882ee": {
+      "url": "https://www.safc.com/news/2026/october/22/tutierov---i-want-that-feeling-again-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "توتييروف: «أريد أن أشعر بذلك الشعور مرة أخرى»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:49.091Z",
+      "telegramMessageId": 358
+    },
+    "0bc7df2e9279b8a1a3b8": {
+      "url": "https://www.safc.com/news/2026/october/22/le-bris-reflects-on-pozna--draw/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لي بريس يتحدث عن التعادل مع بوزنان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:49.442Z",
+      "telegramMessageId": 359
+    },
+    "0e7bff166f151aa3439f": {
+      "url": "https://www.safc.com/news/2026/october/22/tutierov-on-target-as-sunderland-draw-in-poznan/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "توتييروف يسجل هدفًا في تعادل سندرلاند في بوزنان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:49.792Z",
+      "telegramMessageId": 360
+    },
+    "74c8dc796e30ce48262b": {
+      "url": "https://www.safc.com/news/2026/october/22/founders--week-retro-capsule-released-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "إطلاق مجموعة «ريترو» الخاصة بأسبوع المؤسسين",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:50.143Z",
+      "telegramMessageId": 361
+    },
+    "c5acab0eaf0014af1829": {
+      "url": "https://www.safc.com/news/2026/october/22/where-to-go-for-live-coverage-and-highlights-of-lech-pozna--vs-sunderland/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة ليخ بوزنان ضد سندرلاند؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:50.493Z",
+      "telegramMessageId": 362
+    },
+    "26227142dff73bc0def8": {
+      "url": "https://www.safc.com/news/2026/october/21/preview---sunderland-head-to-poland-for-lech-pozna--clash/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "معاينة | سندرلاند يتوجه إلى بولندا لمواجهة فريق ليخ بوزنان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:50.844Z",
+      "telegramMessageId": 363
+    },
+    "7cb0f9c93470a8d25cb4": {
+      "url": "https://www.safc.com/news/2026/october/21/sadiki-ready-to-respond-as-sunderland-target-european-bounce-back/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "صادقي مستعد للرد في الوقت الذي يسعى فيه سندرلاند إلى العودة إلى المسرح الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:51.194Z",
+      "telegramMessageId": 364
+    },
+    "199c81c0a682ffe0fdee": {
+      "url": "https://www.safc.com/news/2026/october/21/le-bris-on-togetherness--consistency-and-the-challenge-of-lech-pozna-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لي بريس يتحدث عن التماسك والاتساق والتحدي الذي يمثله فريق ليخ بوزنان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:51.545Z",
+      "telegramMessageId": 365
+    },
+    "4c0d698b73dd6c1176fb": {
+      "url": "https://www.safc.com/news/2026/october/21/le-bris-confirms-brobbey-timeline/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "لو بريس يؤكد الجدول الزمني الخاص ببروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:51.895Z",
+      "telegramMessageId": 366
+    },
+    "2793aa303c0363091989": {
+      "url": "https://www.safc.com/news/2026/october/20/a-way-of-life--75--from-work-experience-to-inspiring-young-lives/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "أسلوب حياة #75: من الخبرة العملية إلى إلهام حياة الشباب",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:52.246Z",
+      "telegramMessageId": 367
+    },
+    "7f54f5b5f11e586b4345": {
+      "url": "https://www.safc.com/news/2026/october/20/25-things-you-didn-t-know-about-the-foundation-of-light/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "25 حقيقة لم تكن تعرفها عن مؤسسة النور",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:52.597Z",
+      "telegramMessageId": 368
+    },
+    "6825da1e619966313946": {
+      "url": "https://www.safc.com/news/2026/october/19/what-s-in-this-week-s-membership-monday/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ما الذي يتضمنه «يوم الاثنين الخاص بالأعضاء» لهذا الأسبوع؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:52.947Z",
+      "telegramMessageId": 369
+    },
+    "00142b200156ecaea1fc": {
+      "url": "https://www.safc.com/news/2026/october/19/supporters--guide--poznan--a-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "دليل المشجعين: ليخ بوزنان (أ)",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:53.298Z",
+      "telegramMessageId": 370
+    },
+    "7435c794fc39a4e6d6c3": {
+      "url": "https://www.safc.com/news/2026/october/19/Newcastle-away-fixture-travel-arrangements-confirmed/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "تم تأكيد ترتيبات السفر لمباراة نيوكاسل خارج أرضه",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:53.648Z",
+      "telegramMessageId": 371
+    },
+    "88a0bb901ebbf4ed8856": {
+      "url": "https://www.safc.com/news/2026/october/19/four-sunderland-fixtures-rescheduled-by-premier-league/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "الدوري الإنجليزي الممتاز يعيد جدولة أربع مباريات لفريق سندرلاند",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:53.999Z",
+      "telegramMessageId": 372
+    },
+    "51e49ad11fec8af602a0": {
+      "url": "https://www.safc.com/news/2026/october/19/mukiele-calls-for-fight-and-unity-as-sunderland-look-to-respond/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "ميكيلي يدعو إلى النضال والوحدة في الوقت الذي يسعى فيه «سندرلاند» للرد",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:55.336Z",
+      "telegramMessageId": 421
+    },
+    "9e4930a43ad36395faf6": {
+      "url": "https://www.safc.com/news/2026/october/19/who-are-foundation-of-light-/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "من هي مؤسسة «فاونديشن أوف لايت»؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:56.028Z",
+      "telegramMessageId": 422
+    },
+    "127c69e0c301f9472555": {
+      "url": "https://www.safc.com/news/2026/october/19/le-bris-provides-brian-brobbey-update/",
+      "telegram": true,
+      "x": false,
+      "titleAr": "«لو بريس» يقدم آخر المستجدات بشأن براين بروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:56.593Z",
+      "telegramMessageId": 423
+    },
+    "1ce91ce067150e5ec335": {
+      "url": "https://www.safc.com/news/2026/october/18/report---tyne-wear-derby-victory-for-safc-women/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 325,
+      "titleAr": "تقرير | فوز فريق سيدات نادي ساندرلاند لكرة القدم في ديربي تاين-وير",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:56.944Z"
+    },
+    "06eb04ab9b96073e9f9b": {
+      "url": "https://www.safc.com/news/2026/october/18/le-bris-we-were-not-sunderland-today-/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 326,
+      "titleAr": "لو بريس: «لم نكن اليوم مثل سندرلاند»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:57.294Z"
+    },
+    "54d061f8912d0764ee3c": {
+      "url": "https://www.safc.com/news/2026/october/18/Sunderland-defeated-at-Bournemouth/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 327,
+      "titleAr": "سوندرلاند يخسر أمام بورنموث",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:57.644Z"
+    },
+    "5eec651b2a2d7c9620fd": {
+      "url": "https://www.safc.com/news/2026/october/18/tutierov-to-make-premier-league-debut-at-afc-bournemouth/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 328,
+      "titleAr": "توتييروف سيخوض أول مباراة له في الدوري الإنجليزي الممتاز مع نادي إيه إف سي بورنموث",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:57.995Z"
+    },
+    "98ad4fe959a0323cf635": {
+      "url": "https://www.safc.com/news/2026/october/18/safc-u18-fight-back-to-beat-blackburn/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 329,
+      "titleAr": "فريق ساوثهامبتون تحت 18 عامًا يعود من الخلف ليفوز على بلاكبيرن",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:58.345Z"
+    },
+    "5964c1290540729eb3a6": {
+      "url": "https://www.safc.com/news/2026/october/17/preview---lads-head-to-bournemouth/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 330,
+      "titleAr": "معاينة | اللاعبون يتوجهون إلى بورنموث",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:58.696Z"
+    },
+    "6b2e42062e988d8b18dc": {
+      "url": "https://www.safc.com/news/2026/october/17/where-to-go-for-live-coverage-and-highlights-of-afc-bournemouth-vs-sunderland/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 331,
+      "titleAr": "أين يمكن مشاهدة البث المباشر وأهم لحظات مباراة «أف سي بورنموث» ضد «سندرلاند»؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:59.047Z"
+    },
+    "57d828e1c4f63489e0cd": {
+      "url": "https://www.safc.com/news/2026/october/16/preview--safc-women-face-newcastle-in-subway-players-cup/",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 332,
+      "titleAr": "نظرة مسبقة: فريق سيدات نادي ساندرلاند يواجه نيوكاسل في كأس «صبواي بلايرز»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T01:44:59.397Z"
+    },
+    "1b63cb120d6c2bde34f8": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-newcastle-ref-watch-defending-key-incidents-9491075",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 413,
+      "titleAr": "«دفاع سيئ» - أبرز القضايا المثيرة للجدل في فوز SAFC على NUFC تحت أضواء «Ref Watch» - «ساندرلاند إيكو»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:06:05.513Z"
+    },
+    "3469311e1c4ab28bfb81": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-legend-defender-newcastle-united-9490973",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 414,
+      "titleAr": "أسطورة سندرلاند يشيد بالمدافع «الممتاز» بعد دوره الحاسم في الفوز على نيوكاسل - سندرلاند إيكو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:06:05.863Z"
+    },
+    "797fc09b45d2557d1429": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/terrible-alan-shearer-var-rant-sunderland-fans-love-derby-9489851",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 415,
+      "titleAr": "\"في وضع مأساوي\" - انتقاد آلان شيرر لنظام VAR الذي سيحبه مشجعو سندرلاند بعد الفوز الأخير في الديربي - سندرلاند إيكو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:06:06.214Z"
+    },
+    "26a2c392c9918dda2b1e": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/james-copley-sunderland-newcastle-united-derby-day-9489121",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 424,
+      "titleAr": "جيمس كوبلي: ساندرلاند قلب سيناريو ديربي نيوكاسل يونايتد رأساً على عقب – والأرقام أصبحت الآن، بصراحة، لا تصدق - ساندرلاند إيكو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:06:06.565Z"
+    },
+    "bd43256585e83936f414": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/moments-missed-sunderland-newcastle-fabian-schar-9488223",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 425,
+      "titleAr": "رد ساندرلاند المكون من أربع كلمات على أحد مشجعي نيوكاسل، في الوقت الذي يغضب فيه شار من احتفالات الديربي - ساندرلاند إيكو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:06:06.914Z"
+    },
+    "5452afbe34fbd59bc8cf": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/noah-sadiki-sunderland-newcastle-united-9489366",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 426,
+      "titleAr": "\"لن أتحدث عنهم\" – نوح ساديكي يرد على سؤال بشأن نيوكاسل يونايتد بعد الفوز في ديربي ساندرلاند - ساندرلاند إيكو",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:06:07.265Z"
+    },
+    "d7107181efe470244893": {
+      "url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/why-new-tv-deal-is-going-to-change-watching-and-following-sunderland-next-season-4678909?itm_source=parsely-api",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 427,
+      "titleAr": "- صحيفة «ساندرلاند إيكو»",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T02:34:13.363Z"
+    },
+    "ac5246dfef8eb05dcc9c": {
+      "url": "https://rokerreport.sbnation.com/match-previews/161913/starting-xi-unchanged-team-for-sunderland-at-the-san-siro",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 428,
+      "titleAr": "التشكيلة الأساسية: هل يستمر سندرلاند بنفس الفريق أمام سندرلاند في سان سيرو؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:49.545Z"
+    },
+    "e7ed1bb286baf56aaf25": {
+      "url": "https://rokerreport.sbnation.com/haway-the-podcast/161908/match-preview-ac-milan-v-sunderland-the-mackems-have-arrived-in-milan",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 429,
+      "titleAr": "معاينة المباراة: إيه سي ميلان ضد سندرلاند - ماكيدز يصلون إلى ميلان!",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:50.079Z"
+    },
+    "5df690a28453fbefcbe8": {
+      "url": "https://rokerreport.sbnation.com/features/161781/otd-10-12-86-whos-next-mcmenemy-signs-fifth-keeper-in-18-months",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 430,
+      "titleAr": "منذ 40 عاماً: لوري ماكمينيمي يتعاقد مع حارس مرمى للمرة الخامسة في غضون 18 شهراً",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:50.621Z"
+    },
+    "f85e87e4f01bd42a57d0": {
+      "url": "https://rokerreport.sbnation.com/match-previews/161510/score-predictions-can-the-black-cats-maul-milan",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 431,
+      "titleAr": "توقعات النتائج: هل يستطيع القطط السوداء الإطاحة بميلان؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:51.162Z"
+    },
+    "e420d29c819a06f916cb": {
+      "url": "https://rokerreport.sbnation.com/haway-the-podcast/161793/haway-the-podcast-from-the-mags-to-milan-jason-jones-on-sunderlands-huge-week",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 432,
+      "titleAr": "بودكاست هواي | من الماغز إلى ميلان! | جيسون جونز يناقش أسبوع سندرلاند الكبير",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:56.199Z"
+    },
+    "218353f784c124dd3785": {
+      "url": "https://rokerreport.sbnation.com/opinion/161786/otd-9-12-1961-harry-hoopers-magic-sparks-a-seven-goal-sunderland-rout",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 433,
+      "titleAr": "سحر هاري هوبر يشعل فوز سندرلاند بسباعية نظيفة في 9 ديسمبر 1961",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:59.192Z"
+    },
+    "ab47a5016885c62aca8d": {
+      "url": "https://rokerreport.sbnation.com/opinion/161799/can-a-derby-success-be-sunderlands-springboard",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 434,
+      "titleAr": "هل يكون النجاح في ديربي الميرسيسايد نقطة انطلاق سندرلاند؟",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:05:59.741Z"
+    },
+    "1c413df2af8e987b8b6d": {
+      "url": "https://rokerreport.sbnation.com/features/161827/from-league-one-to-the-san-siro-a-meeting-neither-saw-coming",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 435,
+      "titleAr": "من الدوري الأول إلى ملعب سان سيرو - لقاء لم يتوقعه أي منهما",
+      "backfillPending": false,
+      "updatedAt": "2026-12-10T04:06:00.253Z"
+    },
+    "2cacfa149606355a5160": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-robin-roefs-newcastle-united-9496878",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 436,
+      "titleAr": "روبن روفس يترنّم بفوز الديربي الحالم ويُبدي رأيه الصريح بمستوى الفريق",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:19.042Z"
+    },
+    "90fc9d6c7a3309da1ad3": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/joe-willock-newcastle-united-sunderland-9496733",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 437,
+      "titleAr": "جو ويلوك يتقدم باعتذار للجماهير بعد خسارة الديربي ويؤكد: لسنا مصابين بعقدة نفسية",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:18.692Z"
+    },
+    "970a83b7975d4ebeabe1": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/europa-league-sunderland-target-last-16-spot-9490061",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 438,
+      "titleAr": "الدوري الأوروبي: الخطوة القادمة لسندرلاند وعينه على بلوغ دور الـ16",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:18.342Z"
+    },
+    "9d1cfaf69215d2d1112a": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/team-news-and-live-score-updates-as-sunderland-face-ac-milan-in-europa-league-clash-9497724",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 439,
+      "titleAr": "تغطية حية ومستجدات تشكيلة سندرلاند في مواجهة ميلان بالدوري الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:15.704Z"
+    },
+    "a8742e2e48db3fd15f7b": {
+      "url": "https://rokerreport.sbnation.com/report-amp-player-ratings/161953/andys-player-ratings-ac-milan-3-0-sunderland-defensive-mistakes-cost-again",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 440,
+      "titleAr": "تقييم أندي للاعبي ميلان ضد سندرلاند: الأخطاء الدفاعية تكلف الفريق الثمن مجددًا",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:15.002Z"
+    },
+    "d55fabaca1a911ffe176": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-analysis-europa-league-9499294",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 441,
+      "titleAr": "دروس قاسية في سان سيرو: هكذا خسرت ساندرلاند أمام ميلان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:15.353Z"
+    },
+    "4663529c5e8c1dce1f2f": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-team-news-9499405",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 442,
+      "titleAr": "ريجيس لي بريس يكشف تطورات إصابة نوي صاديكي ورينيلدو بعد هزيمة ميلان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:14.300Z"
+    },
+    "2dd53f06289453c3debf": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-player-ratings-europa-league-9499295",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 443,
+      "titleAr": "تقييم لاعبي سندرلاند في مواجهة ميلان: أداء مخيب للآمال وعلامات متواضعة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:14.651Z"
+    },
+    "928970bd0d763bbacebd": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-fan-photos-9498655",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 444,
+      "titleAr": "31 صورة رائعة لجماهير سندرلاند وهي تستمتع بالأجواء قبيل المواجهة التاريخية ضد ميلان في الدوري الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:16.054Z"
+    },
+    "b904079983fdbecb2696": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-ac-milan-nottingham-forest-9496422",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 445,
+      "titleAr": "كيففين فيليبس يوضح الدفعة المعنوية الكبرى التي قد تقدمها مواجهة ميلان لسندرلاند قبل موقعة نوتنغهام فورست",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:16.863Z"
+    },
+    "3ab24d4315d08453b282": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/finance-chiefs-sunderland-ac-milan-financial-accounts-9498442",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 446,
+      "titleAr": "مسؤول الشؤون المالية يصدر بيانًا مع إعلان سندرلاند عن نتائجه المالية قبل مواجهة ميلان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:17.467Z"
+    },
+    "ea311e5d25d41afa4ad5": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-matty-young-9498216",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 447,
+      "titleAr": "نجم ساندرلاند الصاعد: سأبذل أقصى جهدي لحجز مقعد في الفريق الأول وسط إعارتي الحالية في الدوري الإنجليزي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T02:48:17.992Z"
+    }
+  },
   "telegramBackfillAll": false,
-  "publishAfter": "2026-12-11T05:59:46+03:00",
-  "baselineResetAt": "2026-12-11T05:59:46+03:00"
+  "publishAfter": "2026-12-10T07:14:41+03:00",
+  "baselineResetAt": "2026-12-10T07:14:41+03:00"
 }
