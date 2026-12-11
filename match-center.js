@@ -127,7 +127,7 @@
   }
   function renderStats(payload) {
     const teams=payload?.boxscore?.teams||[];
-    if(teams.length<2){$("mcStats").innerHTML='<p class="mc-empty">إحصائيات المباراة غير متاحة من المصدر حاليًا.</p>';return;}
+    if(teams.length<2){$("mcStats").innerHTML='<p class="mc-empty">إحصائيات المباراة غير متاحة حاليًا.</p>';return;}
     const home=teams[0],away=teams[1];
     const hstats=home.statistics||[],astats=away.statistics||[];
     const pairs=[];
@@ -146,7 +146,7 @@
   }
   function renderLineups(payload) {
     const rosters=payload?.rosters||[];
-    if(!rosters.length){$("mcLineups").innerHTML='<p class="mc-empty">لم تصل التشكيلات الرسمية من المصدر بعد.</p>';return;}
+    if(!rosters.length){$("mcLineups").innerHTML='<p class="mc-empty">لم تُعلن التشكيلات الرسمية بعد.</p>';return;}
     const groups=rosters.slice(0,2).map((team,index)=>{
       const roster=team.roster||team.players||[];
       const starters=roster.filter(p=>p.starter===true||p.starter==="true"||p.type?.name==="Starter");
