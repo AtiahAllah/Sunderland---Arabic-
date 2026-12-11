@@ -125,7 +125,15 @@ async function article(item){
  }catch(e){primaryError=e.message;console.log("V2 publisher fetch blocked; trying reader fallback: "+primaryError)}
  if(!usable(body,p)){
   const readerUrl="https://r.jina.ai/"+canon;
-  const j=await get(readerUrl,60000);
+  let j;
+  try{
+   j=await get(readerUrl,60000);
+  }catch(readerError){
+   console.log("V2 reader default failed; retrying with fresh browser extraction: "+readerError.message);
+   const response=await fetch(readerUrl,{headers:{"User-Agent":"SunderlandArabicNewsBot/2.1","Accept":"text/plain","x-no-cache":"true","x-engine":"browser","x-timeout":"45"},signal:AbortSignal.timeout(65000)});
+   if(!response.ok)throw Error("Reader fallback failed after browser retry: HTTP "+response.status+" "+readerUrl);
+   j={text:await response.text()};
+  }
   let textBody=j.text.replace(/^Title:.*$/gim,"").replace(/^URL Source:.*$/gim,"").replace(/^Published Time:.*$/gim,"").replace(/^Markdown Content:\s*$/gim,"")
    .replace(/!\[[^\]]*\]\([^)]+\)/g,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/^#{1,6}\s*/gm,"");
   p=textBody.split(/\n\s*\n+/).map(x=>x.trim()).filter(x=>x.length>45&&!isBoilerplateText(x));
