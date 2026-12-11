@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T03:53:48.838Z",
+  "updatedAt": "2026-12-11T04:53:53.562Z",
   "team": "Sunderland",
   "nextMatch": {
     "id": "epl-20261213-nfo-sun",
@@ -15,7 +15,7 @@
     "awayScore": null,
     "clock": null,
     "statusDetail": null,
-    "updatedAt": "2026-12-11T03:53:48.837Z"
+    "updatedAt": "2026-12-11T04:53:53.561Z"
   },
   "recentResults": [
     {
@@ -48,7 +48,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "epl-20261202-sun-liv",
@@ -64,7 +64,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "epl-20261129-tot-sun",
@@ -80,7 +80,7 @@
       "awayScore": 2,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "epl-20261121-sun-avl",
@@ -96,7 +96,7 @@
       "awayScore": 0,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     }
   ],
   "upcomingFixtures": [
@@ -114,7 +114,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "safc-eflcup-20261216-pal-sun",
@@ -130,7 +130,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T04:42:20.579Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "epl-20261220-cry-sun",
@@ -146,7 +146,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "epl-20261226-sun-eve",
@@ -162,7 +162,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "epl-20261230-sun-man",
@@ -178,7 +178,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     },
     {
       "id": "epl-20270102-hul-sun",
@@ -194,7 +194,311 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T03:53:48.837Z"
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270105-liv-sun",
+      "date": "2027-01-05T20:15:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Liverpool",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/64.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270116-sun-che",
+      "date": "2027-01-16T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Chelsea",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/61.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270123-cov-sun",
+      "date": "2027-01-24T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Coventry City",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/1076.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270130-sun-tot",
+      "date": "2027-01-31T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Tottenham Hotspur",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/73.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270206-avl-sun",
+      "date": "2027-02-06T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Aston Villa",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/58.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270210-sun-hul",
+      "date": "2027-02-10T20:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Hull City",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/322.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270220-eve-sun",
+      "date": "2027-02-20T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Everton",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/62.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270227-sun-cry",
+      "date": "2027-02-27T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Crystal Palace",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/354.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270303-man-sun",
+      "date": "2027-03-03T20:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Manchester United",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/66.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270313-bre-sun",
+      "date": "2027-03-13T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Brentford",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/402.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270320-sun-ars",
+      "date": "2027-03-20T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Arsenal",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/57.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270410-ips-sun",
+      "date": "2027-04-10T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Ipswich Town",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/349.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270417-sun-ful",
+      "date": "2027-04-17T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Fulham",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/63.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270424-sun-nfo",
+      "date": "2027-04-24T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Nottingham Forest",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/351.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270501-new-sun",
+      "date": "2027-05-01T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Newcastle United",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/67.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270508-sun-bha",
+      "date": "2027-05-08T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Brighton & Hove Albion",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/397.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270515-bou-sun",
+      "date": "2027-05-15T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "AFC Bournemouth",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/bournemouth.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270523-sun-lee",
+      "date": "2027-05-23T14:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Leeds United",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/341.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
+    },
+    {
+      "id": "epl-20270530-mnc-sun",
+      "date": "2027-05-30T15:00:00Z",
+      "status": "SCHEDULED",
+      "matchday": null,
+      "competition": "الدوري الإنجليزي الممتاز",
+      "home": "Sunderland",
+      "away": "Manchester City",
+      "homeCrest": "https://crests.football-data.org/71.png",
+      "awayCrest": "https://crests.football-data.org/65.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:53:53.561Z"
     }
   ]
 }

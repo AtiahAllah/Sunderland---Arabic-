@@ -1,6 +1,6 @@
 {
   "season": "2026/2027",
-  "cutoff": "2026-12-10",
+  "cutoff": "2026-12-11",
   "cutoffLabel": "حتى نهاية مباراة ميلان · 10 ديسمبر 2026",
   "source": "11v11 match record, FBref all competitions, FlashSport match-sheet stats",
   "sources": {
@@ -10,7 +10,7 @@
   },
   "matches": [
     {
-      "date": "2026-08-22",
+      "date": "2026-08-22T14:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Ipswich Town",
       "away": "Sunderland",
@@ -18,7 +18,7 @@
       "awayScore": 1
     },
     {
-      "date": "2026-08-30",
+      "date": "2026-08-30T13:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Fulham",
@@ -26,7 +26,7 @@
       "awayScore": 0
     },
     {
-      "date": "2026-09-05",
+      "date": "2026-09-05T14:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Brentford",
       "away": "Sunderland",
@@ -42,7 +42,7 @@
       "awayScore": 0
     },
     {
-      "date": "2026-09-12",
+      "date": "2026-09-12T19:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Arsenal",
@@ -58,7 +58,7 @@
       "awayScore": 0
     },
     {
-      "date": "2026-09-20",
+      "date": "2026-09-20T13:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Manchester City",
       "away": "Sunderland",
@@ -66,7 +66,7 @@
       "awayScore": 3
     },
     {
-      "date": "2026-10-10",
+      "date": "2026-10-10T14:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Brighton & Hove Albion",
@@ -82,7 +82,7 @@
       "awayScore": 2
     },
     {
-      "date": "2026-10-18",
+      "date": "2026-10-18T13:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "AFC Bournemouth",
       "away": "Sunderland",
@@ -98,7 +98,7 @@
       "awayScore": 1
     },
     {
-      "date": "2026-10-25",
+      "date": "2026-10-25T16:30:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Leeds United",
@@ -114,7 +114,7 @@
       "awayScore": 2
     },
     {
-      "date": "2026-10-31",
+      "date": "2026-10-31T15:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Coventry City",
       "away": "Sunderland",
@@ -130,7 +130,7 @@
       "awayScore": 2
     },
     {
-      "date": "2026-11-08",
+      "date": "2026-11-08T14:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Chelsea",
@@ -138,7 +138,7 @@
       "awayScore": 0
     },
     {
-      "date": "2026-11-21",
+      "date": "2026-11-21T15:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Aston Villa",
       "away": "Sunderland",
@@ -154,7 +154,7 @@
       "awayScore": 1
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-29T14:05:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Sunderland",
       "away": "Tottenham Hotspur",
@@ -162,7 +162,7 @@
       "awayScore": 2
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-02T19:30:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Liverpool",
       "away": "Sunderland",
@@ -170,7 +170,7 @@
       "awayScore": 1
     },
     {
-      "date": "2026-12-06",
+      "date": "2026-12-06T14:00:00Z",
       "competition": "الدوري الإنجليزي الممتاز",
       "home": "Newcastle United",
       "away": "Sunderland",
@@ -178,7 +178,7 @@
       "awayScore": 1
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-10T20:00Z",
       "competition": "الدوري الأوروبي",
       "home": "AC Milan",
       "away": "Sunderland",
@@ -255,5 +255,6 @@
         1
       ]
     ]
-  }
-}
+  },
+  "updatedAt": "2026-12-11T04:53:53.562Z"
+}\n
