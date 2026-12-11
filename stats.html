@@ -12,29 +12,32 @@ html.dark-theme .top,html.dark-theme .metric,html.dark-theme .panel,html.dark-th
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.player-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.nav{gap:12px}.metric strong{font-size:26px}}@media(max-width:420px){.player-grid{grid-template-columns:1fr}.page{width:calc(100% - 24px)}}
 </style></head><body>
 <header class="top"><a class="brand" href="index.html">سندرلاند <b>بالعربي</b></a><nav class="nav"><a href="index.html">الرئيسية</a><a href="match-center.html">مركز المباراة</a><a href="stats.html">لوحة الأرقام</a><a href="transfers.html">الانتقالات</a><a href="fan-vote.html">تصويت الجماهير</a></nav></header>
-<main class="page"><section class="hero"><span class="eyebrow">SUNDERLAND AFC · DATA HUB</span><h1>لوحة أرقام سندرلاند</h1><p>أرقام الفريق ولاعبيه ونتائجه في مكان واحد، مع تحديث البيانات من ملفات الموقع.</p><div class="meta" id="updated">جارٍ قراءة آخر تحديث...</div></section>
-<h2 class="section-title">حصيلة الفريق في النتائج المسجلة</h2><div class="grid" id="teamMetrics"><div class="metric">جارٍ تحميل الأرقام...</div></div>
-<div class="split"><section><h2 class="section-title">آخر النتائج</h2><div class="panel" id="results"></div></section><section><h2 class="section-title">المباريات القادمة</h2><div class="panel" id="upcoming"></div></section></div>
-<h2 class="section-title">أبرز أرقام اللاعبين · الدوري الإنجليزي</h2><div class="grid" id="playerMetrics"></div>
-<h2 class="section-title">قائمة اللاعبين</h2><div class="table-wrap"><table><thead><tr><th>اللاعب</th><th>مشاركات</th><th>دقائق</th><th>أهداف</th><th>صناعة</th><th>شباك نظيفة</th></tr></thead><tbody id="players"><tr><td colspan="6" class="empty">جارٍ تحميل اللاعبين...</td></tr></tbody></table></div>
-<p class="meta">المصدر: ملف إحصائيات اللاعبين (Fantasy Premier League) وجدول المباريات في الموقع. حصيلة الفريق هنا تخص النتائج المتاحة في الملف وليست إجمالي الموسم؛ وتُعرض بيانات اللاعب فقط عند توفرها.</p></main><footer class="footer">سندرلاند بالعربي · منصة جماهيرية مستقلة</footer>
+<main class="page">
+<section class="hero"><span class="eyebrow">SUNDERLAND AFC · SEASON REVIEW</span><h1>أرقام سندرلاند</h1><p>إحصائيات الفريق في جميع البطولات من بداية موسم 2026/2027 حتى نهاية مواجهة ميلان.</p><div class="meta" id="updated">جارٍ تحميل الإحصائيات...</div></section>
+<h2 class="section-title">حصيلة الموسم · جميع البطولات</h2><div class="grid" id="teamMetrics"><div class="metric">جارٍ تحميل الأرقام...</div></div>
+<h2 class="section-title">الأرقام حسب البطولة</h2><div class="table-wrap"><table><thead><tr><th>البطولة</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th></tr></thead><tbody id="competitionRows"></tbody></table></div>
+<div class="split"><section><h2 class="section-title">آخر 3 مباريات</h2><div class="panel" id="results"></div></section><section><h2 class="section-title">المباريات القادمة · 3 فقط</h2><div class="panel" id="upcoming"></div></section></div>
+<h2 class="section-title">هدافو الفريق · جميع البطولات</h2><div class="table-wrap"><table><thead><tr><th>اللاعب</th><th>الأهداف</th></tr></thead><tbody id="scorers"></tbody></table></div>
+<h2 class="section-title">صانعو الأهداف · جميع البطولات</h2><div class="table-wrap"><table><thead><tr><th>اللاعب</th><th>التمريرات الحاسمة</th></tr></thead><tbody id="assists"></tbody></table></div>
+<p class="meta">تاريخ الإحصائية: حتى 10 ديسمبر 2026، بعد مباراة ميلان. حصيلة الفريق محسوبة من سجل المباريات المنشور؛ إحصائيات الهدافين والصناعة من سجلات المباريات المتاحة. قد تختلف بعض الإحصاءات التفصيلية بين مزودي البيانات.</p>
+<p class="meta">المصادر: <a href="https://www.11v11.com/teams/sunderland/tab/matches/" target="_blank" rel="noopener">سجل المباريات</a> · <a href="https://fbref.com/en/squads/8ef52968/2026-2027/all_comps/Sunderland-Stats-All-Competitions" target="_blank" rel="noopener">FBref – جميع البطولات</a> · <a href="https://flashsportapp.com/en/football/team/sunderland-746/" target="_blank" rel="noopener">إحصائيات اللاعبين</a></p>
+</main><footer class="footer">سندرلاند بالعربي · منصة جماهيرية مستقلة</footer>
 <script>
-const fmtDate=v=>v?new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',day:'numeric',month:'short',year:'numeric'}).format(new Date(v)):'—';
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function load(){const [sq,st,fx]=await Promise.all(['squad.json','player-stats.json','fixtures.json'].map(p=>fetch(p+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error(p);return r.json()})));
-const squad=sq.squad||[], players=st.players||{}, results=(fx.recentResults||[]).filter(m=>Number.isFinite(Number(m.homeScore))&&m.homeScore!==null&&Number.isFinite(Number(m.awayScore))&&m.awayScore!==null);
-let w=0,d=0,l=0,gf=0,ga=0;results.forEach(m=>{const isHome=/sunderland/i.test(m.home),sf=Number(isHome?m.homeScore:m.awayScore),sa=Number(isHome?m.awayScore:m.homeScore);gf+=sf;ga+=sa;if(sf>sa)w++;else if(sf===sa)d++;else l++;});
-document.getElementById('updated').textContent='آخر تحديث لإحصائيات اللاعبين: '+fmtDate(st.updatedAt)+' · الموسم '+safe(st.season||'الحالي');
-document.getElementById('teamMetrics').innerHTML=[['المباريات',results.length,'من أحدث النتائج المتاحة'],['انتصارات',w,'ضمن النتائج المتاحة'],['تعادلات',d,'ضمن النتائج المتاحة'],['هزائم',l,'ضمن النتائج المتاحة'],['أهداف سندرلاند',gf,'ضمن النتائج المتاحة'],['أهداف استقبلها',ga,'ضمن النتائج المتاحة'],['فارق الأهداف',gf-ga,'ضمن النتائج المتاحة'],['قائمة الفريق',squad.length,'لاعبًا في ملف الفريق']].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>'+x[2]+'</em></div>').join('');
-const rows=results.slice(0,5).map(m=>'<p><b>'+safe(m.home)+' '+m.homeScore+' - '+m.awayScore+' '+safe(m.away)+'</b><br><small>'+safe(m.competition)+' · '+fmtDate(m.date)+'</small></p>').join('')||'<p class="empty">لا توجد نتائج مسجلة.</p>';
-document.getElementById('results').innerHTML=rows;
-document.getElementById('upcoming').innerHTML=(fx.upcomingFixtures||[]).slice(0,5).map(m=>'<p><b>'+safe(m.home)+' × '+safe(m.away)+'</b><br><small>'+safe(m.competition)+' · '+fmtDate(m.date)+'</small></p>').join('')||'<p class="empty">لا توجد مباريات قادمة.</p>';
-const list=squad.map(p=>({p,s:players[p.name]?.currentSeason||{}}));
-const available=list.filter(x=>Object.keys(x.s).length>0);const sum=k=>available.reduce((a,x)=>a+(Number(x.s[k])||0),0);
-const metrics=[['الأهداف',sum('goals')],['التمريرات الحاسمة',sum('assists')],['دقائق اللعب',sum('minutes').toLocaleString('en-US')],['المشاركات',sum('appearances')],['الشباك النظيفة',sum('cleanSheets')]];
-document.getElementById('playerMetrics').innerHTML=metrics.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>من '+available.length+' لاعبًا تتوفر لهم بيانات FPL</em></div>').join('');
-const ranked=available.slice().sort((a,b)=>(Number(b.s.goals)||0)-(Number(a.s.goals)||0)||(Number(b.s.assists)||0)-(Number(a.s.assists)||0)||(Number(b.s.minutes)||0)-(Number(a.s.minutes)||0));
-document.getElementById('players').innerHTML=ranked.map(({p,s})=>'<tr><td><b>'+safe(p.name)+'</b><br><small>#'+safe(p.number)+' · '+safe(p.role)+'</small></td><td>'+(s.appearances??'—')+'</td><td>'+(s.minutes??'—')+'</td><td>'+(s.goals??'—')+'</td><td>'+(s.assists??'—')+'</td><td>'+(s.cleanSheets??'—')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">لا تتوفر بيانات لاعبين حاليًا.</td></tr>';
+const dateFmt=v=>new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',day:'numeric',month:'short',year:'numeric'}).format(new Date(v));
+async function load(){
+ const [season,fx]=await Promise.all(['season-stats.json','fixtures.json'].map(p=>fetch(p+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error(p);return r.json()})));
+ const ms=season.matches||[];let w=0,d=0,l=0,gf=0,ga=0,cs=0;
+ ms.forEach(m=>{const sunHome=/sunderland/i.test(m.home),sf=Number(sunHome?m.homeScore:m.awayScore),sa=Number(sunHome?m.awayScore:m.homeScore);gf+=sf;ga+=sa;if(sf>sa)w++;else if(sf===sa)d++;else l++;if(sa===0)cs++;});
+ document.getElementById('updated').textContent='الفترة: بداية الموسم – 10 ديسمبر 2026 · آخر مباراة: ميلان 3–0 سندرلاند · '+ms.length+' مباراة مسجلة';
+ const metrics=[['المباريات',ms.length],['الانتصارات',w],['التعادلات',d],['الهزائم',l],['الأهداف المسجلة',gf],['الأهداف المستقبلة',ga],['الشباك النظيفة',cs],['معدل التسجيل', (gf/ms.length).toFixed(2)+' لكل مباراة']];
+ document.getElementById('teamMetrics').innerHTML=metrics.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>جميع البطولات حتى مواجهة ميلان</em></div>').join('');
+ const comps=[...new Set(ms.map(m=>m.competition))];
+ document.getElementById('competitionRows').innerHTML=comps.map(comp=>{const a=ms.filter(m=>m.competition===comp);let cw=0,cd=0,cl=0,cgf=0,cga=0;a.forEach(m=>{const sh=/sunderland/i.test(m.home),sf=Number(sh?m.homeScore:m.awayScore),sa=Number(sh?m.awayScore:m.homeScore);cgf+=sf;cga+=sa;if(sf>sa)cw++;else if(sf===sa)cd++;else cl++;});return '<tr><td><b>'+safe(comp)+'</b></td><td>'+a.length+'</td><td>'+cw+'</td><td>'+cd+'</td><td>'+cl+'</td><td>'+cgf+'</td><td>'+cga+'</td></tr>'}).join('');
+ document.getElementById('results').innerHTML=ms.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(m=>'<p><b>'+safe(m.home)+' '+m.homeScore+' – '+m.awayScore+' '+safe(m.away)+'</b><br><small>'+safe(m.competition)+' · '+dateFmt(m.date)+'</small></p>').join('');
+ document.getElementById('upcoming').innerHTML=(fx.upcomingFixtures||[]).slice(0,3).map(m=>'<p><b>'+safe(m.home)+' × '+safe(m.away)+'</b><br><small>'+safe(m.competition)+' · '+dateFmt(m.date)+'</small></p>').join('')||'<p class="empty">لا توجد مباريات قادمة معلنة.</p>';
+ const draw=(id,rows)=>document.getElementById(id).innerHTML=rows.map(([name,n])=>'<tr><td><b>'+safe(name)+'</b></td><td>'+n+'</td></tr>').join('');
+ draw('scorers',season.playerLeaders.scorers);draw('assists',season.playerLeaders.assists);
 }
-load().catch(e=>{document.querySelector('.page').insertAdjacentHTML('beforeend','<p class="empty">تعذر تحميل بعض البيانات حاليًا. حاول تحديث الصفحة.</p>');console.error(e)});
+load().catch(e=>{document.querySelector('.page').insertAdjacentHTML('beforeend','<p class="empty">تعذر تحميل بيانات الموسم حاليًا. حاول تحديث الصفحة.</p>');console.error(e)});
 </script></body></html>
