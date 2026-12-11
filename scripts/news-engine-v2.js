@@ -60,8 +60,8 @@ function isBoilerplateText(value){
 }
 function hasEnglishResidue(value){
  const text=String(value||"");
- const words=text.match(/\b[A-Za-z]{3,}\b/g)||[];
- const total=text.match(/\b[\p{L}\p{N}]+\b/gu)||[];
+ const words=text.match(/[A-Za-z]{3,}/g)||[];
+ const total=text.match(/[\p{L}\p{N}]+/gu)||[];
  const functionWords=words.filter(w=>/^(the|and|that|this|with|from|for|was|were|are|is|has|have|had|will|would|could|should|their|they|them|into|over|under|after|before|when|where|what|who|which|while|because|than|then|but|not|his|her|its|our|you|your|also|more|most|very|just|about|against|ahead|during|between|said|says|been|being|can|may|might|must)$/i.test(w));
  return (words.length>=4&&words.length/Math.max(total.length,1)>.18)||functionWords.length>=2;
 }
