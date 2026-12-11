@@ -180,7 +180,9 @@
       renderScore(state.selected,payload);renderEvents(payload);renderStats(payload);renderLineups(payload);
       const detail=payload.header?.competitions?.[0]?.status?.type?.detail||"";
       setFresh("آخر جلب من المصدر: "+new Intl.DateTimeFormat("ar-SA",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"2-digit",second:"2-digit"}).format(state.lastSuccess)+(detail?" · "+detail:""),true);
-      const matchState=payload.header?.competitions?.[0]?.status?.type?.state;\n      if(matchState==="post"){if(state.timer)clearInterval(state.timer);state.timer=null;}\n      else schedule(matchState==="in"?20000:60000);
+      const matchState=payload.header?.competitions?.[0]?.status?.type?.state;
+      if(matchState==="post"){if(state.timer)clearInterval(state.timer);state.timer=null;}
+      else schedule(matchState==="in"?20000:60000);
     }catch(error){
       console.warn("Match centre refresh:",error);
       setFresh("تعذر جلب تحديث جديد؛ نحتفظ بآخر بيانات مؤكدة",false);
