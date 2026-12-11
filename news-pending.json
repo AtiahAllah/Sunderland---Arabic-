@@ -270,10 +270,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/06f87540-f549-11f1-a20f-cf28625775cb.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-11T21:09:06.751Z",
-    "pendingAttemptedAt": "2026-12-11T20:09:06.751Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2728/10920"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-11T23:26:22.486Z",
+    "pendingAttemptedAt": "2026-12-11T21:26:22.486Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 3609/10920"
   },
   {
     "source": "SAFC Official",
@@ -284,10 +284,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/882cc750-f554-11f1-b1e5-89a4cb20dc32.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-11T21:09:27.037Z",
-    "pendingAttemptedAt": "2026-12-11T20:09:27.037Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 619/10920"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-11T23:26:37.159Z",
+    "pendingAttemptedAt": "2026-12-11T21:26:37.159Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 952/10920"
   },
   {
     "source": "Sunderland Echo",
@@ -316,18 +316,6 @@
     "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 772/10920"
   },
   {
-    "source": "Sunderland Echo",
-    "title": "‘If you don’t like it, play better’ - Tim Howard fires back at ‘silly’ Newcastle United reaction to Sunderland win",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-newcastle-united-tim-howard-9498679",
-    "publishedAt": "2026-12-11T18:00:36.000Z",
-    "summary": "Sunderland beat Newcastle United 1-0 at St. James’ Park on Sunday",
-    "firstSeenAt": "2026-12-11T18:45:20.120Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T20:38:41.953Z",
-    "pendingAttemptedAt": "2026-12-11T20:08:41.953Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2558/3193"
-  },
-  {
     "source": "SAFC Official",
     "title": "Preview: Sunderland host Nottingham Forest",
     "url": "https://safc.com/news/2026/december/11/preview--sunderland-host-nottingham-forest",
@@ -336,9 +324,21 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/e7993590-f55c-11f1-8048-e74ddebfa1ee.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T20:07:53.011Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T20:23:09.361Z",
-    "pendingAttemptedAt": "2026-12-11T20:08:09.361Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T21:55:43.849Z",
+    "pendingAttemptedAt": "2026-12-11T21:25:43.849Z",
     "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 840/10920"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Where Sunderland sit in latest Premier League shot conversion table",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/where-sunderland-sit-in-latest-premier-league-shot-conversion-table-9501292",
+    "publishedAt": "2026-12-11T21:00:11.000Z",
+    "summary": "Sunderland’s shot conversion rate compared to their Premier League rivals.",
+    "firstSeenAt": "2026-12-11T21:25:14.823Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T21:40:30.560Z",
+    "pendingAttemptedAt": "2026-12-11T21:25:30.560Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1651/2425"
   }
 ]
