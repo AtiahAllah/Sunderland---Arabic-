@@ -22,7 +22,14 @@
     return list.filter(m => {
       const key = String(m.id || (m.home+"-"+m.away+"-"+m.date));
       if(seen.has(key)) return false; seen.add(key); return true;
-    }).sort((a,b) => new Date(b.date)-new Date(a.date));
+    }).sort((a,b) => {
+      const liveA=isLive(a.status), liveB=isLive(b.status);
+      if(liveA!==liveB) return liveA?-1:1;
+      const futureA=a.status!=="FINISHED", futureB=b.status!=="FINISHED";
+      if(futureA!==futureB) return futureA?-1:1;
+      const delta=new Date(a.date)-new Date(b.date);
+      return futureA?delta:-delta;
+    });
   }
   function fillPicker(matches) {
     const select=$("mcMatchSelect");
