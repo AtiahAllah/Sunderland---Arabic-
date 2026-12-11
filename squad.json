@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-11T04:59:40.624Z",
   "source": "https://www.safc.com/teams/Men",
   "squad": [
     {
@@ -312,5 +312,6 @@
     }
   ],
   "physicalDataSource": "https://www.footballsquads.co.uk/eng/2026-2027/engprem/sunder.htm",
-  "bioDataSource": "ScoutBase, Opta Analyst, Premier League, Sofascore, EnPelotas"
+  "bioDataSource": "ScoutBase, Opta Analyst, Premier League, Sofascore, EnPelotas",
+  "imageSource": "Premier League official player photos"
 }
