@@ -59,7 +59,11 @@ function isBoilerplateText(value){
  return /please be respectful when interacting|community guidelines|move to the ["']?my profile|keyboard shortcuts|report a correction|moderation@sbnation|support@sbnation|gamblinghelp|gambling problem|1[-\s]?800[-\s]?gambler|fanduel\.com|mdgamblinghelp|ccpg\.org|penske media|vm publishing|all rights reserved|privacy policy|cookie policy|terms of use|إرشادات المجتمع|ملفي الشخصي|مفتاح c للتمرير|مشكلة تتعلق بالقمار|مشكلة القمار|حقوق النشر|جميع الحقوق محفوظة|سياسة الخصوصية|شروط الاستخدام|فاندويل|فن ديويل|التنمر من أي نوع|هو صحفي متخصص|هي صحفية متخصصة|صحفي رياضي متخصص|محرر الشؤون الرياضية|بصفته صوتا موثوقا|بصفته صوتًا موثوقًا|وباعتباره صوتا موثوقا|وباعتباره صوتًا موثوقًا|تغطية صحيفة.*برعاية|تغطية سندرلاند إيكو.*برعاية|مزود خدمات التنقل|تفضل بزيارة صالة العرض|الاشتراك الرقمي|اشتراكك الرقمي|الوصول غير المحدود|مكافآت الولاء|mobility care solutions|healthcare matters|health care matters|rokerreport\.sbnation|sunderlandecho\.com|https?:\/\/|www\./i.test(t);
 }
 function hasEnglishResidue(value){
- return /\b[A-Za-z]{4,}\b/.test(String(value||""));
+ const text=String(value||"");
+ const words=text.match(/\b[A-Za-z]{3,}\b/g)||[];
+ const total=text.match(/\b[\p{L}\p{N}]+\b/gu)||[];
+ const functionWords=words.filter(w=>/^(the|and|that|this|with|from|for|was|were|are|is|has|have|had|will|would|could|should|their|they|them|into|over|under|after|before|when|where|what|who|which|while|because|than|then|but|not|his|her|its|our|you|your|also|more|most|very|just|about|against|ahead|during|between|said|says|been|being|can|may|might|must)$/i.test(w));
+ return (words.length>=4&&words.length/Math.max(total.length,1)>.18)||functionWords.length>=2;
 }
 function needsReprocess(item){
  if(!item||item.reportReady!==true)return false;
@@ -153,7 +157,13 @@ function check(x,original){
  const sourceLength=String(original||"").length;
  const minimumLength=Math.max(500,sourceLength*0.42);
  const minimumParagraphs=sourceLength>=1500?4:3;
- if(!x.titleAr||ratio(x.titleAr)<.35||hasEnglishResidue(x.titleAr)||((String(x.titleAr).match(/سندرلاند/g)||[]).length>1)||!x.summaryAr||ratio(x.summaryAr)<.35||hasEnglishResidue(x.summaryAr)||p.length<minimumParagraphs||all.length<minimumLength||ratio(all)<.40)throw Error("فشل فحص جودة الترجمة: المقال مختصر أكثر من اللازم أو يحتوي على بقايا إنجليزية");
+ const problems=[];
+ if(!x.titleAr||ratio(x.titleAr)<.35||hasEnglishResidue(x.titleAr)||((String(x.titleAr).match(/سندرلاند/g)||[]).length>1))problems.push("العنوان");
+ if(!x.summaryAr||ratio(x.summaryAr)<.35||hasEnglishResidue(x.summaryAr))problems.push("الملخص");
+ if(p.length<minimumParagraphs)problems.push("عدد الفقرات "+p.length+"/"+minimumParagraphs);
+ if(all.length<minimumLength)problems.push("طول الترجمة "+all.length+"/"+Math.ceil(minimumLength));
+ if(ratio(all)<.40)problems.push("نسبة العربية "+ratio(all).toFixed(2));
+ if(problems.length)throw Error("فشل فحص جودة الترجمة: "+problems.join("، "));
  return{...x,paragraphs:p};
 }
 async function translate(item){
