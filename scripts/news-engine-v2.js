@@ -289,7 +289,7 @@ async function main(){
    const a=await article(x);rec.extractionMethod=a.method;rec.originalCharacters=a.originalText.length;rec.originalParagraphs=a.originalParagraphs;
    console.log("V2 extraction passed: "+x.title+" ("+rec.originalCharacters+" chars)");
    const existing=archiveByUrl.get(url(a.url))||[...archiveByUrl.values()].find(old=>old?.source===a.source&&titleKey(old.title)===titleKey(a.title));
-   if(existing?.reportReady===true){queueByUrl.delete(x.url);queueByUrl.delete(url(a.url));rec.status="already-archived";report.processed.push(rec);continue;}
+   if(existing?.reportReady===true&&!x.qualityReprocess&&!needsReprocess(existing)){queueByUrl.delete(x.url);queueByUrl.delete(url(a.url));rec.status="already-archived";report.processed.push(rec);continue;}
    const t=await translate(a);const item={...(existing||{}),...makeArchiveItem(a,t)};
    if(existing?.url&&url(existing.url)!==url(item.url))archiveByUrl.delete(url(existing.url));
    archiveByUrl.set(url(item.url),item);
