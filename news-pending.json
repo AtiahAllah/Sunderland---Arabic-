@@ -270,10 +270,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/06f87540-f549-11f1-a20f-cf28625775cb.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 4,
-    "nextAttemptAt": "2026-12-11T23:26:22.486Z",
-    "pendingAttemptedAt": "2026-12-11T21:26:22.486Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 3609/10920"
+    "pendingAttempts": 5,
+    "nextAttemptAt": "2026-12-12T03:45:47.404Z",
+    "pendingAttemptedAt": "2026-12-11T23:45:47.404Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 656/10920"
   },
   {
     "source": "SAFC Official",
@@ -284,10 +284,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/882cc750-f554-11f1-b1e5-89a4cb20dc32.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 4,
-    "nextAttemptAt": "2026-12-11T23:26:37.159Z",
-    "pendingAttemptedAt": "2026-12-11T21:26:37.159Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 952/10920"
+    "pendingAttempts": 5,
+    "nextAttemptAt": "2026-12-12T03:46:00.981Z",
+    "pendingAttemptedAt": "2026-12-11T23:46:00.981Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 910/10920"
   },
   {
     "source": "Sunderland Echo",
@@ -296,10 +296,10 @@
     "publishedAt": "2026-12-11T13:00:10.000Z",
     "summary": "A round-up of the latest Sunderland-related transfer news and speculation...",
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-11T23:38:41.225Z",
-    "pendingAttemptedAt": "2026-12-11T22:38:41.225Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1800/2642"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-12T01:46:19.440Z",
+    "pendingAttemptedAt": "2026-12-11T23:46:19.440Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2284/2620"
   },
   {
     "source": "SAFC Official",
@@ -324,21 +324,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/e7993590-f55c-11f1-8048-e74ddebfa1ee.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T20:07:53.011Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-11T23:38:12.427Z",
-    "pendingAttemptedAt": "2026-12-11T22:38:12.427Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 929/10920"
-  },
-  {
-    "source": "Sunderland Echo",
-    "title": "Where Sunderland sit in latest Premier League shot conversion table",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/where-sunderland-sit-in-latest-premier-league-shot-conversion-table-9501292",
-    "publishedAt": "2026-12-11T21:00:11.000Z",
-    "summary": "Sunderland’s shot conversion rate compared to their Premier League rivals.",
-    "firstSeenAt": "2026-12-11T21:25:14.823Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T23:07:57.566Z",
-    "pendingAttemptedAt": "2026-12-11T22:37:57.566Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1778/2411"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-12T01:45:36.172Z",
+    "pendingAttemptedAt": "2026-12-11T23:45:36.172Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 851/10920"
   }
 ]
