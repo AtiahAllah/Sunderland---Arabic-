@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="الملف الشخصي للاعبي سندرلاند - سندرلاند بالعربي">
   <title>ملف اللاعب | سندرلاند بالعربي</title>
 
@@ -323,8 +323,28 @@
     @media (max-width: 380px) {
       .details-grid { grid-template-columns: 1fr; }
     }
+
+    /* إصلاح تباين النصوص في المسيرة والأندية ضمن الوضع الداكن */
+    html, body { background: #000 !important; color: #f1f1f1 !important; }
+    .header, footer { background: #090909 !important; color: #f1f1f1 !important; border-color: #292929 !important; }
+    .player-hero, .detail-card, .stat-card, .stats-placeholder,
+    .table-wrap, .not-found, .club-item {
+      background: #111 !important;
+      color: #f1f1f1 !important;
+      border-color: #333 !important;
+    }
+    .career-table, .career-table tbody, .career-table tr,
+    .career-table td, .career-table td:first-child,
+    .club-item, .detail-value, .stat-label {
+      color: #f1f1f1 !important;
+    }
+    .career-table tbody tr { background: #111 !important; }
+    .career-table tbody tr:nth-child(even) { background: #191919 !important; }
+    .career-table td { border-color: #333 !important; }
+    .section-title { color: #f1f1f1 !important; }
+    .breadcrumb, .player-description, .section-note { color: #aaa !important; }
   </style>
-  <script src="/theme.js?v=3" defer></script>
+  <script src="/theme.js?v=4" defer></script>
 </head>
 
 <body>
