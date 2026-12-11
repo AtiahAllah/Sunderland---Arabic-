@@ -76,11 +76,11 @@
         lastLiveEvent=null;
         $("liveMatchBanner").hidden=true;
       } else if(lastLiveEvent) {
-        $("liveBannerUpdated").textContent="تعذر تحديث المصدر الآن · نحتفظ بآخر حالة مؤكدة";
+        $("liveBannerUpdated").textContent="تعذر التحديث الآن · نحتفظ بآخر حالة مؤكدة";
       }
     } catch(error) {
       console.warn("Live match banner:",error);
-      if(lastLiveEvent)$("liveBannerUpdated").textContent="تعذر تحديث المصدر الآن · نحتفظ بآخر حالة مؤكدة";
+      if(lastLiveEvent)$("liveBannerUpdated").textContent="تعذر تحديث التحديث الآن · نحتفظ بآخر حالة مؤكدة";
     } finally { busy=false; }
   }
   function start() {
