@@ -362,13 +362,48 @@ jobs:
                 upcoming[0] ||
                 null,
               recentResults: finished.slice(0, 5),
-              upcomingFixtures: upcoming.slice(0, 5)
+              upcomingFixtures: upcoming
             };
 
             fs.writeFileSync(
               "fixtures.json",
               JSON.stringify(output, null, 2) + "\n"
             );
+
+            // حدّث سجل الموسم الكامل تلقائيًا بنتائج المباريات المنتهية الجديدة.
+            try {
+              const statsPath = "season-stats.json";
+              const seasonStats = JSON.parse(fs.readFileSync(statsPath, "utf8"));
+              const matchKey = m => [
+                String(m.date || "").slice(0, 10),
+                normalizeTeamName(m.home),
+                normalizeTeamName(m.away)
+              ].join("|");
+              const seasonMatches = new Map(
+                (seasonStats.matches || []).map(m => [matchKey(m), m])
+              );
+              for (const match of finished) {
+                const key = matchKey(match);
+                const old = seasonMatches.get(key) || {};
+                seasonMatches.set(key, {
+                  ...old,
+                  date: match.date,
+                  competition: match.competition || old.competition || "",
+                  home: match.home,
+                  away: match.away,
+                  homeScore: Number(match.homeScore),
+                  awayScore: Number(match.awayScore)
+                });
+              }
+              seasonStats.matches = [...seasonMatches.values()]
+                .sort((a, b) => new Date(a.date) - new Date(b.date));
+              seasonStats.updatedAt = new Date().toISOString();
+              seasonStats.cutoff = new Date().toISOString().slice(0, 10);
+              fs.writeFileSync(statsPath, JSON.stringify(seasonStats, null, 2) + "\\n");
+              console.log("تم تحديث سجل الموسم:", seasonStats.matches.length, "مباراة");
+            } catch (error) {
+              console.log("تعذر تحديث سجل الموسم تلقائيًا:", error.message);
+            }
 
             console.log("إجمالي المباريات:", unique.length);
             console.log("المباراة القادمة:", output.nextMatch);
@@ -389,6 +424,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fixtures.json
+          git add fixtures.json season-stats.json
           git diff --cached --quiet || git commit -m "تحديث مباريات سندرلاند والشعارات"
           git push
