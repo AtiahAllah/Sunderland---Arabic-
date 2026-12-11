@@ -296,10 +296,10 @@
     "publishedAt": "2026-12-11T13:00:10.000Z",
     "summary": "A round-up of the latest Sunderland-related transfer news and speculation...",
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T16:33:02.889Z",
-    "pendingAttemptedAt": "2026-12-11T16:03:02.889Z",
-    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T23:38:41.225Z",
+    "pendingAttemptedAt": "2026-12-11T22:38:41.225Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1800/2642"
   },
   {
     "source": "SAFC Official",
@@ -310,10 +310,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/78e26780-f484-11f1-9d8e-23f94f9a849e.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T16:00:25.436Z",
-    "pendingAttempts": 4,
-    "nextAttemptAt": "2026-12-11T22:08:51.870Z",
-    "pendingAttemptedAt": "2026-12-11T20:08:51.870Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 772/10920"
+    "pendingAttempts": 5,
+    "nextAttemptAt": "2026-12-12T02:38:26.202Z",
+    "pendingAttemptedAt": "2026-12-11T22:38:26.202Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 701/10920"
   },
   {
     "source": "SAFC Official",
@@ -324,10 +324,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/e7993590-f55c-11f1-8048-e74ddebfa1ee.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T20:07:53.011Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T21:55:43.849Z",
-    "pendingAttemptedAt": "2026-12-11T21:25:43.849Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 840/10920"
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T23:38:12.427Z",
+    "pendingAttemptedAt": "2026-12-11T22:38:12.427Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 929/10920"
   },
   {
     "source": "Sunderland Echo",
@@ -336,9 +336,9 @@
     "publishedAt": "2026-12-11T21:00:11.000Z",
     "summary": "Sunderland’s shot conversion rate compared to their Premier League rivals.",
     "firstSeenAt": "2026-12-11T21:25:14.823Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T21:40:30.560Z",
-    "pendingAttemptedAt": "2026-12-11T21:25:30.560Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1651/2425"
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T23:07:57.566Z",
+    "pendingAttemptedAt": "2026-12-11T22:37:57.566Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1778/2411"
   }
 ]
