@@ -181,8 +181,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/e0ee62552a14.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T15:00:26.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:40:10.098Z",
+    "pendingAttemptedAt": "2026-12-11T07:25:10.098Z",
+    "lastExtractionError": "HTTP 401 https://r.jina.ai/https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-europa-league-progression-ac-milan-9495042"
   },
   {
     "source": "Sunderland Echo",
@@ -214,8 +216,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/bf8543af8116.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T13:24:23.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:40:10.247Z",
+    "pendingAttemptedAt": "2026-12-11T07:25:10.247Z",
+    "lastExtractionError": "HTTP 401 https://r.jina.ai/https://sunderlandecho.com/sport/football/sunderland-afc/champions-league-final-referee-ac-milan-sunderland-9495304"
   },
   {
     "source": "Sunderland Echo",
@@ -246,8 +250,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/c154b7144d05.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T11:16:32.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:40:10.418Z",
+    "pendingAttemptedAt": "2026-12-11T07:25:10.418Z",
+    "lastExtractionError": "HTTP 401 https://r.jina.ai/https://sunderlandecho.com/sport/football/sunderland-afc/kuke-onien-sunderland-liverpool-dan-burn-newcastle-united-9495113"
   },
   {
     "source": "Sunderland Echo",
@@ -277,8 +283,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/c74d5c9910b0.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T09:00:23.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:40:10.596Z",
+    "pendingAttemptedAt": "2026-12-11T07:25:10.596Z",
+    "lastExtractionError": "HTTP 401 https://r.jina.ai/https://sunderlandecho.com/sport/football/sunderland-afc/luke-modric-sunderland-ac-milan-team-news-9494217"
   },
   {
     "source": "Sunderland Echo",
@@ -309,8 +317,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/1596e5141258.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T08:55:56.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:40:10.757Z",
+    "pendingAttemptedAt": "2026-12-11T07:25:10.757Z",
+    "lastExtractionError": "HTTP 401 https://r.jina.ai/https://sunderlandecho.com/sport/football/sunderland-afc/former-sunderland-and-liverpool-defender-announces-retirement-decision-at-the-age-of-36-9494213"
   },
   {
     "source": "Sunderland Echo",
@@ -1111,7 +1121,8 @@
     "pendingAttempts": 1,
     "nextAttemptAt": "2026-12-11T07:27:29.234Z",
     "pendingAttemptedAt": "2026-12-11T07:12:29.234Z",
-    "lastExtractionError": "تعذر استخراج نص المقال كاملًا (المصدر حجب الطلب: HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/ac-milan-news-europa-league-news-sunderland-9499431)"
+    "lastExtractionError": "تعذر استخراج نص المقال كاملًا (المصدر حجب الطلب: HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/ac-milan-news-europa-league-news-sunderland-9499431)",
+    "summary": "AC Milan ran out 3-0 winners against Sunderland at the San Siro on Thursday night"
   },
   {
     "source": "Sunderland Echo",
