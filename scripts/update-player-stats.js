@@ -61,6 +61,7 @@ async function updatePlayerStats() {
   }
 
   let matchedCount = 0;
+  let photoCount = 0;
 
   for (const player of squadData.squad) {
     const playerName = normalizeName(player.name);
@@ -79,6 +80,12 @@ async function updatePlayerStats() {
     }
 
     console.log(`جاري تحديث: ${player.name}`);
+
+    const photo = String(match.photo || '').replace(/^p/i, '');
+    if (/^\d+\.png$/i.test(photo)) {
+      player.image = `https://resources.premierleague.com/premierleague/photos/players/250x250/p${photo.replace(/\.png$/i, '')}.png`;
+      photoCount++;
+    }
 
     await sleep(300);
 
@@ -126,12 +133,17 @@ async function updatePlayerStats() {
   };
 
   fs.writeFileSync(
+    squadPath,
+    JSON.stringify({ ...squadData, updatedAt: new Date().toISOString(), imageSource: 'Premier League official player photos', squad: squadData.squad }, null, 2) + "\n"
+  );
+
+  fs.writeFileSync(
     outputPath,
     JSON.stringify(output, null, 2) + "\n"
   );
 
   console.log(
-    `اكتمل التحديث. تم تحديث ${matchedCount} لاعب.`
+    `اكتمل التحديث. تم تحديث ${matchedCount} لاعب، وتحديث ${photoCount} صورة رسمية من البريميرليغ.`
   );
 }
 
