@@ -124,7 +124,7 @@ function renderFixtureList(elementId, matches, isResult = false) {
     return;
   }
 
-  container.innerHTML = matches.map(match => {
+  container.innerHTML = matches.slice(0, 3).map(match => {
     const date = formatMatchDate(match.date);
     const isLive = ['IN_PLAY', 'LIVE', 'PAUSED'].includes(match.status);
     const hasScore =
