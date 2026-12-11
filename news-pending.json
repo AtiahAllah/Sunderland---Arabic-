@@ -237,9 +237,9 @@
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272",
     "publishedAt": "2026-12-10T16:00:07.000Z",
     "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 4,
-    "nextAttemptAt": "2026-12-10T22:56:26.613Z",
-    "pendingAttemptedAt": "2026-12-10T20:56:26.613Z",
+    "pendingAttempts": 5,
+    "nextAttemptAt": "2026-12-11T06:32:59.340Z",
+    "pendingAttemptedAt": "2026-12-11T02:32:59.340Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-robin-roefs-9496272"
   },
   {
@@ -248,9 +248,9 @@
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/regis-le-bris-sunderland-ac-milan-9498725",
     "publishedAt": "2026-12-10T15:50:16.000Z",
     "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-10T18:43:00.832Z",
-    "pendingAttemptedAt": "2026-12-10T18:13:00.832Z",
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T03:32:59.482Z",
+    "pendingAttemptedAt": "2026-12-11T02:32:59.482Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/regis-le-bris-sunderland-ac-milan-9498725"
   },
   {
@@ -291,9 +291,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/d8a562f0-f4c8-11f1-be61-21887f05edf1.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-10T19:44:31.773Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-10T21:26:25.932Z",
-    "pendingAttemptedAt": "2026-12-10T20:56:25.931Z",
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T03:32:58.612Z",
+    "pendingAttemptedAt": "2026-12-11T02:32:58.612Z",
     "lastExtractionError": "فشل فحص جودة الترجمة"
   },
   {
