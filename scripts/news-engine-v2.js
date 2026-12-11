@@ -173,7 +173,11 @@ async function translate(item){
    if(!r.ok){
     last=Error("Gemini "+r.status+": "+(d.error?.message||"API error"));
     if([400,401,403].includes(r.status))break;
-    if(n<3)await new Promise(resolve=>setTimeout(resolve,1500*n));
+    if(n<3){
+     const waitMs=(r.status===429||r.status===503)?8000*n:2500*n;
+     console.log("V2 Gemini retry after HTTP "+r.status+" in "+waitMs+"ms");
+     await new Promise(resolve=>setTimeout(resolve,waitMs));
+    }
     continue;
    }
    const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");
