@@ -81,9 +81,9 @@ async function updatePlayerStats() {
 
     console.log(`جاري تحديث: ${player.name}`);
 
-    const photo = String(match.photo || '').replace(/^p/i, '');
-    if (/^\d+\.png$/i.test(photo)) {
-      player.image = `https://resources.premierleague.com/premierleague/photos/players/250x250/p${photo.replace(/\.png$/i, '')}.png`;
+    const playerCode = Number(match.code);
+    if (Number.isFinite(playerCode) && playerCode > 0) {
+      player.image = `https://premierleague-static-files.s3.amazonaws.com/premierleague25/photos/players/500x500/${playerCode}.png?__h=500&__w=500`;
       photoCount++;
     }
 
