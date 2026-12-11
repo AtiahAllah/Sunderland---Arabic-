@@ -510,8 +510,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/c7498df44fb3.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T06:00:00.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:43:50.104Z",
+    "pendingAttemptedAt": "2026-12-11T07:28:50.104Z",
+    "lastExtractionError": "تعذر استخراج نص المقال كاملًا"
   },
   {
     "source": "Roker Report",
@@ -560,8 +562,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/d89b5ae86378.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T06:00:00.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:43:50.578Z",
+    "pendingAttemptedAt": "2026-12-11T07:28:50.578Z",
+    "lastExtractionError": "تعذر استخراج نص المقال كاملًا"
   },
   {
     "source": "Roker Report",
@@ -601,8 +605,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/ef542970ecea.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-09T06:00:00.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:43:51.264Z",
+    "pendingAttemptedAt": "2026-12-11T07:28:51.264Z",
+    "lastExtractionError": "تعذر استخراج نص المقال كاملًا"
   },
   {
     "source": "Roker Report",
@@ -637,8 +643,10 @@
     "shareUrl": "https://sunderlandarabic.github.io/news/265471a738a8.html",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-08T23:01:54.000Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T07:43:51.798Z",
+    "pendingAttemptedAt": "2026-12-11T07:28:51.798Z",
+    "lastExtractionError": "تعذر استخراج نص المقال كاملًا"
   },
   {
     "source": "Sunderland Echo",
@@ -1057,10 +1065,10 @@
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/ac-milan-news-europa-league-news-sunderland-9499431",
     "publishedAt": "2026-12-11T07:00:07.000Z",
     "firstSeenAt": "2026-12-11T07:12:25.618Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T07:27:29.234Z",
-    "pendingAttemptedAt": "2026-12-11T07:12:29.234Z",
-    "lastExtractionError": "تعذر استخراج نص المقال كاملًا (المصدر حجب الطلب: HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/ac-milan-news-europa-league-news-sunderland-9499431)",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T07:58:49.553Z",
+    "pendingAttemptedAt": "2026-12-11T07:28:49.553Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: المقال مختصر أكثر من اللازم أو يحتوي على بقايا إنجليزية",
     "summary": "AC Milan ran out 3-0 winners against Sunderland at the San Siro on Thursday night"
   },
   {
