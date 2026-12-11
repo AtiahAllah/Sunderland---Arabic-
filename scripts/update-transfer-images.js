@@ -48,7 +48,7 @@ async function main() {
       console.log("تم العثور على صورة موثقة:", player.name);
     }
   }
-  data.imagesUpdatedAt = new Date().toISOString();
+  if (added > 0 || !data.imagesUpdatedAt) data.imagesUpdatedAt = new Date().toISOString();
   fs.writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
   console.log("صور ويكيميديا الجديدة:", added);
 }
