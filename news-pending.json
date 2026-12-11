@@ -270,10 +270,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/06f87540-f549-11f1-a20f-cf28625775cb.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T14:47:12.982Z",
-    "pendingAttemptedAt": "2026-12-11T14:32:12.982Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 3035/10920"
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T16:32:09.334Z",
+    "pendingAttemptedAt": "2026-12-11T16:02:09.334Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 614/10920"
   },
   {
     "source": "SAFC Official",
@@ -284,10 +284,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/882cc750-f554-11f1-b1e5-89a4cb20dc32.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T14:48:05.337Z",
-    "pendingAttemptedAt": "2026-12-11T14:33:05.337Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 3/4، طول الترجمة 318/10644"
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T16:32:21.886Z",
+    "pendingAttemptedAt": "2026-12-11T16:02:21.886Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1096/10920"
   },
   {
     "source": "Sunderland Echo",
@@ -296,9 +296,35 @@
     "publishedAt": "2026-12-11T13:00:10.000Z",
     "summary": "A round-up of the latest Sunderland-related transfer news and speculation...",
     "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T14:48:42.627Z",
-    "pendingAttemptedAt": "2026-12-11T14:33:42.627Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T16:33:02.889Z",
+    "pendingAttemptedAt": "2026-12-11T16:03:02.889Z",
     "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Sunderland v Middlesbrough FA Cup tie kick-off time confirmed as North East clash selected for live broadcast",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-middlesbrough-fa-cup-tie-live-broadcast-9501046",
+    "publishedAt": "2026-12-11T15:32:51.000Z",
+    "summary": "Sunderland’s FA Cup third round tie with Middlesbrough has been selected for live television broadcast.",
+    "firstSeenAt": "2026-12-11T16:00:25.436Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T16:15:54.292Z",
+    "pendingAttemptedAt": "2026-12-11T16:00:54.292Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Roefs on track for superb FPL season",
+    "url": "https://safc.com/news/2026/december/11/roefs-on-track-for-superb-fpl-season",
+    "publishedAt": "2026-12-11T15:00:00.000Z",
+    "summary": "Sunderland have teamed up with Fantasy Football Scout to help bring you hints, tips and advice during the 2026-27 Fantasy Premier League (FPL) season.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/78e26780-f484-11f1-9d8e-23f94f9a849e.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-11T16:00:25.436Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T16:16:30.215Z",
+    "pendingAttemptedAt": "2026-12-11T16:01:30.215Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 656/10920"
   }
 ]
