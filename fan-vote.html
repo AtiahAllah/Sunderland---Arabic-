@@ -2,19 +2,28 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff"><meta name="description" content="شارك في تصويت جماهير سندرلاند واختر أفضل لاعب."><title>تصويت الجماهير | سندرلاند بالعربي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="redesign.css?v=13"><script src="/theme.js?v=3" defer></script>
 <style>
-body{font-family:'IBM Plex Sans Arabic',sans-serif}.top{border-bottom:1px solid #e8e8e8;padding:18px max(16px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-size:21px;font-weight:800}.brand b{color:#c8102e}.nav{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;font-weight:700}.page{width:min(900px,calc(100% - 32px));margin:28px auto 70px}.hero{background:linear-gradient(125deg,#17191f,#30333c);border-radius:12px;padding:30px;color:white}.hero h1{color:white;font-size:clamp(28px,5vw,42px);margin:5px 0}.hero p{color:#ddd;margin:0}.kicker{color:#ff8da0;font-size:12px;font-weight:800}.poll{margin-top:22px;border:1px solid #e7e7e7;border-radius:12px;padding:22px;background:#fff}.poll h2{margin:0 0 5px}.sub{color:#777;font-size:13px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.option{display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:1px solid #e4e4e4;border-radius:9px;background:#fff;cursor:pointer;font:inherit}.option img{width:46px;height:46px;border-radius:7px;object-fit:cover;background:#eee}.option.selected{border:2px solid #c8102e;background:#fff6f7}.option:disabled{cursor:default;opacity:.8}.primary{border:0;background:#c8102e;color:white;padding:11px 22px;border-radius:7px;font:inherit;font-weight:800;cursor:pointer}.primary:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:12px;font-size:13px;color:#267342}.status.error{color:#b4233b}.notice{margin-top:16px;padding:13px;border-radius:8px;background:#fff4e5;color:#754b12;font-size:13px;line-height:1.7}.result{margin-top:20px}.bar{height:9px;border-radius:10px;background:#eee;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:#c8102e}.result-row{margin:12px 0}.result-row strong{display:flex;justify-content:space-between;font-size:13px}.footer{text-align:center;padding:24px;border-top:1px solid #eee;color:#777;font-size:12px}
-html.dark-theme .top,html.dark-theme .poll{background:#22252d!important;border-color:#383c46!important;color:#eee!important}html.dark-theme .option{background:#292d36;color:#eee;border-color:#454a56}html.dark-theme .option.selected{background:#42232b;border-color:#c8102e}html.dark-theme .notice{background:#3b3020;color:#f4d9a8}html.dark-theme .bar{background:#414550}
+body{font-family:'IBM Plex Sans Arabic',sans-serif}.top{border-bottom:1px solid #e8e8e8;padding:18px max(16px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-size:21px;font-weight:800}.brand b{color:#c8102e}.nav{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;font-weight:700}.page{width:min(900px,calc(100% - 32px));margin:28px auto 70px}.hero{background:linear-gradient(125deg,#17191f,#30333c);border-radius:12px;padding:30px;color:white}.hero h1{color:white;font-size:clamp(28px,5vw,42px);margin:5px 0}.hero p{color:#ddd;margin:0}.kicker{color:#ff8da0;font-size:12px;font-weight:800}.poll{margin-top:22px;border:1px solid #e7e7e7;border-radius:12px;padding:22px;background:#fff}.poll h2{margin:0 0 5px}.sub{color:#777;font-size:13px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.option{display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:1px solid #e4e4e4;border-radius:9px;background:#fff;cursor:pointer;font:inherit}.option img{width:46px;height:46px;border-radius:7px;object-fit:cover;background:#eee}.option.selected{border:2px solid #c8102e;background:#fff6f7}.option:disabled{cursor:default;opacity:.8}.primary{border:0;background:#c8102e;color:white;padding:11px 22px;border-radius:7px;font:inherit;font-weight:800;cursor:pointer}.primary:disabled{opacity:.45;cursor:not-allowed}.share{border:1px solid #c8102e;background:transparent;color:#c8102e;padding:10px 18px;border-radius:7px;font:inherit;font-weight:800;cursor:pointer;margin-inline-start:8px}.rating{display:inline-block;margin-top:4px;color:#c8102e;font-weight:800}.status{margin-top:12px;font-size:13px;color:#267342}.status.error{color:#b4233b}.notice{margin-top:16px;padding:13px;border-radius:8px;background:#fff4e5;color:#754b12;font-size:13px;line-height:1.7}.result{margin-top:20px}.bar{height:9px;border-radius:10px;background:#eee;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:#c8102e}.result-row{margin:12px 0}.result-row strong{display:flex;justify-content:space-between;font-size:13px}.footer{text-align:center;padding:24px;border-top:1px solid #eee;color:#777;font-size:12px}
+html.dark-theme .top,html.dark-theme .poll{background:#22252d!important;border-color:#383c46!important;color:#eee!important}html.dark-theme .option{background:#292d36;color:#eee;border-color:#454a56}html.dark-theme .option.selected{background:#42232b;border-color:#c8102e}html.dark-theme .share{color:#ff8295;border-color:#ff8295}html.dark-theme .notice{background:#3b3020;color:#f4d9a8}html.dark-theme .bar{background:#414550}
 @media(max-width:700px){.top{flex-direction:column;align-items:flex-start}.options{grid-template-columns:1fr}.page{width:calc(100% - 24px)}}
 </style></head><body><header class="top"><a class="brand" href="index.html">سندرلاند <b>بالعربي</b></a><nav class="nav"><a href="index.html">الرئيسية</a><a href="match-center.html">مركز المباراة</a><a href="stats.html">لوحة الأرقام</a><a href="transfers.html">الانتقالات</a><a href="fan-vote.html">تصويت الجماهير</a></nav></header>
 <main class="page"><section class="hero"><span class="kicker">BLACK CATS · FAN VOICE</span><h1>تصويت الجماهير</h1><p>اختر أفضل لاعب في آخر مباراة لسندرلاند، وشاهد نتائج تصويت الجماهير بعد اعتماد صوتك.</p></section>
-<section class="poll"><span class="kicker">أفضل لاعب في المباراة الأخيرة</span><h2 id="matchTitle">جارٍ تحميل المباراة...</h2><p class="sub" id="matchMeta"></p><div class="options" id="options"></div><button class="primary" id="vote" disabled>اختر لاعبًا أولًا</button><div id="status" class="status" aria-live="polite"></div><div id="results" class="result"></div>
-<div class="notice" id="setupNotice">التصويت الجماعي يحتاج ربط قاعدة بيانات آمنة. جهزت تكامل Supabase وملف SQL؛ سيُفتح التصويت للجميع بعد إضافة رابط المشروع والمفتاح العام في ملف الإعداد.</div></section></main><footer class="footer">سندرلاند بالعربي · صوت الجماهير</footer>
+<section class="poll"><span class="kicker">أفضل لاعب في المباراة الأخيرة</span><h2 id="matchTitle">جارٍ تحميل المباراة...</h2><p class="sub" id="matchMeta"></p><div class="options" id="options"></div><button class="primary" id="vote" disabled>اختر لاعبًا أولًا</button><button class="share" id="shareVote" type="button">شارك التصويت ↗</button><div id="status" class="status" aria-live="polite"></div><div id="results" class="result"></div>
+</section></main><footer class="footer">سندرلاند بالعربي · صوت الجماهير</footer>
 <script src="vote-config.js?v=1"></script>
 <script>
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const config=window.SAFC_VOTE_CONFIG||{};
 const ready=Boolean(config.supabaseUrl&&config.supabaseAnonKey);
 let selected='',pollKey='',voterId='',players=[];
+const candidateMatchId='espn-401915493';
+const candidateRatings=[
+ {name:'Thomas Meunier',rating:7.0},
+ {name:'Nilson Angulo',rating:7.0},
+ {name:'Kevin Danso',rating:6.9},
+ {name:'Nordi Mukiele',rating:6.9},
+ {name:'Jules Ahoka',rating:6.8},
+ {name:'Robin Roefs',rating:6.7}
+];
 const statusEl=document.getElementById('status');
 function status(msg,error=false){statusEl.textContent=msg;statusEl.classList.toggle('error',error)}
 function headers(extra={}){return {'apikey':config.supabaseAnonKey,'Authorization':'Bearer '+config.supabaseAnonKey,'Content-Type':'application/json',...extra}}
@@ -36,14 +45,11 @@ async function init(){
  document.getElementById('matchTitle').textContent='أفضل لاعب أمام '+opponent;
  document.getElementById('matchMeta').textContent=(match.competition||'')+' · '+new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',day:'numeric',month:'long',year:'numeric'}).format(new Date(match.date));
  pollKey=match.id;players=sq.squad||[];
- voterId=localStorage.getItem('safc-voter-id');
- if(!voterId){voterId=crypto.randomUUID();localStorage.setItem('safc-voter-id',voterId)}
- const saved=localStorage.getItem('safc-vote-'+pollKey);
- document.getElementById('options').innerHTML=players.map(p=>'<button type="button" class="option" data-name="'+esc(p.name)+'" '+(saved?'disabled':'')+'>'+(p.image?'<img src="'+esc(p.image)+'" alt="" onerror="this.style.display=\'none\'">':'')+'<span><b>'+esc(p.name)+'</b><br><small>#'+esc(p.number)+' · '+esc(p.role)+'</small></span></button>').join('');
+ if(pollKey!==candidateMatchId){
+   document.getElementById('options').innerHTML=candidateRatings.map(c=>{const p=players.find(x=>x.name===c.name);if(!p)return '';return '<button type="button" class="option" data-name="'+esc(p.name)+'" '+(saved?'disabled':'')+'>'+(p.image?'<img src="'+esc(p.image)+'" alt="" onerror="this.style.display=\\'none\\'">':'')+'<span><b>'+esc(p.name)+'</b><br><small>#'+esc(p.number)+' · '+esc(p.role)+'</small><br><small class="rating">تقييم SofaScore: '+c.rating.toFixed(1)+'</small></span></button>'}).join('');
  document.getElementById('options').addEventListener('click',e=>{const btn=e.target.closest('[data-name]');if(!btn||saved||!ready)return;selected=btn.dataset.name;document.querySelectorAll('.option').forEach(x=>x.classList.toggle('selected',x===btn));document.getElementById('vote').disabled=false;document.getElementById('vote').textContent='تأكيد التصويت'});
  if(saved){document.getElementById('vote').textContent='سبق أن صوتّ من هذا المتصفح';status('تم حفظ اختيارك السابق لهذه المباراة.')}
- if(!ready){document.getElementById('vote').textContent='التصويت غير مفعّل بعد';status('الواجهة جاهزة، وينقصها إعداد قاعدة البيانات لبدء استقبال الأصوات.',true);return}
- document.getElementById('setupNotice').hidden=true;
+ if(!ready){document.getElementById('vote').textContent='التصويت سيفتح قريبًا';status('التصويت غير متاح حاليًا.',true);return}
  if(saved){const btn=document.querySelector('[data-name="'+CSS.escape(saved)+'"]');if(btn)btn.classList.add('selected')}
  await getResults();
 }
@@ -60,3 +66,13 @@ document.getElementById('vote').addEventListener('click',async()=>{
 });
 init().catch(e=>{document.getElementById('matchTitle').textContent='تعذر تحميل مباراة التصويت';status(e.message,true)});
 </script></body></html>
+<script>
+document.getElementById('shareVote').addEventListener('click',async()=>{
+ const shareData={title:'تصويت الجماهير | سندرلاند بالعربي',text:'صوّت لأفضل لاعب في مباراة سندرلاند الأخيرة 🔴⚪️',url:window.location.href};
+ try{
+  if(navigator.share){await navigator.share(shareData);status('تم فتح نافذة المشاركة.');}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.url);status('تم نسخ رابط التصويت للمشاركة.');}
+  else{status('انسخ رابط الصفحة وشاركه مع جماهير سندرلاند.');}
+ }catch(e){if(e.name!=='AbortError')status('تعذرت المشاركة من هذا الجهاز.',true);}
+});
+</script>
