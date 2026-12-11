@@ -4,7 +4,7 @@ const crypto=require("node:crypto");
 const SITE="https://sunderlandarabic.github.io/";
 const MODEL=process.env.GEMINI_MODEL||"gemini-3.5-flash-lite";
 // نقطة انطلاق الإطلاق: منتصف الليل بتوقيت مكة يوم 10 ديسمبر 2026؛ لا نسحب تراكم الأخبار الأقدم.
-const BOOTSTRAP_CUTOFF=Date.parse("2026-12-09T21:00:00Z");
+const BOOTSTRAP_CUTOFF=Date.parse("2026-12-11T02:59:46.000Z");
 const officialBodyByUrl=new Map();
 const SOURCES=[
  {name:"Roker Report",url:"https://rokerreport.sbnation.com/rss/index.xml",host:"rokerreport.sbnation.com"},
@@ -17,7 +17,26 @@ const tag=(s,n)=>{const m=s.match(new RegExp("<"+n+"(?:\\s[^>]*)?>([\\s\\S]*?)</
 const url=s=>{try{const u=new URL(s);if(!/^https?:$/.test(u.protocol))return"";u.hash="";u.hostname=u.hostname.toLowerCase().replace(/^www\./,"");for(const k of [...u.searchParams.keys()])if(k.startsWith("utm_"))u.searchParams.delete(k);u.pathname=u.pathname.replace(/\/$/,"")||"/";return u.href}catch{return""}};
 const sourceFor=u=>{try{const h=new URL(u).hostname.replace(/^www\./,"");return SOURCES.find(s=>s.host===h)}catch{return null}};
 function titleKey(s){return String(s||"").normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").replace(/[^\p{L}\p{N}]+/gu," ").trim()}
-async function get(u,ms=30000){const r=await fetch(u,{headers:{"User-Agent":"SunderlandArabicNewsBot/2.0","Accept":"text/html,application/xml,application/rss+xml,text/plain,*/*"},signal:AbortSignal.timeout(ms)});if(!r.ok)throw Error("HTTP "+r.status+" "+u);return {text:await r.text(),url:r.url}}
+async function get(u,ms=30000){
+ let last;
+ for(let attempt=1;attempt<=3;attempt++){
+  try{
+   const r=await fetch(u,{headers:{"User-Agent":"SunderlandArabicNewsBot/2.0","Accept":"text/html,application/xml,application/rss+xml,text/plain,*/*"},signal:AbortSignal.timeout(ms)});
+   if(!r.ok){
+    const error=Error("HTTP "+r.status+" "+u);
+    if(attempt<3&&(r.status===408||r.status===429||r.status>=500)){last=error;await new Promise(resolve=>setTimeout(resolve,900*attempt));continue}
+    throw error;
+   }
+   return {text:await r.text(),url:r.url};
+  }catch(e){
+   last=e;
+   const retryable=/fetch failed|network|timeout|aborted|ECONNRESET|ETIMEDOUT|EAI_AGAIN/i.test(String(e.message||e));
+   if(attempt>=3||!retryable)throw e;
+   await new Promise(resolve=>setTimeout(resolve,900*attempt));
+  }
+ }
+ throw last||Error("تعذر جلب المصدر بعد ثلاث محاولات: "+u);
+}
 function rss(xml,src){const out=[];for(const b of xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi)||[]){let link=tag(b,"link")||b.match(/<link\b[^>]*href=["']([^"']+)/i)?.[1]||"";link=url(link);const title=clean(tag(b,"title"));const date=Date.parse(tag(b,"pubDate")||tag(b,"published")||tag(b,"updated"));if(!link||!title||!Number.isFinite(date)||sourceFor(link)?.name!==src.name)continue;if(src.name==="Sunderland Echo"&&!new URL(link).pathname.includes("/sport/football/sunderland-afc/"))continue;if(src.name==="Roker Report"&&!/sunderland|black cats|safc|le bris|mackem|roker/i.test(title+" "+link))continue;out.push({source:src.name,title,url:link,publishedAt:new Date(date).toISOString()})}return out}
 function isBoilerplateText(value){
  const t=String(value||"").normalize("NFKC").toLowerCase();
@@ -230,7 +249,12 @@ async function main(){
   queueByUrl.set(key,{...item,...previous,url:key,firstSeenAt:previous.firstSeenAt||item.firstSeenAt||new Date(ts).toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
  }
  const found=await discover();report.sources=found.status;report.discovered=found.items.length;
-  if(!found.status.some(x=>x.ok))throw Error("تعذر الوصول إلى جميع مصادر الأخبار؛ أوقفنا التشغيل بدل إظهار نجاح وهمي. "+JSON.stringify(found.status));
+  if(found.status.length!==SOURCES.length||found.status.some(x=>!x.ok)){
+  report.finishedAt=new Date().toISOString();
+  fs.mkdirSync(".github",{recursive:true});
+  fs.writeFileSync(".github/news-engine-v2-report.json",JSON.stringify(report,null,2)+"\n");
+  throw Error("فشل فحص مصدر واحد أو أكثر؛ لن نسجل التشغيل كنجاح. "+JSON.stringify(found.status));
+ }
  for(const x of found.items){
   const ts=Date.parse(x.publishedAt),existing=archiveByUrl.get(x.url);
   if(!Number.isFinite(ts)||ts<cutoff||ts>now+86400000||existing?.reportReady===true)continue;

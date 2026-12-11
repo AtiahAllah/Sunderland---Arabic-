@@ -34,12 +34,12 @@ jobs:
         run: |
           node --check scripts/news-engine-v2.js
           node scripts/news-engine-v2.js --self-test
-      - name: Process, translate and validate new articles
+      - name: Process, translate and validate new articles\n        # فحص المصادر الثلاثة إلزامي؛ كل تشغيل يعيد محاولة الجلب كل 15 دقيقة.
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
           NEWS_ENGINE_MODE: live
-          NEWS_ENGINE_MAX_ITEMS: "3"
+          NEWS_ENGINE_MAX_ITEMS: "5"
         run: node scripts/news-engine-v2.js
       - name: Save archive, article pages and retry queue
         run: |
