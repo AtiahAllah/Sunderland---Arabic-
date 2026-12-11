@@ -4219,6 +4219,42 @@
       "titleAr": "نجم ساندرلاند الصاعد: سأبذل أقصى جهدي لحجز مقعد في الفريق الأول وسط إعارتي الحالية في الدوري الإنجليزي",
       "backfillPending": false,
       "updatedAt": "2026-12-11T02:48:17.992Z"
+    },
+    "75de386b064d0ca6d1dd": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-ac-milan-europa-league-9499420",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 448,
+      "titleAr": "ريجيس لي بريس يوضح رسالته للاعبي الفريق بعد الهزيمة المؤلمة أمام ميلان",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T07:13:36.665Z"
+    },
+    "5ed9621fa153eaeadbad": {
+      "url": "https://rokerreport.sbnation.com/features/161934/matchday-musings-sunderland-swatted-aside-as-milan-ease-to-victory",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 449,
+      "titleAr": "سندرلاند يسقط بثلاثية نظيفة أمام ميلان في الدوري الأوروبي",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T07:13:37.230Z"
+    },
+    "266a556332910ddb96e0": {
+      "url": "https://rokerreport.sbnation.com/opinion/161939/2-up-2-down-no-milanese-miracle-as-sunderland-slide-to-defeat",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 450,
+      "titleAr": "صدمة في ميلانو: سندرلاند يتعثر بسقوط هادئ بعيداً عن المعجزة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T07:13:37.757Z"
+    },
+    "6eef07256a3930e16b05": {
+      "url": "https://rokerreport.sbnation.com/opinion/161990/talking-points-sunderlands-san-siro-sojourn-turns-sour",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 451,
+      "titleAr": "رحلة سندرلاند إلى سان سيرو تتحول إلى كابوس",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T07:13:38.290Z"
     }
   },
   "telegramBackfillAll": false,
