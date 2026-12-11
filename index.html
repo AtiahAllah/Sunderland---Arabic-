@@ -200,6 +200,16 @@
         padding: 10px 3px;
       }
     }
+
+    .feature-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .feature-hub{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid #e8e8e8;border-radius:7px;background:#fff;transition:.2s}
+    .feature-hub:hover{border-color:#c8102e;transform:translateY(-3px)}
+    .feature-hub span{font-size:11px;color:#c8102e;font-weight:800;letter-spacing:.5px}
+    .feature-hub strong{font-size:20px;color:#171717}
+    .feature-hub small{font-size:13px;color:#777;min-height:42px}
+    .feature-hub b{font-size:13px;color:#c8102e}
+    @media(max-width:700px){.feature-hub-grid{grid-template-columns:1fr}.feature-hub{padding:16px}}
+
   </style>
   <script src="/theme.js?v=2" defer></script>
 </head>
@@ -272,6 +282,16 @@
       <span>أخبار · مباريات · إحصائيات · تغطية مستمرة</span>
       <span>باللغة العربية</span>
     </div>
+
+
+    <section class="feature-hubs" aria-label="مراكز الموقع">
+      <div class="section-heading"><h2>مراكز سندرلاند بالعربي</h2><span>أرقام · انتقالات · صوت الجماهير</span></div>
+      <div class="feature-hub-grid">
+        <a class="feature-hub" href="stats.html"><span>01 · DATA</span><strong>لوحة الأرقام</strong><small>إحصائيات الفريق واللاعبين ونتائج الموسم</small><b>استكشف الأرقام ←</b></a>
+        <a class="feature-hub" href="transfers.html"><span>02 · TRANSFERS</span><strong>مركز الانتقالات</strong><small>الصفقات الرسمية والتقارير والشائعات</small><b>تابع الانتقالات ←</b></a>
+        <a class="feature-hub" href="fan-vote.html"><span>03 · FANS</span><strong>تصويت الجماهير</strong><small>اختر أفضل لاعب وشارك برأيك</small><b>شارك في التصويت ←</b></a>
+      </div>
+    </section>
 
     <!-- NEWS -->
     <section id="news">
