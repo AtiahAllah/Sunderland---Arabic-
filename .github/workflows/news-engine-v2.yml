@@ -48,7 +48,22 @@ jobs:
           git add news.json news-pending.json news/
           if ! git diff --cached --quiet; then
             git commit -m "تحديث أرشيف أخبار سندرلاند عبر المحرك الجديد"
-            git push
+            branch="${GITHUB_REF_NAME}"
+            pushed=false
+            for attempt in 1 2 3; do
+              echo "مزامنة الفرع قبل الحفظ - المحاولة ${attempt}/3"
+              git fetch origin "${branch}"
+              git rebase "origin/${branch}"
+              if git push origin "HEAD:${branch}"; then
+                pushed=true
+                break
+              fi
+              sleep 3
+            done
+            if [ "${pushed}" != "true" ]; then
+              echo "تعذر حفظ تحديث الأخبار بعد ثلاث محاولات."
+              exit 1
+            fi
           else
             echo "لا توجد تغييرات في الأرشيف أو قائمة الانتظار."
           fi
