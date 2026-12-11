@@ -308,10 +308,10 @@
     "publishedAt": "2026-12-11T15:32:51.000Z",
     "summary": "Sunderland’s FA Cup third round tie with Middlesbrough has been selected for live television broadcast.",
     "firstSeenAt": "2026-12-11T16:00:25.436Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T16:15:54.292Z",
-    "pendingAttemptedAt": "2026-12-11T16:00:54.292Z",
-    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T17:51:12.181Z",
+    "pendingAttemptedAt": "2026-12-11T17:21:12.181Z",
+    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-middlesbrough-fa-cup-tie-live-broadcast-9501046"
   },
   {
     "source": "SAFC Official",
@@ -322,9 +322,21 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/78e26780-f484-11f1-9d8e-23f94f9a849e.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T16:00:25.436Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T17:51:13.525Z",
+    "pendingAttemptedAt": "2026-12-11T17:21:13.525Z",
+    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/11/roefs-on-track-for-superb-fpl-season"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "‘Struggled a great deal’ - How the Italian press rated Sunderland’s squad after AC Milan loss",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-9500727",
+    "publishedAt": "2026-12-11T16:00:25.000Z",
+    "summary": "Sunderland were beaten 3-0 by AC Milan on Thursday",
+    "firstSeenAt": "2026-12-11T17:20:44.545Z",
     "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T16:16:30.215Z",
-    "pendingAttemptedAt": "2026-12-11T16:01:30.215Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 656/10920"
+    "nextAttemptAt": "2026-12-11T17:36:11.836Z",
+    "pendingAttemptedAt": "2026-12-11T17:21:11.836Z",
+    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-9500727"
   }
 ]
