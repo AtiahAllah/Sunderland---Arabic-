@@ -1,7 +1,7 @@
 {
   "season": "2026/2027",
   "cutoff": "2026-12-11",
-  "cutoffLabel": "حتى نهاية مباراة ميلان · 10 ديسمبر 2026",
+  "cutoffLabel": "من بداية الموسم حتى الآن",
   "source": "11v11 match record, FBref all competitions, FlashSport match-sheet stats",
   "sources": {
     "results": "https://www.11v11.com/teams/sunderland/tab/matches/",
@@ -257,4 +257,4 @@
     ]
   },
   "updatedAt": "2026-12-11T04:53:53.562Z"
-}\n
+}
