@@ -37,7 +37,23 @@ async function get(u,ms=30000){
  }
  throw last||Error("تعذر جلب المصدر بعد ثلاث محاولات: "+u);
 }
-function rss(xml,src){const out=[];for(const b of xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi)||[]){let link=tag(b,"link")||b.match(/<link\b[^>]*href=["']([^"']+)/i)?.[1]||"";link=url(link);const title=clean(tag(b,"title"));const date=Date.parse(tag(b,"pubDate")||tag(b,"published")||tag(b,"updated"));if(!link||!title||!Number.isFinite(date)||sourceFor(link)?.name!==src.name)continue;if(src.name==="Sunderland Echo"&&!new URL(link).pathname.includes("/sport/football/sunderland-afc/"))continue;if(src.name==="Roker Report"&&!/sunderland|black cats|safc|le bris|mackem|roker/i.test(title+" "+link))continue;out.push({source:src.name,title,url:link,publishedAt:new Date(date).toISOString()})}return out}
+function rss(xml,src){
+ const out=[];
+ for(const b of xml.match(/<(item|entry)\\b[\\s\\S]*?<\\/\\1>/gi)||[]){
+  let link=tag(b,"link")||b.match(/<link\\b[^>]*href=["']([^"']+)/i)?.[1]||"";
+  link=url(link);
+  const title=clean(tag(b,"title"));
+  const date=Date.parse(tag(b,"pubDate")||tag(b,"published")||tag(b,"updated"));
+  if(!link||!title||!Number.isFinite(date)||sourceFor(link)?.name!==src.name)continue;
+  if(src.name==="Sunderland Echo"&&!new URL(link).pathname.includes("/sport/football/sunderland-afc/"))continue;
+  if(src.name==="Roker Report"&&!/sunderland|black cats|safc|le bris|mackem|roker/i.test(title+" "+link))continue;
+  const rawBody=tag(b,"content:encoded")||tag(b,"content")||tag(b,"description")||tag(b,"summary");
+  const feedText=bodyText(rawBody);
+  const p=feedText.split(/\\n\\n+/).filter(Boolean);
+  out.push({source:src.name,title,url:link,publishedAt:new Date(date).toISOString(),...(usable(feedText,p)?{feedText}:{}),summary:clean(tag(b,"description")).slice(0,1800)});
+ }
+ return out;
+}
 function isBoilerplateText(value){
  const t=String(value||"").normalize("NFKC").toLowerCase();
  return /please be respectful when interacting|community guidelines|move to the ["']?my profile|keyboard shortcuts|report a correction|moderation@sbnation|support@sbnation|gamblinghelp|gambling problem|1[-\s]?800[-\s]?gambler|fanduel\.com|mdgamblinghelp|ccpg\.org|penske media|vm publishing|all rights reserved|privacy policy|cookie policy|terms of use|إرشادات المجتمع|ملفي الشخصي|مفتاح c للتمرير|مشكلة تتعلق بالقمار|مشكلة القمار|حقوق النشر|جميع الحقوق محفوظة|سياسة الخصوصية|شروط الاستخدام|فاندويل|فن ديويل|التنمر من أي نوع|هو صحفي متخصص|هي صحفية متخصصة|صحفي رياضي متخصص|محرر الشؤون الرياضية|بصفته صوتا موثوقا|بصفته صوتًا موثوقًا|وباعتباره صوتا موثوقا|وباعتباره صوتًا موثوقًا|تغطية صحيفة.*برعاية|تغطية سندرلاند إيكو.*برعاية|مزود خدمات التنقل|تفضل بزيارة صالة العرض|الاشتراك الرقمي|اشتراكك الرقمي|الوصول غير المحدود|مكافآت الولاء|mobility care solutions|healthcare matters|health care matters|rokerreport\.sbnation|sunderlandecho\.com|https?:\/\/|www\./i.test(t);
@@ -84,6 +100,13 @@ function extractGamechangerText(record){
  return usable(combined,p)?combined:"";
 }
 async function article(item){
+ if(item.feedText){
+  const feedParagraphs=String(item.feedText).split(/\\n\\n+/).map(x=>x.trim()).filter(Boolean);
+  if(usable(item.feedText,feedParagraphs)){
+   console.log("V2 full article body from RSS: "+item.feedText.length+" chars");
+   return {...item,originalText:item.feedText.slice(0,26000),originalParagraphs:feedParagraphs.length,method:"rss-full-content"};
+  }
+ }
  const official=officialBodyByUrl.get(url(item.url));
  if(official?.articleText){
   const p=official.articleText.split(/\\n\\n+/).filter(Boolean);
