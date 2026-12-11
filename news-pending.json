@@ -189,17 +189,6 @@
     "nextAttemptAt": ""
   },
   {
-    "source": "Sunderland Echo",
-    "title": "Sunderland starlet ‘going to do the most’ to secure Black Cats first team role amid ongoing EFL loan stint",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-matty-young-9498216",
-    "publishedAt": "2026-12-10T14:40:24.000Z",
-    "firstSeenAt": "2026-12-10T14:52:48.438Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-10T15:07:50.707Z",
-    "pendingAttemptedAt": "2026-12-10T14:52:50.707Z",
-    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-  },
-  {
     "source": "SAFC Official",
     "title": "Sunderland Limited: Financial Results for 2025-26",
     "url": "https://safc.com/news/2026/december/10/sunderland-limited--financial-results-for-2025-26",
@@ -252,24 +241,6 @@
     "nextAttemptAt": "2026-12-11T03:32:59.482Z",
     "pendingAttemptedAt": "2026-12-11T02:32:59.482Z",
     "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/regis-le-bris-sunderland-ac-milan-9498725"
-  },
-  {
-    "source": "Sunderland Echo",
-    "title": "Kevin Phillips explains key boost AC Milan clash could offer Sunderland ahead of Nottingham Forest showdown",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-ac-milan-nottingham-forest-9496422",
-    "publishedAt": "2026-12-10T15:00:52.000Z",
-    "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
-  },
-  {
-    "source": "Sunderland Echo",
-    "title": "Finance chief issues statement as Sunderland AFC release financial accounts ahead of AC Milan clash - including £231.6m record",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/finance-chiefs-sunderland-ac-milan-financial-accounts-9498442",
-    "publishedAt": "2026-12-10T14:55:15.000Z",
-    "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
   },
   {
     "source": "SAFC Official",
