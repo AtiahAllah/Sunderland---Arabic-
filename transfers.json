@@ -57,31 +57,30 @@
   "departures": [
     {
       "name": "Niall Huggins",
-      "to": "—",
+      "to": "أصبح لاعبًا حرًا",
       "type": "انتقال حر"
     },
     {
       "name": "Lutsharel Geertruida",
-      "to": "—",
+      "to": "أصبح لاعبًا حرًا",
       "type": "انتقال حر",
       "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Go_Ahead_Eagles_-_Feyenoord_-_53679251479_%28Lutsharel_Geertruida%29.jpg"
     },
     {
       "name": "Dan Neil",
-      "to": "—",
+      "to": "أصبح لاعبًا حرًا",
       "type": "انتقال حر"
     },
     {
       "name": "Bertrand Traoré",
-      "to": "—",
+      "to": "أصبح لاعبًا حرًا",
       "type": "انتقال حر",
       "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bertrand_Traor%C3%A9_2019.jpg"
     },
     {
       "name": "Harrison Jones",
       "to": "Peterborough United",
-      "type": "انتقال نهائي",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Sarah_Harrison_and_Quincy_Jones.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      "type": "انتقال نهائي"
     },
     {
       "name": "Zak Johnson",
