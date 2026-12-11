@@ -399,7 +399,7 @@ jobs:
                 .sort((a, b) => new Date(a.date) - new Date(b.date));
               seasonStats.updatedAt = new Date().toISOString();
               seasonStats.cutoff = new Date().toISOString().slice(0, 10);
-              fs.writeFileSync(statsPath, JSON.stringify(seasonStats, null, 2) + "\\n");
+              fs.writeFileSync(statsPath, JSON.stringify(seasonStats, null, 2) + "\n");
               console.log("تم تحديث سجل الموسم:", seasonStats.matches.length, "مباراة");
             } catch (error) {
               console.log("تعذر تحديث سجل الموسم تلقائيًا:", error.message);
