@@ -562,11 +562,15 @@ async function loadNews() {
 
     renderBreakingNews(validNews);
 
-    const latestNews = [...validNews].sort((a, b) => {
-      const dateA = new Date(a.publishedAt || a.date || 0).getTime() || 0;
-      const dateB = new Date(b.publishedAt || b.date || 0).getTime() || 0;
-      return dateB - dateA;
-    }).slice(0, 1);
+    // الصفحة الرئيسية تعرض أحدث خبر تتوفر له صورة صالحة؛ الأرشيف يحتفظ بكل الأخبار.
+    const latestNews = [...validNews]
+      .filter(item => /^https?:\/\//i.test(String(item.image || '').trim()))
+      .sort((a, b) => {
+        const dateA = new Date(a.publishedAt || a.date || 0).getTime() || 0;
+        const dateB = new Date(b.publishedAt || b.date || 0).getTime() || 0;
+        return dateB - dateA;
+      })
+      .slice(0, 1);
 
     if (featured) {
       featured.innerHTML = latestNews.length
