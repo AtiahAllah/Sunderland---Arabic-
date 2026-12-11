@@ -172,14 +172,15 @@ async function discover(){
 }
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function articlePage(item){
- const title=escapeHtml(item.titleAr),summary=escapeHtml(item.summaryAr),image=escapeHtml(item.image||""),source=escapeHtml(item.url);
+ const title=escapeHtml(item.titleAr),summary=escapeHtml(item.summaryAr),image=escapeHtml(decode(decode(item.image||"").trim())),source=escapeHtml(item.url);
  const body=item.paragraphs.map(p=>"<p>"+escapeHtml(p)+"</p>").join("\n");
  return [
  "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
  "<meta name=\"theme-color\" content=\"#c8102e\"><title>"+title+" | سندرلاند بالعربي</title>",
  "<meta name=\"description\" content=\""+summary+"\"><meta property=\"og:type\" content=\"article\"><meta property=\"og:site_name\" content=\"سندرلاند بالعربي\">",
  "<meta property=\"og:title\" content=\""+title+"\"><meta property=\"og:description\" content=\""+summary+"\"><meta property=\"og:url\" content=\""+escapeHtml(item.shareUrl)+"\">",
- (image?"<meta property=\"og:image\" content=\""+image+"\">":""),
+ (image?"<meta property=\"og:image\" content=\""+image+"\"><meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\"><meta property=\"og:image:alt\" content=\""+title+"\">":"") ,
+ "<meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\""+title+"\"><meta name=\"twitter:description\" content=\""+summary+"\">"+(image?"<meta name=\"twitter:image\" content=\""+image+"\">":"") ,
  "<link rel=\"canonical\" href=\""+escapeHtml(item.shareUrl)+"\"><style>",
  "*{box-sizing:border-box}body{margin:0;background:#f7f7f7;color:#171717;font-family:Arial,sans-serif;line-height:2}",
  ".wrap{max-width:850px;margin:32px auto;padding:24px;background:#fff;border-radius:14px}",
@@ -261,7 +262,7 @@ async function main(){
  }
  if(mode==="live"){
   fs.mkdirSync("news",{recursive:true});
-  for(const item of newItems){fs.writeFileSync(item.articlePath,articlePage(item),"utf8");archiveByUrl.set(url(item.url),item);report.archiveWrites++}
+  for(const item of archiveByUrl.values()){if(item.reportReady===true&&item.articlePath&&Array.isArray(item.paragraphs)){fs.writeFileSync(item.articlePath,articlePage(item),"utf8");report.archiveWrites++}}
   if(newItems.length){archive=[...archiveByUrl.values()].sort((a,b)=>(Date.parse(b.publishedAt||b.date||"")||0)-(Date.parse(a.publishedAt||a.date||"")||0));fs.writeFileSync(archivePath,JSON.stringify(archive,null,2)+"\n","utf8")}
   const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&ts>=BOOTSTRAP_CUTOFF&&ts<=Date.now()+86400000});
   fs.writeFileSync(queuePath,JSON.stringify(pending,null,2)+"\n","utf8");
