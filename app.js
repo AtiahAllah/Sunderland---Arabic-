@@ -562,17 +562,20 @@ async function loadNews() {
 
     renderBreakingNews(validNews);
 
-    const latestNews = validNews.slice(0, 5);
+    const latestNews = [...validNews].sort((a, b) => {
+      const dateA = new Date(a.publishedAt || a.date || 0).getTime() || 0;
+      const dateB = new Date(b.publishedAt || b.date || 0).getTime() || 0;
+      return dateB - dateA;
+    }).slice(0, 1);
 
     if (featured) {
-      featured.innerHTML = newsCard(latestNews[0], true);
+      featured.innerHTML = latestNews.length
+        ? newsCard(latestNews[0], true)
+        : '<p>لا توجد أخبار منشورة حاليًا.</p>';
     }
 
     if (newsGrid) {
-      newsGrid.innerHTML = latestNews
-        .slice(1)
-        .map(item => newsCard(item))
-        .join('');
+      newsGrid.innerHTML = '';
     }
 
   } catch (error) {
