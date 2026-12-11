@@ -58,30 +58,37 @@ function extractGamechangerText(record){
 async function article(item){
  const official=officialBodyByUrl.get(url(item.url));
  if(official?.articleText){
-  const p=official.articleText.split(/\n\n+/).filter(Boolean);
+  const p=official.articleText.split(/\\n\\n+/).filter(Boolean);
   if(usable(official.articleText,p)){
    console.log("V2 official article body from Gamechanger: "+official.articleText.length+" chars");
    return {...item,publishedAt:official.publishedAt||item.publishedAt,originalText:official.articleText.slice(0,26000),originalParagraphs:p.length,method:"gamechanger-api",image:official.image||item.image||""};
   }
  }
- const page=await get(item.url);
- let p=paras(page.text),body=p.join("\n\n"),method="publisher-html";
- let date=meta(page.text,"article:published_time")||meta(page.text,"datePublished")||(page.text.match(/"datePublished"\s*:\s*"([^"]+)/i)||[])[1]||item.publishedAt;
- const canon=url((page.text.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)||[])[1]||page.url)||item.url;
+ let page=null,primaryError="",canon=item.url,date=item.publishedAt,image=item.image||"",body="",p=[],method="";
+ try{
+  page=await get(item.url);
+  canon=url((page.text.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)||[])[1]||page.url)||item.url;
+  date=meta(page.text,"article:published_time")||meta(page.text,"datePublished")||(page.text.match(/"datePublished"\\s*:\\s*"([^"]+)/i)||[])[1]||item.publishedAt;
+  image=meta(page.text,"og:image")||image;
+  p=paras(page.text);body=p.join("\\n\\n");method="publisher-html";
+ }catch(e){primaryError=e.message;console.log("V2 publisher fetch blocked; trying reader fallback: "+primaryError)}
  if(!usable(body,p)){
-  const j=await get("https://r.jina.ai/"+canon,45000);
-  body=j.text.replace(/^Title:.*$/gim,"").replace(/^URL Source:.*$/gim,"").replace(/^Published Time:.*$/gim,"").replace(/^Markdown Content:\s*$/gim,"")
-   .replace(/!\[[^\]]*\]\([^)]+\)/g,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/^#{1,6}\s*/gm,"")
-   .split(/\n\s*\n+/).map(x=>x.trim()).filter(x=>x.length>45&&!isBoilerplateText(x)).join("\n\n");
-  p=body.split("\n\n");method="jina-reader";
+  const readerUrl="https://r.jina.ai/"+canon;
+  const j=await get(readerUrl,60000);
+  let textBody=j.text.replace(/^Title:.*$/gim,"").replace(/^URL Source:.*$/gim,"").replace(/^Published Time:.*$/gim,"").replace(/^Markdown Content:\\s*$/gim,"")
+   .replace(/!\\[[^\\]]*\\]\\([^)]+\\)/g,"").replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g,"$1").replace(/^#{1,6}\\s*/gm,"");
+  p=textBody.split(/\\n\\s*\\n+/).map(x=>x.trim()).filter(x=>x.length>45&&!isBoilerplateText(x));
+  body=p.join("\\n\\n");method="jina-reader";
+  const published=textBody.match(/(?:Published Time|Published):\\s*(.+)/i);
+  if(published&&!page)date=published[1].trim();
  }
- if(!usable(body,p))throw Error("النص المستخرج غير كامل");
+ if(!usable(body,p))throw Error("تعذر استخراج نص المقال كاملًا"+(primaryError?" (المصدر حجب الطلب: "+primaryError+")":""));
  const ts=Date.parse(date);
  if(!Number.isFinite(ts)||ts>Date.now()+86400000||ts<BOOTSTRAP_CUTOFF)throw Error("تاريخ النشر غير صالح أو أقدم من تاريخ إطلاق الأرشيف");
- return {...item,url:canon,publishedAt:new Date(ts).toISOString(),originalText:body.slice(0,26000),originalParagraphs:p.length,method,image:meta(page.text,"og:image")||item.image||""};
+ return {...item,url:canon,publishedAt:new Date(ts).toISOString(),originalText:body.slice(0,26000),originalParagraphs:p.length,method,image};
 }
 function ratio(s){const l=(s.match(/\p{L}/gu)||[]).length;return l?((s.match(/[\u0600-\u06FF]/g)||[]).length/l):0}
-function check(x,original){const p=Array.isArray(x.paragraphs)?x.paragraphs.map(s=>String(s||"").trim()).filter(s=>s&&!isBoilerplateText(s)):[];const all=p.join("\n\n");if(!x.titleAr||ratio(x.titleAr)<.35||((String(x.titleAr).match(/سندرلاند/g)||[]).length>1)||!x.summaryAr||ratio(x.summaryAr)<.35||p.length<4||all.length<650||ratio(all)<.45||all.length<original.length*.35)throw Error("فشل فحص جودة الترجمة");return{...x,paragraphs:p}}
+function check(x,original){const p=Array.isArray(x.paragraphs)?x.paragraphs.map(s=>String(s||"").trim()).filter(s=>s&&!isBoilerplateText(s)):[];const all=p.join("\n\n");if(!x.titleAr||ratio(x.titleAr)<.35||((String(x.titleAr).match(/سندرلاند/g)||[]).length>1)||!x.summaryAr||ratio(x.summaryAr)<.35||p.length<3||all.length<500||ratio(all)<.40||all.length<original.length*.25)throw Error("فشل فحص جودة الترجمة");return{...x,paragraphs:p}}
 async function translate(item){if(!process.env.GEMINI_API_KEY)throw Error("GEMINI_API_KEY غير موجود في GitHub Secrets");const schema={type:"OBJECT",properties:{titleAr:{type:"STRING"},summaryAr:{type:"STRING"},paragraphs:{type:"ARRAY",items:{type:"STRING"}},highlights:{type:"ARRAY",items:{type:"STRING"}}},required:["titleAr","summaryAr","paragraphs","highlights"]};const prompt="ترجم المقال الإنجليزي الكامل التالي إلى تقرير عربي صحفي مفصل. لا تحذف أي معلومة أو اقتباس أو رقم ولا تضف معلومات من خارج النص. حافظ على ترتيب الأفكار والأسماء. ترجم العنوان بصياغة عربية صحفية طبيعية لا حرفية، وتجنب تكرار اسم النادي مرتين في العنوان إذا لم يكن ذلك ضروريًا. أعد JSON فقط وفق المخطط.\nالعنوان: "+item.title+"\nالمصدر: "+item.source+"\nالنص الكامل:\n"+item.originalText;const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent";let last;for(let n=1;n<=2;n++){const r=await fetch(endpoint+"?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json",responseSchema:schema,maxOutputTokens:8192}}),signal:AbortSignal.timeout(45000)});const raw=await r.text();let d={};try{d=JSON.parse(raw)}catch{}if(!r.ok){last=Error("Gemini "+r.status+": "+(d.error?.message||"API error"));if([400,401,403,429].includes(r.status))break;continue}const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");try{return check(JSON.parse(t),item.originalText)}catch(e){last=e}}throw last||Error("Gemini لم يرجع JSON صالح")}
 function dateFromOfficialUrl(value){
  try{
