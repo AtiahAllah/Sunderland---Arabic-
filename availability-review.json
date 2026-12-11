@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-10T07:31:54.740Z",
-  "updatedLabel": "١٠ ديسمبر ٢٠٢٦",
+  "updatedAt": "2026-12-11T07:26:28.390Z",
+  "updatedLabel": "١١ ديسمبر ٢٠٢٦",
   "note": "هذه مرشحات من مصادر صحفية وليست حالات معتمدة. راجع الرابط قبل إضافتها إلى مركز الغيابات.",
-  "candidates": []
+  "candidates": [
+    {
+      "name": "نواه صديقي",
+      "type": "injury",
+      "source": "Sunderland Echo",
+      "title": "Régis Le Bris issues Noah Sadiki and Reinildo update after Sunderland’s AC Milan defeat",
+      "sourceUrl": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-team-news-9499405",
+      "sourceDate": "2026-12-10T22:53:43.000Z",
+      "excerpt": "Régis Le Bris issues Noah Sadiki and Reinildo update after Sunderland’s AC Milan defeat تحديثات مصيرية بشأن الإصابات بعد الخسارة أمام ميلان كشف المدرب ريجيس لي بري عن موقف رينيلدو ونوا صاديكي من المشاركة في المباراة المقبلة ضد نوتنغهام فورست، وذلك عقب الهزيمة أمام إيه سي ميلان. أكد الفرنسي"
+    }
+  ]
 }
