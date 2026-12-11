@@ -1,7 +1,7 @@
 (function () {
   const key = 'sunderlandArabicTheme';
-  let saved = 'light';
-  try { saved = localStorage.getItem(key) || 'light'; } catch (_) {}
+  let saved = 'dark';
+  try { saved = localStorage.getItem(key) || 'dark'; } catch (_) {}
   const root = document.documentElement;
   const style = document.createElement('style');
   style.textContent = `
