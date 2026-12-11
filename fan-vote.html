@@ -44,13 +44,44 @@ async function init(){
  const opponent=/sunderland/i.test(match.home)?match.away:match.home;
  document.getElementById('matchTitle').textContent='أفضل لاعب أمام '+opponent;
  document.getElementById('matchMeta').textContent=(match.competition||'')+' · '+new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',day:'numeric',month:'long',year:'numeric'}).format(new Date(match.date));
- pollKey=match.id;players=sq.squad||[];
+ pollKey=match.id;
+ players=sq.squad||[];
  if(pollKey!==candidateMatchId){
-   document.getElementById('options').innerHTML=candidateRatings.map(c=>{const p=players.find(x=>x.name===c.name);if(!p)return '';return '<button type="button" class="option" data-name="'+esc(p.name)+'" '+(saved?'disabled':'')+'>'+(p.image?'<img src="'+esc(p.image)+'" alt="" onerror="this.style.display=\\'none\\'">':'')+'<span><b>'+esc(p.name)+'</b><br><small>#'+esc(p.number)+' · '+esc(p.role)+'</small><br><small class="rating">تقييم SofaScore: '+c.rating.toFixed(1)+'</small></span></button>'}).join('');
- document.getElementById('options').addEventListener('click',e=>{const btn=e.target.closest('[data-name]');if(!btn||saved||!ready)return;selected=btn.dataset.name;document.querySelectorAll('.option').forEach(x=>x.classList.toggle('selected',x===btn));document.getElementById('vote').disabled=false;document.getElementById('vote').textContent='تأكيد التصويت'});
- if(saved){document.getElementById('vote').textContent='سبق أن صوتّ من هذا المتصفح';status('تم حفظ اختيارك السابق لهذه المباراة.')}
- if(!ready){document.getElementById('vote').textContent='التصويت سيفتح قريبًا';status('التصويت غير متاح حاليًا.',true);return}
- if(saved){const btn=document.querySelector('[data-name="'+CSS.escape(saved)+'"]');if(btn)btn.classList.add('selected')}
+  document.getElementById('options').innerHTML='';
+  document.getElementById('vote').disabled=true;
+  document.getElementById('vote').textContent='تُحدّث قائمة المرشحين';
+  status('تقييمات آخر مباراة لم تُحدّث بعد.',true);
+  return;
+ }
+ voterId=localStorage.getItem('safc-voter-id');
+ if(!voterId){voterId=crypto.randomUUID();localStorage.setItem('safc-voter-id',voterId)}
+ const saved=localStorage.getItem('safc-vote-'+pollKey);
+ document.getElementById('options').innerHTML=candidateRatings.map(c=>{
+  const p=players.find(x=>x.name===c.name);
+  if(!p)return '';
+  return '<button type="button" class="option" data-name="'+esc(p.name)+'" '+(saved?'disabled':'')+'>'+(p.image?'<img src="'+esc(p.image)+'" alt="" onerror="this.style.display=\\'none\\'">':'')+'<span><b>'+esc(p.name)+'</b><br><small>#'+esc(p.number)+' · '+esc(p.role)+'</small><br><small class="rating">تقييم SofaScore: '+c.rating.toFixed(1)+'</small></span></button>';
+ }).join('');
+ document.getElementById('options').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-name]');
+  if(!btn||saved||!ready)return;
+  selected=btn.dataset.name;
+  document.querySelectorAll('.option').forEach(x=>x.classList.toggle('selected',x===btn));
+  document.getElementById('vote').disabled=false;
+  document.getElementById('vote').textContent='تأكيد التصويت';
+ });
+ if(saved){
+  document.getElementById('vote').textContent='سبق أن صوتّ من هذا المتصفح';
+  status('تم حفظ اختيارك السابق لهذه المباراة.');
+ }
+ if(!ready){
+  document.getElementById('vote').textContent='التصويت سيفتح قريبًا';
+  status('التصويت غير متاح حاليًا.',true);
+  return;
+ }
+ if(saved){
+  const btn=document.querySelector('[data-name="'+CSS.escape(saved)+'"]');
+  if(btn)btn.classList.add('selected');
+ }
  await getResults();
 }
 document.getElementById('vote').addEventListener('click',async()=>{
