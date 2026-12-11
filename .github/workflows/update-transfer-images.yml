@@ -1,6 +1,11 @@
 name: تحديث صور الانتقالات الرسمية
 
 on:
+  push:
+    paths:
+      - .github/workflows/update-transfer-images.yml
+      - scripts/update-transfer-images.js
+      - transfers.json
   schedule:
     - cron: "35 7 * * *"
   workflow_dispatch:
