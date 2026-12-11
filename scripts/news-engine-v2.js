@@ -39,8 +39,8 @@ async function get(u,ms=30000){
 }
 function rss(xml,src){
  const out=[];
- for(const b of xml.match(/<(item|entry)\\b[\\s\\S]*?<\\/\\1>/gi)||[]){
-  let link=tag(b,"link")||b.match(/<link\\b[^>]*href=["']([^"']+)/i)?.[1]||"";
+ for(const b of xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi)||[]){
+  let link=tag(b,"link")||b.match(/<link\b[^>]*href=["']([^"']+)/i)?.[1]||"";
   link=url(link);
   const title=clean(tag(b,"title"));
   const date=Date.parse(tag(b,"pubDate")||tag(b,"published")||tag(b,"updated"));
@@ -49,7 +49,7 @@ function rss(xml,src){
   if(src.name==="Roker Report"&&!/sunderland|black cats|safc|le bris|mackem|roker/i.test(title+" "+link))continue;
   const rawBody=tag(b,"content:encoded")||tag(b,"content")||tag(b,"description")||tag(b,"summary");
   const feedText=bodyText(rawBody);
-  const p=feedText.split(/\\n\\n+/).filter(Boolean);
+  const p=feedText.split(/\n\n+/).filter(Boolean);
   out.push({source:src.name,title,url:link,publishedAt:new Date(date).toISOString(),...(usable(feedText,p)?{feedText}:{}),summary:clean(tag(b,"description")).slice(0,1800)});
  }
  return out;
@@ -101,7 +101,7 @@ function extractGamechangerText(record){
 }
 async function article(item){
  if(item.feedText){
-  const feedParagraphs=String(item.feedText).split(/\\n\\n+/).map(x=>x.trim()).filter(Boolean);
+  const feedParagraphs=String(item.feedText).split(/\n\n+/).map(x=>x.trim()).filter(Boolean);
   if(usable(item.feedText,feedParagraphs)){
    console.log("V2 full article body from RSS: "+item.feedText.length+" chars");
    return {...item,originalText:item.feedText.slice(0,26000),originalParagraphs:feedParagraphs.length,method:"rss-full-content"};
@@ -109,7 +109,7 @@ async function article(item){
  }
  const official=officialBodyByUrl.get(url(item.url));
  if(official?.articleText){
-  const p=official.articleText.split(/\\n\\n+/).filter(Boolean);
+  const p=official.articleText.split(/\n\n+/).filter(Boolean);
   if(usable(official.articleText,p)){
    console.log("V2 official article body from Gamechanger: "+official.articleText.length+" chars");
    return {...item,publishedAt:official.publishedAt||item.publishedAt,originalText:official.articleText.slice(0,26000),originalParagraphs:p.length,method:"gamechanger-api",image:official.image||item.image||""};
@@ -118,10 +118,10 @@ async function article(item){
  let page=null,primaryError="",canon=item.url,date=item.publishedAt,image=item.image||"",body="",p=[],method="";
  try{
   page=await get(item.url);
-  canon=url((page.text.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)||[])[1]||page.url)||item.url;
-  date=meta(page.text,"article:published_time")||meta(page.text,"datePublished")||(page.text.match(/"datePublished"\\s*:\\s*"([^"]+)/i)||[])[1]||item.publishedAt;
+  canon=url((page.text.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)||[])[1]||page.url)||item.url;
+  date=meta(page.text,"article:published_time")||meta(page.text,"datePublished")||(page.text.match(/"datePublished"\s*:\s*"([^"]+)/i)||[])[1]||item.publishedAt;
   image=meta(page.text,"og:image")||image;
-  p=paras(page.text);body=p.join("\\n\\n");method="publisher-html";
+  p=paras(page.text);body=p.join("\n\n");method="publisher-html";
  }catch(e){primaryError=e.message;console.log("V2 publisher fetch blocked; trying reader fallback: "+primaryError)}
  if(!usable(body,p)){
   const readerUrl="https://r.jina.ai/"+canon;
