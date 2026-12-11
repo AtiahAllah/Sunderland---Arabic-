@@ -575,7 +575,7 @@ async function loadNews() {
     if (featured) {
       featured.innerHTML = latestNews.length
         ? newsCard(latestNews[0], true)
-        : '<p>لا توجد أخبار منشورة حاليًا.</p>';
+        : '<p>لا يوجد حاليًا خبر بصورة متاحة للعرض في الرئيسية. يمكنك متابعة جميع الأخبار من الأرشيف.</p>';
     }
 
     if (newsGrid) {
