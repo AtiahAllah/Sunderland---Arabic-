@@ -1,0 +1,148 @@
+{
+  "updatedAt": "2026-12-11",
+  "window": "صيف 2026",
+  "sources": [
+    {
+      "label": "ملخص الصفقات المؤكدة لصيف 2026",
+      "url": "https://www.sportsmole.co.uk/football/sunderland/transfer-talk/feature/sunderland-summer-transfers-all-confirmed-ins-and-outs-for-2026_599274.html"
+    },
+    {
+      "label": "قائمة الفريق والإعارات الرسمية",
+      "url": "https://www.safc.com/teams/Men"
+    }
+  ],
+  "arrivals": [
+    {
+      "name": "Thomas Meunier",
+      "from": "Lille",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Dayann Méthalie",
+      "from": "Toulouse",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Jules Ahoka",
+      "from": "Royal Antwerp",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Malick Fofana",
+      "from": "Lyon",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Juan Riquelme Angulo Caicedo",
+      "from": "Independiente del Valle",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Kevin Danso",
+      "from": "Tottenham Hotspur",
+      "type": "إعارة"
+    }
+  ],
+  "departures": [
+    {
+      "name": "Niall Huggins",
+      "to": "—",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Lutsharel Geertruida",
+      "to": "—",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Dan Neil",
+      "to": "—",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Bertrand Traoré",
+      "to": "—",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Harrison Jones",
+      "to": "Peterborough United",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Zak Johnson",
+      "to": "York City",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Ian Poveda",
+      "to": "Inter Bogotá",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Matty Young",
+      "to": "Huddersfield Town",
+      "type": "إعارة"
+    },
+    {
+      "name": "Nazariy Rusyn",
+      "to": "Karpaty Lviv",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Milan Aleksić",
+      "to": "Partizan Belgrade",
+      "type": "إعارة"
+    },
+    {
+      "name": "Eliezer Mayenda",
+      "to": "Stade Rennais",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Timothée Pembélé",
+      "to": "Le Havre",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Ahmed Abdullahi",
+      "to": "Eyüpspor",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Anthony Patterson",
+      "to": "Wrexham",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Leo Hjelde",
+      "to": "KV Mechelen",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Arthur Masuaku",
+      "to": "Konyaspor",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Dennis Cirkin",
+      "to": "QPR",
+      "type": "انتقال حر"
+    },
+    {
+      "name": "Jenson Seelt",
+      "to": "Swansea City",
+      "type": "إعارة"
+    },
+    {
+      "name": "Luís Semedo",
+      "to": "Clermont Foot",
+      "type": "انتقال نهائي"
+    },
+    {
+      "name": "Simon Adingra",
+      "to": "Ajax",
+      "type": "إعارة"
+    }
+  ]
+}
