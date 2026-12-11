@@ -51,7 +51,7 @@
     $("mcStats").innerHTML='<p class="mc-empty">جارٍ تحميل الإحصائيات...</p>';
     $("mcLineups").innerHTML='<p class="mc-empty">جارٍ تحميل التشكيلات...</p>';
     refresh(true);
-    schedule();
+    schedule(60000);
   }
   function renderScore(match, summary) {
     const header=summary?.header?.competitions?.[0];
@@ -179,17 +179,18 @@
       state.lastPayload=payload;state.lastSuccess=new Date();
       renderScore(state.selected,payload);renderEvents(payload);renderStats(payload);renderLineups(payload);
       const detail=payload.header?.competitions?.[0]?.status?.type?.detail||"";
-      setFresh("آخر جلب من المصدر: "+new Intl.DateTimeFormat("ar-SA",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"2-digit",second:"2-digit"}).format(state.lastSuccess)+(detail?" · "+detail:""),true);\n      const matchState=payload.header?.competitions?.[0]?.status?.type?.state;\n      if(matchState==="post"){if(state.timer)clearInterval(state.timer);state.timer=null;}\n      else schedule(matchState==="in"?20000:60000);
+      setFresh("آخر جلب من المصدر: "+new Intl.DateTimeFormat("ar-SA",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"2-digit",second:"2-digit"}).format(state.lastSuccess)+(detail?" · "+detail:""),true);
+      const matchState=payload.header?.competitions?.[0]?.status?.type?.state;\n      if(matchState==="post"){if(state.timer)clearInterval(state.timer);state.timer=null;}\n      else schedule(matchState==="in"?20000:60000);
     }catch(error){
       console.warn("Match centre refresh:",error);
       setFresh("تعذر جلب تحديث جديد؛ نحتفظ بآخر بيانات مؤكدة",false);
     }finally{state.busy=false;}
   }
-  function schedule(){
+  function schedule(interval=60000){
     if(state.timer)clearInterval(state.timer);
     state.timer=setInterval(()=>{
       if(document.visibilityState==="visible")refresh();
-    },20000);
+    },interval);
   }
   async function init(){
     $("mcRefresh").addEventListener("click",()=>refresh(true));
