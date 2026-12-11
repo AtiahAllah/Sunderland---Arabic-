@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T10:50:36.694Z",
+  "updatedAt": "2026-12-11T12:15:27.989Z",
   "team": "Sunderland",
   "nextMatch": {
     "id": "epl-20261213-nfo-sun",
@@ -15,7 +15,7 @@
     "awayScore": null,
     "clock": null,
     "statusDetail": null,
-    "updatedAt": "2026-12-11T10:50:36.693Z"
+    "updatedAt": "2026-12-11T12:15:27.988Z"
   },
   "recentResults": [
     {
@@ -48,7 +48,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20261202-sun-liv",
@@ -64,7 +64,7 @@
       "awayScore": 1,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20261129-tot-sun",
@@ -80,7 +80,7 @@
       "awayScore": 2,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20261121-sun-avl",
@@ -96,7 +96,7 @@
       "awayScore": 0,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     }
   ],
   "upcomingFixtures": [
@@ -114,7 +114,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "safc-eflcup-20261216-pal-sun",
@@ -130,7 +130,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20261220-cry-sun",
@@ -146,7 +146,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20261226-sun-eve",
@@ -162,7 +162,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20261230-sun-man",
@@ -178,7 +178,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270102-hul-sun",
@@ -194,7 +194,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270105-liv-sun",
@@ -210,7 +210,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270116-sun-che",
@@ -226,7 +226,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270123-cov-sun",
@@ -242,7 +242,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270130-sun-tot",
@@ -258,7 +258,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270206-avl-sun",
@@ -274,7 +274,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270210-sun-hul",
@@ -290,7 +290,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270220-eve-sun",
@@ -306,7 +306,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270227-sun-cry",
@@ -322,7 +322,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270303-man-sun",
@@ -338,7 +338,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270313-bre-sun",
@@ -354,7 +354,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270320-sun-ars",
@@ -370,7 +370,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270410-ips-sun",
@@ -386,7 +386,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270417-sun-ful",
@@ -402,7 +402,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270424-sun-nfo",
@@ -418,7 +418,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270501-new-sun",
@@ -434,7 +434,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270508-sun-bha",
@@ -450,7 +450,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270515-bou-sun",
@@ -466,7 +466,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270523-sun-lee",
@@ -482,7 +482,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     },
     {
       "id": "epl-20270530-mnc-sun",
@@ -498,7 +498,7 @@
       "awayScore": null,
       "clock": null,
       "statusDetail": null,
-      "updatedAt": "2026-12-11T10:50:36.693Z"
+      "updatedAt": "2026-12-11T12:15:27.988Z"
     }
   ]
 }
