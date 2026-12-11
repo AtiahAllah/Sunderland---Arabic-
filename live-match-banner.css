@@ -1,0 +1,18 @@
+.live-match-banner{margin:20px auto 26px;padding:17px 22px;background:linear-gradient(120deg,#17191f,#29202a);color:#fff;border-radius:13px;border-bottom:4px solid #c8102e;box-shadow:0 8px 24px #00000012}
+.live-match-banner[hidden]{display:none!important}
+.live-banner-heading{display:flex;align-items:center;gap:9px;font-size:13px;color:#fff}
+.live-banner-heading strong{font-size:15px}
+.live-banner-heading>span:last-child{margin-right:auto;color:#d5d5d5;font-size:11px}
+.live-pulse{width:9px;height:9px;border-radius:50%;background:#ff304b;box-shadow:0 0 0 5px #ff304b28;animation:livePulse 1.5s infinite}
+.live-banner-scoreline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;max-width:650px;margin:17px auto}
+.live-banner-team{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.live-banner-team img{width:42px;height:42px;object-fit:contain}
+.live-banner-team strong{font-size:14px;text-align:center;overflow-wrap:anywhere}
+.live-banner-result{text-align:center;min-width:100px}
+.live-banner-result strong{display:block;font-size:30px;line-height:1.2;direction:ltr}
+.live-banner-result span{font-size:12px;color:#ffb7c2;font-weight:700}
+.live-banner-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff20;padding-top:12px;color:#c9c9c9;font-size:11px}
+.live-banner-bottom a{color:#fff;background:#c8102e;padding:8px 13px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+@keyframes livePulse{50%{box-shadow:0 0 0 8px #ff304b12;opacity:.65}}
+html.dark-theme .live-match-banner{box-shadow:0 8px 24px #00000030}
+@media(max-width:600px){.live-match-banner{padding:14px 12px;margin:15px auto 20px}.live-banner-scoreline{gap:6px;margin:15px auto}.live-banner-team{flex-direction:column;gap:5px}.live-banner-team img{width:34px;height:34px}.live-banner-team strong{font-size:11px}.live-banner-result{min-width:76px}.live-banner-result strong{font-size:26px}.live-banner-bottom{font-size:10px}.live-banner-bottom a{font-size:11px;padding:8px 9px}}
