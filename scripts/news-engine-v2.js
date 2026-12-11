@@ -75,11 +75,11 @@ async function article(item){
  if(!usable(body,p)){
   const readerUrl="https://r.jina.ai/"+canon;
   const j=await get(readerUrl,60000);
-  let textBody=j.text.replace(/^Title:.*$/gim,"").replace(/^URL Source:.*$/gim,"").replace(/^Published Time:.*$/gim,"").replace(/^Markdown Content:\\s*$/gim,"")
-   .replace(/!\\[[^\\]]*\\]\\([^)]+\\)/g,"").replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g,"$1").replace(/^#{1,6}\\s*/gm,"");
-  p=textBody.split(/\\n\\s*\\n+/).map(x=>x.trim()).filter(x=>x.length>45&&!isBoilerplateText(x));
-  body=p.join("\\n\\n");method="jina-reader";
-  const published=textBody.match(/(?:Published Time|Published):\\s*(.+)/i);
+  let textBody=j.text.replace(/^Title:.*$/gim,"").replace(/^URL Source:.*$/gim,"").replace(/^Published Time:.*$/gim,"").replace(/^Markdown Content:\s*$/gim,"")
+   .replace(/!\[[^\]]*\]\([^)]+\)/g,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/^#{1,6}\s*/gm,"");
+  p=textBody.split(/\n\s*\n+/).map(x=>x.trim()).filter(x=>x.length>45&&!isBoilerplateText(x));
+  body=p.join("\n\n");method="jina-reader";
+  const published=textBody.match(/(?:Published Time|Published):\s*(.+)/i);
   if(published&&!page)date=published[1].trim();
  }
  if(!usable(body,p))throw Error("تعذر استخراج نص المقال كاملًا"+(primaryError?" (المصدر حجب الطلب: "+primaryError+")":""));
