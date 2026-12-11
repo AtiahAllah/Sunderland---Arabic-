@@ -65,8 +65,6 @@ document.getElementById('vote').addEventListener('click',async()=>{
  }catch(e){button.disabled=false;button.textContent='إعادة المحاولة';status(e.message,true)}
 });
 init().catch(e=>{document.getElementById('matchTitle').textContent='تعذر تحميل مباراة التصويت';status(e.message,true)});
-</script></body></html>
-<script>
 document.getElementById('shareVote').addEventListener('click',async()=>{
  const shareData={title:'تصويت الجماهير | سندرلاند بالعربي',text:'صوّت لأفضل لاعب في مباراة سندرلاند الأخيرة 🔴⚪️',url:window.location.href};
  try{
@@ -75,4 +73,4 @@ document.getElementById('shareVote').addEventListener('click',async()=>{
   else{status('انسخ رابط الصفحة وشاركه مع جماهير سندرلاند.');}
  }catch(e){if(e.name!=='AbortError')status('تعذرت المشاركة من هذا الجهاز.',true);}
 });
-</script>
+</script></body></html>
