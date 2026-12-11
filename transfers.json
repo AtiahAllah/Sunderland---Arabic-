@@ -9,6 +9,14 @@
     {
       "label": "قائمة الفريق والإعارات الرسمية",
       "url": "https://www.safc.com/teams/Men"
+    },
+    {
+      "label": "إعلان إعارة Marcus Neill من سندرلاند",
+      "url": "https://www.safc.com/news/2026/october/23/marcus-neill-joins-morecambe-fc-on-loan/"
+    },
+    {
+      "label": "إعلان انتقال Eliezer Mayenda رسميًا",
+      "url": "https://www.safc.com/news/2026/july/05/eliezer-mayenda-joins-stade-rennais-on-permanent-transfer/"
     }
   ],
   "arrivals": [
@@ -142,6 +150,11 @@
     {
       "name": "Simon Adingra",
       "to": "Ajax",
+      "type": "إعارة"
+    },
+    {
+      "name": "Marcus Neill",
+      "to": "Morecambe FC",
       "type": "إعارة"
     }
   ]
