@@ -9,31 +9,42 @@ const normalize = value => String(value || "")
   .trim();
 
 async function findCommonsPhoto(name) {
-  const params = new URLSearchParams({
+  const search = new URLSearchParams({
     action: "query",
-    generator: "search",
-    gsrsearch: 'filetype:bitmap "' + name + '"',
-    gsrnamespace: "6",
-    gsrlimit: "8",
+    list: "search",
+    srsearch: name,
+    srnamespace: "6",
+    srlimit: "15",
+    format: "json"
+  });
+  const searchResponse = await fetch("https://commons.wikimedia.org/w/api.php?" + search, {
+    headers: { "User-Agent": "SunderlandArabic/1.0 (fan website)" }
+  });
+  if (!searchResponse.ok) return "";
+  const searchData = await searchResponse.json();
+  const wanted = normalize(name).split(" ").filter(Boolean);
+  const candidates = (searchData.query?.search || []).filter(item => {
+    const title = normalize(item.title || "");
+    return wanted.length >= 2 && wanted.every(token => title.includes(token)) &&
+      /\.(jpe?g|png|webp)$/i.test(item.title || "");
+  });
+  if (!candidates.length) return "";
+  const details = new URLSearchParams({
+    action: "query",
+    titles: candidates.map(item => item.title).join("|"),
     prop: "imageinfo",
     iiprop: "url",
     iiurlwidth: "500",
-    format: "json",
-    origin: "*"
+    format: "json"
   });
-  const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params, {
+  const detailResponse = await fetch("https://commons.wikimedia.org/w/api.php?" + details, {
     headers: { "User-Agent": "SunderlandArabic/1.0 (fan website)" }
   });
-  if (!response.ok) return "";
-  const data = await response.json();
-  const pages = Object.values(data.query?.pages || {});
-  const wanted = normalize(name).split(" ").filter(Boolean);
-  const match = pages.find(page => {
-    const title = normalize(page.title || "");
-    return wanted.length >= 2 && wanted.every(token => title.includes(token)) &&
-      /\.(jpe?g|png|webp)$/i.test(page.title || "");
-  });
-  return match?.imageinfo?.[0]?.thumburl || match?.imageinfo?.[0]?.url || "";
+  if (!detailResponse.ok) return "";
+  const detailData = await detailResponse.json();
+  const pages = Object.values(detailData.query?.pages || {});
+  const image = pages.find(page => page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url);
+  return image?.imageinfo?.[0]?.thumburl || image?.imageinfo?.[0]?.url || "";
 }
 
 async function main() {
@@ -46,6 +57,8 @@ async function main() {
       player.image = image;
       added++;
       console.log("تم العثور على صورة موثقة:", player.name);
+    } else {
+      console.log("لا تتوفر صورة مطابقة في ويكيميديا:", player.name);
     }
   }
   if (added > 0 || !data.imagesUpdatedAt) data.imagesUpdatedAt = new Date().toISOString();
