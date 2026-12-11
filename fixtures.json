@@ -117,6 +117,22 @@
       "updatedAt": "2026-12-11T03:53:48.837Z"
     },
     {
+      "id": "safc-eflcup-20261216-pal-sun",
+      "date": "2026-12-16T19:30:00Z",
+      "status": "SCHEDULED",
+      "matchday": "ربع النهائي",
+      "competition": "كأس الرابطة الإنجليزية",
+      "home": "Crystal Palace",
+      "away": "Sunderland",
+      "homeCrest": "https://crests.football-data.org/354.png",
+      "awayCrest": "https://crests.football-data.org/71.png",
+      "homeScore": null,
+      "awayScore": null,
+      "clock": null,
+      "statusDetail": null,
+      "updatedAt": "2026-12-11T04:42:20.579Z"
+    },
+    {
       "id": "epl-20261220-cry-sun",
       "date": "2026-12-20T14:00:00Z",
       "status": "SCHEDULED",
