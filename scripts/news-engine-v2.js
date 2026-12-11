@@ -311,6 +311,14 @@ function articlePage(item){
  "</main></body></html>"
  ].join("\n");
 }
+function writeSitemap(){
+ const pages=["index.html","all-news.html","about.html","history.html","match-center.html","stats.html","transfers.html"];
+ const urls=[...pages.map(path=>SITE+path),...fs.readdirSync("news").filter(name=>/^[a-f0-9]{12}\\.html$/i.test(name)).map(name=>SITE+"news/"+name)];
+ const unique=[...new Set(urls)].sort();
+ const xml='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+unique.map(u=>"  <url><loc>"+u+"</loc></url>").join("\\n")+"\\n</urlset>\\n";
+ fs.writeFileSync("sitemap.xml",xml,"utf8");
+ console.log("V2 sitemap refreshed: "+unique.length+" URLs");
+}
 function makeArchiveItem(a,t){
  const id=crypto.createHash("sha256").update(a.url).digest("hex").slice(0,12);
  return {
@@ -388,6 +396,7 @@ async function main(){
   if(newItems.length){archive=[...archiveByUrl.values()].sort((a,b)=>(Date.parse(b.publishedAt||b.date||"")||0)-(Date.parse(a.publishedAt||a.date||"")||0));fs.writeFileSync(archivePath,JSON.stringify(archive,null,2)+"\n","utf8")}
   const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&(ts>=BOOTSTRAP_CUTOFF||x.qualityReprocess===true)&&ts<=Date.now()+86400000});
   fs.writeFileSync(queuePath,JSON.stringify(pending,null,2)+"\n","utf8");
+  writeSitemap();
   console.log("V2 LIVE: archived "+newItems.length+" complete articles; pending="+pending.length);
  }else{
   report.archiveWrites=0;
