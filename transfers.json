@@ -80,7 +80,8 @@
     {
       "name": "Harrison Jones",
       "to": "Peterborough United",
-      "type": "انتقال نهائي"
+      "type": "انتقال نهائي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Sarah_Harrison_and_Quincy_Jones.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
     },
     {
       "name": "Zak Johnson",
@@ -170,5 +171,5 @@
       "type": "إعارة"
     }
   ],
-  "imagesUpdatedAt": "2026-12-11T04:55:30.813Z"
+  "imagesUpdatedAt": "2026-12-11T04:56:46.587Z"
 }
