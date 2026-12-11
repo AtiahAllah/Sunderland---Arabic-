@@ -4119,7 +4119,7 @@
       "telegramMessageId": 436,
       "titleAr": "روبن روفس يترنّم بفوز الديربي الحالم ويُبدي رأيه الصريح بمستوى الفريق",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T23:39:11.003Z"
+      "updatedAt": "2026-12-11T00:49:17.648Z"
     },
     "90fc9d6c7a3309da1ad3": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/joe-willock-newcastle-united-sunderland-9496733",
@@ -4128,7 +4128,7 @@
       "telegramMessageId": 437,
       "titleAr": "جو ويلوك يتقدم باعتذار للجماهير بعد خسارة الديربي ويؤكد: لسنا مصابين بعقدة نفسية",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T23:39:10.653Z"
+      "updatedAt": "2026-12-11T00:49:17.297Z"
     },
     "970a83b7975d4ebeabe1": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/europa-league-sunderland-target-last-16-spot-9490061",
@@ -4137,7 +4137,7 @@
       "telegramMessageId": 438,
       "titleAr": "الدوري الأوروبي: الخطوة القادمة لسندرلاند وعينه على بلوغ دور الـ16",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T23:39:10.302Z"
+      "updatedAt": "2026-12-11T00:49:16.946Z"
     },
     "9d1cfaf69215d2d1112a": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/team-news-and-live-score-updates-as-sunderland-face-ac-milan-in-europa-league-clash-9497724",
@@ -4146,7 +4146,7 @@
       "telegramMessageId": 439,
       "titleAr": "تغطية حية ومستجدات تشكيلة سندرلاند في مواجهة ميلان بالدوري الأوروبي",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T23:39:09.951Z"
+      "updatedAt": "2026-12-11T00:49:16.595Z"
     },
     "a8742e2e48db3fd15f7b": {
       "url": "https://rokerreport.sbnation.com/report-amp-player-ratings/161953/andys-player-ratings-ac-milan-3-0-sunderland-defensive-mistakes-cost-again",
@@ -4155,7 +4155,7 @@
       "telegramMessageId": 440,
       "titleAr": "تقييم أندي للاعبي ميلان ضد سندرلاند: الأخطاء الدفاعية تكلف الفريق الثمن مجددًا",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T23:39:09.250Z"
+      "updatedAt": "2026-12-11T00:49:15.895Z"
     },
     "d55fabaca1a911ffe176": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-analysis-europa-league-9499294",
@@ -4164,7 +4164,7 @@
       "telegramMessageId": 441,
       "titleAr": "دروس قاسية في سان سيرو: هكذا خسرت ساندرلاند أمام ميلان",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T23:39:09.601Z"
+      "updatedAt": "2026-12-11T00:49:16.245Z"
     },
     "4663529c5e8c1dce1f2f": {
       "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-regis-le-bris-team-news-9499405",
@@ -4173,7 +4173,16 @@
       "telegramMessageId": 442,
       "titleAr": "ريجيس لي بريس يكشف تطورات إصابة نوي صاديكي ورينيلدو بعد هزيمة ميلان",
       "backfillPending": false,
-      "updatedAt": "2026-12-10T23:39:08.899Z"
+      "updatedAt": "2026-12-11T00:49:14.426Z"
+    },
+    "2dd53f06289453c3debf": {
+      "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-player-ratings-europa-league-9499295",
+      "telegram": true,
+      "x": false,
+      "telegramMessageId": 443,
+      "titleAr": "تقييم لاعبي سندرلاند في مواجهة ميلان: أداء مخيب للآمال وعلامات متواضعة",
+      "backfillPending": false,
+      "updatedAt": "2026-12-11T00:49:15.545Z"
     }
   },
   "telegramBackfillAll": false,
