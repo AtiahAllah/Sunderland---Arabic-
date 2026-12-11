@@ -125,7 +125,35 @@ function check(x,original){
  if(!x.titleAr||ratio(x.titleAr)<.35||hasEnglishResidue(x.titleAr)||((String(x.titleAr).match(/سندرلاند/g)||[]).length>1)||!x.summaryAr||ratio(x.summaryAr)<.35||hasEnglishResidue(x.summaryAr)||p.length<minimumParagraphs||all.length<minimumLength||ratio(all)<.40)throw Error("فشل فحص جودة الترجمة: المقال مختصر أكثر من اللازم أو يحتوي على بقايا إنجليزية");
  return{...x,paragraphs:p};
 }
-async function translate(item){if(!process.env.GEMINI_API_KEY)throw Error("GEMINI_API_KEY غير موجود في GitHub Secrets");const schema={type:"OBJECT",properties:{titleAr:{type:"STRING"},summaryAr:{type:"STRING"},paragraphs:{type:"ARRAY",items:{type:"STRING"}},highlights:{type:"ARRAY",items:{type:"STRING"}}},required:["titleAr","summaryAr","paragraphs","highlights"]};const prompt="حوّل المقال الإنجليزي التالي إلى تقرير صحفي عربي متقن وسلس، بصياغة عربية طبيعية لا حرفية. انقل المعنى بدقة، ولا تترجم التعبيرات الاصطلاحية حرفيًا إذا نتج عنها كلام غريب أو غير مفهوم. استخدم الأسماء العربية الشائعة للاعبين والأندية والمدربين، ولا تترك كلمات إنجليزية في النص النهائي. لا تلخص المقال ولا تختصره؛ ترجم جميع فقراته ومعلوماته بالتفصيل. حافظ على الوقائع والأرقام والتصريحات والاقتباسات المهمة دون اختلاق أو حذف للمعلومات الجوهرية. احذف تمامًا السيرة الذاتية للكاتب، والإعلانات، والرعاية التجارية، ورسائل الاشتراك، والروابط، والتوصيات لمقالات أخرى، وأي محتوى لا يتعلق بالخبر نفسه. اجعل كل فقرة مترابطة وسليمة لغويًا، وراجع العنوان والملخص والفقرات لغويًا قبل إخراجها. العنوان عربي صحفي جذاب وغير حرفي، ولا تكرر اسم سندرلاند فيه بلا داعٍ. أعد JSON فقط وفق المخطط.\nالعنوان: "+item.title+"\nالمصدر: "+item.source+"\nالنص الكامل:\n"+item.originalText;const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent";let last;for(let n=1;n<=2;n++){const r=await fetch(endpoint+"?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json",responseSchema:schema,maxOutputTokens:8192}}),signal:AbortSignal.timeout(45000)});const raw=await r.text();let d={};try{d=JSON.parse(raw)}catch{}if(!r.ok){last=Error("Gemini "+r.status+": "+(d.error?.message||"API error"));if([400,401,403,429].includes(r.status))break;continue}const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");try{return check(JSON.parse(t),item.originalText)}catch(e){last=e}}throw last||Error("Gemini لم يرجع JSON صالح")}
+async function translate(item){
+ if(!process.env.GEMINI_API_KEY)throw Error("GEMINI_API_KEY غير موجود في GitHub Secrets");
+ const schema={type:"OBJECT",properties:{titleAr:{type:"STRING"},summaryAr:{type:"STRING"},paragraphs:{type:"ARRAY",items:{type:"STRING"}},highlights:{type:"ARRAY",items:{type:"STRING"}}},required:["titleAr","summaryAr","paragraphs","highlights"]};
+ const basePrompt="حوّل المقال الإنجليزي التالي إلى تقرير صحفي عربي متقن وسلس، بصياغة عربية طبيعية لا حرفية. انقل المعنى بدقة، ولا تترجم التعبيرات الاصطلاحية حرفيًا إذا نتج عنها كلام غريب أو غير مفهوم. استخدم الأسماء العربية الشائعة للاعبين والأندية والمدربين، ولا تترك كلمات إنجليزية في النص النهائي. لا تلخص المقال ولا تختصره؛ ترجم جميع فقراته ومعلوماته بالتفصيل، وحافظ على ترتيبها. حافظ على الوقائع والأرقام والتصريحات والاقتباسات المهمة دون اختلاق أو حذف للمعلومات الجوهرية. احذف فقط السيرة الذاتية للكاتب والإعلانات والرعاية ورسائل الاشتراك والروابط والتوصيات لمقالات أخرى، وأي محتوى لا يتعلق بالخبر نفسه. لا تحذف أي فقرة خبرية أو تفاصيل عن المباراة أو اللاعبين. أعد JSON فقط وفق المخطط.\\nالعنوان: "+item.title+"\\nالمصدر: "+item.source+"\\nالنص الكامل:\\n"+item.originalText;
+ const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent";
+ let last,previousDraft="";
+ for(let n=1;n<=3;n++){
+  let prompt=basePrompt;
+  if(n>1){
+   prompt+="\\n\\nمراجعة إلزامية: المحاولة السابقة لم تجتز فحص الجودة ("+String(last?.message||"نتيجة مختصرة")+")؛ لا تعِد صياغة ملخص. وسّع الترجمة لتغطي جميع تفاصيل النص الأصلي، واجعل الفقرات متعددة ومتكاملة. إذا كانت هذه المسودة تحتوي على نقص، أكملها وصححها دون إضافة معلومات.\\nالمسودة السابقة للمراجعة:\\n"+previousDraft;
+  }
+  try{
+   const r=await fetch(endpoint+"?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.15,responseMimeType:"application/json",responseSchema:schema,maxOutputTokens:8192}}),signal:AbortSignal.timeout(55000)});
+   const raw=await r.text();let d={};try{d=JSON.parse(raw)}catch{}
+   if(!r.ok){
+    last=Error("Gemini "+r.status+": "+(d.error?.message||"API error"));
+    if([400,401,403].includes(r.status))break;
+    if(n<3)await new Promise(resolve=>setTimeout(resolve,1500*n));
+    continue;
+   }
+   const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");
+   let parsed;
+   try{parsed=JSON.parse(t)}catch(e){last=Error("استجابة الترجمة ليست JSON صالحًا");continue}
+   previousDraft=JSON.stringify(parsed).slice(0,12000);
+   try{return check(parsed,item.originalText)}catch(e){last=e;console.log("V2 translation quality retry "+n+": "+e.message)}
+  }catch(e){last=e}
+ }
+ throw last||Error("تعذر إكمال الترجمة بعد ثلاث محاولات");
+}
 function dateFromOfficialUrl(value){
  try{
   const p=new URL(value).pathname;
