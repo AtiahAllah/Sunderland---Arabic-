@@ -12,178 +12,178 @@
     {
       "date": "2026-08-22",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Ipswich Town",
-      "for": 2,
-      "against": 1,
-      "result": "L"
+      "home": "Ipswich Town",
+      "away": "Sunderland",
+      "homeScore": 1,
+      "awayScore": 2
     },
     {
       "date": "2026-08-30",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Fulham",
-      "for": 1,
-      "against": 0,
-      "result": "W"
+      "home": "Sunderland",
+      "away": "Fulham",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "date": "2026-09-05",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Brentford",
-      "for": 1,
-      "against": 1,
-      "result": "D"
+      "home": "Brentford",
+      "away": "Sunderland",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "date": "2026-09-08",
       "competition": "كأس الرابطة الإنجليزية",
-      "opponent": "Hull City",
-      "for": 1,
-      "against": 0,
-      "result": "W"
+      "home": "Sunderland",
+      "away": "Hull City",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "date": "2026-09-12",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Arsenal",
-      "for": 0,
-      "against": 2,
-      "result": "L"
+      "home": "Sunderland",
+      "away": "Arsenal",
+      "homeScore": 0,
+      "awayScore": 2
     },
     {
       "date": "2026-09-16",
       "competition": "الدوري الأوروبي",
-      "opponent": "AZ Alkmaar",
-      "for": 1,
-      "against": 0,
-      "result": "W"
+      "home": "Sunderland",
+      "away": "AZ Alkmaar",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "date": "2026-09-20",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Manchester City",
-      "for": 3,
-      "against": 5,
-      "result": "L"
+      "home": "Manchester City",
+      "away": "Sunderland",
+      "homeScore": 5,
+      "awayScore": 3
     },
     {
       "date": "2026-10-10",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Brighton & Hove Albion",
-      "for": 0,
-      "against": 2,
-      "result": "L"
+      "home": "Sunderland",
+      "away": "Brighton & Hove Albion",
+      "homeScore": 0,
+      "awayScore": 2
     },
     {
       "date": "2026-10-15",
       "competition": "الدوري الأوروبي",
-      "opponent": "Torreense",
-      "for": 2,
-      "against": 1,
-      "result": "W"
+      "home": "Torreense",
+      "away": "Sunderland",
+      "homeScore": 1,
+      "awayScore": 2
     },
     {
       "date": "2026-10-18",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "AFC Bournemouth",
-      "for": 0,
-      "against": 2,
-      "result": "L"
+      "home": "AFC Bournemouth",
+      "away": "Sunderland",
+      "homeScore": 2,
+      "awayScore": 0
     },
     {
       "date": "2026-10-22",
       "competition": "الدوري الأوروبي",
-      "opponent": "Lech Poznań",
-      "for": 1,
-      "against": 1,
-      "result": "D"
+      "home": "Lech Poznań",
+      "away": "Sunderland",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "date": "2026-10-25",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Leeds United",
-      "for": 0,
-      "against": 0,
-      "result": "D"
+      "home": "Sunderland",
+      "away": "Leeds United",
+      "homeScore": 0,
+      "awayScore": 0
     },
     {
       "date": "2026-10-28",
       "competition": "كأس الرابطة الإنجليزية",
-      "opponent": "Brentford",
-      "for": 3,
-      "against": 2,
-      "result": "W"
+      "home": "Sunderland",
+      "away": "Brentford",
+      "homeScore": 3,
+      "awayScore": 2
     },
     {
       "date": "2026-10-31",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Coventry City",
-      "for": 1,
-      "against": 3,
-      "result": "L"
+      "home": "Coventry City",
+      "away": "Sunderland",
+      "homeScore": 3,
+      "awayScore": 1
     },
     {
       "date": "2026-11-05",
       "competition": "الدوري الأوروبي",
-      "opponent": "Dinamo Zagreb",
-      "for": 0,
-      "against": 2,
-      "result": "L"
+      "home": "Sunderland",
+      "away": "Dinamo Zagreb",
+      "homeScore": 0,
+      "awayScore": 2
     },
     {
       "date": "2026-11-08",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Chelsea",
-      "for": 1,
-      "against": 0,
-      "result": "W"
+      "home": "Sunderland",
+      "away": "Chelsea",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "date": "2026-11-21",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Aston Villa",
-      "for": 0,
-      "against": 0,
-      "result": "D"
+      "home": "Aston Villa",
+      "away": "Sunderland",
+      "homeScore": 0,
+      "awayScore": 0
     },
     {
       "date": "2026-11-26",
       "competition": "الدوري الأوروبي",
-      "opponent": "Jagiellonia Białystok",
-      "for": 1,
-      "against": 1,
-      "result": "D"
+      "home": "Sunderland",
+      "away": "Jagiellonia Białystok",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "date": "2026-11-29",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Tottenham Hotspur",
-      "for": 0,
-      "against": 2,
-      "result": "L"
+      "home": "Sunderland",
+      "away": "Tottenham Hotspur",
+      "homeScore": 0,
+      "awayScore": 2
     },
     {
       "date": "2026-12-02",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Liverpool",
-      "for": 1,
-      "against": 2,
-      "result": "L"
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "homeScore": 2,
+      "awayScore": 1
     },
     {
       "date": "2026-12-06",
       "competition": "الدوري الإنجليزي الممتاز",
-      "opponent": "Newcastle United",
-      "for": 1,
-      "against": 0,
-      "result": "W"
+      "home": "Newcastle United",
+      "away": "Sunderland",
+      "homeScore": 0,
+      "awayScore": 1
     },
     {
       "date": "2026-12-10",
       "competition": "الدوري الأوروبي",
-      "opponent": "AC Milan",
-      "for": 0,
-      "against": 3,
-      "result": "L"
+      "home": "AC Milan",
+      "away": "Sunderland",
+      "homeScore": 3,
+      "awayScore": 0
     }
   ],
   "playerLeaders": {
