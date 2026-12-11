@@ -283,6 +283,35 @@ jobs:
               }
             }
 
+            // جدول رسمي معلن لمباراة ربع نهائي كأس الرابطة؛ أضفها إذا لم يرجعها API Ninjas.
+            const officialCupFixtures = [
+              {
+                id: "safc-eflcup-20261216-pal-sun",
+                date: "2026-12-16T19:30:00Z",
+                status: "SCHEDULED",
+                matchday: "ربع النهائي",
+                competition: "كأس الرابطة الإنجليزية",
+                home: "Crystal Palace",
+                away: "Sunderland",
+                homeCrest: "https://crests.football-data.org/354.png",
+                awayCrest: "https://crests.football-data.org/71.png",
+                homeScore: null,
+                awayScore: null,
+                clock: null,
+                statusDetail: null,
+                updatedAt: new Date().toISOString()
+              }
+            ];
+            for (const cupMatch of officialCupFixtures) {
+              const stillUpcoming = new Date(cupMatch.date).getTime() > Date.now();
+              const exists = formatted.some(m =>
+                normalizeTeamName(m.home) === normalizeTeamName(cupMatch.home) &&
+                normalizeTeamName(m.away) === normalizeTeamName(cupMatch.away) &&
+                Math.abs(new Date(m.date) - new Date(cupMatch.date)) < 6 * 60 * 60 * 1000
+              );
+              if (stillUpcoming && !exists) formatted.push(cupMatch);
+            }
+
             // احتفظ بالنتائج السابقة حتى لا تختفي المباريات المنتهية من الأرشيف عند تغير مصدر الجدول.
             let previous = {};
             try {
