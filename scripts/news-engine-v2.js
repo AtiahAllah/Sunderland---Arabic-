@@ -40,7 +40,16 @@ async function get(u,ms=30000){
 function rss(xml,src){const out=[];for(const b of xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi)||[]){let link=tag(b,"link")||b.match(/<link\b[^>]*href=["']([^"']+)/i)?.[1]||"";link=url(link);const title=clean(tag(b,"title"));const date=Date.parse(tag(b,"pubDate")||tag(b,"published")||tag(b,"updated"));if(!link||!title||!Number.isFinite(date)||sourceFor(link)?.name!==src.name)continue;if(src.name==="Sunderland Echo"&&!new URL(link).pathname.includes("/sport/football/sunderland-afc/"))continue;if(src.name==="Roker Report"&&!/sunderland|black cats|safc|le bris|mackem|roker/i.test(title+" "+link))continue;out.push({source:src.name,title,url:link,publishedAt:new Date(date).toISOString()})}return out}
 function isBoilerplateText(value){
  const t=String(value||"").normalize("NFKC").toLowerCase();
- return /please be respectful when interacting|community guidelines|move to the ["']?my profile|keyboard shortcuts|report a correction|moderation@sbnation|support@sbnation|gamblinghelp|gambling problem|1[-\s]?800[-\s]?gambler|fanduel\.com|mdgamblinghelp|ccpg\.org|penske media|vm publishing|all rights reserved|privacy policy|cookie policy|terms of use|إرشادات المجتمع|ملفي الشخصي|مفتاح c للتمرير|مشكلة تتعلق بالقمار|مشكلة القمار|حقوق النشر|جميع الحقوق محفوظة|سياسة الخصوصية|شروط الاستخدام|فاندويل|فن ديويل|التنمر من أي نوع/i.test(t);
+ return /please be respectful when interacting|community guidelines|move to the ["']?my profile|keyboard shortcuts|report a correction|moderation@sbnation|support@sbnation|gamblinghelp|gambling problem|1[-\s]?800[-\s]?gambler|fanduel\.com|mdgamblinghelp|ccpg\.org|penske media|vm publishing|all rights reserved|privacy policy|cookie policy|terms of use|إرشادات المجتمع|ملفي الشخصي|مفتاح c للتمرير|مشكلة تتعلق بالقمار|مشكلة القمار|حقوق النشر|جميع الحقوق محفوظة|سياسة الخصوصية|شروط الاستخدام|فاندويل|فن ديويل|التنمر من أي نوع|هو صحفي متخصص|هي صحفية متخصصة|صحفي رياضي متخصص|محرر الشؤون الرياضية|بصفته صوتا موثوقا|بصفته صوتًا موثوقًا|وباعتباره صوتا موثوقا|وباعتباره صوتًا موثوقًا|تغطية صحيفة.*برعاية|تغطية سندرلاند إيكو.*برعاية|مزود خدمات التنقل|تفضل بزيارة صالة العرض|الاشتراك الرقمي|اشتراكك الرقمي|الوصول غير المحدود|مكافآت الولاء|mobility care solutions|healthcare matters|health care matters|rokerreport\.sbnation|sunderlandecho\.com|https?:\/\/|www\./i.test(t);
+}
+function hasEnglishResidue(value){
+ return /\b[A-Za-z]{4,}\b/.test(String(value||""));
+}
+function needsReprocess(item){
+ if(!item||item.reportReady!==true)return false;
+ if(hasEnglishResidue(item.titleAr)||hasEnglishResidue(item.summaryAr))return true;
+ return (Array.isArray(item.paragraphs)?item.paragraphs:[])
+  .some(p=>isBoilerplateText(p)||hasEnglishResidue(p));
 }
 function paras(html){const out=[];for(const p of html.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi)||[]){const t=clean(p);if(t.length>45&&!/cookie|subscribe|advertisement|privacy|share this/i.test(t)&&!isBoilerplateText(t)&&!out.includes(t))out.push(t)}return out}
 const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
@@ -103,11 +112,16 @@ async function article(item){
  }
  if(!usable(body,p))throw Error("تعذر استخراج نص المقال كاملًا"+(primaryError?" (المصدر حجب الطلب: "+primaryError+")":""));
  const ts=Date.parse(date);
- if(!Number.isFinite(ts)||ts>Date.now()+86400000||ts<BOOTSTRAP_CUTOFF)throw Error("تاريخ النشر غير صالح أو أقدم من تاريخ إطلاق الأرشيف");
+ if(!Number.isFinite(ts)||ts>Date.now()+86400000||(ts<BOOTSTRAP_CUTOFF&&!item.qualityReprocess))throw Error("تاريخ النشر غير صالح أو أقدم من تاريخ إطلاق الأرشيف");
  return {...item,url:canon,publishedAt:new Date(ts).toISOString(),originalText:body.slice(0,26000),originalParagraphs:p.length,method,image};
 }
 function ratio(s){const l=(s.match(/\p{L}/gu)||[]).length;return l?((s.match(/[\u0600-\u06FF]/g)||[]).length/l):0}
-function check(x,original){const p=Array.isArray(x.paragraphs)?x.paragraphs.map(s=>String(s||"").trim()).filter(s=>s&&!isBoilerplateText(s)):[];const all=p.join("\n\n");if(!x.titleAr||ratio(x.titleAr)<.35||((String(x.titleAr).match(/سندرلاند/g)||[]).length>1)||!x.summaryAr||ratio(x.summaryAr)<.35||p.length<3||all.length<500||ratio(all)<.40)throw Error("فشل فحص جودة الترجمة");return{...x,paragraphs:p}}
+function check(x,original){
+ const p=Array.isArray(x.paragraphs)?x.paragraphs.map(s=>String(s||"").trim()).filter(s=>s&&!isBoilerplateText(s)&&!hasEnglishResidue(s)):[];
+ const all=p.join("\n\n");
+ if(!x.titleAr||ratio(x.titleAr)<.35||hasEnglishResidue(x.titleAr)||((String(x.titleAr).match(/سندرلاند/g)||[]).length>1)||!x.summaryAr||ratio(x.summaryAr)<.35||hasEnglishResidue(x.summaryAr)||p.length<3||all.length<500||ratio(all)<.40)throw Error("فشل فحص جودة الترجمة أو وجود بقايا إنجليزية");
+ return{...x,paragraphs:p};
+}
 async function translate(item){if(!process.env.GEMINI_API_KEY)throw Error("GEMINI_API_KEY غير موجود في GitHub Secrets");const schema={type:"OBJECT",properties:{titleAr:{type:"STRING"},summaryAr:{type:"STRING"},paragraphs:{type:"ARRAY",items:{type:"STRING"}},highlights:{type:"ARRAY",items:{type:"STRING"}}},required:["titleAr","summaryAr","paragraphs","highlights"]};const prompt="ترجم المقال الإنجليزي الكامل التالي إلى تقرير عربي صحفي مفصل. لا تحذف أي معلومة أو اقتباس أو رقم ولا تضف معلومات من خارج النص. حافظ على ترتيب الأفكار والأسماء. ترجم العنوان بصياغة عربية صحفية طبيعية لا حرفية، وتجنب تكرار اسم النادي مرتين في العنوان إذا لم يكن ذلك ضروريًا. أعد JSON فقط وفق المخطط.\nالعنوان: "+item.title+"\nالمصدر: "+item.source+"\nالنص الكامل:\n"+item.originalText;const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent";let last;for(let n=1;n<=2;n++){const r=await fetch(endpoint+"?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json",responseSchema:schema,maxOutputTokens:8192}}),signal:AbortSignal.timeout(45000)});const raw=await r.text();let d={};try{d=JSON.parse(raw)}catch{}if(!r.ok){last=Error("Gemini "+r.status+": "+(d.error?.message||"API error"));if([400,401,403,429].includes(r.status))break;continue}const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");try{return check(JSON.parse(t),item.originalText)}catch(e){last=e}}throw last||Error("Gemini لم يرجع JSON صالح")}
 function dateFromOfficialUrl(value){
  try{
@@ -240,13 +254,14 @@ async function main(){
  try{queue=fs.existsSync(queuePath)?JSON.parse(fs.readFileSync(queuePath,"utf8")):[];if(!Array.isArray(queue))queue=[]}catch(e){report.failures.push({stage:"queue-read",error:e.message});queue=[]}
  const archiveByUrl=new Map(archive.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>x[0]));
  const now=Date.now(),cutoff=BOOTSTRAP_CUTOFF;
- const queueByUrl=new Map(queue.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>{const ts=Date.parse(x[1]?.publishedAt||x[1]?.date||"");return x[0]&&Number.isFinite(ts)&&ts>=cutoff&&ts<=now+86400000&&(!archiveByUrl.has(x[0])||archiveByUrl.get(x[0])?.reportReady!==true)}));
+ const queueByUrl=new Map(queue.filter(x=>x&&x.url).map(x=>[url(x.url),x]).filter(x=>{const ts=Date.parse(x[1]?.publishedAt||x[1]?.date||"");const existing=archiveByUrl.get(x[0]);return x[0]&&Number.isFinite(ts)&&(ts>=cutoff||x[1]?.qualityReprocess===true)&&ts<=now+86400000&&(!existing||existing.reportReady!==true||needsReprocess(existing))}));
  // أعد إدراج المقالات غير المكتملة الموجودة أصلًا في الأرشيف إذا كانت حديثة؛ لا نتركها عالقة خارجه.
  for(const item of archive){
   const key=url(item?.url),ts=Date.parse(item?.publishedAt||item?.date||"");
-  if(!key||item.reportReady===true||!Number.isFinite(ts)||ts<cutoff||ts>now+86400000)continue;
+  const qualityReprocess=needsReprocess(item);
+  if(!key||(item.reportReady===true&&!qualityReprocess)||!Number.isFinite(ts)||(ts<cutoff&&!qualityReprocess)||ts>now+86400000)continue;
   const previous=queueByUrl.get(key)||{};
-  queueByUrl.set(key,{...item,...previous,url:key,firstSeenAt:previous.firstSeenAt||item.firstSeenAt||new Date(ts).toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
+  queueByUrl.set(key,{...item,...previous,url:key,qualityReprocess,firstSeenAt:previous.firstSeenAt||item.firstSeenAt||new Date(ts).toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
  }
  const found=await discover();report.sources=found.status;report.discovered=found.items.length;
   if(found.status.length!==SOURCES.length||found.status.some(x=>!x.ok)){
@@ -257,14 +272,14 @@ async function main(){
  }
  for(const x of found.items){
   const ts=Date.parse(x.publishedAt),existing=archiveByUrl.get(x.url);
-  if(!Number.isFinite(ts)||ts<cutoff||ts>now+86400000||existing?.reportReady===true)continue;
+  if(!Number.isFinite(ts)||ts<cutoff||ts>now+86400000||(existing?.reportReady===true&&!needsReprocess(existing)))continue;
   const previous=queueByUrl.get(x.url)||{};
   queueByUrl.set(x.url,{...previous,...x,firstSeenAt:previous.firstSeenAt||new Date().toISOString(),pendingAttempts:Number(previous.pendingAttempts||0),nextAttemptAt:previous.nextAttemptAt||""});
  }
  const eligible=[...queueByUrl.values()].filter(x=>{
   const ts=Date.parse(x.publishedAt||"");
   const next=Date.parse(x.nextAttemptAt||"");
-  return Number.isFinite(ts)&&ts>=cutoff&&ts<=Date.now()+86400000&&(!Number.isFinite(next)||next<=Date.now());
+  return Number.isFinite(ts)&&(ts>=cutoff||x.qualityReprocess===true)&&ts<=Date.now()+86400000&&(!Number.isFinite(next)||next<=Date.now());
  }).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,Number(process.env.NEWS_ENGINE_MAX_ITEMS||3));
  console.log("V2 discovered="+report.discovered+" queue="+queueByUrl.size+" eligible="+eligible.length+" sources="+found.status.filter(x=>x.ok).length+"/"+SOURCES.length);
  const newItems=[];
@@ -293,9 +308,9 @@ async function main(){
  }
  if(mode==="live"){
   fs.mkdirSync("news",{recursive:true});
-  for(const item of archiveByUrl.values()){if(item.reportReady===true&&item.articlePath&&Array.isArray(item.paragraphs)){fs.writeFileSync(item.articlePath,articlePage(item),"utf8");report.archiveWrites++}}
+  for(const item of newItems){if(item.reportReady===true&&item.articlePath&&Array.isArray(item.paragraphs)){fs.writeFileSync(item.articlePath,articlePage(item),"utf8");report.archiveWrites++}}
   if(newItems.length){archive=[...archiveByUrl.values()].sort((a,b)=>(Date.parse(b.publishedAt||b.date||"")||0)-(Date.parse(a.publishedAt||a.date||"")||0));fs.writeFileSync(archivePath,JSON.stringify(archive,null,2)+"\n","utf8")}
-  const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&ts>=BOOTSTRAP_CUTOFF&&ts<=Date.now()+86400000});
+  const pending=[...queueByUrl.values()].filter(x=>{const ts=Date.parse(x.publishedAt||"");return Number.isFinite(ts)&&(ts>=BOOTSTRAP_CUTOFF||x.qualityReprocess===true)&&ts<=Date.now()+86400000});
   fs.writeFileSync(queuePath,JSON.stringify(pending,null,2)+"\n","utf8");
   console.log("V2 LIVE: archived "+newItems.length+" complete articles; pending="+pending.length);
  }else{
@@ -307,4 +322,4 @@ async function main(){
  fs.writeFileSync(".github/news-engine-v2-report.json",JSON.stringify(report,null,2)+"\n");
  console.log("V2 result "+JSON.stringify({discovered:report.discovered,processed:report.processed.length,validated:report.processed.filter(x=>x.reportReady).length,blocked:report.processed.filter(x=>x.status==="blocked").length,pending:queueByUrl.size,archiveWrites:report.archiveWrites,socialPosts:report.socialPosts}));
 }
-if(process.argv.includes("--self-test")){if(!isBoilerplateText("Please be respectful when interacting with contributors and other fans.")||!isBoilerplateText("إذا كانت لديك مشكلة تتعلق بالقمار فاتصل على الرقم المخصص.")||!isBoilerplateText("SB Nation is part of Penske Media Corporation."))throw Error("boilerplate filter test failed");const good={titleAr:"سندرلاند يحقق الفوز",summaryAr:"حقق سندرلاند فوزا مهما في الدوري الإنجليزي الممتاز.",paragraphs:["هذه فقرة عربية طويلة بما يكفي لاختبار جودة الترجمة وسلامة النص الناتج من محرك الأخبار الجديد.","وهذه فقرة ثانية تتضمن معلومات إضافية وتفاصيل مهمة عن المباراة وأداء اللاعبين داخل أرض الملعب.","أما الفقرة الثالثة فتوضح سياق الخبر وتفاصيله وتساعد على التأكد من أن المقال ليس مجرد عنوان أو ملخص قصير.","وفي الفقرة الرابعة نختتم الاختبار بمعلومات مكتملة ومترابطة حتى ينجح فحص عدد الفقرات والطول."].map(s=>s.repeat(3)),highlights:["فوز مهم"]};check(good,"A".repeat(1000));let rejected=false;try{check({titleAr:"title",summaryAr:"summary",paragraphs:["short"]},"A".repeat(1000))}catch{rejected=true}if(!rejected)throw Error("quality gate test failed");console.log("V2 self-test passed")}else main().catch(e=>{console.error(e);process.exit(1)});
+if(process.argv.includes("--self-test")){if(!isBoilerplateText("Please be respectful when interacting with contributors and other fans.")||!isBoilerplateText("إذا كانت لديك مشكلة تتعلق بالقمار فاتصل على الرقم المخصص.")||!isBoilerplateText("SB Nation is part of Penske Media Corporation.")||!isBoilerplateText("فيل سميث هو صحفي متخصص في نادي سندرلاند.")||!isBoilerplateText("تغطية سندرلاند إيكو برعاية مزود خدمات التنقل."))throw Error("boilerplate filter test failed");const good={titleAr:"سندرلاند يحقق الفوز",summaryAr:"حقق سندرلاند فوزا مهما في الدوري الإنجليزي الممتاز.",paragraphs:["هذه فقرة عربية طويلة بما يكفي لاختبار جودة الترجمة وسلامة النص الناتج من محرك الأخبار الجديد.","وهذه فقرة ثانية تتضمن معلومات إضافية وتفاصيل مهمة عن المباراة وأداء اللاعبين داخل أرض الملعب.","أما الفقرة الثالثة فتوضح سياق الخبر وتفاصيله وتساعد على التأكد من أن المقال ليس مجرد عنوان أو ملخص قصير.","وفي الفقرة الرابعة نختتم الاختبار بمعلومات مكتملة ومترابطة حتى ينجح فحص عدد الفقرات والطول."].map(s=>s.repeat(3)),highlights:["فوز مهم"]};check(good,"A".repeat(1000));const cleaned=check({...good,paragraphs:["فيل سميث هو صحفي متخصص في نادي سندرلاند.".repeat(8),"هذه فقرة إنجليزية tonight لا ينبغي أن تظهر في المقال.".repeat(8),...good.paragraphs]},"A".repeat(1000));if(cleaned.paragraphs.some(p=>hasEnglishResidue(p)||isBoilerplateText(p)))throw Error("translation cleanup regression test failed");let rejected=false;try{check({titleAr:"title",summaryAr:"summary",paragraphs:["short"]},"A".repeat(1000))}catch{rejected=true}if(!rejected)throw Error("quality gate test failed");console.log("V2 self-test passed")}else main().catch(e=>{console.error(e);process.exit(1)});
