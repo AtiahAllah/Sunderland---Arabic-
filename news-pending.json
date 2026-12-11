@@ -319,21 +319,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/e80be640-f4e8-11f1-be6c-8fd563ea27f7.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-10T23:38:12.556Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-10T23:53:31.824Z",
-    "pendingAttemptedAt": "2026-12-10T23:38:31.824Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T01:18:25.993Z",
+    "pendingAttemptedAt": "2026-12-11T00:48:25.993Z",
     "lastExtractionError": "فشل فحص جودة الترجمة"
-  },
-  {
-    "source": "Sunderland Echo",
-    "title": "Phil Smith’s Sunderland AFC player ratings v AC Milan with 4s and 5s in disappointing defeat",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-player-ratings-europa-league-9499295",
-    "publishedAt": "2026-12-10T22:20:35.000Z",
-    "firstSeenAt": "2026-12-10T23:38:12.556Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-10T23:53:32.645Z",
-    "pendingAttemptedAt": "2026-12-10T23:38:32.645Z",
-    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-player-ratings-europa-league-9499295"
   },
   {
     "source": "SAFC Official",
@@ -344,7 +333,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/071b04f0-f4e7-11f1-bd1f-d5165999cfd0.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-10T23:38:12.556Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T01:03:39.452Z",
+    "pendingAttemptedAt": "2026-12-11T00:48:39.452Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة"
   }
 ]
