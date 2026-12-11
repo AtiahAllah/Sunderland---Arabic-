@@ -45,30 +45,42 @@ jobs:
           NEWS_ENGINE_MAX_ITEMS: "5"
         run: node scripts/news-engine-v2.js
       - name: Save archive, article pages and retry queue
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          NEWS_ENGINE_MODE: live
+          NEWS_ENGINE_MAX_ITEMS: "5"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
           git add news.json news-pending.json news/
           if ! git diff --cached --quiet; then
             git commit -m "تحديث أرشيف أخبار سندرلاند عبر المحرك الجديد"
-            branch="${GITHUB_REF_NAME}"
-            pushed=false
-            for attempt in 1 2 3; do
-              echo "مزامنة الفرع قبل الحفظ - المحاولة ${attempt}/3"
-              git fetch origin "${branch}"
-              git rebase "origin/${branch}"
-              if git push origin "HEAD:${branch}"; then
-                pushed=true
-                break
+          fi
+          branch="${GITHUB_REF_NAME}"
+          pushed=false
+          for attempt in 1 2 3; do
+            echo "مزامنة الفرع قبل الحفظ - المحاولة ${attempt}/3"
+            git fetch origin "${branch}"
+            if ! git rebase "origin/${branch}"; then
+              echo "تعارض في أرشيف الأخبار؛ سنعيد المعالجة على أحدث نسخة محفوظة."
+              git rebase --abort || true
+              git reset --hard "origin/${branch}"
+              node scripts/news-engine-v2.js
+              git add news.json news-pending.json news/
+              if ! git diff --cached --quiet; then
+                git commit -m "تحديث أرشيف أخبار سندرلاند بعد المزامنة"
               fi
-              sleep 3
-            done
-            if [ "${pushed}" != "true" ]; then
-              echo "تعذر حفظ تحديث الأخبار بعد ثلاث محاولات."
-              exit 1
             fi
-          else
-            echo "لا توجد تغييرات في الأرشيف أو قائمة الانتظار."
+            if git push origin "HEAD:${branch}"; then
+              pushed=true
+              break
+            fi
+            sleep 3
+          done
+          if [ "${pushed}" != "true" ]; then
+            echo "تعذر حفظ تحديث الأخبار بعد ثلاث محاولات."
+            exit 1
           fi
       - name: Check whether the website needs deployment
         id: report
