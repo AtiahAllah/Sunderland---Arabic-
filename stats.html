@@ -31,7 +31,7 @@ async function load(){
  ms.forEach(m=>{const sunHome=/sunderland/i.test(m.home),sf=Number(sunHome?m.homeScore:m.awayScore),sa=Number(sunHome?m.awayScore:m.homeScore);gf+=sf;ga+=sa;if(sf>sa)w++;else if(sf===sa)d++;else l++;if(sa===0)cs++;});
  document.getElementById('updated').textContent='الفترة: من بداية الموسم حتى الآن · '+ms.length+' مباراة مسجلة';
  const metrics=[['المباريات',ms.length],['الانتصارات',w],['التعادلات',d],['الهزائم',l],['الأهداف المسجلة',gf],['الأهداف المستقبلة',ga],['الشباك النظيفة',cs],['معدل التسجيل', (gf/ms.length).toFixed(2)+' لكل مباراة']];
- document.getElementById('teamMetrics').innerHTML=metrics.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>جميع البطولات حتى مواجهة ميلان</em></div>').join('');
+ document.getElementById('teamMetrics').innerHTML=metrics.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>جميع البطولات هذا الموسم</em></div>').join('');
  const comps=[...new Set(ms.map(m=>m.competition))];
  document.getElementById('competitionRows').innerHTML=comps.map(comp=>{const a=ms.filter(m=>m.competition===comp);let cw=0,cd=0,cl=0,cgf=0,cga=0;a.forEach(m=>{const sh=/sunderland/i.test(m.home),sf=Number(sh?m.homeScore:m.awayScore),sa=Number(sh?m.awayScore:m.homeScore);cgf+=sf;cga+=sa;if(sf>sa)cw++;else if(sf===sa)cd++;else cl++;});return '<tr><td><b>'+safe(comp)+'</b></td><td>'+a.length+'</td><td>'+cw+'</td><td>'+cd+'</td><td>'+cl+'</td><td>'+cgf+'</td><td>'+cga+'</td></tr>'}).join('');
  document.getElementById('results').innerHTML=ms.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(m=>'<p><b>'+safe(m.home)+' '+m.homeScore+' – '+m.awayScore+' '+safe(m.away)+'</b><br><small>'+safe(m.competition)+' · '+dateFmt(m.date)+'</small></p>').join('');
