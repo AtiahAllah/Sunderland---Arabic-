@@ -83,7 +83,7 @@
     const date=new Date(match.date).toISOString().slice(0,10).replace(/-/g,"");
     const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/scoreboard?dates="+date+"&limit=300";
     const response=await fetch(url,{cache:"no-store"});
-    if(!response.ok)throw new Error("تعذر قراءة جدول ESPN ("+response.status+")");
+    if(!response.ok)throw new Error("تعذر تحميل جدول المباراة ("+response.status+")");
     const data=await response.json();
     const event=(data.events||[]).find(item=>{
       const teams=item.competitions?.[0]?.competitors||[];
@@ -117,7 +117,7 @@
       return label!=="حدث" || /goal|card|substitut|var|half.time|full.time|kick.off/i.test(String(item.text||item.shortText||item.type?.text||""));
     });
     $("mcEventCount").textContent=meaningful.length+" حدث";
-    if(!meaningful.length){$("mcEvents").innerHTML='<p class="mc-empty">لا توجد أحداث مسجلة من المصدر حتى الآن.</p>';return;}
+    if(!meaningful.length){$("mcEvents").innerHTML='<p class="mc-empty">لا توجد أحداث مسجلة حتى الآن.</p>';return;}
     $("mcEvents").innerHTML=meaningful.slice().reverse().map(item=>{
       const [icon,label]=classifyEvent(item);
       const text=item.text||item.shortText||item.description||item.type?.text||label;
@@ -138,7 +138,7 @@
       const hv=Number(hs.value),av=Number(as.value);
       pairs.push({name,h:hs.displayValue??hs.value,a:as.displayValue??as.value,hv:Number.isFinite(hv)?hv:null,av:Number.isFinite(av)?av:null});
     }
-    if(!pairs.length){$("mcStats").innerHTML='<p class="mc-empty">لا توجد إحصائيات منشورة لهذه المباراة حتى الآن.</p>';return;}
+    if(!pairs.length){$("mcStats").innerHTML='<p class="mc-empty">لا تتوفر إحصائيات منشورة لهذه المباراة حتى الآن.</p>';return;}
     $("mcStats").innerHTML=pairs.map(s=>{
       const total=(s.hv??0)+(s.av??0),hp=total>0?(s.hv/total*100):50,ap=100-hp;
       return '<div class="mc-stat"><div class="mc-stat-label"><span>'+esc(s.name)+'</span></div><div class="mc-stat-values"><b>'+esc(s.h)+'</b><div class="mc-stat-track"><i class="mc-stat-home" style="width:'+hp+'%"></i><i class="mc-stat-away" style="width:'+ap+'%"></i></div><b>'+esc(s.a)+'</b></div></div>';
@@ -169,24 +169,24 @@
       if(!state.eventId)state.eventId=await getEventId(state.selected);
       if(!state.eventId){
         renderScore(state.selected,null);
-        $("mcEvents").innerHTML='<p class="mc-empty">لم تتوفر تغطية تفصيلية لهذه المباراة في مصدر البيانات بعد. ستتم إعادة المحاولة تلقائيًا.</p>';
-        setFresh("تعذر العثور على تغطية تفصيلية — إعادة المحاولة لاحقًا",false);
+        $("mcEvents").innerHTML='<p class="mc-empty">تفاصيل هذه المباراة غير متاحة حاليًا. ستتم إعادة المحاولة تلقائيًا.</p>';
+        setFresh("تعذر تحميل تفاصيل المباراة — إعادة المحاولة لاحقًا",false);
         return;
       }
       const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+state.league+"/summary?event="+encodeURIComponent(state.eventId);
       const response=await fetch(url,{cache:"no-store"});
-      if(!response.ok)throw new Error("ESPN summary HTTP "+response.status);
+      if(!response.ok)throw new Error("تعذر تحميل تفاصيل المباراة HTTP "+response.status);
       const payload=await response.json();
       state.lastPayload=payload;state.lastSuccess=new Date();
       renderScore(state.selected,payload);renderEvents(payload);renderStats(payload);renderLineups(payload);
       const detail=payload.header?.competitions?.[0]?.status?.type?.detail||"";
-      setFresh("آخر جلب من المصدر: "+new Intl.DateTimeFormat("ar-SA",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"2-digit",second:"2-digit"}).format(state.lastSuccess)+(detail?" · "+detail:""),true);
+      setFresh("آخر تحديث: "+new Intl.DateTimeFormat("ar-SA",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"2-digit",second:"2-digit"}).format(state.lastSuccess)+(detail?" · "+detail:""),true);
       const matchState=payload.header?.competitions?.[0]?.status?.type?.state;
       if(matchState==="post"){if(state.timer)clearInterval(state.timer);state.timer=null;}
       else schedule(matchState==="in"?20000:60000);
     }catch(error){
       console.warn("Match centre refresh:",error);
-      setFresh("تعذر جلب تحديث جديد؛ نحتفظ بآخر بيانات مؤكدة",false);
+      setFresh("تعذر تحميل تحديث جديد؛ نحتفظ بآخر بيانات مؤكدة",false);
     }finally{state.busy=false;}
   }
   function schedule(interval=60000){
@@ -234,7 +234,7 @@
             }
           }
         } catch(directError) {
-          console.warn("تعذر تحميل المباراة المحددة من رابط التغطية:",directError);
+          console.warn("تعذر تحميل المباراة المحددة:",directError);
         }
       }
       if(!state.fixtures.length)throw new Error("لا توجد مباريات");
