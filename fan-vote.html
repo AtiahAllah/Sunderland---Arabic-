@@ -8,8 +8,9 @@ html.dark-theme .top,html.dark-theme .poll{background:#22252d!important;border-c
 </style></head><body><header class="top"><a class="brand" href="index.html">سندرلاند <b>بالعربي</b></a><nav class="nav"><a href="index.html">الرئيسية</a><a href="match-center.html">مركز المباراة</a><a href="stats.html">لوحة الأرقام</a><a href="transfers.html">الانتقالات</a><a href="fan-vote.html">تصويت الجماهير</a></nav></header>
 <main class="page"><section class="hero"><span class="kicker">BLACK CATS · FAN VOICE</span><h1>تصويت الجماهير</h1><p>اختر أفضل لاعب في آخر مباراة لسندرلاند، وشاهد نتائج تصويت الجماهير بعد اعتماد صوتك.</p></section>
 <section class="poll"><span class="kicker">أفضل لاعب في المباراة الأخيرة</span><h2 id="matchTitle">جارٍ تحميل المباراة...</h2><p class="sub" id="matchMeta"></p><div class="options" id="options"></div><button class="primary" id="vote" disabled>اختر لاعبًا أولًا</button><div id="status" class="status" aria-live="polite"></div><div id="results" class="result"></div>
-<div class="notice" id="setupNotice">التصويت الجماعي يحتاج ربط قاعدة بيانات آمنة. جهزت تكامل Supabase وملف SQL؛ سيُفتح التصويت للجميع بعد إضافة رابط المشروع والمفتاح العام في ملف الإعداد.</div></section></main><footer class="footer">سندرلاند بالعربي · صوت الجماهير</footer><footer class="footer">سندرلاند بالعربي · صوت الجماهير</footer>
-<script src="vote-config.js?v=1"></script>\n<script>
+<div class="notice" id="setupNotice">التصويت الجماعي يحتاج ربط قاعدة بيانات آمنة. جهزت تكامل Supabase وملف SQL؛ سيُفتح التصويت للجميع بعد إضافة رابط المشروع والمفتاح العام في ملف الإعداد.</div></section></main><footer class="footer">سندرلاند بالعربي · صوت الجماهير</footer>
+<script src="vote-config.js?v=1"></script>
+<script>
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const config=window.SAFC_VOTE_CONFIG||{};
 const ready=Boolean(config.supabaseUrl&&config.supabaseAnonKey);
