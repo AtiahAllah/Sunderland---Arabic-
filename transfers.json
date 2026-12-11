@@ -63,7 +63,8 @@
     {
       "name": "Lutsharel Geertruida",
       "to": "—",
-      "type": "انتقال حر"
+      "type": "انتقال حر",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Go_Ahead_Eagles_-_Feyenoord_-_53679251479_%28Lutsharel_Geertruida%29.jpg"
     },
     {
       "name": "Dan Neil",
@@ -73,7 +74,8 @@
     {
       "name": "Bertrand Traoré",
       "to": "—",
-      "type": "انتقال حر"
+      "type": "انتقال حر",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bertrand_Traor%C3%A9_2019.jpg"
     },
     {
       "name": "Harrison Jones",
@@ -83,7 +85,8 @@
     {
       "name": "Zak Johnson",
       "to": "York City",
-      "type": "انتقال نهائي"
+      "type": "انتقال نهائي",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Zak_Johnson_2026-04-18_1.jpg"
     },
     {
       "name": "Ian Poveda",
@@ -98,7 +101,8 @@
     {
       "name": "Nazariy Rusyn",
       "to": "Karpaty Lviv",
-      "type": "انتقال حر"
+      "type": "انتقال حر",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Nazariy_Rusyn_%28%D0%9A%D0%B0%D1%80%D0%BF%D0%B0%D1%82%D0%B8%29.webp"
     },
     {
       "name": "Milan Aleksić",
@@ -113,7 +117,8 @@
     {
       "name": "Timothée Pembélé",
       "to": "Le Havre",
-      "type": "انتقال نهائي"
+      "type": "انتقال نهائي",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lens_-_PSG_%2810-09-2020%29_28_%28cropped%29.jpg"
     },
     {
       "name": "Ahmed Abdullahi",
@@ -123,7 +128,8 @@
     {
       "name": "Anthony Patterson",
       "to": "Wrexham",
-      "type": "انتقال نهائي"
+      "type": "انتقال نهائي",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Anthony_Patterson_14032026_%282%29.jpg"
     },
     {
       "name": "Leo Hjelde",
@@ -133,12 +139,14 @@
     {
       "name": "Arthur Masuaku",
       "to": "Konyaspor",
-      "type": "انتقال حر"
+      "type": "انتقال حر",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Arthur_Masuaku.jpg"
     },
     {
       "name": "Dennis Cirkin",
       "to": "QPR",
-      "type": "انتقال حر"
+      "type": "انتقال حر",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/DennisCirkin_png.jpg"
     },
     {
       "name": "Jenson Seelt",
@@ -153,7 +161,8 @@
     {
       "name": "Simon Adingra",
       "to": "Ajax",
-      "type": "إعارة"
+      "type": "إعارة",
+      "image": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Simon_Adingra_05092026_%281%29.jpg"
     },
     {
       "name": "Marcus Neill",
