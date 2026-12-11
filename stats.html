@@ -33,7 +33,8 @@ const list=squad.map(p=>({p,s:players[p.name]?.currentSeason||{}}));
 const available=list.filter(x=>Object.keys(x.s).length>0);const sum=k=>available.reduce((a,x)=>a+(Number(x.s[k])||0),0);
 const metrics=[['الأهداف',sum('goals')],['التمريرات الحاسمة',sum('assists')],['دقائق اللعب',sum('minutes').toLocaleString('en-US')],['المشاركات',sum('appearances')],['الشباك النظيفة',sum('cleanSheets')]];
 document.getElementById('playerMetrics').innerHTML=metrics.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>مجموع اللاعبين المطابقين في بيانات FPL</em></div>').join('');
-document.getElementById('players').innerHTML=list.map(({p,s})=>'<article class="player">'+(p.image?'<img src="'+safe(p.image)+'" alt="'+safe(p.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<div><b>'+safe(p.name)+'</b><small>#'+safe(p.number)+' · '+safe(p.role)+'</small><div><span class="pill">'+(s.appearances??'—')+' مشاركة</span> <span class="pill">'+(s.goals??'—')+' هدف</span> <span class="pill">'+(s.assists??'—')+' صناعة</span></div></div></article>').join('');
+const ranked=available.slice().sort((a,b)=>(Number(b.s.goals)||0)-(Number(a.s.goals)||0)||(Number(b.s.assists)||0)-(Number(a.s.assists)||0)||(Number(b.s.minutes)||0)-(Number(a.s.minutes)||0));
+document.getElementById('players').innerHTML=ranked.map(({p,s})=>'<tr><td><b>'+safe(p.name)+'</b><br><small>#'+safe(p.number)+' · '+safe(p.role)+'</small></td><td>'+(s.appearances??'—')+'</td><td>'+(s.minutes??'—')+'</td><td>'+(s.goals??'—')+'</td><td>'+(s.assists??'—')+'</td><td>'+(s.cleanSheets??'—')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">لا تتوفر بيانات لاعبين حاليًا.</td></tr>';
 }
 load().catch(e=>{document.querySelector('.page').insertAdjacentHTML('beforeend','<p class="empty">تعذر تحميل بعض البيانات حاليًا. حاول تحديث الصفحة.</p>');console.error(e)});
 </script></body></html>
