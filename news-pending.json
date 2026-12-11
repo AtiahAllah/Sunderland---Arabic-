@@ -230,10 +230,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/d6e4c5c0-f54d-11f1-bad4-7f2b70bd49df.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T13:10:39.582Z",
-    "pendingAttemptedAt": "2026-12-11T12:40:39.582Z",
-    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T15:34:02.301Z",
+    "pendingAttemptedAt": "2026-12-11T14:34:02.301Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 595/10920"
   },
   {
     "source": "SAFC Official",
@@ -244,10 +244,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/b3822940-f540-11f1-9f94-fb18f4af4b8b.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T13:10:58.999Z",
-    "pendingAttemptedAt": "2026-12-11T12:40:58.999Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 638/10920"
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T15:34:24.525Z",
+    "pendingAttemptedAt": "2026-12-11T14:34:24.524Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   },
   {
     "source": "SAFC Official",
@@ -255,10 +255,50 @@
     "url": "https://safc.com/news/2026/december/11/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-nottingham-forest",
     "publishedAt": "2026-12-11T09:00:00.000Z",
     "summary": "Sunderland are back in Premier League action on Sunday against Nottingham Forest, kick-off 2:00pm GMT on Sunday 13 December.",
-    "image": "https://images.gc.safcservices.com/fit-in/1200x675/e7993590-f55c-11f1-8048-e74ddebfa1ee.jpg",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/28144a80-f560-11f1-b2f2-a5393b2a1188.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T12:39:42.850Z",
     "pendingAttempts": 0,
     "nextAttemptAt": ""
+  },
+  {
+    "source": "SAFC Official",
+    "title": "FA Cup: Date for Middlesbrough tie confirmed",
+    "url": "https://safc.com/news/2026/december/11/fa-cup--date-for-middlesbrough-tie-confirmed",
+    "publishedAt": "2026-12-11T14:30:00.000Z",
+    "summary": "A date and kick-off time have been confirmed for Sunderland AFC’s Emirates FA Cup third-round tie against Middlesbrough.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/06f87540-f549-11f1-a20f-cf28625775cb.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-11T14:31:48.036Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T14:47:12.982Z",
+    "pendingAttemptedAt": "2026-12-11T14:32:12.982Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 3035/10920"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Le Bris' update on Brobbey ahead of Forest clash",
+    "url": "https://safc.com/news/2026/december/11/le-bris--update-on-brobbey-ahead-of-forest-clash",
+    "publishedAt": "2026-12-11T13:30:00.000Z",
+    "summary": "Régis Le Bris has given a positive update on the fitness of Brian Brobbey and Habib Diarra ahead of Sunderland’s Premier League clash with Nottingham Forest.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/882cc750-f554-11f1-b1e5-89a4cb20dc32.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-11T14:31:48.036Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T14:48:05.337Z",
+    "pendingAttemptedAt": "2026-12-11T14:33:05.337Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 3/4، طول الترجمة 318/10644"
+  },
+  {
+    "source": "Sunderland Echo",
+    "title": "Transfer news: Continental giants plot swoop for Sunderland star, Black Cats linked with Nottingham Forest winger",
+    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-transfer-news-chris-rigg-9500444",
+    "publishedAt": "2026-12-11T13:00:10.000Z",
+    "summary": "A round-up of the latest Sunderland-related transfer news and speculation...",
+    "firstSeenAt": "2026-12-11T14:31:48.036Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-11T14:48:42.627Z",
+    "pendingAttemptedAt": "2026-12-11T14:33:42.627Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   }
 ]
