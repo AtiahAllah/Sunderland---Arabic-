@@ -222,18 +222,6 @@
     "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 863/10920"
   },
   {
-    "source": "Sunderland Echo",
-    "title": "‘We’ll do something’ - Sunderland transfer chief Florent Ghisolfi responds to striker question ahead of January",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-transfer-news-florent-ghisolfi-9499877",
-    "publishedAt": "2026-12-11T11:00:00.000Z",
-    "summary": "Sunderland are expected to be in the market for attacking reinforcements next month",
-    "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T11:25:13.759Z",
-    "pendingAttemptedAt": "2026-12-11T11:10:13.759Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2024/2822"
-  },
-  {
     "source": "SAFC Official",
     "title": "Tickets and Premium Experiences Still Available For Forest game",
     "url": "https://safc.com/news/2026/december/11/tickets-and-premium-experiences-still-available-for-forest-at-home",
@@ -242,22 +230,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/d6e4c5c0-f54d-11f1-bad4-7f2b70bd49df.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T11:25:54.819Z",
-    "pendingAttemptedAt": "2026-12-11T11:10:54.819Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 649/10920"
-  },
-  {
-    "source": "Sunderland Echo",
-    "title": "Sunderland launch investigation after some SAFC fans delayed in gaining entry to San Siro for AC Milan clash",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-san-siro-delayed-entry-ac-milan-9499884",
-    "publishedAt": "2026-12-11T10:38:56.000Z",
-    "summary": "Sunderland launch investigation after some SAFC fans delayed in gaining entry to San Siro.",
-    "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T11:26:29.567Z",
-    "pendingAttemptedAt": "2026-12-11T11:11:29.567Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1963/2933"
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T13:10:39.582Z",
+    "pendingAttemptedAt": "2026-12-11T12:40:39.582Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   },
   {
     "source": "SAFC Official",
@@ -268,9 +244,21 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/b3822940-f540-11f1-9f94-fb18f4af4b8b.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-11T11:26:43.353Z",
-    "pendingAttemptedAt": "2026-12-11T11:11:43.353Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 834/10920"
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-11T13:10:58.999Z",
+    "pendingAttemptedAt": "2026-12-11T12:40:58.999Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 638/10920"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "Where to go for live coverage and highlights of Sunderland vs Nottingham Forest",
+    "url": "https://safc.com/news/2026/december/11/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-nottingham-forest",
+    "publishedAt": "2026-12-11T09:00:00.000Z",
+    "summary": "Sunderland are back in Premier League action on Sunday against Nottingham Forest, kick-off 2:00pm GMT on Sunday 13 December.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/e7993590-f55c-11f1-8048-e74ddebfa1ee.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-11T12:39:42.850Z",
+    "pendingAttempts": 0,
+    "nextAttemptAt": ""
   }
 ]
