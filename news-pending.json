@@ -255,17 +255,6 @@
   },
   {
     "source": "Sunderland Echo",
-    "title": "31 brilliant photos of Sunderland fans soaking up atmosphere ahead of historic AC Milan Europa League tie",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-fan-photos-9498655",
-    "publishedAt": "2026-12-10T15:35:34.000Z",
-    "firstSeenAt": "2026-12-10T16:35:13.622Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-10T16:50:14.245Z",
-    "pendingAttemptedAt": "2026-12-10T16:35:14.245Z",
-    "lastExtractionError": "HTTP 403 https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-ac-milan-fan-photos-9498655"
-  },
-  {
-    "source": "Sunderland Echo",
     "title": "Kevin Phillips explains key boost AC Milan clash could offer Sunderland ahead of Nottingham Forest showdown",
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-kevin-phillips-ac-milan-nottingham-forest-9496422",
     "publishedAt": "2026-12-10T15:00:52.000Z",
@@ -305,9 +294,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/0710cbc0-f4e7-11f1-8408-a5533d774c3a.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-10T22:13:59.954Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T02:34:48.493Z",
-    "pendingAttemptedAt": "2026-12-11T02:04:48.493Z",
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T03:46:01.095Z",
+    "pendingAttemptedAt": "2026-12-11T02:46:01.095Z",
     "lastExtractionError": "فشل فحص جودة الترجمة"
   },
   {
@@ -333,9 +322,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/071b04f0-f4e7-11f1-bd1f-d5165999cfd0.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-10T23:38:12.556Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T02:34:36.074Z",
-    "pendingAttemptedAt": "2026-12-11T02:04:36.074Z",
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-11T03:45:56.997Z",
+    "pendingAttemptedAt": "2026-12-11T02:45:56.997Z",
     "lastExtractionError": "فشل فحص جودة الترجمة"
   }
 ]
