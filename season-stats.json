@@ -1,0 +1,259 @@
+{
+  "season": "2026/2027",
+  "cutoff": "2026-12-10",
+  "cutoffLabel": "حتى نهاية مباراة ميلان · 10 ديسمبر 2026",
+  "source": "11v11 match record, FBref all competitions, FlashSport match-sheet stats",
+  "sources": {
+    "results": "https://www.11v11.com/teams/sunderland/tab/matches/",
+    "playerStats": "https://fbref.com/en/squads/8ef52968/2026-2027/all_comps/Sunderland-Stats-All-Competitions",
+    "scorers": "https://flashsportapp.com/en/football/team/sunderland-746/"
+  },
+  "matches": [
+    {
+      "date": "2026-08-22",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Ipswich Town",
+      "for": 2,
+      "against": 1,
+      "result": "L"
+    },
+    {
+      "date": "2026-08-30",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Fulham",
+      "for": 1,
+      "against": 0,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-05",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Brentford",
+      "for": 1,
+      "against": 1,
+      "result": "D"
+    },
+    {
+      "date": "2026-09-08",
+      "competition": "كأس الرابطة الإنجليزية",
+      "opponent": "Hull City",
+      "for": 1,
+      "against": 0,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-12",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Arsenal",
+      "for": 0,
+      "against": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-09-16",
+      "competition": "الدوري الأوروبي",
+      "opponent": "AZ Alkmaar",
+      "for": 1,
+      "against": 0,
+      "result": "W"
+    },
+    {
+      "date": "2026-09-20",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Manchester City",
+      "for": 3,
+      "against": 5,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-10",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Brighton & Hove Albion",
+      "for": 0,
+      "against": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-15",
+      "competition": "الدوري الأوروبي",
+      "opponent": "Torreense",
+      "for": 2,
+      "against": 1,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-18",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "AFC Bournemouth",
+      "for": 0,
+      "against": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-10-22",
+      "competition": "الدوري الأوروبي",
+      "opponent": "Lech Poznań",
+      "for": 1,
+      "against": 1,
+      "result": "D"
+    },
+    {
+      "date": "2026-10-25",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Leeds United",
+      "for": 0,
+      "against": 0,
+      "result": "D"
+    },
+    {
+      "date": "2026-10-28",
+      "competition": "كأس الرابطة الإنجليزية",
+      "opponent": "Brentford",
+      "for": 3,
+      "against": 2,
+      "result": "W"
+    },
+    {
+      "date": "2026-10-31",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Coventry City",
+      "for": 1,
+      "against": 3,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-05",
+      "competition": "الدوري الأوروبي",
+      "opponent": "Dinamo Zagreb",
+      "for": 0,
+      "against": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-11-08",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Chelsea",
+      "for": 1,
+      "against": 0,
+      "result": "W"
+    },
+    {
+      "date": "2026-11-21",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Aston Villa",
+      "for": 0,
+      "against": 0,
+      "result": "D"
+    },
+    {
+      "date": "2026-11-26",
+      "competition": "الدوري الأوروبي",
+      "opponent": "Jagiellonia Białystok",
+      "for": 1,
+      "against": 1,
+      "result": "D"
+    },
+    {
+      "date": "2026-11-29",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Tottenham Hotspur",
+      "for": 0,
+      "against": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-02",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Liverpool",
+      "for": 1,
+      "against": 2,
+      "result": "L"
+    },
+    {
+      "date": "2026-12-06",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "opponent": "Newcastle United",
+      "for": 1,
+      "against": 0,
+      "result": "W"
+    },
+    {
+      "date": "2026-12-10",
+      "competition": "الدوري الأوروبي",
+      "opponent": "AC Milan",
+      "for": 0,
+      "against": 3,
+      "result": "L"
+    }
+  ],
+  "playerLeaders": {
+    "scorers": [
+      [
+        "Enzo Le Fée",
+        4
+      ],
+      [
+        "Timur Tutierov",
+        3
+      ],
+      [
+        "Brian Brobbey",
+        3
+      ],
+      [
+        "Wilson Isidor",
+        2
+      ],
+      [
+        "Nilson Angulo",
+        1
+      ],
+      [
+        "Trai Hume",
+        1
+      ],
+      [
+        "Jules Ahoka",
+        1
+      ],
+      [
+        "Noah Sadiki",
+        1
+      ]
+    ],
+    "assists": [
+      [
+        "Enzo Le Fée",
+        2
+      ],
+      [
+        "Nilson Angulo",
+        2
+      ],
+      [
+        "Jocelin Ta Bi",
+        2
+      ],
+      [
+        "Trai Hume",
+        1
+      ],
+      [
+        "Nordi Mukiele",
+        1
+      ],
+      [
+        "Thomas Meunier",
+        1
+      ],
+      [
+        "Granit Xhaka",
+        1
+      ],
+      [
+        "Habib Diarra",
+        1
+      ]
+    ]
+  }
+}
