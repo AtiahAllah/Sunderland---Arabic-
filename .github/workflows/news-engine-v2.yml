@@ -5,6 +5,8 @@ on:
     paths:
       - "scripts/news-engine-v2.js"
       - ".github/workflows/news-engine-v2.yml"
+      - "index.html"
+      - "app.js"
   schedule:
     - cron: "5,20,35,50 * * * *"
   workflow_dispatch:
@@ -72,8 +74,13 @@ jobs:
         run: |
           value=$(node -e "const r=require('./.github/news-engine-v2-report.json');process.stdout.write(String(r.archiveWrites||0))")
           echo "archive_writes=$value" >> "$GITHUB_OUTPUT"
+          if [ "$value" != "0" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            echo "needs_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Configure GitHub Pages
-        if: steps.report.outputs.archive_writes != '0' && github.ref == 'refs/heads/main'
+        if: steps.report.outputs.needs_deploy == 'true' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
       - name: Upload website artifact
         if: steps.report.outputs.archive_writes != '0' && github.ref == 'refs/heads/main'
