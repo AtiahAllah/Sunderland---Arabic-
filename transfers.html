@@ -13,15 +13,15 @@ html.dark-theme .top,html.dark-theme .item{background:#22252d!important;border-c
 <p class="sources" id="sources"></p></main><footer class="footer">سندرلاند بالعربي · مركز الانتقالات</footer>
 <script>
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let mode='all',data=null;
+let mode='all',data=null,squadImages=new Map();
 function render(){
  const list=document.getElementById('list');
- const entries=[...(mode==='all'||mode==='in'?data.arrivals.map(x=>({...x,direction:'in'})):[]),...(mode==='all'||mode==='out'?data.departures.map(x=>({...x,direction:'out'})):[])];
+ const entries=[...(mode==='all'||mode==='in'?data.arrivals.map(x=>({...x,direction:'in'})):[]),...(mode==='all'||mode==='out'?data.departures.map(x=>({...x,direction:'out'})):[])].map(x=>({...x,image:x.image||squadImages.get(x.name.toLowerCase())||''}));
  document.getElementById('summary').innerHTML='<b>'+data.arrivals.length+'</b> صفقات قادمة مؤكدة <span>·</span> <b>'+data.departures.length+'</b> مغادرات مؤكدة';
  list.innerHTML=entries.length?entries.map(x=>'<article class="item"><div class="transfer-head">'+(x.image?'<img class="transfer-photo" src="'+esc(x.image)+'" alt="'+esc(x.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="transfer-photo" aria-hidden="true"></div>')+'<div><span class="tag">'+(x.direction==='in'?'قادِم إلى سندرلاند':'مغادر من سندرلاند')+'</span><h2>'+esc(x.name)+'</h2></div></div><p>'+(x.direction==='in'?'قادِم من: '+esc(x.from):x.to&&x.to!=='—'?'انتقل إلى: '+esc(x.to):'لم تُعلن وجهته رسميًا')+'</p><div class="source">'+esc(x.type)+'</div></article>').join(''):'<p class="empty">لا توجد صفقات في هذا التصنيف.</p>';
  document.getElementById('sources').innerHTML='المصادر: '+data.sources.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+'</a>').join(' · ');
 }
-async function init(){const r=await fetch('transfers.json?v='+Date.now());if(!r.ok)throw Error('transfers');data=await r.json();render()}
+async function init(){const [r,s]=await Promise.all([fetch('transfers.json?v='+Date.now()),fetch('squad.json?v='+Date.now())]);if(!r.ok)throw Error('transfers');data=await r.json();if(s.ok){const squad=await s.json();for(const p of squad.squad||[]){if(p.image&&/^https?:\/\//i.test(p.image)&&/(premierleague|wikimedia\.org|safc\.com)/i.test(p.image))squadImages.set(p.name.toLowerCase(),p.image)}}render()}
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;mode=b.dataset.filter;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render()});
 init().catch(()=>document.getElementById('list').innerHTML='<p class="empty">تعذر تحميل قائمة الصفقات المؤكدة.</p>');
 </script></body></html>
