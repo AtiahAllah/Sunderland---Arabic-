@@ -255,33 +255,35 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/f3f47570-f610-11f1-ad19-1330a032cae9.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-12T10:00:38.748Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-12T11:29:19.783Z",
-    "pendingAttemptedAt": "2026-12-12T10:59:19.783Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 2/4، طول الترجمة 543/10920"
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-12T13:01:48.661Z",
+    "pendingAttemptedAt": "2026-12-12T12:01:48.661Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 2/4، طول الترجمة 553/10920"
   },
   {
     "source": "Sunderland Echo",
-    "title": "UEFA hands out €15,000 fine and suspended ticket restrictions following recent Sunderland vs Jagiellonia Białystok game",
+    "title": "UEFA fines Jagiellonia Białystok €15,000 and imposes suspended ticket restrictions following Sunderland game",
     "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-game-stadium-of-light-uefa-9501940",
     "publishedAt": "2026-12-12T10:48:52.000Z",
     "summary": "UEFA has announced disciplinary sanctions following a the recent game between Sunderland and Jagiellonia Białystok at the Stadium of Light",
     "firstSeenAt": "2026-12-12T10:58:46.553Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-12T11:14:00.180Z",
-    "pendingAttemptedAt": "2026-12-12T10:59:00.180Z",
-    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-12T12:31:32.391Z",
+    "pendingAttemptedAt": "2026-12-12T12:01:32.391Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2127/2605"
   },
   {
-    "source": "Sunderland Echo",
-    "title": "What Sunderland must do to secure Europa League progression - according to the stats experts",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-europa-league-progression-stats-experts-9500440",
-    "publishedAt": "2026-12-12T10:00:58.000Z",
-    "summary": "Sunderland are hoping to secure a place in the knockout stages of the Europa League.",
-    "firstSeenAt": "2026-12-12T10:58:46.553Z",
+    "source": "SAFC Official",
+    "title": "Quiz: Name the SAFC XI who beat Forest in 2017",
+    "url": "https://safc.com/news/2026/december/12/quiz--name-the-safc-xi-who-beat-forest-in-2017",
+    "publishedAt": "2026-12-12T11:00:00.000Z",
+    "summary": "How good is your Sunderland knowledge? See how you get on naming our starting XI who faced this weekend's opponents, Nottingham Forest, at the City Ground on December 30, 2017.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/d2558fc0-f544-11f1-9c73-41ad21e637aa.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-12T12:00:43.800Z",
     "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-12T11:14:14.417Z",
-    "pendingAttemptedAt": "2026-12-12T10:59:14.417Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 1266/2575"
+    "nextAttemptAt": "2026-12-12T12:16:14.039Z",
+    "pendingAttemptedAt": "2026-12-12T12:01:14.039Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 3/4، طول الترجمة 510/10892"
   }
 ]
