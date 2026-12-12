@@ -216,10 +216,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/9024bf10-f542-11f1-98e6-c74f56e09b2a.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T09:31:34.669Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-12T01:43:06.343Z",
-    "pendingAttemptedAt": "2026-12-12T00:43:06.343Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 806/10920"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-12T04:34:35.589Z",
+    "pendingAttemptedAt": "2026-12-12T02:34:35.589Z",
+    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/11/o-nien--we-have-to-learn-and-bridge-the-gap"
   },
   {
     "source": "SAFC Official",
@@ -258,10 +258,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/28144a80-f560-11f1-b2f2-a5393b2a1188.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T12:39:42.850Z",
-    "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-12T00:58:20.135Z",
-    "pendingAttemptedAt": "2026-12-12T00:43:20.135Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 977/10920"
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-12T03:04:36.445Z",
+    "pendingAttemptedAt": "2026-12-12T02:34:36.445Z",
+    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/11/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-nottingham-forest"
   },
   {
     "source": "SAFC Official",
@@ -292,18 +292,6 @@
     "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 910/10920"
   },
   {
-    "source": "Sunderland Echo",
-    "title": "Transfer news: Continental giants plot swoop for Sunderland star, Black Cats linked with Nottingham Forest winger",
-    "url": "https://sunderlandecho.com/sport/football/sunderland-afc/sunderland-transfer-news-chris-rigg-9500444",
-    "publishedAt": "2026-12-11T13:00:10.000Z",
-    "summary": "A round-up of the latest Sunderland-related transfer news and speculation...",
-    "firstSeenAt": "2026-12-11T14:31:48.036Z",
-    "pendingAttempts": 4,
-    "nextAttemptAt": "2026-12-12T01:46:19.440Z",
-    "pendingAttemptedAt": "2026-12-11T23:46:19.440Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2284/2620"
-  },
-  {
     "source": "SAFC Official",
     "title": "Roefs on track for superb FPL season",
     "url": "https://safc.com/news/2026/december/11/roefs-on-track-for-superb-fpl-season",
@@ -326,9 +314,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/e7993590-f55c-11f1-8048-e74ddebfa1ee.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T20:07:53.011Z",
-    "pendingAttempts": 4,
-    "nextAttemptAt": "2026-12-12T01:45:36.172Z",
-    "pendingAttemptedAt": "2026-12-11T23:45:36.172Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 851/10920"
+    "pendingAttempts": 5,
+    "nextAttemptAt": "2026-12-12T06:34:31.335Z",
+    "pendingAttemptedAt": "2026-12-12T02:34:31.335Z",
+    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/11/preview--sunderland-host-nottingham-forest"
   }
 ]
