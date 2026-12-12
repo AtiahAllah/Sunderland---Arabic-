@@ -185,10 +185,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/28144a80-f560-11f1-b2f2-a5393b2a1188.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T12:39:42.850Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-12T06:23:21.378Z",
-    "pendingAttemptedAt": "2026-12-12T05:23:21.378Z",
-    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/11/where-to-go-for-live-coverage-and-highlights-of-sunderland-vs-nottingham-forest"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-12T08:53:51.589Z",
+    "pendingAttemptedAt": "2026-12-12T06:53:51.589Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 974/10920"
   },
   {
     "source": "SAFC Official",
@@ -241,9 +241,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/e7993590-f55c-11f1-8048-e74ddebfa1ee.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T20:07:53.011Z",
-    "pendingAttempts": 5,
-    "nextAttemptAt": "2026-12-12T06:34:31.335Z",
-    "pendingAttemptedAt": "2026-12-12T02:34:31.335Z",
-    "lastExtractionError": "Reader fallback failed after browser retry: HTTP 401 https://r.jina.ai/https://safc.com/news/2026/december/11/preview--sunderland-host-nottingham-forest"
+    "pendingAttempts": 6,
+    "nextAttemptAt": "2026-12-12T10:53:44.300Z",
+    "pendingAttemptedAt": "2026-12-12T06:53:44.300Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 957/10920"
   }
 ]
