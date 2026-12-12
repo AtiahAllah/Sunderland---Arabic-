@@ -255,10 +255,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/f3f47570-f610-11f1-ad19-1330a032cae9.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-12T10:00:38.748Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-12T13:01:48.661Z",
-    "pendingAttemptedAt": "2026-12-12T12:01:48.661Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 2/4، طول الترجمة 553/10920"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-12T15:08:49.487Z",
+    "pendingAttemptedAt": "2026-12-12T13:08:49.487Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   },
   {
     "source": "Sunderland Echo",
@@ -267,10 +267,10 @@
     "publishedAt": "2026-12-12T10:48:52.000Z",
     "summary": "UEFA has announced disciplinary sanctions following a the recent game between Sunderland and Jagiellonia Białystok at the Stadium of Light",
     "firstSeenAt": "2026-12-12T10:58:46.553Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-12T12:31:32.391Z",
-    "pendingAttemptedAt": "2026-12-12T12:01:32.391Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2127/2605"
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-12T14:08:37.159Z",
+    "pendingAttemptedAt": "2026-12-12T13:08:37.159Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 2330/2603"
   },
   {
     "source": "SAFC Official",
@@ -281,9 +281,23 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/d2558fc0-f544-11f1-9c73-41ad21e637aa.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-12T12:00:43.800Z",
+    "pendingAttempts": 2,
+    "nextAttemptAt": "2026-12-12T13:38:18.765Z",
+    "pendingAttemptedAt": "2026-12-12T13:08:18.765Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 3/4، طول الترجمة 608/10892"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "What's in this week's matchday programme?",
+    "url": "https://safc.com/news/2026/december/12/what-s-in-this-week-s-match-day-programme-",
+    "publishedAt": "2026-12-12T13:00:00.000Z",
+    "summary": "The official 'Red & White' matchday programme is available around the ground at the Stadium of Light ahead of Sunderland's Premier League clash with Nottingham Forest, which kicks off at 2:00pm GMT.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/4eb05fc0-f570-11f1-ac0b-41a8be7fc331.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-12T13:07:18.114Z",
     "pendingAttempts": 1,
-    "nextAttemptAt": "2026-12-12T12:16:14.039Z",
-    "pendingAttemptedAt": "2026-12-12T12:01:14.039Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: عدد الفقرات 3/4، طول الترجمة 510/10892"
+    "nextAttemptAt": "2026-12-12T13:22:57.754Z",
+    "pendingAttemptedAt": "2026-12-12T13:07:57.754Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 743/10920"
   }
 ]
