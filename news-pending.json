@@ -157,10 +157,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/d6e4c5c0-f54d-11f1-bad4-7f2b70bd49df.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 5,
-    "nextAttemptAt": "2026-12-12T08:03:34.416Z",
-    "pendingAttemptedAt": "2026-12-12T04:03:34.416Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 811/10920"
+    "pendingAttempts": 6,
+    "nextAttemptAt": "2026-12-12T14:01:52.651Z",
+    "pendingAttemptedAt": "2026-12-12T10:01:52.651Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 766/10920"
   },
   {
     "source": "SAFC Official",
@@ -171,9 +171,9 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/b3822940-f540-11f1-9f94-fb18f4af4b8b.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 5,
-    "nextAttemptAt": "2026-12-12T08:04:04.489Z",
-    "pendingAttemptedAt": "2026-12-12T04:04:04.489Z",
+    "pendingAttempts": 6,
+    "nextAttemptAt": "2026-12-12T14:02:26.618Z",
+    "pendingAttemptedAt": "2026-12-12T10:02:26.618Z",
     "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   },
   {
@@ -245,5 +245,19 @@
     "nextAttemptAt": "2026-12-12T10:53:44.300Z",
     "pendingAttemptedAt": "2026-12-12T06:53:44.300Z",
     "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 957/10920"
+  },
+  {
+    "source": "SAFC Official",
+    "title": "The day Sunderland stole a Milanese heart",
+    "url": "https://safc.com/news/2026/december/12/the-day-sunderland-stole-a-milanese-heart",
+    "publishedAt": "2026-12-12T09:46:58.000Z",
+    "summary": "Lifelong AC Milan supporter Alessandro Pisani pens a heartfelt letter to Sunderland AFC after being inspired by the passion, pride and unwavering loyalty of the travelling Red and White Army.",
+    "image": "https://images.gc.safcservices.com/fit-in/1200x675/f3f47570-f610-11f1-ad19-1330a032cae9.jpg",
+    "officialGamechanger": true,
+    "firstSeenAt": "2026-12-12T10:00:38.748Z",
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-12T10:16:00.220Z",
+    "pendingAttemptedAt": "2026-12-12T10:01:00.220Z",
+    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   }
 ]
