@@ -202,10 +202,10 @@
     "id": "928970bd0d76",
     "qualityReprocess": true,
     "firstSeenAt": "2026-12-10T15:35:34.000Z",
-    "pendingAttempts": 4,
-    "nextAttemptAt": "2026-12-11T11:32:26.660Z",
-    "pendingAttemptedAt": "2026-12-11T09:32:26.660Z",
-    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "pendingAttempts": 5,
+    "nextAttemptAt": "2026-12-12T04:43:32.817Z",
+    "pendingAttemptedAt": "2026-12-12T00:43:32.817Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 886/2087"
   },
   {
     "source": "SAFC Official",
@@ -216,10 +216,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/9024bf10-f542-11f1-98e6-c74f56e09b2a.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T09:31:34.669Z",
-    "pendingAttempts": 2,
-    "nextAttemptAt": "2026-12-11T11:42:01.450Z",
-    "pendingAttemptedAt": "2026-12-11T11:12:01.450Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 863/10920"
+    "pendingAttempts": 3,
+    "nextAttemptAt": "2026-12-12T01:43:06.343Z",
+    "pendingAttemptedAt": "2026-12-12T00:43:06.343Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 806/10920"
   },
   {
     "source": "SAFC Official",
@@ -230,10 +230,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/d6e4c5c0-f54d-11f1-bad4-7f2b70bd49df.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-11T15:34:02.301Z",
-    "pendingAttemptedAt": "2026-12-11T14:34:02.301Z",
-    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 595/10920"
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-12T02:42:40.357Z",
+    "pendingAttemptedAt": "2026-12-12T00:42:40.357Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 670/10920"
   },
   {
     "source": "SAFC Official",
@@ -244,10 +244,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/b3822940-f540-11f1-9f94-fb18f4af4b8b.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T11:09:30.184Z",
-    "pendingAttempts": 3,
-    "nextAttemptAt": "2026-12-11T15:34:24.525Z",
-    "pendingAttemptedAt": "2026-12-11T14:34:24.524Z",
-    "lastExtractionError": "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "pendingAttempts": 4,
+    "nextAttemptAt": "2026-12-12T02:42:53.360Z",
+    "pendingAttemptedAt": "2026-12-12T00:42:53.360Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 754/10920"
   },
   {
     "source": "SAFC Official",
@@ -258,8 +258,10 @@
     "image": "https://images.gc.safcservices.com/fit-in/1200x675/28144a80-f560-11f1-b2f2-a5393b2a1188.jpg",
     "officialGamechanger": true,
     "firstSeenAt": "2026-12-11T12:39:42.850Z",
-    "pendingAttempts": 0,
-    "nextAttemptAt": ""
+    "pendingAttempts": 1,
+    "nextAttemptAt": "2026-12-12T00:58:20.135Z",
+    "pendingAttemptedAt": "2026-12-12T00:43:20.135Z",
+    "lastExtractionError": "فشل فحص جودة الترجمة: طول الترجمة 977/10920"
   },
   {
     "source": "SAFC Official",
